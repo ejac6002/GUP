@@ -1,0 +1,18 @@
+folder	accession	label	strain	reason	file
+target_genome	GCA_032912905.1	Clavibacter michiganensis subsp. michiganensis	MAI1009	duplicate of GCF_040743325.1 (MAI1009, identical sequence)	GCA_032912905.1_ASM3291290v1_genomic.fna
+target_genome	GCA_032912925.1	Clavibacter michiganensis subsp. michiganensis	MAI1001	duplicate of GCF_040743305.1 (MAI1001, identical sequence)	GCA_032912925.1_ASM3291292v1_genomic.fna
+target_genome	GCF_002150995.1	Clavibacter michiganensis	CASJ009	not C. michiganensis by NCBI ANI: best=Clavibacter lycopersici ani=89.38 status=Inconclusive	GCF_002150995.1_ASM215099v1_genomic.fna
+target_genome	GCF_002240575.1	Clavibacter michiganensis subsp. michiganensis	LMG 7333	duplicate of GCF_021216655.1 (LMG 7333; kept Complete Genome)	GCF_002240575.1_ASM224057v1_genomic.fna
+target_genome	GCF_002931035.1	Clavibacter michiganensis	AY2B8	not C. michiganensis by NCBI ANI: best=Agreia pratensis ani=87.96 status=Inconclusive	GCF_002931035.1_ASM293103v1_genomic.fna
+target_genome	GCF_003576185.1	Clavibacter michiganensis	CFBP 7491	not C. michiganensis by NCBI ANI: best=Clavibacter phaseoli ani=97.41 status=Failed	GCF_003576185.1_ASM357618v1_genomic.fna
+target_genome	GCF_028622935.1	Clavibacter michiganensis subsp. michiganensis	CMM04	duplicate of GCF_020616235.1 (strain Cmm04 sequenced twice)	GCF_028622935.1_ASM2862293v1_genomic.fna
+target_genome	GCF_030521185.1	Clavibacter michiganensis	C38	duplicate of GCF_030520935.1 (C38 sequence identical to C50)	GCF_030521185.1_ASM3052118v1_genomic.fna
+neighbor_genomes	GCF_002240635.1	Clavibacter tessellarius	ATCC 33566	duplicate of GCF_021922985.1 (ATCC 33566; kept Complete Genome)	GCF_002240635.1_ASM224063v1_genomic.fna
+neighbor_genomes	GCF_003576155.1	Clavibacter californiensis	CFBP 8216	duplicate of GCF_021952865.1 (CFBP 8216; kept Complete Genome)	GCF_003576155.1_ASM357615v1_genomic.fna
+neighbor_genomes	GCF_003576365.1	Clavibacter phaseoli	CFBP 8217	duplicate of GCF_021923065.1 (CFBP 8217; kept Complete Genome)	GCF_003576365.1_ASM357636v1_genomic.fna
+target_genome	GCF_002150925.1	Clavibacter michiganensis subsp. michiganensis	CASJ001	incomplete assembly: RefSeq suppressed (many frameshifted proteins); CheckM completeness 55.36%	GCF_002150925.1_ASM215092v1_genomic.fna
+target_genome	GCF_002150985.1	Clavibacter michiganensis subsp. michiganensis	CA00002	incomplete assembly: RefSeq suppressed (annotation fails completeness check); CheckM completeness 86.29%	GCF_002150985.1_ASM215098v1_genomic.fna
+target_genome	GCF_002151045.1	Clavibacter michiganensis subsp. michiganensis	CASJ007	incomplete assembly: RefSeq suppressed (many frameshifted proteins); CheckM completeness 56.24%	GCF_002151045.1_ASM215104v1_genomic.fna
+target_genome	GCF_030521415.1	Clavibacter michiganensis	C20	incomplete assembly: RefSeq suppressed (annotation fails completeness check); CheckM completeness 86.66%	GCF_030521415.1_ASM3052141v1_genomic.fna
+target_genome	GCF_032655185.1	Clavibacter michiganensis subsp. michiganensis	MX17-R4D	incomplete assembly: RefSeq suppressed (annotation fails completeness check); CheckM completeness 86.49%	GCF_032655185.1_ASM3265518v1_genomic.fna
+target_genome	GCF_032655195.1	Clavibacter michiganensis subsp. michiganensis	MX17-R1C	incomplete assembly: RefSeq suppressed (annotation fails completeness check); CheckM completeness 84.48%	GCF_032655195.1_ASM3265519v1_genomic.fna

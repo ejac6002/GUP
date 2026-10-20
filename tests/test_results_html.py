@@ -1,0 +1,224 @@
+# test_results_html.py - results.html row coloring for pass / compute-error / fail
+from genomic_uniquity_pipeline.legacy_pipeline import AmpliconResult, result_row_class, write_reports
+
+
+def _row(**overrides):
+    base = {
+        "strict_sensitivity": 1.0,
+        "tolerant_sensitivity": 1.0,
+        "off_target_count": 0,
+        "blast_off_target_hits": 0,
+        "max_blast_hits": 0,
+        "test_errors": 0,
+        "pass": True,
+    }
+    base.update(overrides)
+    return base
+
+
+def test_result_row_class_pass_error_fail():
+    assert result_row_class(_row(**{"pass": True})) == "pass"
+    assert result_row_class(_row(
+        **{"pass": False}, tolerant_sensitivity=1.0, off_target_count=0, test_errors=2,
+    )) == "error"
+    assert result_row_class(_row(
+        **{"pass": False}, strict_sensitivity=0.5, tolerant_sensitivity=0.5,
+        off_target_count=0, test_errors=0,
+    )) == "fail"
+    assert result_row_class(_row(
+        **{"pass": False}, tolerant_sensitivity=1.0, off_target_count=1, test_errors=3,
+    )) == "fail"
+    assert result_row_class(_row(
+        **{"pass": False}, tolerant_sensitivity=1.0, off_target_count=0,
+        blast_off_target_hits=3, max_blast_hits=0, test_errors=0,
+    )) == "fail"
+
+
+def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
+    rows = [
+        {
+            "candidate_id": "P1", "template_id": "t1", "left": "A", "right": "T",
+            "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+            "penalty": 1.0, "strict_sensitivity": 1.0, "tolerant_sensitivity": 1.0,
+            "off_target_count": 0, "blast_off_target_hits": 0, "max_blast_hits": 0,
+            "specificity": 1.0, "test_errors": 0, "pass": True,
+            "contig": "ctg1", "start_pos": 1, "end_pos": 10, "sequence": "ACGTACGTAC",
+        },
+        {
+            "candidate_id": "P2", "template_id": "t2", "left": "A", "right": "T",
+            "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+            "penalty": 1.0, "strict_sensitivity": 1.0, "tolerant_sensitivity": 1.0,
+            "off_target_count": 0, "blast_off_target_hits": 0, "max_blast_hits": 0,
+            "specificity": 1.0, "test_errors": 2, "pass": False,
+            "contig": "ctg1", "start_pos": 21, "end_pos": 30, "sequence": "TTTTTTTTTT",
+        },
+        {
+            "candidate_id": "P3", "template_id": "t3", "left": "A", "right": "T",
+            "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+            "penalty": 1.0, "strict_sensitivity": 0.0, "tolerant_sensitivity": 0.0,
+            "off_target_count": 1, "blast_off_target_hits": 2, "max_blast_hits": 0,
+            "specificity": 0.0, "test_errors": 0, "pass": False,
+            "contig": "ctg1", "start_pos": 41, "end_pos": 50, "sequence": "GGGGGGGGGG",
+        },
+    ]
+    tests = [
+        AmpliconResult("P2", "target", "a.fasta", 0, False, (), False, "out.fasta", "boom timeout"),
+    ]
+    target = tmp_path / "target.fasta"
+    target.write_text(">ctg1\n" + ("A" * 60) + "\n", encoding="utf-8")
+    neighbor = tmp_path / "neighbor_a.fasta"
+    neighbor.write_text(
+        ">NZ_TEST.1 Clavibacter nebraskensis strain DEMO chromosome, complete genome\n"
+        + ("T" * 40) + "\n",
+        encoding="utf-8",
+    )
+    write_reports(
+        rows, tests, tmp_path,
+        target_paths=[target],
+        neighbor_paths=[neighbor],
+        target_label="demo_target",
+    )
+    html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    assert "class='pass'" in html
+    assert "class='error'" in html
+    assert "class='fail'" in html
+    assert ".error{background:#fff8e1}" in html
+    assert "Error</span>" in html
+    assert "annotated_demo_target.txt" in html
+    assert "Annotated target map" in html or "Annotated target FASTA" in html
+    assert 'id="annotated-map"' in html or "id='annotated-map'" in html
+    assert "map-pass" in html
+    assert "map-error" in html
+    assert "map-fail" in html
+    assert 'href="#marker-P1"' in html or "href='#marker-P1'" in html
+    assert 'id="marker-P1"' in html or "id='marker-P1'" in html
+    assert "jump-link" in html
+    assert "scroll-progress" in html
+    assert "to-top" in html
+    assert 'id="top"' in html or "id='top'" in html
+    assert "Computational error notes" not in html
+    assert "<thead><tr><th class='row-index'>index</th><th>candidate_id" in html
+    assert [html.count(f"<td class='row-index'>{n}</td>") for n in (1, 2, 3, 4)] == [1, 1, 1, 0]
+    assert "<th>notes</th>" in html
+    assert "<th>blast_off_target_hits</th>" in html
+    assert "blast_off_target_hits" in html
+    assert "boom timeout" in html
+    assert 'id="neighbor-panel"' in html or "id='neighbor-panel'" in html
+    assert "Neighbor genomes tested" in html
+    assert "neighbor_a.fasta" in html
+    assert "Clavibacter nebraskensis strain DEMO" in html
+    assert "Test panels:" in html
+    assert "1 neighbor" in html
+    assert 'id="how-it-works"' in html or "id='how-it-works'" in html
+    assert "How this report was produced" in html
+    assert "flow-step" in html
+    assert "M.U.P." in html
+    assert "Marker Uniquity Probability" in html
+    assert "SeqKit" in html
+    assert "how it works" in html
+    tsv = (tmp_path / "results.tsv").read_text(encoding="utf-8")
+    assert "blast_off_target_hits" in tsv.splitlines()[0]
+    assert "mup_presence_estimation_pct" in tsv.splitlines()[0]
+    assert "Cache-Control" in html
+    assert "no-cache" in html
+    assert "pageshow" in html
+    annotated = (tmp_path / "annotated_demo_target.txt").read_text(encoding="utf-8")
+    assert ">>> START P1[PASS]@1-10" in annotated
+    assert "<<< END P1[PASS]@1-10" in annotated
+    assert ">>> START P2[ERROR]@21-30" in annotated
+    assert ">>> START P3[FAIL]@41-50" in annotated
+    assert "|" in annotated
+    # Marker bases lowercase on covered lines.
+    assert "aaaaaaaaaa" in annotated
+    assert not (tmp_path / "annotated_demo_target.fasta").exists()
+    assert "annotated_&lt;target&gt;.txt" in html
+    payload = (tmp_path / "results.json").read_text(encoding="utf-8")
+    assert "neighbor_panel" in payload
+    assert "neighbor_a.fasta" in payload
+    assert "target_panel" in payload
+
+
+
+
+def test_write_reports_multi_target_lists_all_uses_one_map_reference(tmp_path):
+    from genomic_uniquity_pipeline.legacy_pipeline import pick_annotation_reference
+
+    short = tmp_path / "short_target.fasta"
+    short.write_text(">other_ctg\n" + ("G" * 40) + "\n", encoding="utf-8")
+    long = tmp_path / "long_target.fasta"
+    long.write_text(">ctg1 desc long\n" + ("A" * 80) + "\n", encoding="utf-8")
+    assert pick_annotation_reference([short, long]).name == "long_target.fasta"
+    assert pick_annotation_reference(
+        [short, long], preferred_contigs={"ctg1"},
+    ).name == "long_target.fasta"
+
+    rows = [{
+        "candidate_id": "P1", "template_id": "t1", "left": "A", "right": "T",
+        "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+        "penalty": 1.0, "strict_sensitivity": 1.0, "tolerant_sensitivity": 1.0,
+        "off_target_count": 0, "blast_off_target_hits": 0, "max_blast_hits": 0,
+        "specificity": 1.0, "test_errors": 0, "pass": True,
+        "contig": "ctg1", "start_pos": 1, "end_pos": 10, "sequence": "AAAAAAAAAA",
+    }]
+    write_reports(
+        rows, [], tmp_path,
+        target_paths=[short, long],
+        target_label="multi_demo",
+    )
+    html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    assert "Target genomes tested" in html
+    assert "short_target.fasta" in html
+    assert "long_target.fasta" in html
+    assert "2 targets" in html
+    assert "annotated-map reference" in html
+    assert "Annotation reference" in html
+    assert "1</b> of <b>2</b> target" in html or "1 of 2 targets" in html
+    annotated = (tmp_path / "annotated_multi_demo.txt").read_text(encoding="utf-8")
+    assert "Annotation reference assembly: long_target.fasta" in annotated
+    assert "1 of 2 target" in annotated
+    assert "## Contig ctg1" in annotated
+    assert "## Contig other_ctg" not in annotated
+    payload = (tmp_path / "results.json").read_text(encoding="utf-8")
+    assert '"annotation_reference": "long_target.fasta"' in payload
+    assert "short_target.fasta" in payload
+
+
+def test_write_reports_neighbor_panel_optional(tmp_path):
+    rows = [{
+        "candidate_id": "P1", "template_id": "t1", "left": "A", "right": "T",
+        "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+        "penalty": 1.0, "strict_sensitivity": 1.0, "tolerant_sensitivity": 1.0,
+        "off_target_count": 0, "blast_off_target_hits": 0, "max_blast_hits": 0,
+        "specificity": 1.0, "test_errors": 0, "pass": True,
+    }]
+    write_reports(rows, [], tmp_path)
+    html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    assert "neighbor-panel" not in html
+    assert "Neighbor genomes tested" not in html
+
+
+def test_mup_length_column_sits_left_of_amplicon_length(tmp_path):
+    base = {
+        "template_id": "t1", "left": "A", "right": "T", "internal": None,
+        "left_tm": 60, "right_tm": 60, "penalty": 1.0,
+        "strict_sensitivity": 1.0, "tolerant_sensitivity": 1.0,
+        "off_target_count": 0, "blast_off_target_hits": 0, "specificity": 1.0,
+        "test_errors": 0, "pass": True,
+    }
+    rows = [
+        {**base, "candidate_id": "P1", "amplicon_length": 180, "mup_length": 117},
+        {**base, "candidate_id": "P2", "amplicon_length": 180, "start_pos": 21, "end_pos": 130},
+        {**base, "candidate_id": "P3", "product_size": 150, "marker_length": 140},
+    ]
+    write_reports(rows, [], tmp_path)
+    lines = (tmp_path / "results.tsv").read_text(encoding="utf-8").splitlines()
+    header = lines[0].split("\t")
+    assert "product_size" not in header and "marker_length" not in header
+    assert header.index("mup_length") == header.index("amplicon_length") - 1
+    by_id = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
+    assert by_id["P1"][header.index("mup_length")] == "117"
+    assert by_id["P2"][header.index("mup_length")] == "110"
+    assert by_id["P3"][header.index("mup_length")] == "140"
+    assert by_id["P3"][header.index("amplicon_length")] == "150"
+    html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    assert html.index("<th>mup_length") < html.index("<th>amplicon_length")

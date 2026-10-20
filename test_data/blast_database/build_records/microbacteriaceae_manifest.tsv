@@ -1,0 +1,1415 @@
+accession	organism	genome_size	assembly_level
+GCF_000738085.1	Cryobacterium sp. MLB-32	4367160	Contig
+GCF_000764165.1	Cryobacterium roopkundense	4356826	Contig
+GCF_001679725.1	Cryobacterium arcticum	4351229	Complete Genome
+GCF_002205495.2	Cryobacterium sp. LW097	3959889	Complete Genome
+GCF_002909365.1	Cryobacterium zongtaii	4082906	Contig
+GCF_002909375.1	Cryobacterium zongtaii	4048390	Contig
+GCF_002909405.1	Cryobacterium zongtaii	3894983	Contig
+GCF_002929495.1	Cryobacterium sp. Y82	3691252	Contig
+GCF_002929505.1	Cryobacterium sp. Y57	4011924	Contig
+GCF_002929535.1	Cryobacterium sp. Y11	4028303	Scaffold
+GCF_002929555.1	Cryobacterium sp. N22	4061870	Contig
+GCF_002929575.1	Cryobacterium sp. N21	4104207	Scaffold
+GCF_002929595.1	Cryobacterium sp. N19	4288384	Contig
+GCF_002929615.1	Cryobacterium sp. M91	3985795	Contig
+GCF_002929635.1	Cryobacterium sp. M25	3349096	Scaffold
+GCF_002929655.1	Cryobacterium sp. M23	3551620	Contig
+GCF_002929675.1	Cryobacterium sp. M15	3671116	Scaffold
+GCF_002929785.1	Cryobacterium sp. Y62	4234025	Scaffold
+GCF_002929805.1	Cryobacterium sp. Y50	4403245	Scaffold
+GCF_002929825.1	Cryobacterium sp. Y29	3661710	Contig
+GCF_002929845.1	Cryobacterium sp. M96	3296130	Scaffold
+GCF_002954245.1	Cryobacterium aureum	4314199	Contig
+GCF_003185895.1	Cryobacterium arcticum	4305516	Contig
+GCF_003602235.1	Cryobacterium melibiosiphilum	4711041	Contig
+GCF_003611035.1	Cryobacterium soli	4385465	Complete Genome
+GCF_003716325.1	Cryobacterium tepidiphilum	2862819	Contig
+GCF_004210215.2	Cryobacterium sp. SO1	4068634	Complete Genome
+GCF_004365915.1	Cryobacterium psychrophilum	3677616	Contig
+GCF_004402185.1	Cryobacterium sp. TMT2-18-3	3377800	Scaffold
+GCF_004402205.1	Cryobacterium sp. MDB1-18-2	4017688	Scaffold
+GCF_004402215.1	Cryobacterium tagatosivorans	3783960	Contig
+GCF_004402225.1	Cryobacterium sp. TMB3-1-2	3964570	Contig
+GCF_004402235.1	Cryobacterium glucosi	3927216	Contig
+GCF_004402245.1	Cryobacterium sp. TMT2-18-2	3376199	Scaffold
+GCF_004402305.1	Cryobacterium sp. TMB3-10	3966264	Contig
+GCF_004402315.1	Cryobacterium sp. TMT1-3	3553935	Contig
+GCF_004402345.1	Cryobacterium sp. TMT2-15-1	3470092	Contig
+GCF_004402355.1	Cryobacterium sp. TMS1-20-1	3692144	Contig
+GCF_004402375.1	Cryobacterium breve	3521602	Contig
+GCF_004402405.1	Cryobacterium levicorallinum	3753316	Contig
+GCF_004402425.1	Cryobacterium sp. MDB2-A-2	4035554	Contig
+GCF_004402435.1	Cryobacterium sp. TMB1-7	3863667	Contig
+GCF_004402465.1	Cryobacterium sp. TMT2-14	3446195	Contig
+GCF_004402485.1	Cryobacterium algoricola	4152097	Contig
+GCF_004402495.1	Cryobacterium sp. HLT2-28	3718199	Contig
+GCF_004402515.1	Cryobacterium luteum	3841120	Contig
+GCF_004402535.1	Cryobacterium glaciale	3715656	Scaffold
+GCF_004402545.1	Cryobacterium sp. MDB2-33-2	4179859	Contig
+GCF_004402575.1	Cryobacterium sp. TMT2-4	3460763	Contig
+GCF_004402595.1	Cryobacterium shii	3487785	Contig
+GCF_004402625.1	Cryobacterium flavum	4101684	Contig
+GCF_004402645.1	Cryobacterium sp. TMT2-42-4	3392795	Contig
+GCF_004402675.1	Cryobacterium sp. MDB2-A-1	4043680	Contig
+GCF_004402695.1	Cryobacterium adonitolivorans	3669913	Contig
+GCF_004402705.1	Cryobacterium mannosilyticum	3651597	Contig
+GCF_004402735.1	Cryobacterium sp. MDB1-18-1	4013789	Scaffold
+GCF_004402745.1	Cryobacterium sp. TMN-39-2	3894160	Contig
+GCF_004402765.1	Cryobacterium sp. TMT2-17-1	3344037	Contig
+GCF_004402785.1	Cryobacterium algoritolerans	3715409	Contig
+GCF_004402815.1	Cryobacterium sp. Hz7	3509320	Contig
+GCF_004402825.1	Cryobacterium sp. Hz9	3506098	Contig
+GCF_004402835.1	Cryobacterium sp. Sr3	3439868	Contig
+GCF_004403055.1	Cryobacterium sp. TMT1-19	3380552	Scaffold
+GCF_004403065.1	Cryobacterium cryoconiti	3433919	Scaffold
+GCF_004403075.1	Cryobacterium sp. TMT2-10	3517657	Scaffold
+GCF_004403125.1	Cryobacterium sp. TMS1-13-1	3734606	Contig
+GCF_004403145.1	Cryobacterium sp. TMT1-62	3324576	Contig
+GCF_004403155.1	Cryobacterium sp. Hh7	3940365	Contig
+GCF_004403165.1	Cryobacterium sp. TMB3-12	3966638	Contig
+GCF_004403185.1	Cryobacterium suzukii	3459920	Contig
+GCF_004403225.1	Cryobacterium sp. Sr8	3485015	Contig
+GCF_004403235.1	Cryobacterium sp. Hh38	3769334	Contig
+GCF_004403255.1	Cryobacterium sp. TmT3-12	3521954	Scaffold
+GCF_004403275.1	Cryobacterium sp. TMT4-10	3514703	Scaffold
+GCF_004403305.1	Cryobacterium frigoriphilum	4383662	Scaffold
+GCF_004403315.1	Cryobacterium sp. TMB3-15	3966702	Contig
+GCF_004403325.1	Cryobacterium sp. TMT2-23	3523355	Contig
+GCF_004403345.1	Cryobacterium lyxosi	3539219	Contig
+GCF_004403385.1	Cryobacterium sp. TMT4-31	3942227	Scaffold
+GCF_004403395.1	Cryobacterium cheniae	3195001	Contig
+GCF_004403415.1	Cryobacterium sandaracinum	3510597	Contig
+GCF_004403435.1	Cryobacterium sp. TMT1-66-1	4084558	Contig
+GCF_004403465.1	Cryobacterium sinapicolor	3530071	Contig
+GCF_004403475.1	Cryobacterium sp. TMT1-21	3558841	Contig
+GCF_004403505.1	Cryobacterium sp. TMT1-2-2	3999272	Contig
+GCF_004403515.1	Cryobacterium fucosi	3438926	Scaffold
+GCF_004403545.1	Cryobacterium sp. TmT2-59	3612985	Scaffold
+GCF_004403585.1	Cryobacterium sp. Hb1	3586779	Contig
+GCF_004403945.1	Cryobacterium lactosi	4657575	Contig
+GCF_004403955.1	Cryobacterium sp. TMT1-2-1	3161977	Contig
+GCF_004403975.1	Cryobacterium psychrophilum	3618383	Contig
+GCF_004403985.1	Cryobacterium gelidum	3468075	Contig
+GCF_004404025.1	Cryobacterium serini	3587208	Contig
+GCF_004404045.1	Cryobacterium sp. Hh11	3716910	Contig
+GCF_004404055.1	Cryobacterium ruanii	3374308	Contig
+GCF_004564285.1	Cryobacterium sp. MDB2-10	4007848	Contig
+GCF_004564305.1	Cryobacterium sp. TMT3-29-2	3500288	Contig
+GCF_004564325.1	Cryobacterium psychrotolerans	3232836	Contig
+GCF_007992355.1	Cryobacterium levicorallinum	3735412	Contig
+GCF_014200405.1	Cryobacterium roopkundense	4531652	Contig
+GCF_015751745.1	Cryobacterium sp. CAN_C2	3600773	Contig
+GCF_015752155.1	Cryobacterium sp. MP_M3	3940246	Contig
+GCF_019599185.1	Cryobacterium inferilacus	4017491	Scaffold
+GCF_022760445.1	Cryobacterium zhongshanensis	4412594	Scaffold
+GCF_025463825.1	Cryobacterium sp.	3534294	Contig
+GCF_026151165.2	Cryobacterium sp. SO2	4097436	Complete Genome
+GCF_029893365.1	Cryobacterium sp. CG_9.6	3539656	Contig
+GCF_030063145.1	Cryobacterium sp. PH31-L1	3662145	Scaffold
+GCF_030063195.1	Cryobacterium sp. PH31-AA6	3681542	Scaffold
+GCF_030063365.1	Cryobacterium sp. PH29-G1	3801588	Scaffold
+GCF_030063455.1	Cryobacterium sp. PH31-O1	3644359	Scaffold
+GCF_034314205.1	Cryobacterium sp. 5B3	4337804	Contig
+GCF_034314425.1	Cryobacterium sp. 10C2	4217013	Contig
+GCF_034344045.1	Cryobacterium sp. 10S3	4233169	Complete Genome
+GCF_035018585.1	Cryobacterium sp. RTS3	4185099	Contig
+GCF_035018685.1	Cryobacterium sp. RTC2.1	4027456	Contig
+GCF_035019585.1	Cryobacterium sp. 5I3	4095891	Contig
+GCF_035019765.1	Cryobacterium sp. 5B3	4275240	Contig
+GCF_035019785.1	Cryobacterium sp. 10S3	4298899	Contig
+GCF_035019845.1	Cryobacterium sp. 10C2	4163009	Contig
+GCF_035019865.1	Cryobacterium sp. 10I5	4247565	Contig
+GCF_035984455.1	Cryobacterium sp. CAN_C3	3604084	Contig
+GCF_035984545.1	Cryobacterium sp. GrIS_2_6	4344596	Contig
+GCF_035984795.1	Cryobacterium sp. MP_3.1	3899650	Contig
+GCF_035984885.1	Cryobacterium sp. MP_M5	3941243	Contig
+GCF_042658325.1	Cryobacterium melibiosiphilum	4662943	Scaffold
+GCF_052113745.1	Cryobacterium sp. W22_MBD10_FK3	3968193	Contig
+GCF_054075385.1	Cryobacterium sp. AP23	4242373	Chromosome
+GCF_056156285.1	Cryobacterium sp. TS_SC_7	3330347	Complete Genome
+GCF_056680495.1	Cryobacterium sp. AP27	3521624	Complete Genome
+GCF_900101115.1	Cryobacterium psychrotolerans	3247111	Scaffold
+GCF_900103805.1	Cryobacterium flavum	4040838	Scaffold
+GCF_900110125.1	Cryobacterium luteum	3834069	Scaffold
+GCF_900113585.1	Cryobacterium levicorallinum	3754378	Scaffold
+GCF_001571005.1	Herbiconiux solani NBRC 106740	3849769	Contig
+GCF_004297105.1	Herbiconiux sp.	3765052	Contig
+GCF_013113715.1	Herbiconiux salviae	4522361	Complete Genome
+GCF_013205105.1	Herbiconiux sp. VKM Ac-2851	4313053	Scaffold
+GCF_013409865.1	Herbiconiux flava	3849151	Contig
+GCF_015350805.1	Herbiconiux sp. VKM Ac-1786	3892806	Scaffold
+GCF_024978135.1	Herbiconiux gentiana	3854319	Contig
+GCF_024979235.1	Herbiconiux aconitum	4160394	Contig
+GCF_024979255.1	Herbiconiux moechotypicola	4280725	Scaffold
+GCF_024979275.1	Herbiconiux oxytropis	4154515	Contig
+GCF_024979295.1	Herbiconiux daphne	5304050	Scaffold
+GCF_024979315.1	Herbiconiux oxytropis	4127253	Contig
+GCF_027568555.1	Herbiconiux gentiana	3854319	Contig
+GCF_027922025.1	Herbiconiux flava	3840319	Scaffold
+GCF_039531915.1	Herbiconiux moechotypicola	4275390	Contig
+GCF_040939305.1	Herbiconiux sp. A18JL235	4315444	Complete Genome
+GCF_041927335.1	Herbiconiux liangxiaofengii	3630958	Contig
+GCF_041927355.2	Herbiconiux liangxiaofengii	3602621	Contig
+GCF_041927395.1	Herbiconiux liukaitaii	3984789	Contig
+GCF_041927465.1	Herbiconiux wuyangfengii	4572492	Contig
+GCF_041927495.1	Herbiconiux liukaitaii	4058450	Contig
+GCF_042694625.1	Herbiconiux sp. UC225_62	4429804	Complete Genome
+GCF_045689395.1	Herbiconiux salviae	4522264	Complete Genome
+GCF_049472555.1	Herbiconiux sp. 11R-BC	4090858	Contig
+GCF_052048175.1	Herbiconiux dendrobii	4405108	Scaffold
+GCF_058783455.1	Herbiconiux sp. FW305-C-125	4922165	Scaffold
+GCF_059691755.1	Herbiconiux sp. 320_LB	3725448	Scaffold
+GCF_900107435.1	Herbiconiux ginsengi	4853715	Scaffold
+GCA_964253935.2	Microbacterium maritypicum	4016182	Contig
+GCF_000202635.1	Microbacterium testaceum StLB037	3982034	Complete Genome
+GCF_000304335.1	Microbacterium yannicii PS01	3952501	Contig
+GCF_000340625.1	Microbacterium sp. UCD-TDU	3746321	Scaffold
+GCF_000383475.1	Microbacterium sp. 11MF	2912910	Scaffold
+GCF_000411455.1	Microbacterium sp. oral taxon 186 str. F0373	3168064	Scaffold
+GCF_000422385.1	Microbacterium indicum DSM 19969	2809959	Scaffold
+GCF_000422405.1	Microbacterium luticocti DSM 19459	3115873	Scaffold
+GCF_000422745.1	Microbacterium gubbeenense DSM 15944	3017924	Scaffold
+GCF_000455825.1	Microbacterium maritypicum MF109	3996920	Contig
+GCF_000509385.1	Microbacterium sp. TS-1	3396165	Contig
+GCF_000582705.2	Microbacterium sp. C448	3273670	Scaffold
+GCF_000585455.1	Microbacterium sp. MRS-1	3010666	Contig
+GCF_000620445.1	Microbacterium sp. UNC423CL45Tsu	3108672	Scaffold
+GCF_000632065.1	Microbacterium oleivorans	2898622	Contig
+GCF_000633215.1	Microbacterium paraoxydans DH1b	3617767	Contig
+GCF_000708305.1	Microbacterium sp. Cr-K1W	3913336	Contig
+GCF_000708325.1	Microbacterium sp. Cr-K20	3908279	Scaffold
+GCF_000708345.1	Microbacterium sp. Cr-K32	3865398	Contig
+GCF_000708365.1	Microbacterium sp. Cr-K29	3789175	Contig
+GCF_000746195.1	Microbacterium sp. UNCCL10	3111058	Scaffold
+GCF_000763375.1	Microbacterium profundi	3369357	Contig
+GCF_000800925.1	Microbacterium sp. ZOR0019	3732217	Contig
+GCF_000802305.1	Microbacterium mangrovi	4416601	Contig
+GCF_000813805.1	Microbacterium hominis	2887813	Contig
+GCF_000826185.2	Microbacterium gorillae	3692944	Scaffold
+GCF_000834175.1	Microbacterium sp. MEJ108Y	3669952	Contig
+GCF_000956415.1	Microbacterium foliorum	3558318	Contig
+GCF_000956465.1	Microbacterium trichothecenolyticum	4524280	Contig
+GCF_000956475.1	Microbacterium hydrocarbonoxydans	3953585	Contig
+GCF_000956505.1	Microbacterium azadirachtae	4243179	Contig
+GCF_000956525.1	Microbacterium oxydans	3807768	Contig
+GCF_000956545.1	Microbacterium azadirachtae	4037586	Contig
+GCF_000956575.1	Microbacterium terrae	3922504	Contig
+GCF_000967865.1	Microbacterium sp. SA39	3862900	Contig
+GCF_001005635.1	Microbacterium sp. Ag1	3879742	Contig
+GCF_001049495.1	Microbacterium sp. 3J1	3400308	Contig
+GCF_001262495.1	Microbacterium sp. GCS4	3652908	Contig
+GCF_001266755.1	Microbacterium sp. CGR1	3634864	Complete Genome
+GCF_001278365.1	Microbacterium aurantiacum	3056510	Scaffold
+GCF_001314225.1	Microbacterium sp. No. 7	4827965	Complete Genome
+GCF_001421275.1	Microbacterium sp. Leaf203	3448852	Scaffold
+GCF_001422925.1	Microbacterium sp. Leaf288	4747796	Contig
+GCF_001423485.1	Microbacterium sp. Leaf320	3866076	Contig
+GCF_001423615.1	Microbacterium sp. Leaf159	3887207	Scaffold
+GCF_001423645.1	Microbacterium sp. Leaf161	3630887	Contig
+GCF_001423785.1	Microbacterium sp. Leaf179	3533805	Contig
+GCF_001423805.1	Microbacterium sp. Leaf347	2942136	Contig
+GCF_001424225.1	Microbacterium sp. Leaf151	3609602	Contig
+GCF_001424715.1	Microbacterium sp. Leaf436	3367539	Contig
+GCF_001425645.1	Microbacterium sp. Root322	3601215	Scaffold
+GCF_001426835.1	Microbacterium sp. Root1433D1	3563959	Scaffold
+GCF_001426925.1	Microbacterium sp. Root53	2910897	Contig
+GCF_001426995.1	Microbacterium sp. Root553	3544260	Contig
+GCF_001427145.1	Microbacterium sp. Root166	3460379	Scaffold
+GCF_001427525.1	Microbacterium sp. Root61	4022601	Contig
+GCF_001428485.1	Microbacterium sp. Root180	3347721	Scaffold
+GCF_001428975.1	Microbacterium sp. Root280D1	3593515	Scaffold
+GCF_001456955.1	Microbacterium enclense	3666504	Scaffold
+GCF_001476275.1	Microbacterium testaceum	3942168	Contig
+GCF_001476285.1	Microbacterium testaceum	3902918	Contig
+GCF_001476635.1	Microbacterium oxydans	4013213	Contig
+GCF_001476655.1	Microbacterium testaceum	4022397	Contig
+GCF_001476665.1	Microbacterium testaceum	3913867	Contig
+GCF_001477115.1	Microbacterium testaceum	3881105	Contig
+GCF_001513675.1	Microbacterium sp. XT11	3475315	Complete Genome
+GCF_001552355.1	Microbacterium resistens NBRC 103078	3980844	Contig
+GCF_001552455.1	Microbacterium hydrocarbonoxydans NBRC 103074	3476986	Contig
+GCF_001552475.1	Microbacterium oleivorans NBRC 103075	2975997	Contig
+GCF_001552495.1	Microbacterium paraoxydans NBRC 103076	3467278	Contig
+GCF_001553805.1	Microbacterium hominis	3506243	Contig
+GCF_001557335.1	Microbacterium sp. CCH5-D1	3986565	Contig
+GCF_001558975.1	Microbacterium sp. PAMC 28756	3539061	Complete Genome
+GCF_001584605.1	Microbacterium laevaniformans	2999965	Contig
+GCF_001592125.1	Microbacterium hominis NBRC 15708	3502678	Contig
+GCF_001595495.1	Microbacterium sp. CH1	3543278	Scaffold
+GCF_001619615.1	Microbacterium sp. T32	3537817	Contig
+GCF_001620065.1	Microbacterium sp. TNHR37B	3518558	Contig
+GCF_001644225.1	Microbacterium oleivorans	2974012	Contig
+GCF_001650405.1	Microbacterium sp. H83	3534334	Contig
+GCF_001652465.1	Microbacterium aurantiacum	3168630	Complete Genome
+GCF_001662775.1	Microbacterium arborescens	3432039	Contig
+GCF_001689915.1	Microbacterium sediminis	2760011	Scaffold
+GCF_001691565.1	Microbacterium oleivorans	2916846	Scaffold
+GCF_001724395.1	Microbacterium sp. SCN 70-200	3077261	Contig
+GCF_001724435.1	Microbacterium sp. SCN 69-37	2994243	Contig
+GCF_001792815.1	Microbacterium sp. BH-3-3-3	3508491	Complete Genome
+GCF_001866135.1	Microbacterium sp. LCT-H2	3356231	Scaffold
+GCF_001878835.1	Microbacterium sp. AR7-10	3039825	Scaffold
+GCF_001887285.1	Microbacterium paludicola	3410829	Complete Genome
+GCF_001889265.1	Microbacterium sp. 1.5R	3620317	Complete Genome
+GCF_001897265.1	Microbacterium sp. 71-23	3008215	Scaffold
+GCF_001897945.1	Microbacterium sp. 69-10	3478756	Scaffold
+GCF_001897985.1	Microbacterium sp. 69-7	2908404	Scaffold
+GCF_001898305.1	Microbacterium sp. 71-36	3517424	Scaffold
+GCF_001898315.1	Microbacterium sp. 70-16	3129463	Scaffold
+GCF_001898325.1	Microbacterium sp. 67-17	3139230	Scaffold
+GCF_001974985.1	Microbacterium aurum	3424892	Complete Genome
+GCF_001975955.2	Microbacterium oleivorans	2996750	Complete Genome
+GCF_001984105.1	Microbacterium sp. CSI-V	3714165	Contig
+GCF_002024885.1	Microbacterium foliorum	3744056	Chromosome
+GCF_002114135.1	Microbacterium sp. LEMMJ01	3633127	Contig
+GCF_002204305.1	Microbacterium sp. AISO3	3696310	Scaffold
+GCF_002245215.1	Microbacterium sp. Yaish 1	3408671	Contig
+GCF_002257455.1	Microbacterium sp. 13-71-7	4199699	Contig
+GCF_002313585.1	Microbacterium sp. UBA1097	3203959	Scaffold
+GCF_002321605.1	Microbacterium sp. UBA1612	3075964	Scaffold
+GCF_002356155.1	Microbacterium sp. TPU 3598	3822982	Complete Genome
+GCF_002362255.1	Microbacterium sp. SZ1	3452203	Contig
+GCF_002377845.1	Microbacterium sp. UBA3486	3768010	Scaffold
+GCF_002456035.1	Microbacterium sp. UBA6633	3325463	Scaffold
+GCF_002477125.1	Microbacterium paraoxydans	3286209	Scaffold
+GCF_002478345.1	Microbacterium sp. UBA7513	3543002	Scaffold
+GCF_002707035.1	Microbacterium sp.	3539782	Contig
+GCF_002741995.1	Microbacterium sediminis	2760011	Scaffold
+GCF_002812725.1	Microbacterium sp. BR1	3817759	Contig
+GCF_002812805.1	Microbacterium lacus	3487693	Contig
+GCF_002843965.1	Microbacterium hominis	3624793	Complete Genome
+GCF_002871415.1	Microbacterium sp. UMB0228	3640443	Scaffold
+GCF_002872075.1	Microbacterium aurantiacum	3828620	Scaffold
+GCF_002899925.1	Microbacterium testaceum	3623185	Scaffold
+GCF_002920555.1	Microbacterium sp. Ru50	3416383	Contig
+GCF_002970955.1	Microbacterium halophytorum	3332461	Scaffold
+GCF_002970975.1	Microbacterium halophytorum	3331659	Scaffold
+GCF_002975345.1	Microbacterium sp. MYb43	4245581	Scaffold
+GCF_002975375.1	Microbacterium sp. MYb40	4242446	Contig
+GCF_002979415.1	Microbacterium sp. MYb72	3935055	Scaffold
+GCF_002979435.1	Microbacterium sp. MYb66	3877274	Contig
+GCF_002979475.1	Microbacterium sp. MYb62	4152548	Contig
+GCF_002979495.1	Microbacterium sp. MYb64	4146230	Contig
+GCF_002979515.1	Microbacterium sp. MYb54	4246055	Contig
+GCF_002979595.1	Microbacterium sp. MYb50	4244560	Contig
+GCF_002979655.1	Microbacterium sp. MYb45	4074608	Scaffold
+GCF_002979695.1	Microbacterium sp. MYb32	4245908	Contig
+GCF_002979795.1	Microbacterium sp. MYb24	4247161	Contig
+GCF_002993305.1	Microbacterium sp. str. 'China'	3478219	Complete Genome
+GCF_003075375.1	Microbacterium testaceum	3357237	Contig
+GCF_003075395.1	Microbacterium sp. TPD7012	4082313	Contig
+GCF_003095395.1	Microbacterium sp. Gd 4-13	3429146	Contig
+GCF_003121305.1	Microbacterium sp. KCTC 39802	4487330	Contig
+GCF_003254645.1	Microbacterium suaedae	3348077	Contig
+GCF_003289625.1	Microbacterium sp. SMR1	3257122	Scaffold
+GCF_003293595.1	Microbacterium sp. PM5	3158783	Chromosome
+GCF_003327285.1	Microbacterium sorbitolivorans	3055675	Scaffold
+GCF_003335195.1	Microbacterium sp. JB110	3787052	Contig
+GCF_003339665.1	Microbacterium arborescens	3328188	Scaffold
+GCF_003367705.1	Microbacterium foliorum	3568138	Complete Genome
+GCF_003385695.1	Microbacterium sp. AG157	3594151	Scaffold
+GCF_003387575.1	Microbacterium bovistercoris	3743511	Contig
+GCF_003569805.1	Microbacterium halotolerans	3545733	Scaffold
+GCF_003610405.1	Microbacterium sp. AG238	3379856	Contig
+GCF_003626735.1	Microbacterium sp. CGR2	3968731	Contig
+GCF_003634765.1	Microbacterium sp. AG790	3144229	Scaffold
+GCF_003635115.1	Microbacterium sp. AG1240	3351167	Scaffold
+GCF_003651225.1	Microbacterium telephonicum	3118122	Scaffold
+GCF_003850245.1	Microbacterium sp. ABRD28	3266665	Complete Genome
+GCF_003856715.1	Microbacterium sp. Y-01	3820457	Complete Genome
+GCF_003931875.1	Microbacterium sp. 10M-3C3	3387846	Complete Genome
+GCF_003989315.1	Microbacterium sp. HSID17254	3692085	Contig
+GCF_003991855.1	Microbacterium oxydans	3906890	Complete Genome
+GCF_003991875.1	Microbacterium lemovicicum	3555647	Complete Genome
+GCF_003999995.1	Microbacterium sulfonylureivorans	3791718	Contig
+GCF_004000565.1	Microbacterium oxydans	3824290	Complete Genome
+GCF_004022425.1	Microbacterium enclense	3407767	Contig
+GCF_004135285.1	Microbacterium protaetiae	3790483	Complete Genome
+GCF_004337555.1	Microbacterium sp. PI-1	3926229	Scaffold
+GCF_004358865.1	Microbacterium oleivorans	3092005	Contig
+GCF_004362195.1	Microbacterium sp. BK668	3734514	Scaffold
+GCF_004402135.1	Microbacterium sp. 3H14	3586076	Scaffold
+GCF_004514465.2	Microbacterium sp. MEC084	3064796	Contig
+GCF_004564075.1	Microbacterium sediminis	2919864	Complete Genome
+GCF_004564355.1	Microbacterium wangchenii	3828279	Complete Genome
+GCF_004569265.1	Microbacterium paludicola	3293959	Contig
+GCF_004570445.1	Microbacterium sp. dk485	3782227	Scaffold
+GCF_004794085.1	Microbacterium laevaniformans	3231227	Contig
+GCF_004794315.1	Microbacterium sp. PF5	3744966	Contig
+GCF_004794355.1	Microbacterium sp. K36	3310272	Contig
+GCF_004794375.1	Microbacterium sp. K35	3627643	Contig
+GCF_004794385.1	Microbacterium sp. K5D	3806338	Contig
+GCF_004794395.1	Microbacterium sp. K41	3643947	Contig
+GCF_004794415.1	Microbacterium sp. K33	3894960	Contig
+GCF_004794435.1	Microbacterium sp. K27	3753067	Contig
+GCF_004794465.1	Microbacterium sp. K24	4232529	Contig
+GCF_004794475.1	Microbacterium sp. K22	3942552	Contig
+GCF_004794515.1	Microbacterium sp. A20	3939444	Contig
+GCF_004794525.1	Microbacterium sp. K21	3849018	Contig
+GCF_004794535.1	Microbacterium sp. K19	3900646	Contig
+GCF_004799735.1	Microbacterium oleivorans	2929757	Scaffold
+GCF_004854025.1	Microbacterium hydrothermale	3580540	Contig
+GCF_005347485.1	Microbacterium sp. RG1	3247993	Complete Genome
+GCF_005491085.2	Microbacterium sp. SGAir0570	3439411	Complete Genome
+GCF_005502335.1	Microbacterium sp. O	4163998	Contig
+GCF_005502545.1	Microbacterium sp. Beta	4163717	Contig
+GCF_005502885.1	Microbacterium sp. 2FI	4068468	Contig
+GCF_005503465.1	Microbacterium sp. 4NA327F11	2979209	Contig
+GCF_005774735.1	Microbacterium sp. 5K110	3713488	Contig
+GCF_006385575.1	Microbacterium foliorum	3618786	Complete Genome
+GCF_006539145.1	Microbacterium testaceum	3590404	Contig
+GCF_006539445.1	Microbacterium lacticum	2882668	Contig
+GCF_006539765.1	Microbacterium maritypicum	3331758	Contig
+GCF_006540085.1	Microbacterium oxydans	3892546	Contig
+GCF_006715145.1	Microbacterium sp. SLBN-146	3608896	Contig
+GCF_006715565.1	Microbacterium sp. SLBN-154	3572005	Contig
+GCF_006716345.1	Microbacterium saperdae	4316382	Contig
+GCF_006716815.1	Microbacterium lacticum	3086904	Contig
+GCF_006783905.1	Microbacterium kyungheense	4276286	Contig
+GCF_007667425.1	Microbacterium sp. 1.5R	3481995	Scaffold
+GCF_007673975.1	Microbacterium sp. BH-3-3-3	3464698	Scaffold
+GCF_007679045.1	Microbacterium sp. BH-3-3-3	3556229	Scaffold
+GCF_007679235.1	Microbacterium testaceum	3659715	Scaffold
+GCF_007679895.1	Microbacterium paraoxydans	3326315	Contig
+GCF_007679925.1	Microbacterium paludicola	3063534	Scaffold
+GCF_007954505.1	Microbacterium sp. CBA3102	3886103	Chromosome
+GCF_007988825.1	Microbacterium aerolatum	3233383	Contig
+GCF_007992455.1	Microbacterium saccharophilum	2987352	Contig
+GCF_008017415.1	Microbacterium hatanonis	3545086	Contig
+GCF_008017435.1	Microbacterium saccharophilum	2991178	Contig
+GCF_008017445.1	Microbacterium mitrae	2821547	Scaffold
+GCF_008017485.1	Microbacterium wangchenii	3815564	Contig
+GCF_008271365.1	Microbacterium sp. 1S1	3400248	Complete Genome
+GCF_008369345.1	Microbacterium sp. ANT_H45B	3641578	Contig
+GCF_008710705.1	Microbacterium radiodurans	3178485	Contig
+GCF_008710745.1	Microbacterium rhizomatis	4201324	Contig
+GCF_008725615.1	Microbacterium caowuchunii	3310673	Scaffold
+GCF_008727755.1	Microbacterium caowuchunii	3262719	Complete Genome
+GCF_008727775.1	Microbacterium lushaniae	3650161	Complete Genome
+GCF_008763945.1	Microbacterium testaceum StLB037	3356265	Scaffold
+GCF_008868005.1	Microbacterium algeriense	3633280	Contig
+GCF_008868025.1	Microbacterium oxydans	3894869	Contig
+GCF_008868125.1	Microbacterium maritypicum	3668377	Contig
+GCF_009649635.1	Microbacterium sp. SYP-A9085	2919787	Contig
+GCF_009709595.1	Microbacterium sp. ZXX196	2669919	Contig
+GCF_009735645.1	Microbacterium oryzae	3040880	Chromosome
+GCF_009758255.1	Microbacterium sp. MAH-37	3971035	Contig
+GCF_009832945.1	Microbacterium sp. TL13	3587460	Contig
+GCF_010634855.1	Microbacterium sp. B35-30	4558792	Contig
+GCF_010634885.1	Microbacterium sp. B35-04	4485234	Contig
+GCF_011046485.1	Microbacterium sp. 4R-513	3910080	Complete Genome
+GCF_011046975.1	Microbacterium amylolyticum	2588344	Complete Genome
+GCF_011047135.1	Microbacterium endophyticum	2916114	Complete Genome
+GCF_011326725.1	Microbacterium excoecariae	2710804	Scaffold
+GCF_011752045.1	Microbacterium hydrocarbonoxydans	3649755	Contig
+GCF_011754135.1	Microbacterium sp. Be9	4046806	Scaffold
+GCF_011759705.1	Microbacterium ulmi	3510559	Scaffold
+GCF_011761265.1	Microbacterium halimionae	2935457	Scaffold
+GCF_011761445.1	Microbacterium endophyticum	2907370	Scaffold
+GCF_012030385.1	Microbacterium sp. B19(2022)	4062105	Contig
+GCF_012524205.1	Microbacterium salsuginis	4331109	Contig
+GCF_012847295.1	Microbacterium sp. MF43	3345979	Contig
+GCF_013004565.1	Microbacterium ulmi	3501295	Contig
+GCF_013282805.1	Microbacterium hominis	3908277	Complete Genome
+GCF_013389665.1	Microbacterium oleivorans	3350353	Complete Genome
+GCF_013409745.1	Microbacterium pseudoresistens	2914491	Contig
+GCF_013409785.1	Microbacterium immunditiarum	3906867	Contig
+GCF_013410135.1	Microbacterium sp. JAI119	4090475	Scaffold
+GCF_013410955.1	Microbacterium sp. AK009	3463163	Scaffold
+GCF_014084045.1	Microbacterium esteraromaticum	3367624	Chromosome
+GCF_014137985.1	Microbacterium halimionae	2932449	Contig
+GCF_014191465.1	Microbacterium endophyticum	2883810	Contig
+GCF_014192415.1	Microbacterium proteolyticum	3482219	Scaffold
+GCF_014197265.1	Microbacterium invictum	3580260	Contig
+GCF_014204835.1	Microbacterium marinum	3124335	Contig
+GCF_014205075.1	Microbacterium ginsengiterrae	3037642	Contig
+GCF_014208045.1	Microbacterium thalassium	3696012	Contig
+GCF_014332665.1	Microbacterium sp. 4-7	3728052	Scaffold
+GCF_014595845.1	Microbacterium thalassium	3347609	Contig
+GCF_014635005.1	Microbacterium aerolatum	3235487	Scaffold
+GCF_014635185.1	Microbacterium murale	3897570	Scaffold
+GCF_014640975.1	Microbacterium faecale	3120106	Scaffold
+GCF_014641475.1	Microbacterium sorbitolivorans	3054001	Scaffold
+GCF_014643695.1	Microbacterium album	3387489	Scaffold
+GCF_014646015.1	Microbacterium nanhaiense	3234057	Contig
+GCF_014646835.1	Microbacterium lacticum	2869249	Scaffold
+GCF_014648755.1	Microbacterium maritypicum	3340148	Scaffold
+GCF_014725695.1	Microbacterium hominis	3475666	Complete Genome
+GCF_014763805.1	Microbacterium sp.	2881951	Contig
+GCF_014779795.1	Microbacterium helvum	4369725	Scaffold
+GCF_014836535.1	Microbacterium pullorum	3113556	Scaffold
+GCF_014836945.1	Microbacterium commune	2730939	Scaffold
+GCF_014837165.1	Microbacterium gallinarum	3345699	Scaffold
+GCF_014839445.1	Microbacterium sp. CFBP 13617	3559858	Contig
+GCF_014839455.1	Microbacterium sp. CFBP 8801	3442739	Scaffold
+GCF_014841205.1	Microbacterium sp. CFBP 8790	3445937	Contig
+GCF_014841235.1	Microbacterium sp. CFBP 8794	3502222	Contig
+GCF_015040615.1	Microbacterium sp. YJN-G	3624144	Complete Genome
+GCF_015159725.1	Microbacterium sp. R1	3986645	Contig
+GCF_015235415.1	Microbacterium paludicola	3293562	Contig
+GCF_015277815.1	Microbacterium atlanticum	3712988	Complete Genome
+GCF_015277855.1	Microbacterium cremeum	3982951	Complete Genome
+GCF_015277875.1	Microbacterium luteum	3520443	Complete Genome
+GCF_015277895.1	Microbacterium abyssi	3267287	Complete Genome
+GCF_015278215.1	Microbacterium ginsengiterrae	3031498	Contig
+GCF_015278255.1	Microbacterium hibisci	3969945	Scaffold
+GCF_015278285.1	Microbacterium invictum	3572497	Contig
+GCF_015278315.1	Microbacterium ureisolvens	4493068	Contig
+GCF_015278355.1	Microbacterium yannicii	4443645	Contig
+GCF_015350795.1	Microbacterium sp. VKM Ac-2870	3149317	Scaffold
+GCF_015354505.1	Microbacterium sp. UFMG61	3724758	Scaffold
+GCF_015700745.1	Microbacterium lacticum	3295342	Contig
+GCF_015707995.1	Microbacterium paulum	3215183	Contig
+GCF_016805985.1	Microbacterium sp. JZ31	3194418	Complete Genome
+GCF_016907255.1	Microbacterium keratanolyticum	3066861	Contig
+GCF_016907295.1	Microbacterium dextranolyticum	3181200	Contig
+GCF_016907315.1	Microbacterium esteraromaticum	3239725	Contig
+GCF_016907555.1	Microbacterium laevaniformans	3031132	Contig
+GCF_016907815.1	Microbacterium aurum	3412446	Contig
+GCF_016919305.1	Microbacterium hominis	3301022	Complete Genome
+GCF_017168295.1	Microbacterium sp. KRD172	3361608	Scaffold
+GCF_017255375.1	Microbacterium esteraromaticum	3097448	Contig
+GCF_017303135.1	Microbacterium esteraromaticum	3175180	Contig
+GCF_017303175.1	Microbacterium esteraromaticum	3063259	Contig
+GCF_017303215.1	Microbacterium esteraromaticum	3063803	Contig
+GCF_017355365.1	Microbacterium sp. SD291	3528957	Contig
+GCF_017440885.1	Microbacterium sp.	3581169	Contig
+GCF_017831975.1	Microbacterium terrae	3895570	Contig
+GCF_017876435.1	Microbacterium phyllosphaerae	3728650	Contig
+GCF_017876655.1	Microbacterium imperiale	3167543	Contig
+GCF_017876695.1	Microbacterium amylolyticum	2588343	Contig
+GCF_017939615.1	Microbacterium sp. BLY	3243329	Contig
+GCF_017965805.1	Microbacterium maritypicum	3751717	Contig
+GCF_018224615.1	Microbacterium paraoxydans	3391155	Contig
+GCF_018588945.1	Microbacterium flavescens	3424211	Scaffold
+GCF_018613975.1	Microbacterium sp. ISL-108	3968731	Contig
+GCF_018717645.1	Microbacterium flavum	3260063	Contig
+GCF_018780065.1	Microbacterium sp.	3733155	Scaffold
+GCF_019056515.1	Microbacterium paraoxydans	3593038	Complete Genome
+GCF_019061125.1	Microbacterium sp. NC79	2861420	Contig
+GCF_019091465.1	Microbacterium sp. GbtcB4	3697132	Scaffold
+GCF_019308305.1	Microbacterium resistens	4085162	Contig
+GCF_019443465.1	Microbacterium sp. PAMC21962	3509180	Complete Genome
+GCF_019443525.1	Microbacterium sp. PAMC22086	3311678	Complete Genome
+GCF_019449275.2	Microbacterium sp. HD4P20	4030733	Contig
+GCF_019511415.1	Microbacterium trichothecenolyticum	4503838	Contig
+GCF_019511645.1	Microbacterium ureisolvens	4327328	Contig
+GCF_019511665.1	Microbacterium jejuense	4206916	Contig
+GCF_019720895.1	Microbacterium salitolerans	3457863	Contig
+GCF_019753765.1	Microbacterium marinilacus	3888012	Scaffold
+GCF_019801485.1	Microbacterium esteraromaticum	3104866	Contig
+GCF_019969685.1	Microbacterium sp. EST19A	4447484	Contig
+GCF_019969705.1	Microbacterium sp. OVT16B	3907192	Contig
+GCF_020037975.1	Microbacterium sp. cx-55	3285242	Contig
+GCF_020177255.1	Microbacterium esteraromaticum	3081782	Contig
+GCF_020524545.1	Microbacterium paraoxydans	3576692	Contig
+GCF_020682665.1	Microbacterium tenebrionis	2802298	Contig
+GCF_020682705.1	Microbacterium allomyrinae	4022890	Scaffold
+GCF_020781835.1	Microbacterium testaceum	3609452	Contig
+GCF_020781975.1	Microbacterium schleiferi	3018995	Contig
+GCF_020805625.1	Microbacterium sp. cx-59	3387474	Contig
+GCF_020905435.1	Microbacterium sp. F2E	2873295	Contig
+GCF_021026215.1	Microbacterium sp. JC 701	3549524	Scaffold
+GCF_021044885.1	Microbacterium nymphoidis	3774714	Contig
+GCF_021117345.1	Microbacterium sp. cx-55	3271299	Complete Genome
+GCF_021172025.1	Microbacterium resistens	4011347	Complete Genome
+GCF_021272365.1	Microbacterium sp. KKR3/1	3651331	Contig
+GCF_021341785.1	Microbacterium sp. Au-Mic1	4011690	Contig
+GCF_021395155.1	Microbacterium profundi	3637709	Contig
+GCF_021398715.1	Microbacterium binotii	3290652	Complete Genome
+GCF_021401375.1	Microbacterium sp. NFH-22A-Y	3503093	Contig
+GCF_021654035.1	Microbacterium aurantiacum	3024072	Contig
+GCF_022346945.1	Microbacterium sp. ACRRU	3141385	Contig
+GCF_022347035.1	Microbacterium aurum	3190065	Contig
+GCF_022538185.1	Microbacterium sp. CFH 31415	3461400	Contig
+GCF_022627955.1	Microbacterium sp. C5A9	3802052	Contig
+GCF_022637555.1	Microbacterium sp. H1-D42	3662863	Complete Genome
+GCF_022761035.1	Microbacterium sp. SS28	4436196	Scaffold
+GCF_022803055.1	Microbacterium proteolyticum	3488076	Contig
+GCF_022815605.1	Microbacterium sp. VKM Ac-2923	3926409	Scaffold
+GCF_023091155.1	Microbacterium sufflavum	3632603	Scaffold
+GCF_023091175.1	Microbacterium galbinum	3389623	Scaffold
+GCF_023091185.1	Microbacterium sp. KSW4-4	3332505	Scaffold
+GCF_023091225.1	Microbacterium galbinum	3572555	Scaffold
+GCF_023091245.1	Microbacterium croceum	3677164	Scaffold
+GCF_023101165.1	Microbacterium sufflavum	3574019	Chromosome
+GCF_023101185.1	Microbacterium galbinum	3458259	Chromosome
+GCF_023101205.1	Microbacterium aurugineum	3627095	Chromosome
+GCF_023108875.1	Microbacterium aerolatum	3358212	Contig
+GCF_023147315.1	Microbacterium sp. EYE_512	3819739	Scaffold
+GCF_023147435.1	Microbacterium sp. EYE_384	3104916	Scaffold
+GCF_023147465.1	Microbacterium sp. EYE_382	3105237	Scaffold
+GCF_023147885.1	Microbacterium sp. EYE_80	3105407	Scaffold
+GCF_023147895.1	Microbacterium sp. EYE_79	3105099	Scaffold
+GCF_023148015.1	Microbacterium sp. EYE_39	3105193	Scaffold
+GCF_023148825.1	Microbacterium sp. EYE_5	3104864	Contig
+GCF_023148915.1	Microbacterium sp. EYE_77	3104926	Contig
+GCF_023149035.1	Microbacterium sp. EYE_78	3104878	Contig
+GCF_023155715.1	Microbacterium invictum	3573522	Scaffold
+GCF_023155745.1	Microbacterium kunmingense	3497265	Contig
+GCF_023155775.1	Microbacterium saccharophilum	2992323	Contig
+GCF_023155855.1	Microbacterium aoyamense	3897676	Contig
+GCF_023195655.1	Microbacterium aurugineum	3696611	Scaffold
+GCF_023195665.1	Microbacterium aurugineum	3708991	Scaffold
+GCF_023383675.1	Microbacterium sp. ER1	3329216	Contig
+GCF_023703415.1	Microbacterium sp. USTB-Y	4109641	Contig
+GCF_023712565.1	Microbacterium enclense	3486885	Contig
+GCF_023712585.1	Microbacterium sp. P26	3517995	Contig
+GCF_023715745.1	Microbacterium oleivorans	3171571	Contig
+GCF_023715885.1	Microbacterium hydrocarbonoxydans	3483679	Contig
+GCF_024055635.1	Microbacterium yannicii	4444727	Contig
+GCF_024124465.1	Microbacterium sp. CnD16-F	2972888	Contig
+GCF_024168445.1	Microbacterium foliorum	3460146	Contig
+GCF_024362265.1	Microbacterium maritypicum	3712220	Complete Genome
+GCF_024498615.1	Microbacterium sp. J1-1	3794646	Complete Genome
+GCF_024519805.1	Microbacterium sp. Mcb102	4001352	Scaffold
+GCF_024623425.1	Microbacterium jiangjiandongii	3255688	Contig
+GCF_024623505.1	Microbacterium sp. zg.B48	3541119	Contig
+GCF_024623525.1	Microbacterium sp. zg.B96	3404567	Contig
+GCF_024623545.1	Microbacterium sp. zg.B185	3559309	Contig
+GCF_024623565.1	Microbacterium sp. zg.Y818	3230247	Contig
+GCF_024623575.2	Microbacterium sp. zg-YB36	3402716	Contig
+GCF_024623595.1	Microbacterium sp. zg.Y1084	3057662	Contig
+GCF_024626465.1	Microbacterium wangruii	3063029	Contig
+GCF_024626505.1	Microbacterium jiangjiandongii	3200469	Contig
+GCF_024807145.1	Microbacterium sp. AK031	3408613	Contig
+GCF_024809135.1	Microbacterium phyllosphaerae	3667597	Contig
+GCF_024971095.1	Microbacterium neungamense	2546128	Complete Genome
+GCF_025002625.1	Microbacterium paraoxydans	3365911	Contig
+GCF_025143345.1	Microbacterium sp. p3-SID337	3514611	Contig
+GCF_025143385.1	Microbacterium sp. p3-SID338	3403454	Contig
+GCF_025143875.1	Microbacterium sp. p3-SID131	3545040	Contig
+GCF_025150925.1	Microbacterium enclense	3324294	Contig
+GCF_025151145.1	Microbacterium paraoxydans	3729921	Contig
+GCF_025398275.1	Microbacterium memoriense	2756500	Contig
+GCF_025421715.1	Microbacterium festucae	3325306	Contig
+GCF_025515205.1	Microbacterium fluvii	3330427	Contig
+GCF_025583665.1	Microbacterium azadirachtae	3692010	Complete Genome
+GCF_025758395.1	Microbacterium terricola	3251607	Complete Genome
+GCF_025836995.1	Microbacterium triticisoli	3371690	Complete Genome
+GCF_025960885.1	Microbacterium hydrothermale	3788648	Contig
+GCF_025989145.1	Microbacterium sp. SSM24	3397127	Contig
+GCF_026559675.1	Microbacterium oxydans	3782954	Complete Genome
+GCF_026625865.1	Microbacterium sp. SL75	3436886	Chromosome
+GCF_026672635.1	Microbacterium sp. SL62	3584939	Contig
+GCF_026805445.1	Microbacterium paraoxydans	3406744	Contig
+GCF_027157935.1	Microbacterium sp. H37-C3	3373651	Scaffold
+GCF_027214325.1	Microbacterium oxydans	3641667	Scaffold
+GCF_027659085.1	Microbacterium testaceum	3456812	Scaffold
+GCF_027659225.1	Microbacterium maritypicum	3307756	Scaffold
+GCF_027659355.1	Microbacterium maritypicum	3311746	Scaffold
+GCF_027678245.1	Microbacterium algeriense	3778724	Scaffold
+GCF_027678365.1	Microbacterium algeriense	3782351	Scaffold
+GCF_027678385.1	Microbacterium algeriense	3784608	Scaffold
+GCF_027678425.1	Microbacterium algeriense	3783477	Scaffold
+GCF_027678825.1	Microbacterium algeriense	3798249	Scaffold
+GCF_027680005.1	Microbacterium algeriense	3846845	Scaffold
+GCF_027680025.1	Microbacterium algeriense	3803554	Scaffold
+GCF_027680085.1	Microbacterium algeriense	3790433	Scaffold
+GCF_027680105.1	Microbacterium algeriense	3781720	Scaffold
+GCF_027689235.1	Microbacterium algeriense	3869279	Scaffold
+GCF_027689295.1	Microbacterium algeriense	3784322	Scaffold
+GCF_027689315.1	Microbacterium algeriense	3783686	Scaffold
+GCF_027689335.1	Microbacterium algeriense	3781619	Scaffold
+GCF_027689375.1	Microbacterium algeriense	3778437	Scaffold
+GCF_027689435.1	Microbacterium algeriense	3783011	Scaffold
+GCF_027921765.1	Microbacterium barkeri	3506547	Scaffold
+GCF_027921785.1	Microbacterium laevaniformans	2980954	Scaffold
+GCF_027921865.1	Microbacterium imperiale	3082772	Scaffold
+GCF_027921925.1	Microbacterium dextranolyticum	3165171	Scaffold
+GCF_027921945.1	Microbacterium terrae	3886654	Contig
+GCF_027921965.1	Microbacterium keratanolyticum	3061327	Contig
+GCF_027922065.1	Microbacterium thalassium	3680883	Scaffold
+GCF_027943945.1	Microbacterium terricola	3251508	Complete Genome
+GCF_028198145.1	Microbacterium sp. nov. GSS16	2906279	Complete Genome
+GCF_028472845.1	Microbacterium sp. EF45047	2551932	Complete Genome
+GCF_028737325.1	Microbacterium thalli	3087023	Scaffold
+GCF_028737375.1	Microbacterium thalli	3085154	Scaffold
+GCF_028737415.2	Microbacterium thalli	2845005	Contig
+GCF_028737425.1	Microbacterium plantarum	3236359	Scaffold
+GCF_028743715.1	Microbacterium sp. Clip185	3305635	Complete Genome
+GCF_028747645.1	Microbacterium esteraromaticum	3197365	Complete Genome
+GCF_028751685.1	Microbacterium luteolum	4145689	Chromosome
+GCF_028823665.1	Microbacterium sp. C7(2022)	2945923	Contig
+GCF_029027945.1	Microbacterium maritypicum	3658924	Complete Genome
+GCF_029094505.1	Microbacterium horticulturae	3645982	Complete Genome
+GCF_029222405.1	Microbacterium sp. Kw_RZR3	3971824	Contig
+GCF_029639405.1	Microbacterium proteolyticum	3970435	Complete Genome
+GCF_029761935.1	Microbacterium testaceum	3380022	Complete Genome
+GCF_029876495.1	Microbacterium sp. RD10	3686251	Contig
+GCF_029876525.1	Microbacterium sp. RD12	3688021	Contig
+GCF_029876605.1	Microbacterium sp. RD11	3668059	Contig
+GCF_029876625.1	Microbacterium sp. RD06	3686809	Contig
+GCF_029876705.1	Microbacterium sp. RD02	3687562	Contig
+GCF_029991045.1	Microbacterium sp. BDGP8	3375816	Complete Genome
+GCF_030011795.1	Microbacterium oxydans	3859905	Contig
+GCF_030011835.1	Microbacterium flavum	3309103	Contig
+GCF_030011865.1	Microbacterium oxydans	3858831	Contig
+GCF_030011895.1	Microbacterium oxydans	3877948	Contig
+GCF_030024195.1	Microbacterium barkeri	3506094	Scaffold
+GCF_030056775.1	Microbacterium sp. IEGM 1404	3753568	Scaffold
+GCF_030065535.1	Microbacterium dauci	2877665	Contig
+GCF_030209475.1	Microbacterium sp. lyk4-40-TSB-66	3570227	Contig
+GCF_030209555.1	Microbacterium sp. LMC-P-041	3701438	Contig
+GCF_030246865.1	Microbacterium sp. zg-B96	3409839	Complete Genome
+GCF_030246885.1	Microbacterium sp. zg-B185	3568984	Complete Genome
+GCF_030246905.1	Microbacterium sp. zg-Y818	3234984	Complete Genome
+GCF_030246925.1	Microbacterium jiangjiandongii	3259775	Complete Genome
+GCF_030246945.1	Microbacterium wangruii	3068413	Complete Genome
+GCF_030268005.1	Microbacterium arabinogalactanolyticum	3665624	Scaffold
+GCF_030286525.1	Microbacterium wangruii	3050419	Contig
+GCF_030315975.1	Microbacterium candidum	4352612	Scaffold
+GCF_030347395.1	Microbacterium albipurpureum	3604840	Complete Genome
+GCF_030369635.1	Microbacterium arborescens	3370341	Complete Genome
+GCF_030388305.1	Microbacterium testaceum	3575762	Complete Genome
+GCF_030406385.1	Microbacterium oryzae	3093320	Contig
+GCF_030407765.1	Microbacterium sp. APC 3901	3490274	Scaffold
+GCF_030418415.1	Microbacterium aurantiacum	3213971	Contig
+GCF_030518755.1	Microbacterium maritypicum	3737394	Complete Genome
+GCF_030815955.1	Microbacterium murale	4111363	Contig
+GCF_030816235.1	Microbacterium sp. W4I4	3835514	Contig
+GCF_030816295.1	Microbacterium natoriense	4191385	Contig
+GCF_030816505.1	Microbacterium sp. W4I20	4310960	Contig
+GCF_030818075.1	Microbacterium proteolyticum	3767688	Contig
+GCF_030818255.1	Microbacterium sp. SORGH_AS_0969	3939785	Contig
+GCF_030818295.1	Microbacterium sp. SORGH_AS_0344	3750535	Contig
+GCF_030818605.1	Microbacterium testaceum	3569373	Contig
+GCF_030818635.1	Microbacterium sp. SORGH_AS_0421	3450105	Contig
+GCF_030818715.1	Microbacterium sp. SORGH_AS_0505	2952848	Contig
+GCF_030818785.1	Microbacterium testaceum	3750737	Contig
+GCF_030818795.1	Microbacterium sp. SORGH_AS_0862	3504869	Contig
+GCF_030818865.1	Microbacterium testaceum	3939786	Contig
+GCF_030818905.1	Microbacterium sp. SORGH_AS_0888	3638259	Contig
+GCF_030818935.1	Microbacterium sp. SORGH_AS_1204	3706564	Contig
+GCF_030818965.1	Microbacterium arborescens	3449815	Contig
+GCF_030865425.1	Microbacterium capsulatum	3988377	Scaffold
+GCF_030866805.1	Microbacterium terrisoli	3625519	Complete Genome
+GCF_031085295.1	Microbacterium psychrotolerans	4538994	Contig
+GCF_031453235.1	Microbacterium paludicola	3351387	Contig
+GCF_031453395.1	Microbacterium sp. SORGH_AS_0454	3569378	Contig
+GCF_031453435.1	Microbacterium foliorum	3850168	Contig
+GCF_031453615.1	Microbacterium sp. SORGH_AS_0428	3300177	Contig
+GCF_031455375.1	Microbacterium sp. 1154	3622919	Contig
+GCF_031456305.1	Microbacterium resistens	3704152	Contig
+GCF_031456315.1	Microbacterium barkeri	3511699	Contig
+GCF_031457015.1	Microbacterium trichothecenolyticum	4451805	Contig
+GCF_031457705.1	Microbacterium sp. BE35	4561558	Contig
+GCF_031457785.1	Microbacterium trichothecenolyticum	4822165	Contig
+GCF_031624975.1	Microbacterium imperiale	3159533	Scaffold
+GCF_031625015.1	Microbacterium aurantiacum	3284620	Scaffold
+GCF_031843745.1	Microbacterium sp. WCS2018Hpa-9	4108986	Contig
+GCF_031843845.1	Microbacterium sp. WCS2018Hpa-23	3966992	Contig
+GCF_031844085.1	Microbacterium sp. PRF11	3413179	Contig
+GCF_031844125.1	Microbacterium sp. PRC9	4605772	Contig
+GCF_031844385.1	Microbacterium sp. ARD32	3010441	Contig
+GCF_031885415.1	Microbacterium forte	3753259	Complete Genome
+GCF_031932225.1	Microbacterium gawkjiense	3108491	Contig
+GCF_031932245.1	Microbacterium aquilitoris	2944044	Scaffold
+GCF_031932285.1	Microbacterium aquilitoris	2930636	Scaffold
+GCF_032364335.1	Microbacterium meiriae	3473114	Chromosome
+GCF_032367415.1	Microbacterium paraoxydans	3464945	Contig
+GCF_032367455.1	Microbacterium paraoxydans	3464799	Contig
+GCF_032367515.1	Microbacterium paraoxydans	3464849	Scaffold
+GCF_032464915.1	Microbacterium galbum	3441801	Scaffold
+GCF_032464935.1	Microbacterium phycohabitans	3445014	Scaffold
+GCF_032464975.1	Microbacterium algihabitans	3743950	Scaffold
+GCF_033436825.1	Microbacterium arthrosphaerae	3880859	Scaffold
+GCF_033548675.1	Microbacterium sp. M3	3880859	Scaffold
+GCF_033790885.1	Microbacterium algeriense	3752498	Contig
+GCF_033792225.1	Microbacterium sp. LRZ72	3135509	Contig
+GCF_034044005.1	Microbacterium sp. BG28	3351940	Contig
+GCF_034045055.1	Microbacterium sp. CFBP9023	3657683	Contig
+GCF_034045255.1	Microbacterium sp. CFBP9034	3691531	Scaffold
+GCF_034120055.1	Microbacterium rhizosphaerae	4057055	Complete Genome
+GCF_034421375.1	Microbacterium invictum	3530054	Complete Genome
+GCF_034438595.1	Microbacterium testaceum	3713880	Scaffold
+GCF_034531275.1	Microbacterium aquimaris	3000157	Scaffold
+GCF_034531335.1	Microbacterium aquimaris	3002829	Scaffold
+GCF_034531355.1	Microbacterium xanthum	3117463	Scaffold
+GCF_034531375.1	Microbacterium xanthum	3066360	Scaffold
+GCF_034650155.1	Microbacterium sp. STF-2	3935905	Scaffold
+GCF_035188445.1	Microbacterium sp. JZ37	3489570	Complete Genome
+GCF_035231185.1	Microbacterium plantarum	3356760	Complete Genome
+GCF_036324365.1	Microbacterium limosum	2792796	Complete Genome
+GCF_036421035.1	Microbacterium paraoxydans	3313518	Contig
+GCF_036543185.1	Microbacterium schleiferi	3063425	Scaffold
+GCF_037026545.1	Microbacterium sp. No. 7	2990334	Contig
+GCF_037039405.1	Microbacterium paraoxydans	3539061	Chromosome
+GCF_037083565.1	Microbacterium sp. CCNWLW134	3503329	Scaffold
+GCF_037106255.1	Microbacterium paraoxydans	3498655	Contig
+GCF_037145155.1	Microbacterium sp. USHLN186	2936929	Contig
+GCF_037145995.1	Microbacterium sp. MMO-79	3735233	Contig
+GCF_037146015.1	Microbacterium sp. MMO-78	2976473	Contig
+GCF_037146115.1	Microbacterium sp. MMO-70	3735147	Contig
+GCF_037146155.1	Microbacterium sp. MMO-64	2980263	Contig
+GCF_037146215.1	Microbacterium sp. MMO-56	3720227	Contig
+GCF_037147555.1	Microbacterium sp. MMO-35	4061552	Contig
+GCF_037147595.1	Microbacterium sp. MMO-32	4062125	Contig
+GCF_037147695.1	Microbacterium sp. MMO-23	4061958	Contig
+GCF_037147735.1	Microbacterium sp. MMO-20	2921887	Contig
+GCF_037147995.1	Microbacterium sp. MMO-159	2977333	Contig
+GCF_037148055.1	Microbacterium sp. MMO-153	2980575	Contig
+GCF_037148235.1	Microbacterium sp. MMO-138	4062173	Contig
+GCF_037148555.1	Microbacterium sp. MMO-113	3441445	Contig
+GCF_037148715.1	Microbacterium sp. MMO-10	3991024	Contig
+GCF_037149655.1	Microbacterium sp. USHLN272	3390224	Contig
+GCF_037150815.1	Microbacterium sp. LB16	3809110	Contig
+GCF_037150835.1	Microbacterium sp. LB12	3943447	Contig
+GCF_037204145.1	Microbacterium istanbulense	3130874	Contig
+GCF_037204165.1	Microbacterium marmarense	2943849	Contig
+GCF_037204185.1	Microbacterium bandirmense	3529062	Contig
+GCF_037285405.1	Microbacterium sp. KHB019	3070889	Scaffold
+GCF_037619095.1	Microbacterium esteraromaticum	3019073	Contig
+GCF_038150145.1	Microbacterium schleiferi	2988315	Contig
+GCF_038397715.1	Microbacterium sp. LWO14-1.2	3778882	Chromosome
+GCF_038397725.1	Microbacterium sp. LWO13-1.2	4008477	Chromosome
+GCF_038397735.1	Microbacterium sp. LWH13-1.2	3771518	Chromosome
+GCF_038397745.1	Microbacterium sp. LWH11-1.2	4223198	Chromosome
+GCF_038397755.1	Microbacterium sp. LWH7-1.2	4446269	Chromosome
+GCF_038397765.1	Microbacterium sp. LWH10-1.2	4091514	Chromosome
+GCF_038448645.1	Microbacterium phosphatis	3142144	Contig
+GCF_039524515.1	Microbacterium aurantiacum	3303233	Scaffold
+GCF_039526085.1	Microbacterium maritypicum	3652138	Scaffold
+GCF_039526105.1	Microbacterium phyllosphaerae	3722009	Scaffold
+GCF_039527185.1	Microbacterium thalassium	3681108	Scaffold
+GCF_039527775.1	Microbacterium aurantiacum	3052375	Scaffold
+GCF_039527795.1	Microbacterium oxydans	3843661	Scaffold
+GCF_039527915.1	Microbacterium natoriense	3923962	Scaffold
+GCF_039529555.1	Microbacterium ulmi	3509736	Scaffold
+GCF_039529675.1	Microbacterium paludicola	3297942	Scaffold
+GCF_039529905.1	Microbacterium hatanonis	3550413	Contig
+GCF_039530185.1	Microbacterium aoyamense	3866813	Contig
+GCF_039530205.1	Microbacterium deminutum	4087847	Scaffold
+GCF_039530225.1	Microbacterium pumilum	4451674	Contig
+GCF_039530245.1	Microbacterium terricola	3251489	Scaffold
+GCF_039531025.1	Microbacterium ginsengiterrae	3031174	Contig
+GCF_039531085.1	Microbacterium flavum	3266062	Contig
+GCF_039531105.1	Microbacterium lacus	3538876	Scaffold
+GCF_039531125.1	Microbacterium sediminicola	2864910	Contig
+GCF_039531285.1	Microbacterium aquimaris	2999581	Contig
+GCF_039532075.1	Microbacterium mitrae	2818905	Contig
+GCF_039532115.1	Microbacterium binotii	3217614	Contig
+GCF_039533925.1	Microbacterium esteraromaticum	3240381	Scaffold
+GCF_039533945.1	Microbacterium keratanolyticum	3061679	Scaffold
+GCF_039533965.1	Microbacterium luteolum	4140312	Contig
+GCF_039533985.1	Microbacterium schleiferi	3060152	Scaffold
+GCF_039534005.1	Microbacterium terrae	3886643	Scaffold
+GCF_039534025.1	Microbacterium aurantiacum	3207505	Scaffold
+GCF_039534045.1	Microbacterium dextranolyticum	3164757	Scaffold
+GCF_039534975.1	Microbacterium terregens	3570215	Contig
+GCF_039536545.1	Microbacterium awajiense	3313145	Scaffold
+GCF_039536565.1	Microbacterium marinilacus	3888733	Scaffold
+GCF_039536885.1	Microbacterium oryzae	3014211	Scaffold
+GCF_039537285.1	Microbacterium kribbense	3474367	Contig
+GCF_039538985.1	Microbacterium invictum	3571333	Scaffold
+GCF_039539005.1	Microbacterium soli	3116214	Contig
+GCF_039539985.1	Microbacterium laevaniformans	3260351	Contig
+GCF_039540315.1	Microbacterium rhizosphaerae	4039714	Scaffold
+GCF_039541635.1	Microbacterium panaciterrae	4062478	Scaffold
+GCF_039543865.1	Microbacterium gilvum	3773276	Scaffold
+GCF_039544025.1	Microbacterium fluvii	3334433	Scaffold
+GCF_039544085.1	Microbacterium yannicii	4461939	Contig
+GCF_039544145.1	Microbacterium pseudoresistens	2979558	Contig
+GCF_039544225.1	Microbacterium jejuense	4448014	Scaffold
+GCF_039544245.1	Microbacterium kyungheense	4265247	Contig
+GCF_039605615.1	Microbacterium rhizophilum	3242809	Scaffold
+GCF_039614715.1	Microbacterium sp. AZCO	4231970	Complete Genome
+GCF_039729145.1	Microbacterium sp. SY138	3919071	Complete Genome
+GCF_039749535.1	Microbacterium rhizosphaerae	4109819	Scaffold
+GCF_039905635.1	Microbacterium chionoecetis	4373776	Complete Genome
+GCF_040144835.1	Microbacterium sp. LWS13-1.2	4326547	Chromosome
+GCF_040196215.1	Microbacterium sp. KR10-403	3809599	Contig
+GCF_040223885.2	Microbacterium sp. WHRI 7836	3891623	Complete Genome
+GCF_040267695.1	Microbacterium sp. A8/3-1	4461099	Complete Genome
+GCF_040302225.1	Microbacterium oxydans	4073551	Scaffold
+GCF_040302245.1	Microbacterium oxydans	4082385	Scaffold
+GCF_040302285.1	Microbacterium oxydans	4082045	Scaffold
+GCF_040302445.1	Microbacterium oxydans	4076255	Scaffold
+GCF_040302505.1	Microbacterium oxydans	4078346	Scaffold
+GCF_040302605.1	Microbacterium sp. NPDC097977	3529323	Scaffold
+GCF_040302945.1	Microbacterium sp. NPDC096154	3243162	Scaffold
+GCF_040436305.1	Microbacterium sp. che218	3591470	Complete Genome
+GCF_040532595.1	Microbacterium aurantiacum	3370498	Scaffold
+GCF_040544895.1	Microbacterium sp. 1262	3158267	Contig
+GCF_040632125.1	Microbacterium oleivorans	3023152	Scaffold
+GCF_040632175.1	Microbacterium sp. NPDC019599	4334553	Scaffold
+GCF_040637855.1	Microbacterium sp. NPDC028030	3947356	Contig
+GCF_040675825.1	Microbacterium sp. LWH12-1.2	3935555	Contig
+GCF_040675855.1	Microbacterium sp. LWH3-1.2	3953419	Contig
+GCF_040675875.1	Microbacterium sp. LWO12-1.2	4106613	Contig
+GCF_040675935.1	Microbacterium sp. LMX7-1.2	3789066	Contig
+GCF_040676065.1	Microbacterium sp. LM3X-1.2	3797304	Contig
+GCF_040676205.1	Microbacterium sp. LMI1x-1-1.1	2959262	Scaffold
+GCF_040676335.1	Microbacterium sp. LMB2-1.2	3788779	Contig
+GCF_040676455.1	Microbacterium sp. LMI12-1-1.1	4884682	Scaffold
+GCF_040684875.1	Microbacterium sp. NPDC089320	3653405	Scaffold
+GCF_040684935.1	Microbacterium sp. NPDC089321	3110514	Contig
+GCF_040685015.1	Microbacterium sp. NPDC089313	3467276	Scaffold
+GCF_040685075.1	Microbacterium oxydans	4072400	Scaffold
+GCF_040685095.1	Microbacterium sp. NPDC089189	3431652	Scaffold
+GCF_040685115.1	Microbacterium sp. NPDC089186	3560784	Scaffold
+GCF_040685155.1	Microbacterium sp. NPDC089188	3525982	Scaffold
+GCF_040685175.1	Microbacterium sp. NPDC089184	3561025	Scaffold
+GCF_040685255.1	Microbacterium enclense	3557308	Scaffold
+GCF_040685275.1	Microbacterium sp. NPDC089180	3561085	Scaffold
+GCF_040686055.1	Microbacterium sp. NPDC086615	4002494	Scaffold
+GCF_040686395.1	Microbacterium sp. NPDC080220	3146976	Scaffold
+GCF_040686435.1	Microbacterium aurantiacum	3351971	Scaffold
+GCF_040686675.1	Microbacterium sp. NPDC079176	3588801	Scaffold
+GCF_040686935.1	Microbacterium sp. NPDC077486	3457874	Scaffold
+GCF_040686955.1	Microbacterium sp. NPDC077391	2879112	Scaffold
+GCF_040686995.1	Microbacterium paraoxydans	3443031	Scaffold
+GCF_040687055.1	Microbacterium sp. NPDC077184	3412666	Scaffold
+GCF_040687095.1	Microbacterium sp. NPDC077057	3616562	Scaffold
+GCF_040687115.1	Microbacterium sp. NPDC076895	3105413	Scaffold
+GCF_040687125.1	Microbacterium sp. NPDC076911	2998022	Scaffold
+GCF_040687155.1	Microbacterium testaceum	3785988	Scaffold
+GCF_040687205.1	Microbacterium sp. NPDC076768	3193542	Scaffold
+GCF_040687275.1	Microbacterium oleivorans	3017716	Scaffold
+GCF_040687315.1	Microbacterium sp. NPDC064584	3399910	Scaffold
+GCF_040701795.1	Microbacterium sp. NPDC089190	3546612	Scaffold
+GCF_040702445.1	Microbacterium sp. NPDC080005	3207681	Scaffold
+GCF_040702525.1	Microbacterium sp. NPDC079995	3202395	Contig
+GCF_040702565.1	Microbacterium sp. NPDC079208	3483235	Scaffold
+GCF_040702645.1	Microbacterium sp. NPDC078814	3748222	Contig
+GCF_040702665.1	Microbacterium oleivorans	2969623	Scaffold
+GCF_040702685.1	Microbacterium sp. NPDC078849	3508091	Scaffold
+GCF_040702785.1	Microbacterium sp. NPDC077644	3077827	Scaffold
+GCF_040702805.1	Microbacterium profundi	3517523	Scaffold
+GCF_040744955.1	Microbacterium proteolyticum	3828432	Complete Genome
+GCF_040815625.1	Microbacterium sp. LMI13-1-1.1	3783475	Scaffold
+GCF_040815635.1	Microbacterium sp. LMI11-1-1.1	3783691	Scaffold
+GCF_040815675.1	Microbacterium sp. LMI1-1-1.1	3441020	Scaffold
+GCF_041079415.1	Microbacterium sp. 20-116	3454794	Contig
+GCF_041079455.1	Microbacterium sp. 16-032	3485246	Contig
+GCF_041276685.1	Microbacterium sp. NRRL B-14842	3492477	Contig
+GCF_041379845.1	Microbacterium sp. BWR-S6Y	3803202	Scaffold
+GCF_041379855.1	Microbacterium sp. BWT-B31	3676992	Contig
+GCF_041433375.1	Microbacterium paraoxydans	3544647	Contig
+GCF_041529975.1	Microbacterium maritypicum	3895529	Complete Genome
+GCF_041938625.1	Microbacterium trichothecenolyticum	4636707	Complete Genome
+GCF_041947275.1	Microbacterium proteolyticum	3123565	Contig
+GCF_041954735.1	Microbacterium sp. LS_15	3487927	Contig
+GCF_041954755.1	Microbacterium sp. CR_7	3508938	Contig
+GCF_042266785.1	Microbacterium sp. NPDC056052	3720209	Scaffold
+GCF_042266945.1	Microbacterium sp. NPDC056057	4455155	Scaffold
+GCF_042267145.1	Microbacterium sp. NPDC056044	4572643	Scaffold
+GCF_042267585.1	Microbacterium sp. NPDC056234	3699270	Scaffold
+GCF_042269505.1	Microbacterium sp. NPDC055988	3915680	Scaffold
+GCF_042271185.1	Microbacterium sp. NPDC055910	3190972	Scaffold
+GCF_042274785.1	Microbacterium sp. NPDC056003	3433775	Scaffold
+GCF_042428475.1	Microbacterium plantarum	3194685	Contig
+GCF_042428855.1	Microbacterium imperiale	3218807	Scaffold
+GCF_042429095.1	Microbacterium terregens	3459617	Scaffold
+GCF_042429675.1	Microbacterium testaceum	3589568	Scaffold
+GCF_042431305.1	Microbacterium laevaniformans	3020925	Contig
+GCF_042432845.1	Microbacterium arthrosphaerae	3820383	Scaffold
+GCF_042647545.1	Microbacterium amylolyticum	2699345	Contig
+GCF_042648085.1	Microbacterium barkeri	3637169	Contig
+GCF_042648265.1	Microbacterium aurantiacum	3210664	Scaffold
+GCF_042650705.1	Microbacterium sp. GCM10011525	3971035	Contig
+GCF_042655325.1	Microbacterium suwonense	3097782	Contig
+GCF_042659705.1	Microbacterium koreense	2895491	Scaffold
+GCF_042664695.1	Microbacterium fluvii	3330427	Contig
+GCF_042666935.1	Microbacterium sp. GCM10027623	3425239	Contig
+GCF_042668365.1	Microbacterium oxydans	3977207	Scaffold
+GCF_042668555.1	Microbacterium laevaniformans	3207403	Contig
+GCF_042670405.1	Microbacterium ureisolvens	4086717	Scaffold
+GCF_042672255.1	Microbacterium keratanolyticum	3147551	Scaffold
+GCF_042677065.1	Microbacterium insulae	3466782	Contig
+GCF_042677105.1	Microbacterium koreense	2898041	Contig
+GCF_042677645.1	Microbacterium wangchenii	3816248	Scaffold
+GCF_042679685.1	Microbacterium lemovicicum	3519547	Scaffold
+GCF_042722305.1	Microbacterium sp. NPDC058389	4546327	Scaffold
+GCF_042723855.1	Microbacterium sp. NPDC058345	3213692	Scaffold
+GCF_042723935.1	Microbacterium sp. NPDC058342	3189052	Scaffold
+GCF_042729315.1	Microbacterium sp. NPDC060117	4178588	Scaffold
+GCF_042729675.1	Microbacterium sp. NPDC060132	3655865	Scaffold
+GCF_042732495.1	Microbacterium sp. NPDC059771	3835238	Scaffold
+GCF_042735335.1	Microbacterium oxydans	3882764	Scaffold
+GCF_042747925.1	Microbacterium songi	3403873	Contig
+GCF_042748015.1	Microbacterium songi	3380336	Contig
+GCF_042752775.1	Microbacterium resistens	4074796	Scaffold
+GCF_042790415.1	Microbacterium sp. NPDC056736	3834755	Scaffold
+GCF_042793475.1	Microbacterium sp. NPDC056569	4521906	Scaffold
+GCF_042798735.1	Microbacterium sp. NPDC057741	4181185	Scaffold
+GCF_042799915.1	Microbacterium sp. NPDC057659	3862581	Scaffold
+GCF_042799975.1	Microbacterium sp. NPDC057658	3372580	Scaffold
+GCF_042800075.1	Microbacterium sp. NPDC057650	4177403	Scaffold
+GCF_042800675.1	Microbacterium oxydans	3859657	Scaffold
+GCF_042802635.1	Microbacterium sp. NPDC057467	3383616	Scaffold
+GCF_042802815.1	Microbacterium keratanolyticum	3149525	Scaffold
+GCF_042802895.1	Microbacterium sp. NPDC057442	3667311	Scaffold
+GCF_042803895.1	Microbacterium sp. NPDC057407	3421332	Scaffold
+GCF_042846595.1	Microbacterium sp. MTN4-26	3526969	Contig
+GCF_042850035.1	Microbacterium sp. MTN4-12	3574596	Contig
+GCF_042879275.1	Microbacterium enclense	3172320	Contig
+GCF_042881445.1	Microbacterium sp. NPDC058269	3882751	Scaffold
+GCF_042885375.1	Microbacterium sp. NPDC058062	4852825	Scaffold
+GCF_042885955.1	Microbacterium sp. NPDC058021	3435165	Scaffold
+GCF_042887075.1	Microbacterium sp. NPDC057961	4178718	Scaffold
+GCF_042887445.1	Microbacterium sp. NPDC057944	4018221	Scaffold
+GCF_042901325.1	Microbacterium sp. NPDC012755	3954962	Scaffold
+GCF_042957055.1	Microbacterium sp. NPDC008134	3555631	Scaffold
+GCF_042958465.1	Microbacterium sp. NPDC007973	3617723	Scaffold
+GCF_043419565.1	Microbacterium foliorum	3588248	Contig
+GCF_043498005.1	Microbacterium sp. S16(2024)	3783148	Contig
+GCF_043556235.1	Microbacterium sp. P03	3340904	Contig
+GCF_043556395.1	Microbacterium hanjuni	3109177	Contig
+GCF_043556445.1	Microbacterium shimangi	3166965	Contig
+GCF_043641175.1	Microbacterium foliorum	3588248	Contig
+GCF_044325405.1	Microbacterium alkaliflavum	5169222	Scaffold
+GCF_044335185.1	Microbacterium resistens	4072265	Scaffold
+GCF_044499995.1	Microbacterium oxydans	3822978	Complete Genome
+GCF_044542535.1	Microbacterium sp. NPDC078428	3070682	Scaffold
+GCF_044542795.1	Microbacterium sp. NPDC077663	3509049	Contig
+GCF_044543605.1	Microbacterium sp. NPDC064978	3498344	Scaffold
+GCF_044596335.1	Microbacterium sp. R86528	2979216	Complete Genome
+GCF_044743285.1	Microbacterium sp. NPDC087665	3675271	Scaffold
+GCF_044743585.1	Microbacterium sp. NPDC087592	4107381	Contig
+GCF_044743625.1	Microbacterium sp. NPDC087591	3882612	Scaffold
+GCF_044743635.1	Microbacterium sp. NPDC087589	3729725	Scaffold
+GCF_044743665.1	Microbacterium maritypicum	3668839	Scaffold
+GCF_044746565.1	Microbacterium maritypicum	3845992	Scaffold
+GCF_044748285.1	Microbacterium sp. NPDC090014	3648642	Scaffold
+GCF_044748345.1	Microbacterium sp. NPDC090007	3274674	Scaffold
+GCF_044748385.1	Microbacterium sp. NPDC090003	3322667	Contig
+GCF_044748505.1	Microbacterium sp. NPDC089987	2920094	Scaffold
+GCF_044749045.1	Microbacterium sp. NPDC089698	4276866	Scaffold
+GCF_044749085.1	Microbacterium sp. NPDC089695	3526588	Scaffold
+GCF_044749125.1	Microbacterium sp. NPDC089696	3892027	Contig
+GCF_044749205.1	Microbacterium testaceum	3483481	Scaffold
+GCF_044752825.1	Microbacterium sp. NPDC088619	3882671	Scaffold
+GCF_044756565.1	Microbacterium maritypicum	3765115	Scaffold
+GCF_044756645.1	Microbacterium sp. NPDC091676	3374159	Scaffold
+GCF_044756705.1	Microbacterium sp. NPDC091662	3839606	Scaffold
+GCF_044757025.1	Microbacterium sp. NPDC091382	2893651	Scaffold
+GCF_044769635.1	Microbacterium sp. NPDC090281	4089014	Scaffold
+GCF_044769785.1	Microbacterium sp. GXS0129	3752418	Contig
+GCF_044772365.1	Microbacterium sp. NPDC090225	3449906	Scaffold
+GCF_044789855.1	Microbacterium aerolatum	3246429	Complete Genome
+GCF_044794305.1	Microbacterium lacus	3559037	Complete Genome
+GCF_044799565.1	Microbacterium marinum	2710037	Complete Genome
+GCF_044807185.1	Microbacterium aerolatum	3118290	Complete Genome
+GCF_044987405.1	Microbacterium sp. ZW T2_14	4525756	Contig
+GCF_044987415.1	Microbacterium sp. ZW T5_45	4147178	Contig
+GCF_044987425.1	Microbacterium sp. ZW T5_56	4115513	Contig
+GCF_044987465.1	Microbacterium sp. ZW T6_19	3952912	Contig
+GCF_044987475.1	Microbacterium sp. ZW CA_36	4814470	Contig
+GCF_045064115.1	Microbacterium sp. Ld14	2945493	Contig
+GCF_045066555.1	Microbacterium sp. Ld4	2944555	Contig
+GCF_045181065.1	Microbacterium sp. M	3988922	Complete Genome
+GCF_045369285.1	Microbacterium phoenicis	3008696	Scaffold
+GCF_045370955.1	Microbacterium paludicola	3079589	Scaffold
+GCF_045517775.1	Microbacterium deferens	3458826	Scaffold
+GCF_045690345.1	Microbacterium sp. LBN7	4125990	Chromosome
+GCF_045690355.1	Microbacterium sp. LTA6	3936313	Chromosome
+GCF_046064585.1	Microbacterium mcarthurae	3201193	Contig
+GCF_046111165.1	Microbacterium sp. HA-8	3821591	Complete Genome
+GCF_046507855.1	Microbacterium sp. 2216-1	3067964	Scaffold
+GCF_047237885.1	Microbacterium pratiae	3475460	Contig
+GCF_047237905.1	Microbacterium jepli	3802543	Contig
+GCF_047237925.1	Microbacterium jepli	3768597	Contig
+GCF_047238045.1	Microbacterium canaveralium	3825400	Scaffold
+GCF_047246565.1	Microbacterium pasadenense	2792984	Scaffold
+GCF_047246625.1	Microbacterium californiense	2919818	Scaffold
+GCF_047246665.1	Microbacterium martis	3353884	Scaffold
+GCF_047246685.1	Microbacterium martis	3320584	Scaffold
+GCF_047302165.1	Microbacterium pratiae	3412197	Chromosome
+GCF_047302325.1	Microbacterium phoenicis	3006168	Chromosome
+GCF_047306725.1	Microbacterium sp. OR16	2785191	Contig
+GCF_047306785.1	Microbacterium sp. OR21	3042717	Contig
+GCF_047391625.1	Microbacterium aurugineum	3762247	Scaffold
+GCF_047391675.1	Microbacterium aurugineum	3760870	Scaffold
+GCF_047391685.1	Microbacterium aurugineum	3773143	Scaffold
+GCF_048145945.1	Microbacterium lacticum	3163683	Contig
+GCF_048381605.1	Microbacterium sp. S1037	4058086	Scaffold
+GCF_049065455.1	Microbacterium sp. SA156	3587265	Contig
+GCF_049065535.1	Microbacterium sp. SA075R	3586745	Contig
+GCF_049099505.1	Microbacterium sp. IO18	3661742	Scaffold
+GCF_049177115.1	Microbacterium phosphatis	3158175	Complete Genome
+GCF_049384025.1	Microbacterium sp. HMH0099	3457966	Scaffold
+GCF_049532855.1	Microbacterium esteraromaticum	3053976	Complete Genome
+GCF_049545465.1	Microbacterium sp. NPDC079356	2972783	Scaffold
+GCF_049545525.1	Microbacterium sp. NPDC064942	3125800	Contig
+GCF_049545545.1	Microbacterium sp. NPDC064943	3126027	Contig
+GCF_049707015.1	Microbacterium sp. CH-015	3250763	Contig
+GCF_049707515.1	Microbacterium arborescens	3319459	Scaffold
+GCF_049739645.1	Microbacterium sp. SLBN-111	3797036	Contig
+GCF_049800815.1	Microbacterium sp. S308A+	2925339	Scaffold
+GCF_049844955.1	Microbacterium sp. DT81.1	4725309	Scaffold
+GCF_049896145.1	Microbacterium sp. TWP3-1-2b2	3550669	Scaffold
+GCF_049896645.1	Microbacterium sp. DWRC1-3	3656948	Contig
+GCF_049912955.1	Microbacterium sp. E-13	4096171	Complete Genome
+GCF_049949185.1	Microbacterium sp. As-52	3950725	Complete Genome
+GCF_050053435.1	Microbacterium maritypicum	3524069	Contig
+GCF_050408615.1	Microbacterium alcoholitolerans	3269941	Scaffold
+GCF_050408665.1	Microbacterium alcoholitolerans	3257343	Scaffold
+GCF_050408675.1	Microbacterium daqui	2758766	Contig
+GCF_050434165.1	Microbacterium sp. ZKA21	3817514	Contig
+GCF_050628115.1	Microbacterium phyllosphaerae	3826298	Complete Genome
+GCF_050686435.1	Microbacterium ginsengisoli	2709531	Contig
+GCF_050768735.1	Microbacterium maritypicum	3648154	Scaffold
+GCF_050917465.1	Microbacterium oxydans	3994899	Complete Genome
+GCF_050958665.1	Microbacterium sp. gxy059	3103124	Contig
+GCF_050990725.1	Microbacterium gorillae	4524075	Complete Genome
+GCF_050990735.1	Microbacterium laevaniformans	3217359	Complete Genome
+GCF_050990745.1	Microbacterium hydrocarbonoxydans	4041027	Complete Genome
+GCF_051062835.1	Microbacterium sp. CGR1	3739342	Contig
+GCF_051294855.1	Microbacterium sp. PMB16	4121586	Complete Genome
+GCF_051364985.1	Microbacterium sp. I2	4277946	Contig
+GCF_051365005.1	Microbacterium sp. K2	3697560	Contig
+GCF_051487545.1	Microbacterium barkeri	3586134	Contig
+GCF_051487625.1	Microbacterium barkeri	3588174	Contig
+GCF_051487645.1	Microbacterium barkeri	3585846	Contig
+GCF_051546305.1	Microbacterium wangyouchuni	3390187	Scaffold
+GCF_051549805.1	Microbacterium fluminis	3241116	Complete Genome
+GCF_051842815.1	Microbacterium sp. A84	3850947	Scaffold
+GCF_051842855.1	Microbacterium sp. A94	3425323	Contig
+GCF_051964215.1	Microbacterium algihabitans	3504343	Scaffold
+GCF_051964535.1	Microbacterium enclense	3661817	Scaffold
+GCF_052045265.1	Microbacterium sp. 22303	4432142	Scaffold
+GCF_052045385.1	Microbacterium sp. 22296	3722766	Scaffold
+GCF_052045495.1	Microbacterium sp. 22242	3743139	Scaffold
+GCF_052045655.1	Microbacterium sp. 22215	3672046	Scaffold
+GCF_052045715.1	Microbacterium sp. 22179	3432515	Scaffold
+GCF_052056515.1	Microbacterium sp. 22195	3828880	Scaffold
+GCF_052115285.1	Microbacterium sp. 2RAF4	3810801	Contig
+GCF_052115565.1	Microbacterium sp. 2MCAF23	4047829	Scaffold
+GCF_052180235.1	Microbacterium sp. F51-2R	3973722	Complete Genome
+GCF_052220165.1	Microbacterium sp. RD1	3832151	Scaffold
+GCF_052266675.1	Microbacterium zouquanmingi	3116542	Scaffold
+GCF_052266695.1	Microbacterium zouquanmingi	3196072	Scaffold
+GCF_052274505.1	Microbacterium sp. F2	3209201	Scaffold
+GCF_052647015.1	Microbacterium arabinogalactanolyticum	3815547	Contig
+GCF_052921305.1	Microbacterium sp. F1-18	3336816	Contig
+GCF_052931845.1	Microbacterium sp. MAHUQ-60	3425239	Contig
+GCF_052948015.1	Microbacterium aurugineum	3706097	Complete Genome
+GCF_053345465.1	Microbacterium sp. M4A5_1d	3241132	Contig
+GCF_053345495.1	Microbacterium paraoxydans	3580731	Scaffold
+GCF_053345975.1	Microbacterium sp. C23T	4619822	Contig
+GCF_053543555.1	Microbacterium xerophyticum	4069068	Scaffold
+GCF_053586795.1	Microbacterium pollutisoli	3143632	Contig
+GCF_053588335.1	Microbacterium sp. NPDC003461	2682132	Scaffold
+GCF_053615555.1	Microbacterium sp. NPDC055903	3440897	Scaffold
+GCF_053617895.1	Microbacterium sp. NPDC055683	3766709	Scaffold
+GCF_053618035.1	Microbacterium sp. NPDC055665	3937929	Scaffold
+GCF_053618975.1	Microbacterium sp. NPDC055599	3727340	Scaffold
+GCF_053619695.1	Microbacterium sp. NPDC055521	2822549	Contig
+GCF_053619935.1	Microbacterium sp. NPDC055455	3993917	Scaffold
+GCF_053643195.1	Microbacterium resistens	3923430	Contig
+GCF_053643635.1	Microbacterium sp. NPDC055502	3603185	Contig
+GCF_053644215.1	Microbacterium sp. NPDC055442	3209190	Scaffold
+GCF_053644275.1	Microbacterium keratanolyticum	3218029	Scaffold
+GCF_053644835.1	Microbacterium sp. NPDC055357	3073455	Scaffold
+GCF_053645675.1	Microbacterium sp. NPDC055312	3046508	Scaffold
+GCF_053713915.1	Microbacterium trichothecenolyticum	4392293	Contig
+GCF_053851835.1	Microbacterium sp. KNMS	3713104	Contig
+GCF_053903175.1	Microbacterium sp. JZ101	3580851	Complete Genome
+GCF_053903225.1	Microbacterium sp. JZ70	3656708	Complete Genome
+GCF_054049175.1	Microbacterium sp. P5_E9	4391171	Contig
+GCF_054072595.1	Microbacterium wangyouchuni	3367467	Scaffold
+GCF_054165885.1	Microbacterium sp. HM-570	3409881	Complete Genome
+GCF_054188225.1	Microbacterium arborescens	3617451	Contig
+GCF_054188245.1	Microbacterium arborescens	3619925	Contig
+GCF_054654695.1	Microbacterium xylanilyticum	4147444	Contig
+GCF_054779895.1	Microbacterium lacusdiani	2785357	Contig
+GCF_054779995.1	Microbacterium shaanxiense	3873201	Contig
+GCF_054780155.1	Microbacterium aureliae	2866208	Scaffold
+GCF_054780175.1	Microbacterium tumbae	4048401	Scaffold
+GCF_054782755.1	Microbacterium marinum	3112364	Scaffold
+GCF_054782875.1	Microbacterium petrolearium	2797447	Contig
+GCF_054782995.1	Microbacterium neimengense	3376315	Contig
+GCF_054783595.1	Microbacterium insulae	3465609	Contig
+GCF_054792635.1	Microbacterium sp. MAH-37	3971035	Contig
+GCF_054798195.1	Microbacterium sp. GXF0217	3518787	Scaffold
+GCF_054798215.1	Microbacterium sp. GXF6406	2751840	Scaffold
+GCF_054798235.1	Microbacterium sp. GXF7504	3139396	Scaffold
+GCF_054824025.1	Microbacterium sp. HJ5	3621000	Scaffold
+GCF_054956835.1	Microbacterium radiodurans	3268579	Complete Genome
+GCF_055329545.1	Microbacterium sp. ZXT2-5	3868633	Scaffold
+GCF_055361165.1	Microbacterium sp. TW_SC_2	3289799	Complete Genome
+GCF_055379655.1	Microbacterium imperiale	3171213	Complete Genome
+GCF_055398145.1	Microbacterium sp. T3-8	3487478	Complete Genome
+GCF_055561635.1	Microbacterium sp. NPDC022647	3709669	Contig
+GCF_055562235.1	Microbacterium resistens	4070959	Scaffold
+GCF_055562255.1	Microbacterium resistens	4072974	Scaffold
+GCF_055562275.1	Microbacterium resistens	4071271	Scaffold
+GCF_055562315.1	Microbacterium resistens	4071496	Scaffold
+GCF_055563315.1	Microbacterium oxydans	4106528	Scaffold
+GCF_055563335.1	Microbacterium oxydans	4107160	Contig
+GCF_055584885.1	Microbacterium sp. NPDC090282	4200340	Scaffold
+GCF_055585625.1	Microbacterium sp. NPDC052876	3706157	Scaffold
+GCF_055586765.1	Microbacterium testaceum	3474487	Scaffold
+GCF_055809115.1	Microbacterium sp. G2-16M	3512068	Complete Genome
+GCF_056114645.1	Microbacterium oxydans	3466133	Complete Genome
+GCF_056135325.1	Microbacterium sp. sgz311019	3980187	Contig
+GCF_056140575.1	Microbacterium esteraromaticum	3036884	Complete Genome
+GCF_056156365.1	Microbacterium sp. F01	4562172	Complete Genome
+GCF_056175745.1	Microbacterium sp. LjRoot205	3887942	Contig
+GCF_056311955.1	Microbacterium testaceum	3284993	Complete Genome
+GCF_056313825.1	Microbacterium sp. DMC48	3234168	Scaffold
+GCF_056322885.1	Microbacterium maritypicum	4251660	Contig
+GCF_056393945.1	Microbacterium sp. 10T427	4219587	Contig
+GCF_056395125.1	Microbacterium sp. 10L49	3988127	Contig
+GCF_056395805.1	Microbacterium sp. 05T48	4203004	Contig
+GCF_056395865.1	Microbacterium sp. 05T445	3958185	Contig
+GCF_056397105.1	Microbacterium sp. 05N427	4174821	Scaffold
+GCF_056398425.1	Microbacterium sp. 01T439	3938639	Contig
+GCF_056398985.1	Microbacterium sp. 01T413_2	3938838	Scaffold
+GCF_056400345.1	Microbacterium sp. P5_B6	4090184	Scaffold
+GCF_056403635.1	Microbacterium sp. P2_F9	4143144	Scaffold
+GCF_056755195.1	Microbacterium saccharophilum	3183963	Contig
+GCF_056868075.1	Microbacterium sp. KU4F	3357121	Complete Genome
+GCF_056880565.1	Microbacterium testaceum	3592971	Complete Genome
+GCF_057167165.1	Microbacterium sp. ZW3a	3264746	Complete Genome
+GCF_057197605.1	Microbacterium sp. Z11_20	3325014	Contig
+GCF_057197625.1	Microbacterium sp. Z6_144	3342953	Contig
+GCF_057215335.1	Microbacterium sp. PI-SA-G	3727191	Complete Genome
+GCF_057559045.1	Microbacterium xerophyticum	4072017	Scaffold
+GCF_057655505.1	Microbacterium sp. Soil_N32	3161441	Contig
+GCF_057656575.1	Microbacterium foliorum	3568176	Scaffold
+GCF_057656735.1	Microbacterium sp. Soil_C_42	4302209	Scaffold
+GCF_057669765.1	Microbacterium sp. Y832	2787400	Scaffold
+GCF_057669785.1	Microbacterium sp. Y547	2799679	Scaffold
+GCF_057706855.1	Microbacterium sp. bgisy207	3077024	Contig
+GCF_057706945.1	Microbacterium sp. bgisy203	2999460	Contig
+GCF_057706965.1	Microbacterium paraoxydans	3463172	Contig
+GCF_057707005.1	Microbacterium paraoxydans	3480326	Contig
+GCF_057707025.1	Microbacterium maritypicum	3633391	Contig
+GCF_057707145.1	Microbacterium kunmingense	3142259	Contig
+GCF_057707225.1	Microbacterium sp. bgisy189	3020326	Contig
+GCF_057707245.1	Microbacterium enclense	3284765	Contig
+GCF_057707265.1	Microbacterium paraoxydans	3582132	Contig
+GCF_057707285.1	Microbacterium aurantiacum	3199014	Contig
+GCF_057707305.1	Microbacterium algeriense	3757243	Contig
+GCF_057707325.1	Microbacterium aurantiacum	3079542	Contig
+GCF_057707335.1	Microbacterium algeriense	3664741	Contig
+GCF_057710665.1	Microbacterium paraoxydans	3455627	Contig
+GCF_057747775.1	Microbacterium sp. STRO-2N	4183531	Complete Genome
+GCF_057748015.1	Microbacterium sp. STRO-1N	3895786	Complete Genome
+GCF_057771965.1	Microbacterium foliorum	3677146	Contig
+GCF_057799195.1	Microbacterium maritypicum	3859609	Contig
+GCF_057809075.1	Microbacterium kunmingense	3315265	Contig
+GCF_057809335.1	Microbacterium sp. FG3	2737493	Contig
+GCF_057812175.1	Microbacterium sp. ABR10	3658953	Complete Genome
+GCF_057835805.1	Microbacterium oleivorans	2976498	Complete Genome
+GCF_058136225.1	Microbacterium keratanolyticum	3131444	Complete Genome
+GCF_058140415.1	Microbacterium sp. C-MGS6	3568832	Complete Genome
+GCF_058198415.1	Microbacterium maritypicum	3288858	Scaffold
+GCF_058214835.1	Microbacterium sp. SCPM-O-B-15248 (M128)	3526078	Contig
+GCF_058310455.1	Microbacterium sp. Z10_103	3581151	Contig
+GCF_058310475.1	Microbacterium sp. Z12_35	3655437	Contig
+GCF_058315255.1	Microbacterium paulum	2741570	Contig
+GCF_058349825.2	Microbacterium longlingense	3271903	Scaffold
+GCF_058349845.2	Microbacterium cucumeris	3544967	Scaffold
+GCF_058349865.2	Microbacterium altimontanum	3587685	Scaffold
+GCF_058349885.2	Microbacterium sp. W1-4-2	3553056	Scaffold
+GCF_058374495.1	Microbacterium caowuchunii	2757347	Scaffold
+GCF_058629135.1	Microbacterium sp. MDV22-iso44	2939992	Scaffold
+GCF_058787255.1	Microbacterium sp. FW305-3-2-15-F-LB2	3799508	Contig
+GCF_058791955.1	Microbacterium sp. EB106-03-03-XG65	3673967	Scaffold
+GCF_058792815.1	Microbacterium sp. MPR-TSA4	3438513	Scaffold
+GCF_058793155.1	Microbacterium sp. MPR-R2A2	3444683	Scaffold
+GCF_058797175.1	Microbacterium sp. GW823-FHT02G05	3259809	Contig
+GCF_059422585.1	Microbacterium sp. GW821-FHT01D02	3897173	Scaffold
+GCF_059445345.1	Microbacterium sp. Y355	4016059	Contig
+GCF_059445355.1	Microbacterium sp. Y356	3929230	Contig
+GCF_059622525.1	Microbacterium laevaniformans	3420394	Complete Genome
+GCF_059691835.1	Microbacterium testaceum	3426609	Scaffold
+GCF_059758615.1	Microbacterium sp. GQ128	4035746	Contig
+GCF_059759475.1	Microbacterium sp. EG9	3263111	Complete Genome
+GCF_059803615.1	Microbacterium sp. SWDP-B6	3608718	Contig
+GCF_060017035.1	Microbacterium maritypicum	3589013	Contig
+GCF_060075965.1	Microbacterium sp. GQ76	4004175	Contig
+GCF_060155795.1	Microbacterium sp. P6-17	3560025	Scaffold
+GCF_060157085.1	Microbacterium sp. NO-T53	3284527	Scaffold
+GCF_060207445.1	Microbacterium sp. L20	3352185	Complete Genome
+GCF_060221595.1	Microbacterium resistens	3897981	Complete Genome
+GCF_060482365.1	Microbacterium sp. EB106-03-01-XG64	3679845	Complete Genome
+GCF_061312915.1	Microbacterium sp. F32-40	3560661	Contig
+GCF_061432855.1	Microbacterium sp. NA1-1	3354852	Scaffold
+GCF_061432875.1	Microbacterium sp. TS3-9	3588503	Scaffold
+GCF_061613245.1	Microbacterium sp. 2.5	3487377	Contig
+GCF_061613255.1	Microbacterium sp. LS3-2	3340767	Scaffold
+GCF_061614245.1	Microbacterium testaceum	3416393	Complete Genome
+GCF_062009617.1	Microbacterium esteraromaticum	3034583	Contig
+GCF_062009862.1	Microbacterium aurantiacum	3235382	Contig
+GCF_062009883.1	Microbacterium sp. F1013	3436137	Scaffold
+GCF_062009884.1	Microbacterium sp. F1012	3551198	Scaffold
+GCF_900095745.1	Microbacterium oxydans	3989887	Contig
+GCF_900096885.1	Microbacterium enclense	3666504	Scaffold
+GCF_900100525.1	Microbacterium sp. 77mftsu3.1	3455672	Scaffold
+GCF_900100885.1	Microbacterium pygmaeum	3668670	Chromosome
+GCF_900102005.1	Microbacterium sp. LKL04	2922123	Chromosome
+GCF_900102175.1	Microbacterium sp. cf332	3269659	Scaffold
+GCF_900103075.1	Microbacterium azadirachtae	3995794	Scaffold
+GCF_900104345.1	Microbacterium testaceum StLB037	3471800	Scaffold
+GCF_900104435.1	Microbacterium sp. ru370.1	3389976	Scaffold
+GCF_900105205.1	Microbacterium hydrocarbonoxydans	3594787	Contig
+GCF_900105335.1	Microbacterium paraoxydans	3552313	Chromosome
+GCF_900107955.1	Microbacterium azadirachtae	3997287	Scaffold
+GCF_900108235.1	Microbacterium azadirachtae	3991037	Contig
+GCF_900113885.1	Microbacterium saccharophilum	3107958	Contig
+GCF_900114345.1	Microbacterium sp. cf046	3993808	Scaffold
+GCF_900114965.1	Microbacterium azadirachtae	3834446	Scaffold
+GCF_900155915.1	Microbacterium sp. RU33B	3406440	Contig
+GCF_900156435.1	Microbacterium sp. RU1D	3389128	Contig
+GCF_900156455.1	Microbacterium sp. RURRCA19A	3671865	Contig
+GCF_900163815.1	Microbacterium esteraromaticum	3374213	Contig
+GCF_900292075.1	Microbacterium timonense	3961226	Contig
+GCF_902506375.1	Microbacterium sp. 8M	3708111	Scaffold
+GCF_902706225.1	Microbacterium sp. 18062	4367039	Contig
+GCF_903645325.1	Microbacterium tenebrionis	2954541	Contig
+GCF_904066215.1	Microbacterium sp. Nx66	3457093	Complete Genome
+GCF_918698005.1	Microbacterium sp. Bi121	3088809	Contig
+GCF_918698035.1	Microbacterium foliorum	3548807	Contig
+GCF_918698045.1	Microbacterium sp. Bi98	3651233	Contig
+GCF_918698145.1	Microbacterium oxydans	3812380	Contig
+GCF_918698225.1	Microbacterium foliorum	3535885	Contig
+GCF_937967435.1	Microbacterium aurum	2930906	Contig
+GCF_943181415.1	Microbacterium sp. Marseille-Q6648	3486506	Contig
+GCF_946151065.1	Microbacterium sp. Marseille-Q6965	2849715	Contig
+GCF_950097975.1	Microbacterium sp. T2.11-28	3401241	Contig
+GCF_963517245.1	Microbacterium foliorum	3389950	Contig
+GCF_963529145.1	Microbacterium lacticum	2676866	Contig
+GCF_963535825.1	Microbacterium aurum	3025946	Contig
+GCF_964186585.1	Microbacterium sp. MM2322	3085801	Complete Genome
+GCF_964253935.1	Microbacterium maritypicum	4016182	Contig
+GCF_965209325.1	Microbacterium maritypicum	3521428	Contig
+GCF_965209385.1	Microbacterium aurum	3134972	Contig
+GCF_965209545.1	Microbacterium lacticum	3293209	Contig
+GCF_965209635.1	Microbacterium lacticum	2956324	Contig
+GCF_965209655.1	Microbacterium lacticum	3332920	Contig
+GCF_965209715.1	Microbacterium lacticum	3427315	Contig
+GCF_965209995.1	Microbacterium maritypicum	3630336	Contig
+GCF_965210035.1	Microbacterium aurum	3325153	Contig
+GCF_965210045.1	Microbacterium paulum	2992349	Contig
+GCF_965210955.1	Microbacterium lacticum	2868412	Complete Genome
+GCF_965211005.1	Microbacterium aurum	3391226	Complete Genome
+GCF_965211115.1	Microbacterium paulum	2961354	Complete Genome
+GCF_965211315.1	Microbacterium aurum	3000069	Complete Genome
+GCF_965211395.1	Microbacterium lacticum	3446286	Complete Genome
+GCF_965211505.1	Microbacterium lacticum	3245772	Complete Genome
+GCF_965211655.1	Microbacterium aurum	3065106	Contig
+GCF_965211675.1	Microbacterium lacticum	2956316	Contig
+GCF_965211755.1	Microbacterium lacticum	3071040	Contig
+GCF_965211825.1	Microbacterium lacticum	3210792	Contig
+GCF_965342775.1	Microbacterium algeriense	3664741	Contig
+GCF_965342785.1	Microbacterium aurantiacum	3079542	Contig
+GCF_965342965.1	Microbacterium aurantiacum	3199014	Contig
+GCF_965343015.1	Microbacterium algeriense	3757243	Contig
+GCF_965343065.1	Microbacterium paraoxydans	3455627	Contig
+GCF_965344855.1	Microbacterium paraoxydans	3582132	Contig
+GCF_965344895.1	Microbacterium paraoxydans	3480326	Contig
+GCF_965344935.1	Microbacterium maritypicum	3633391	Contig
+GCF_965344975.1	Microbacterium kunmingense	3142259	Contig
+GCF_965345035.1	Microbacterium sp. bgisy207	3077024	Contig
+GCF_965345045.1	Microbacterium paraoxydans	3463172	Contig
+GCF_965345125.1	Microbacterium enclense	3284765	Contig
+GCF_965345155.1	Microbacterium sp. bgisy203	2999460	Contig
+GCF_965345345.1	Microbacterium sp. bgisy189	3020326	Contig
+GCF_965363015.1	Microbacterium sp. MM2322	3410522	Complete Genome
+GCF_965730265.1	Microbacterium azadirachtae	3495576	Contig
+GCF_976832045.1	Microbacterium arabinogalactanolyticum	3815547	Contig
+GCF_976987085.1	Microbacterium phyllosphaerae	3858498	Complete Genome
+GCF_976995695.1	Microbacterium maritypicum	3849266	Complete Genome
+GCF_976997415.1	Microbacterium forte	3618028	Complete Genome
+GCF_977007625.1	Microbacterium ginsengisoli	2940881	Scaffold
+GCF_977008045.1	Microbacterium sufflavum	3572732	Complete Genome
+GCF_977010785.1	Microbacterium profundi	3520666	Contig
+GCF_977010975.1	Microbacterium natoriense	3906566	Complete Genome
+GCF_977013865.1	Microbacterium maritypicum	3715900	Contig
+GCF_977072155.1	Microbacterium sp.	3842961	Contig
+GCF_977121655.1	Microbacterium luteum	3077976	Scaffold
+GCF_977130045.1	Microbacterium luteum	3459611	Scaffold
+GCF_977263905.1	Microbacterium luteum	3736114	Scaffold
+GCF_977263965.1	Microbacterium luteum	3515387	Scaffold
+GCF_977265295.1	Microbacterium luteum	3420327	Scaffold
+GCF_977265845.1	Microbacterium luteum	3311074	Scaffold
+GCF_977280815.1	Microbacterium luteum	3337268	Scaffold
+GCF_977306245.1	Microbacterium luteum	3431517	Scaffold
+GCF_977309695.1	Microbacterium luteum	3441160	Scaffold
+GCF_977313255.1	Microbacterium luteum	3428387	Scaffold
+GCF_977317765.1	Microbacterium ginsengisoli	2971493	Scaffold
+GCF_977321405.1	Microbacterium luteum	3447852	Scaffold
+GCF_977322595.1	Microbacterium luteum	3483508	Contig
+GCF_977324225.1	Microbacterium luteum	3615325	Scaffold
+GCF_977332295.1	Microbacterium luteum	3653676	Scaffold
+GCF_977333635.1	Microbacterium luteum	3357892	Scaffold
+GCF_979258485.1	Microbacterium sp. AC035	3817366	Complete Genome
+GCF_979258505.1	Microbacterium sp. AC145	3742759	Complete Genome
+GCF_979258525.1	Microbacterium sp. AC132	3733383	Complete Genome
+GCF_979258645.1	Microbacterium sp. AC215	3772215	Complete Genome
+GCF_982714425.1	Microbacterium maritypicum	4059234	Contig
+GCF_982759615.1	Microbacterium maritypicum	4065674	Contig
+GCF_983914075.1	Microbacterium sp.	3034621	Scaffold
+GCF_984115965.1	Microbacterium sp.	2812559	Scaffold
+GCF_984330585.1	Microbacterium sp.	3269548	Scaffold
+GCF_984357015.1	Microbacterium sp.	2913220	Scaffold
+GCF_984392455.1	Microbacterium sp.	2884327	Scaffold
+GCF_984394875.1	Microbacterium sp.	2857333	Scaffold
+GCF_984396285.1	Microbacterium sp.	2905933	Scaffold
+GCF_984399275.1	Microbacterium sp.	3227557	Scaffold
+GCF_984412775.1	Microbacterium sp.	3205939	Scaffold
+GCF_984579815.1	Microbacterium paraoxydans	3538460	Complete Genome
+GCF_988235665.1	Microbacterium maritypicum	3354126	Complete Genome
+GCF_002355395.1	Microcella alkaliphila	2702837	Complete Genome
+GCF_004216575.1	Microcella putealis	2544518	Scaffold
+GCF_004216855.1	Microcella alkaliphila	2687802	Contig
+GCF_006716545.1	Microcella putealis	2547662	Contig
+GCF_009371975.2	Microcella pacifica	2721366	Scaffold
+GCF_009664385.2	Microcella frigidaquae	2493239	Scaffold
+GCF_012530535.1	Microcella flavibacter	2620736	Complete Genome
+GCF_012845865.1	Microcella alkalica	2494070	Contig
+GCF_013414345.1	Microcella indica	2585348	Complete Genome
+GCF_014137945.1	Microcella alkalica	2743366	Contig
+GCF_014200395.1	Microcella frigidaquae	2548915	Contig
+GCF_014595885.1	Microcella alkalica	2495112	Contig
+GCF_024362325.1	Microcella humidisoli	2653678	Complete Genome
+GCF_025808395.1	Microcella sp.	2764482	Chromosome
+GCF_026625045.1	Microcella daejeonensis	2720089	Complete Genome
+GCF_026625065.1	Microcella daejeonensis	2783306	Complete Genome
+GCF_039530065.1	Microcella frigidaquae	2503450	Scaffold
+GCF_039530765.1	Microcella alkalica	2720246	Scaffold
+GCF_055134145.1	Microcella sp.	2494102	Contig
+GCF_056160025.1	Microcella pacifica	2721418	Contig
+GCF_001421315.1	Plantibacter sp. Leaf1	3894571	Scaffold
+GCF_001423185.1	Plantibacter sp. Leaf314	3961764	Contig
+GCF_001423725.1	Plantibacter sp. Leaf171	3893704	Scaffold
+GCF_001650455.1	Plantibacter sp. H53	4012784	Contig
+GCF_001865025.1	Plantibacter sp. MMLR14_011	4089281	Scaffold
+GCF_002024505.1	Plantibacter flavus	4211682	Chromosome
+GCF_003755125.1	Plantibacter flavus	4317755	Contig
+GCF_003856975.1	Plantibacter sp. PA-3-X8	4082089	Complete Genome
+GCF_005233735.1	Plantibacter flavus	4231965	Contig
+GCF_013349365.1	Plantibacter sp. MCCC 1A11337	4116790	Contig
+GCF_014839505.1	Plantibacter sp. CFBP 8775	4397458	Contig
+GCF_014841195.1	Plantibacter sp. CFBP 8798	4301372	Contig
+GCF_014841225.1	Plantibacter sp. CFBP 8804	4227001	Scaffold
+GCF_014841395.1	Plantibacter sp. CFBP 13570	4149054	Scaffold
+GCF_015350715.1	Plantibacter sp. VKM Ac-2876	3985444	Scaffold
+GCF_015351205.1	Plantibacter sp. VKM Ac-2885	4182973	Scaffold
+GCF_015351235.1	Plantibacter sp. VKM Ac-2880	4033962	Scaffold
+GCF_030209365.1	Plantibacter sp. ME-Dv--P-095	4005071	Contig
+GCF_030209375.1	Plantibacter sp. ME-Dv--P-122b	3920291	Contig
+GCF_030209415.1	Plantibacter sp. lyk4-40-MEA-4	3969825	Contig
+GCF_030209505.1	Plantibacter sp. LMC-P-059a	3889587	Contig
+GCF_040544955.1	Plantibacter flavus	3972376	Contig
+GCF_046619465.1	Plantibacter sp. MPB07	4059395	Complete Genome
+GCF_049319745.1	Plantibacter sp. Mn2098	4327516	Contig
+GCF_050031945.1	Plantibacter sp. 2H11-2	4079467	Contig
+GCF_050587345.1	Plantibacter lichenum	4319378	Contig
+GCF_050587365.1	Plantibacter auratus	4120762	Contig
+GCF_050587525.1	Plantibacter lichenum	4470116	Contig
+GCF_050613355.1	Plantibacter sp. RU18	4710248	Complete Genome
+GCF_051487245.1	Plantibacter flavus	3893887	Contig
+GCF_056716175.1	Plantibacter auratus	4126560	Complete Genome
+GCF_058408345.1	Plantibacter sp. MDV22-iso1	4031281	Scaffold
+GCF_900167175.1	Plantibacter cousiniae (nom. nud.)	4023303	Contig
+GCF_900177615.1	Plantibacter flavus	4300060	Scaffold
+GCF_900177795.1	Plantibacter elymi (nom. nud.)	4122483	Contig
+GCF_902506515.1	Plantibacter sp. T3	4041402	Scaffold
+GCF_918698125.1	Plantibacter cousiniae (nom. nud.)	3994224	Contig
+GCF_979258065.1	Plantibacter sp. AC185	4294061	Complete Genome

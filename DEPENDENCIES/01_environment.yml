@@ -1,0 +1,12 @@
+name: genomic-uniquity-tools
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - blast=2.17.0
+  - primer3=2.6.1
+  - seqkit=2.13.0
+  - genmap=1.3.0
+  - ncbi-datasets-cli=18.37.0
+  - skani=0.3.2

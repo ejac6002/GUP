@@ -1,0 +1,215 @@
+accession	organism	genome_size	assembly_level
+GCF_000938265.1	Agreia bicolorata	3920719	Contig
+GCF_001421485.1	Agreia sp. Leaf210	3542150	Contig
+GCF_001422485.1	Agreia sp. Leaf283	3978453	Contig
+GCF_001422695.1	Agreia sp. Leaf244	4022387	Contig
+GCF_001423605.1	Agreia sp. Leaf335	3550532	Contig
+GCF_015351175.1	Agreia pratensis	3752013	Scaffold
+GCF_030433855.1	Agreia sp. PsM10	4010593	Contig
+GCF_060038145.1	Agreia sp. CFBP9295	3587502	Complete Genome
+GCF_900167545.1	Agreia bicolorata	3876213	Contig
+GCF_900177685.1	Agreia pratensis	3582686	Contig
+GCF_900177765.1	Agreia sp. VKM Ac-1783	3762434	Contig
+GCF_904528075.1	Agreia sp. COWG	3436992	Complete Genome
+GCF_003097495.1	Amnibacterium flavum	3569947	Contig
+GCF_003581425.1	Amnibacterium setariae	3482706	Contig
+GCF_004364555.1	Amnibacterium kyonggiense	3709865	Contig
+GCF_029846255.1	Amnibacterium sp. CER49	3359775	Contig
+GCF_039532295.1	Amnibacterium kyonggiense	3724997	Contig
+GCF_039544415.1	Amnibacterium soli	3374945	Contig
+GCF_042680685.1	Amnibacterium endophyticum	3245944	Scaffold
+GCF_042681085.1	Amnibacterium flavum	3592675	Contig
+GCF_002096055.1	Cnuibacter physcomitrellae	4351649	Complete Genome
+GCF_014640535.1	Cnuibacter physcomitrellae	4345923	Contig
+GCF_024919355.1	Cnuibacter physcomitrellae	4166918	Scaffold
+GCF_042699995.1	Cnuibacter sp. UC19_7	3988742	Complete Genome
+GCF_014204935.1	Conyzicola lurida	3643329	Contig
+GCF_014639655.1	Conyzicola nivalis	3336228	Scaffold
+GCF_040548875.1	Conyzicola nivalis	3740283	Contig
+GCF_054780135.1	Conyzicola nivalis	3346978	Contig
+GCF_054783515.1	Conyzicola lurida	3636015	Scaffold
+GCF_001423105.1	Frondihabitans sp. Leaf304	3453774	Scaffold
+GCF_001577365.1	Frondihabitans sp. PAMC 28766	4766863	Complete Genome
+GCF_002074055.1	Frondihabitans sp. 762G35	3409251	Complete Genome
+GCF_003634555.1	Frondihabitans australicus	4036723	Contig
+GCF_003752365.1	Frondihabitans sp. PhB188	3793925	Contig
+GCF_003814635.1	Frondihabitans sp. PhB161	3692468	Scaffold
+GCF_003814965.1	Frondihabitans sp. PhB153	3692901	Scaffold
+GCF_015350875.1	Frondihabitans sp. VKM Ac-2883	3650702	Scaffold
+GCF_039537585.1	Frondihabitans peucedani	3692699	Contig
+GCF_039544345.1	Frondihabitans cladoniiphilus	3996703	Scaffold
+GCF_049472575.1	Frondihabitans sp. 4ASC-45	3543164	Contig
+GCF_057787745.1	Frondihabitans sp. OV104	3643546	Complete Genome
+GCF_059420045.1	Frondihabitans sp. GW821-FHT04F02	3724118	Scaffold
+GCF_010686725.1	Galbitalea soli	3041341	Contig
+GCF_013410525.1	Galbitalea soli	3044232	Contig
+GCF_988080005.1	Galbitalea sp.	3712840	Complete Genome
+GCF_000419445.1	Gryllotalpicola ginsengisoli DSM 22003	2944984	Scaffold
+GCF_003627055.1	Gryllotalpicola protaetiae	3677803	Complete Genome
+GCF_039538145.1	Gryllotalpicola daejeonensis	3407060	Scaffold
+GCF_039538185.1	Gryllotalpicola koreensis	3942604	Contig
+GCF_039538245.1	Gryllotalpicola kribbensis	3376398	Contig
+GCF_042651345.1	Gryllotalpicola reticulitermitis	3858858	Contig
+GCF_057512245.1	Gryllotalpicola sp. CP2-P1	2970238	Contig
+GCF_011751905.1	Homoserinibacter chengtaonis	2706554	Contig
+GCF_000421825.1	Humibacter albus DSM 18994	3693075	Contig
+GCF_007859675.1	Humibacter ginsenosidimutans	4183638	Complete Genome
+GCF_022761015.1	Humibacter sp. RRB41	3893083	Contig
+GCF_054777235.1	Humibacter antri	4053908	Scaffold
+GCF_054779035.1	Humibacter soli	3924263	Scaffold
+GCF_054780095.1	Humibacter ginsengisoli	4120286	Contig
+GCF_054780115.1	Humibacter ginsengiterrae	4088460	Scaffold
+GCF_003014675.1	Labedella gwakjiensis	3838939	Contig
+GCF_003990035.1	Labedella gwakjiensis	3840681	Contig
+GCF_003990045.1	Labedella endophytica	3665080	Contig
+GCF_004078635.1	Labedella phragmitis	3524121	Contig
+GCF_004078655.1	Labedella populi	3417745	Contig
+GCF_983553195.1	Labedella endophytica	4238427	Complete Genome
+GCF_008040105.1	Lacisediminihabitans profunda	4016580	Contig
+GCF_046156175.1	Lacisediminihabitans sp. H27-G8	3683778	Scaffold
+GCF_054880895.1	Lacisediminihabitans sp. FW035	3842169	Complete Genome
+GCF_000231305.1	Leucobacter chromiiresistens JG 31	3373426	Scaffold
+GCF_000349545.1	Leucobacter sp. UCD-THU	3317267	Scaffold
+GCF_000350525.1	Leucobacter salsicius M1-8	3185418	Contig
+GCF_000421845.1	Leucobacter chironomi DSM 19883	2964712	Contig
+GCF_000633415.1	Leucobacter sp. PH1c	3123278	Contig
+GCF_000980875.1	Leucobacter sp. Ag1	3536703	Contig
+GCF_001273845.1	Leucobacter musarum subsp. musarum	3438787	Contig
+GCF_001273855.1	Leucobacter japonicus	3588867	Contig
+GCF_001477055.1	Leucobacter chromiiresistens	2794220	Contig
+GCF_002752215.1	Leucobacter sp. OLCALW19	3330797	Contig
+GCF_002752295.1	Leucobacter sp. OLTLW20	3361976	Contig
+GCF_002752325.1	Leucobacter sp. OLCS4	3386428	Contig
+GCF_002752355.1	Leucobacter sp. OLIS6	3327991	Contig
+GCF_002752375.1	Leucobacter sp. OLAS13	3329966	Contig
+GCF_002752395.1	Leucobacter sp. OLDS2	3328693	Contig
+GCF_002752415.1	Leucobacter sp. OLJS4	3320792	Contig
+GCF_002752515.1	Leucobacter sp. OAMSW11	3376907	Contig
+GCF_002763835.1	Leucobacter sp. OAMLP11	3364614	Contig
+GCF_002982315.1	Leucobacter massiliensis	3136406	Contig
+GCF_003917135.1	Leucobacter chromiireducens	3195088	Scaffold
+GCF_004028235.1	Leucobacter muris	3211982	Complete Genome
+GCF_004208635.1	Leucobacter triazinivorans	3478815	Complete Genome
+GCF_004217175.1	Leucobacter luti	3618231	Scaffold
+GCF_004339635.1	Leucobacter luti	3416980	Scaffold
+GCF_006716085.1	Leucobacter komagatae	3752337	Contig
+GCF_013409595.1	Leucobacter aridicollis	3573416	Contig
+GCF_014529995.1	Leucobacter sp. cx-87	2936603	Contig
+GCF_014530025.1	Leucobacter sp. cx-169	3134730	Contig
+GCF_016522505.1	Leucobacter chromiisoli	3350871	Contig
+GCF_016522535.1	Leucobacter edaphi	2684336	Contig
+GCF_016597785.1	Leucobacter sp. L43	3151509	Contig
+GCF_016758195.1	Leucobacter chromiireducens subsp. solipictus	3537946	Scaffold
+GCF_016758215.1	Leucobacter aridicollis	3560065	Scaffold
+GCF_016758235.1	Leucobacter luti	3618545	Scaffold
+GCF_016758255.1	Leucobacter chromiireducens subsp. chromiireducens	3222269	Contig
+GCF_017161405.1	Leucobacter sp. CX169	2941848	Complete Genome
+GCF_017565705.1	Leucobacter ruminantium	3305448	Contig
+GCF_017583045.1	Leucobacter tardus	2951011	Contig
+GCF_017834145.1	Leucobacter exalbidus	3181803	Contig
+GCF_018304845.1	Leucobacter manosquensis	3184602	Scaffold
+GCF_018682295.1	Leucobacter sp. CX87	2936603	Contig
+GCF_019464495.1	Leucobacter luti	3408875	Complete Genome
+GCF_019884725.1	Leucobacter tenebrionis	3379830	Complete Genome
+GCF_020096995.1	Leucobacter sp. Psy1	3246778	Complete Genome
+GCF_022919155.1	Leucobacter allii	3562128	Complete Genome
+GCF_022919175.1	Leucobacter rhizosphaerae	3337834	Complete Genome
+GCF_022919895.1	Leucobacter allii	3655912	Complete Genome
+GCF_024399335.1	Leucobacter aridicollis	3604182	Complete Genome
+GCF_024806925.1	Leucobacter aridicollis	3459535	Contig
+GCF_025961375.1	Leucobacter luti	3432167	Contig
+GCF_037145595.1	Leucobacter sp. USHLN154	3024409	Contig
+GCF_037145615.1	Leucobacter sp. USHLN153	2650633	Contig
+GCF_037146055.1	Leucobacter sp. MMO-75	2852485	Contig
+GCF_037146175.1	Leucobacter sp. MMO-66	2793183	Contig
+GCF_037147955.1	Leucobacter sp. MMO-161	2850890	Contig
+GCF_037148395.1	Leucobacter sp. MMO-125	2792114	Contig
+GCF_037150695.1	Leucobacter sp. VD1	2727067	Contig
+GCF_037619215.1	Leucobacter sp. USCH14	2929480	Contig
+GCF_039528735.1	Leucobacter aridicollis	3580642	Scaffold
+GCF_039528815.1	Leucobacter chromiireducens subsp. chromiireducens	3216332	Scaffold
+GCF_039530105.1	Leucobacter iarius	3524626	Scaffold
+GCF_039530485.1	Leucobacter alluvii	3033138	Scaffold
+GCF_039531065.1	Leucobacter chromiireducens subsp. solipictus	3540060	Scaffold
+GCF_039531835.1	Leucobacter tardus	2951758	Scaffold
+GCF_039534185.1	Leucobacter komagatae	3698978	Scaffold
+GCF_040687075.1	Leucobacter sp. NPDC077196	3259135	Scaffold
+GCF_042726155.1	Leucobacter sp. NPDC058333	3294353	Scaffold
+GCF_043080205.1	Leucobacter sp. NPDC015123	3506887	Scaffold
+GCF_044538445.2	Leucobacter aridicollis	3387765	Contig
+GCF_044539275.2	Leucobacter aridicollis	3459663	Contig
+GCF_044539345.2	Leucobacter aridicollis	3424442	Contig
+GCF_050310065.1	Leucobacter luti	3135581	Complete Genome
+GCF_051043335.1	Leucobacter sp. gxy201	2983329	Contig
+GCF_051296235.1	Leucobacter shiyiweii	2700773	Contig
+GCF_051296275.1	Leucobacter fengyongliangi	2811324	Scaffold
+GCF_051993095.1	Leucobacter chromiireducens	3162189	Complete Genome
+GCF_052386045.1	Leucobacter fengyongliangi	2735272	Complete Genome
+GCF_052446065.1	Leucobacter shiyiweii	2731482	Complete Genome
+GCF_053567315.1	Leucobacter sp. GX0328	2934341	Contig
+GCF_053617475.1	Leucobacter chromiiresistens	3026273	Scaffold
+GCF_054456635.2	Leucobacter faecis	3502763	Scaffold
+GCF_054456695.2	Leucobacter faecis	3192639	Scaffold
+GCF_054783435.1	Leucobacter ruminantium	3299009	Contig
+GCF_055791005.1	Leucobacter holotrichiae	3258722	Contig
+GCF_055791025.1	Leucobacter holotrichiae	3259842	Scaffold
+GCF_055791065.1	Leucobacter holotrichiae	3258599	Scaffold
+GCF_057198055.1	Leucobacter musarum subsp. musarum	3429862	Complete Genome
+GCF_059696215.1	Leucobacter sp. WKLB1	3595062	Complete Genome
+GCF_900102345.1	Leucobacter chromiiresistens	3214995	Contig
+GCF_009930795.1	Marisediminicola antarctica	3352609	Complete Genome
+GCF_011057645.1	Marisediminicola senii	3236374	Contig
+GCF_040546025.1	Marisediminicola sp. UYEF4	3174964	Contig
+GCF_046599635.1	Marisediminicola sp. LYQ134	2898384	Contig
+GCF_046600695.1	Marisediminicola sp. LYQ85	2862087	Contig
+GCF_054783015.1	Marisediminicola antarctica	3313688	Contig
+GCF_001542775.1	Microterricola viridarii	3689726	Complete Genome
+GCF_002936985.1	Microterricola pindariensis	3679576	Contig
+GCF_004217495.1	Microterricola gilva	3666811	Contig
+GCF_900104895.1	Microterricola viridarii	3837821	Chromosome
+GCA_025463675.1	Naasia sp.	2082086	Contig
+GCF_004801885.1	Naasia lichenicola	4004069	Contig
+GCF_017916505.1	Naasia sp. SYSU D00057	3363985	Scaffold
+GCF_017916515.1	Naasia sp. SYSU D00948	3209299	Scaffold
+GCF_025465545.1	Naasia sp.	2756659	Contig
+GCF_030296595.1	Naasia aerilata	3391135	Complete Genome
+GCF_039652555.1	Parafrigoribacterium mesophilum	3375364	Scaffold
+GCF_040227205.1	Parafrigoribacterium humi	2901379	Scaffold
+GCF_040227235.1	Parafrigoribacterium soli	2979330	Scaffold
+GCF_054783115.1	Parafrigoribacterium mesophilum	3350379	Contig
+GCF_003067705.1	Planctomonas deserti	3860849	Contig
+GCF_008642235.1	Planctomonas psychrotolerans	3290868	Scaffold
+GCF_003627075.1	Protaetiibacter intestinalis	3097107	Complete Genome
+GCF_008365275.1	Protaetiibacter larvae	2557894	Complete Genome
+GCF_014483895.1	Protaetiibacter sp. SSC-01	2958807	Complete Genome
+GCF_024752305.1	Protaetiibacter mangrovi	2981289	Scaffold
+GCF_988142425.1	Pseudolysinimonas sp.	2698199	Complete Genome
+GCF_009755725.1	Ruicaihuangia ninglii	3222608	Complete Genome
+GCF_011751685.1	Ruicaihuangia ninglii	3096170	Contig
+GCF_011751885.2	Ruicaihuangia jiafui	3831235	Complete Genome
+GCF_011751895.1	Ruicaihuangia jiafui	3781422	Contig
+GCF_040536845.1	Ruicaihuangia caeni	2610157	Complete Genome
+GCF_006517435.1	Schumannella soli	3677711	Scaffold
+GCF_006517535.1	Schumannella sp. 10F1B-5-1	3280537	Scaffold
+GCF_013408685.1	Schumannella luteola	3754750	Contig
+GCF_054779335.1	Schumannella luteola	3735275	Scaffold
+GCF_058809295.1	Schumannella sp. GW821-FHT10F01	3383735	Scaffold
+GCF_002931235.1	Subtercola sp. Z020	3533259	Scaffold
+GCF_003399545.1	Subtercola boreus	3725681	Contig
+GCF_003399605.1	Subtercola boreus	3713237	Contig
+GCF_003399625.1	Subtercola boreus	4121892	Contig
+GCF_003399635.1	Subtercola boreus	3848592	Contig
+GCF_003399645.1	Subtercola boreus	3670876	Contig
+GCF_003399685.1	Subtercola boreus	4212750	Contig
+GCF_004923255.1	Subtercola vilae	4043135	Contig
+GCF_006716115.1	Subtercola boreus	4214389	Contig
+GCF_014640255.1	Subtercola lobariae	4088613	Contig
+GCF_016881145.1	Subtercola lobariae	4082415	Contig
+GCF_016907385.1	Subtercola frigoramans	3679597	Contig
+GCF_018889995.1	Subtercola sp. PAMC28395	3214492	Complete Genome
+GCF_021044565.1	Subtercola endophyticus	4318731	Complete Genome
+GCF_035018625.1	Subtercola sp. RTI3	3990170	Contig
+GCF_036553535.1	Subtercola sp. YIM 133946	4113985	Contig
+GCF_039525685.1	Subtercola frigoramans	3651282	Scaffold
+GCF_042659085.1	Subtercola frigoramans	3658484	Scaffold
+GCF_060336765.1	Subtercola sp. sn3_GRW	4551509	Contig

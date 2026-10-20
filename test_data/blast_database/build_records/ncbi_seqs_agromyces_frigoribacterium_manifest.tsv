@@ -1,0 +1,160 @@
+accession	organism	genome_size	assembly_level
+GCF_000878135.1	Frigoribacterium faeni	3406371	Contig
+GCF_001297205.1	Frigoribacterium faeni	3445346	Contig
+GCF_001421165.1	Frigoribacterium faeni	3328572	Scaffold
+GCF_001421865.1	Frigoribacterium faeni	3373506	Scaffold
+GCF_001422145.1	Frigoribacterium faeni	3423974	Scaffold
+GCF_001422285.1	Frigoribacterium faeni	3243570	Contig
+GCF_001423665.1	Frigoribacterium faeni	3287584	Scaffold
+GCF_001423905.1	Frigoribacterium faeni	3439013	Scaffold
+GCF_001424285.1	Frigoribacterium faeni	3246786	Contig
+GCF_001424645.1	Frigoribacterium faeni	3423183	Scaffold
+GCF_001864945.1	Frigoribacterium faeni	3476500	Scaffold
+GCF_003751515.1	Frigoribacterium faeni	3454047	Contig
+GCF_003751725.1	Frigoribacterium faeni	3516982	Contig
+GCF_003751785.1	Frigoribacterium faeni	3338185	Contig
+GCF_003755185.1	Frigoribacterium faeni	3457365	Scaffold
+GCF_004364285.1	Frigoribacterium faeni	3367010	Scaffold
+GCF_007954365.1	Frigoribacterium faeni	3332072	Contig
+GCF_007988805.1	Frigoribacterium faeni	3377980	Contig
+GCF_011759585.1	Frigoribacterium faeni	3324001	Scaffold
+GCF_011761235.1	Frigoribacterium faeni	3199322	Scaffold
+GCF_013204925.1	Frigoribacterium faeni	3313477	Scaffold
+GCF_013204975.1	Frigoribacterium faeni	3313390	Scaffold
+GCF_013248995.1	Frigoribacterium faeni	3273901	Scaffold
+GCF_014137965.1	Frigoribacterium faeni	3413408	Contig
+GCF_014217665.1	Frigoribacterium faeni	3407805	Complete Genome
+GCF_014839405.1	Frigoribacterium faeni	3326223	Contig
+GCF_014841435.1	Frigoribacterium faeni	3559033	Scaffold
+GCF_014841545.1	Frigoribacterium faeni	3539903	Contig
+GCF_014841655.1	Frigoribacterium faeni	3401111	Scaffold
+GCF_014841815.1	Frigoribacterium faeni	3385781	Scaffold
+GCF_014841875.1	Frigoribacterium faeni	3556539	Scaffold
+GCF_014842245.1	Frigoribacterium faeni	3554678	Scaffold
+GCF_014842255.1	Frigoribacterium faeni	3155852	Contig
+GCF_015350835.1	Frigoribacterium faeni	3396080	Scaffold
+GCF_015350895.1	Frigoribacterium faeni	3398400	Scaffold
+GCF_017833035.1	Frigoribacterium faeni	3327708	Contig
+GCF_017833115.1	Frigoribacterium faeni	3294864	Contig
+GCF_022805035.1	Frigoribacterium faeni	3234529	Contig
+GCF_026625765.1	Frigoribacterium faeni	3712562	Chromosome
+GCF_029623355.1	Frigoribacterium faeni	3290706	Contig
+GCF_030209595.1	Frigoribacterium faeni	3275705	Contig
+GCF_034045195.1	Frigoribacterium faeni	3266158	Scaffold
+GCF_034045305.1	Frigoribacterium faeni	3208820	Scaffold
+GCF_039525645.1	Frigoribacterium faeni	3385580	Scaffold
+GCF_040547465.1	Frigoribacterium faeni	3365380	Contig
+GCF_040547495.1	Frigoribacterium faeni	3291568	Contig
+GCF_044597695.1	Frigoribacterium faeni	3361636	Complete Genome
+GCF_044742985.1	Frigoribacterium faeni	3274426	Scaffold
+GCF_049601585.1	Frigoribacterium faeni	3284699	Complete Genome
+GCF_054058755.1	Frigoribacterium faeni	3290848	Contig
+GCF_054060695.1	Frigoribacterium faeni	3268643	Contig
+GCF_054781095.1	Frigoribacterium faeni	3034441	Scaffold
+GCF_056680555.1	Frigoribacterium faeni	3279095	Complete Genome
+GCF_057787905.1	Frigoribacterium faeni	3423150	Complete Genome
+GCF_060037985.1	Frigoribacterium faeni	3487090	Complete Genome
+GCF_902506305.1	Frigoribacterium faeni	3323855	Scaffold
+GCF_979256015.1	Frigoribacterium faeni	3257350	Scaffold
+GCF_979258095.1	Frigoribacterium faeni	3135659	Complete Genome
+GCF_979258295.1	Frigoribacterium faeni	3359566	Complete Genome
+GCF_000421545.1	Agromyces italicus	3730505	Contig
+GCF_000421565.1	Agromyces badenianii	4303916	Contig
+GCF_001429165.1	Agromyces cerinus	4158469	Scaffold
+GCF_001660485.1	Agromyces aureus	4373124	Complete Genome
+GCF_003070885.1	Agromyces cerinus	3052052	Complete Genome
+GCF_003113355.1	Agromyces badenianii	3151821	Contig
+GCF_003710805.1	Agromyces tardus	4060518	Contig
+GCF_004006235.1	Agromyces agglutinans	4088319	Complete Genome
+GCF_004134805.1	Agromyces atrinae	3856763	Scaffold
+GCF_004134825.1	Agromyces humi	4291429	Scaffold
+GCF_004134865.1	Agromyces cerinus	4009498	Scaffold
+GCF_004135405.1	Agromyces ulmi	3683091	Complete Genome
+GCF_004216665.1	Agromyces humi	3838279	Scaffold
+GCF_006337065.1	Agromyces cerinus	3437203	Complete Genome
+GCF_008122505.1	Agromyces humi	4082539	Scaffold
+GCF_008365295.1	Agromyces larvae	3800200	Chromosome
+GCF_009647605.1	Agromyces cucurbitae	3911034	Scaffold
+GCF_009674665.1	Agromyces binzhouensis	3783276	Contig
+GCF_009749365.1	Agromyces aureus	4362458	Contig
+GCF_009749375.1	Agromyces italicus	3728425	Contig
+GCF_009749475.1	Agromyces laixinhei	3584695	Contig
+GCF_009749485.1	Agromyces laixinhei	3487542	Contig
+GCF_009789225.1	Agromyces binzhouensis	3917119	Contig
+GCF_013410355.1	Agromyces hippuratus	3904134	Contig
+GCF_014635805.1	Agromyces flavus	3701589	Scaffold
+GCF_014645655.1	Agromyces bauzanensis	3722120	Contig
+GCF_014648575.1	Agromyces mediolanus	3861601	Scaffold
+GCF_016907355.1	Agromyces aurantiacus	3884057	Contig
+GCF_016907835.1	Agromyces cerinus	3977730	Contig
+GCF_018024495.1	Agromyces cucurbitae	3453307	Complete Genome
+GCF_021021295.1	Agromyces mediolanus	3871052	Contig
+GCF_021044935.1	Agromyces humatus	4074721	Contig
+GCF_021442325.1	Agromyces marinus	3202016	Complete Genome
+GCF_022690625.1	Agromyces atrinae	3939487	Contig
+GCF_022811605.1	Agromyces soli	3810275	Complete Genome
+GCF_022811705.1	Agromyces intestinalis	4005264	Complete Genome
+GCF_022919715.1	Agromyces cucurbitae	4250163	Complete Genome
+GCF_023715325.1	Agromyces soli	4038179	Contig
+GCF_024172065.1	Agromyces terreus	3713220	Contig
+GCF_027922085.1	Agromyces luteolus	3932121	Scaffold
+GCF_027925245.1	Agromyces chitinivorans	3607789	Contig
+GCF_029167465.1	Agromyces solani	4085806	Contig
+GCF_030815405.1	Agromyces albus	4268800	Contig
+GCF_030817175.1	Agromyces humi	4012902	Contig
+GCF_031432295.1	Agromyces indicus	3382068	Scaffold
+GCF_036576125.1	Agromyces fucosus	4055622	Scaffold
+GCF_037120665.1	Agromyces indicus	3584544	Scaffold
+GCF_037199545.1	Agromyces indicus	3574442	Scaffold
+GCF_039525825.1	Agromyces luteolus	3910254	Scaffold
+GCF_039525845.1	Agromyces bracchium	4160542	Scaffold
+GCF_039529235.1	Agromyces allii	4359096	Scaffold
+GCF_039529695.1	Agromyces humatus	4077743	Scaffold
+GCF_039529715.1	Agromyces lapidis	3795905	Scaffold
+GCF_039529735.1	Agromyces humatus	3796775	Scaffold
+GCF_039529755.1	Agromyces salentinus	4162670	Scaffold
+GCF_039529965.1	Agromyces terreus	3701926	Scaffold
+GCF_039531345.1	Agromyces binzhouensis	4090825	Contig
+GCF_039532015.1	Agromyces mediolanus	3801348	Scaffold
+GCF_039538085.1	Agromyces indicus	3383313	Contig
+GCF_039541255.1	Agromyces bauzanensis	3729832	Scaffold
+GCF_040267705.1	Agromyces agglutinans	3593141	Complete Genome
+GCF_040496015.1	Agromyces tropicus	3259615	Contig
+GCF_040496035.1	Agromyces rhizosphaerae	3692592	Contig
+GCF_040496055.1	Agromyces luteolus	3901187	Contig
+GCF_042262385.1	Agromyces hippuratus	4187182	Scaffold
+GCF_042262925.1	Agromyces hippuratus	4243889	Scaffold
+GCF_042430685.1	Agromyces hippuratus	4176540	Contig
+GCF_042652225.1	Agromyces aurantiacus	3878391	Scaffold
+GCF_042655905.1	Agromyces tardus	4172760	Contig
+GCF_042672355.1	Agromyces binzhouensis	3593612	Scaffold
+GCF_042673425.1	Agromyces hippuratus	4279835	Scaffold
+GCF_042678345.1	Agromyces hippuratus	4273879	Contig
+GCF_042720415.1	Agromyces humi	3525698	Scaffold
+GCF_042725165.1	Agromyces chromiiresistens	4059967	Scaffold
+GCF_042726785.1	Agromyces soli	3686692	Scaffold
+GCF_042794545.1	Agromyces flavus	3743588	Scaffold
+GCF_042799635.1	Agromyces lapidis	4490995	Scaffold
+GCF_042884375.1	Agromyces lapidis	3941042	Scaffold
+GCF_042884595.1	Agromyces lapidis	4143822	Scaffold
+GCF_042884835.1	Agromyces lapidis	4089581	Scaffold
+GCF_042885275.1	Agromyces lapidis	3904486	Scaffold
+GCF_044917495.1	Agromyces mediolanus	3904714	Contig
+GCF_051715505.1	Agromyces bracchium	3830412	Contig
+GCF_052748445.2	Agromyces bracchium	3882180	Complete Genome
+GCF_052748465.2	Agromyces indicus	3966620	Complete Genome
+GCF_052805135.1	Agromyces indicus	2994331	Contig
+GCF_053618155.1	Agromyces chromiiresistens	4181534	Scaffold
+GCF_053618175.1	Agromyces chromiiresistens	4215198	Scaffold
+GCF_053619715.1	Agromyces cerinus	3655076	Scaffold
+GCF_053714175.1	Agromyces soli	3753046	Contig
+GCF_057834305.1	Agromyces terreus	4267535	Complete Genome
+GCF_058349925.1	Agromyces cucurbitae	4084475	Scaffold
+GCF_058349945.1	Agromyces solani	4216208	Scaffold
+GCF_058349965.1	Agromyces aurantiacus	4042906	Scaffold
+GCF_059445415.1	Agromyces badenianii	4093468	Scaffold
+GCF_059445445.1	Agromyces badenianii	4094870	Scaffold
+GCF_900104685.1	Agromyces flavus	3692408	Chromosome
+GCF_900142065.1	Agromyces cerinus	4187509	Contig
+GCF_976996245.1	Agromyces bauzanensis	4689430	Complete Genome
+GCF_977010825.1	Agromyces bauzanensis	4689484	Complete Genome

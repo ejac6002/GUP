@@ -1,0 +1,2688 @@
+{
+  "n": 298,
+  "assemblies": [
+    {
+      "accession": "GCF_021216655.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "LMG7333",
+      "assembly_name": "ASM2121665v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_022983255.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "N.P.",
+      "assembly_name": "ASM2298325v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059757435.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CM24.27",
+      "assembly_name": "ASM5975743v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_011995885.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "VL527",
+      "assembly_name": "ASM1199588v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_023520815.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "A5747*",
+      "assembly_name": "ASM2352081v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059995195.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "A4691",
+      "assembly_name": "ASM5999519v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_023520835.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "A4758",
+      "assembly_name": "ASM2352083v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_011995665.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MSF322",
+      "assembly_name": "ASM1199566v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009739655.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "UF1",
+      "assembly_name": "ASM973965v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_028623025.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "Cmm_21",
+      "assembly_name": "ASM2862302v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_020616175.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CMM84",
+      "assembly_name": "ASM2061617v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_020616235.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CMM04",
+      "assembly_name": "ASM2061623v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_020616195.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CMM09",
+      "assembly_name": "ASM2061619v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_019263765.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "VQ28",
+      "assembly_name": "ASM1926376v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_019263785.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "VQ143",
+      "assembly_name": "ASM1926378v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725325.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 301039",
+      "assembly_name": "ASM5972532v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040005.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_19008",
+      "assembly_name": "ASM5104000v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725305.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 301041",
+      "assembly_name": "ASM5972530v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040515.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14133",
+      "assembly_name": "ASM5104051v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039385.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_PPP1",
+      "assembly_name": "ASM5103938v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040235.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_17578",
+      "assembly_name": "ASM5104023v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040555.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_13059",
+      "assembly_name": "ASM5104055v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040245.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_16050",
+      "assembly_name": "ASM5104024v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040535.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_13170",
+      "assembly_name": "ASM5104053v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040265.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14347",
+      "assembly_name": "ASM5104026v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040295.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14313",
+      "assembly_name": "ASM5104029v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040255.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14372",
+      "assembly_name": "ASM5104025v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040305.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14230",
+      "assembly_name": "ASM5104030v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039295.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_PPP2",
+      "assembly_name": "ASM5103929v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040655.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_12030",
+      "assembly_name": "ASM5104065v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040565.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_12032",
+      "assembly_name": "ASM5104056v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040495.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14218",
+      "assembly_name": "ASM5104049v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725335.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 301038",
+      "assembly_name": "ASM5972533v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_058074685.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "Qc2",
+      "assembly_name": "ASM5807468v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040505.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14196",
+      "assembly_name": "ASM5104050v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040525.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_14108",
+      "assembly_name": "ASM5104052v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725315.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 301040",
+      "assembly_name": "ASM5972531v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_058074765.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "Qc1",
+      "assembly_name": "ASM5807476v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039375.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_20011_2",
+      "assembly_name": "ASM5103937v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039855.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_20011_1",
+      "assembly_name": "ASM5103985v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040135.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_18460",
+      "assembly_name": "ASM5104013v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040145.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_18419",
+      "assembly_name": "ASM5104014v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039995.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_19249_1",
+      "assembly_name": "ASM5103999v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051039865.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_19249_2",
+      "assembly_name": "ASM5103986v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725285.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KM15",
+      "assembly_name": "ASM5972528v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040165.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_18399",
+      "assembly_name": "ASM5104016v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_051040545.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "KOR_13067",
+      "assembly_name": "ASM5104054v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_059725295.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 730239",
+      "assembly_name": "ASM5972529v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_000063485.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis NCPPB 382",
+      "tax_id": 443906,
+      "strain": "NCPPB 382",
+      "assembly_name": "ASM6348v1",
+      "assembly_level": "Complete Genome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_044030045.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CMS1",
+      "assembly_name": "CIAD_CMS1_1.0",
+      "assembly_level": "Chromosome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_044029445.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CMS2",
+      "assembly_name": "CIAD_CMS2_1.0",
+      "assembly_level": "Chromosome",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_003697295.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP 4999",
+      "assembly_name": "ASM369729v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_900168345.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "VKM Ac-1403",
+      "assembly_name": "IMG-taxon 2708742539 annotated assembly",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002151005.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CAYO001",
+      "assembly_name": "ASM215100v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_040743325.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MAI1009",
+      "assembly_name": "ASM4074332v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_040743305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MAI1001",
+      "assembly_name": "ASM4074330v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002150935.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ002",
+      "assembly_name": "ASM215093v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002150945.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ006",
+      "assembly_name": "ASM215094v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_011799785.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "OP3",
+      "assembly_name": "ASM1179978v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002151305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ008",
+      "assembly_name": "ASM215130v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_015351195.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "VKM Ac-1790",
+      "assembly_name": "ASM1535119v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_019455805.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "0317",
+      "assembly_name": "ASM1945580v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796005.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP6885",
+      "assembly_name": "ASM979600v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796225.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7158",
+      "assembly_name": "ASM979622v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796075.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7589",
+      "assembly_name": "ASM979607v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793205.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7314",
+      "assembly_name": "ASM979320v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793195.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7315",
+      "assembly_name": "ASM979319v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796015.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7316",
+      "assembly_name": "ASM979601v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793225.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7568",
+      "assembly_name": "ASM979322v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793285.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP2494",
+      "assembly_name": "ASM979328v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796145.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP1940",
+      "assembly_name": "ASM979614v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793185.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "ATCC 14456",
+      "assembly_name": "ASM979318v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796245.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7311",
+      "assembly_name": "ASM979624v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796265.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7312",
+      "assembly_name": "ASM979626v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796045.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP7488",
+      "assembly_name": "ASM979604v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796125.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP1465",
+      "assembly_name": "ASM979612v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655875.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-M3C2",
+      "assembly_name": "ASM3265587v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002151105.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CA00001",
+      "assembly_name": "ASM215110v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655805.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-M3C",
+      "assembly_name": "ASM3265580v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032654945.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-3",
+      "assembly_name": "ASM3265494v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655455.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-O5C",
+      "assembly_name": "ASM3265545v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655665.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E99-1",
+      "assembly_name": "ASM3265566v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655625.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E125H",
+      "assembly_name": "ASM3265562v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655755.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-M3D",
+      "assembly_name": "ASM3265575v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655735.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX11-E43",
+      "assembly_name": "ASM3265573v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796185.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP5842",
+      "assembly_name": "ASM979618v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655605.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-212",
+      "assembly_name": "ASM3265560v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032654925.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E97-1",
+      "assembly_name": "ASM3265492v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655565.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-G23M",
+      "assembly_name": "ASM3265556v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655615.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-G23Q",
+      "assembly_name": "ASM3265561v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655845.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-M3B",
+      "assembly_name": "ASM3265584v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655825.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E130I",
+      "assembly_name": "ASM3265582v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655675.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E96-1",
+      "assembly_name": "ASM3265567v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655725.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E111",
+      "assembly_name": "ASM3265572v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655785.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-S3C",
+      "assembly_name": "ASM3265578v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032654965.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-115",
+      "assembly_name": "ASM3265496v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655705.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-S3F",
+      "assembly_name": "ASM3265570v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032654955.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-20",
+      "assembly_name": "ASM3265495v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032656405.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-M3A",
+      "assembly_name": "ASM3265640v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655405.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-112",
+      "assembly_name": "ASM3265540v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655445.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-W",
+      "assembly_name": "ASM3265544v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655435.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-P35C",
+      "assembly_name": "ASM3265543v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009792925.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NZ2541",
+      "assembly_name": "ASM979292v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_014893555.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "1217",
+      "assembly_name": "ASM1489355v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655065.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "N20-17",
+      "assembly_name": "ASM3265506v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796095.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NZ5026",
+      "assembly_name": "ASM979609v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655125.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z5C",
+      "assembly_name": "ASM3265512v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655285.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-R165D",
+      "assembly_name": "ASM3265528v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796055.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NZ1811",
+      "assembly_name": "ASM979605v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796155.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "ATCC 10202",
+      "assembly_name": "ASM979615v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009796175.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CFBP2500",
+      "assembly_name": "ASM979617v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002151065.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ003",
+      "assembly_name": "ASM215106v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002151055.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ005",
+      "assembly_name": "ASM215105v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_009793305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "ARZ28",
+      "assembly_name": "ASM979330v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002159015.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "CASJ004",
+      "assembly_name": "ASM215901v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655365.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-E154D",
+      "assembly_name": "ASM3265536v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_032655245.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-R6E",
+      "assembly_name": "ASM3265524v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_037285395.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CFBP 9079",
+      "assembly_name": "ASM3728539v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_037285375.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CFBP 9078",
+      "assembly_name": "ASM3728537v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_037285355.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CFBP 9080",
+      "assembly_name": "ASM3728535v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520925.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C53",
+      "assembly_name": "ASM3052092v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521065.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C45",
+      "assembly_name": "ASM3052106v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521545.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C3",
+      "assembly_name": "ASM3052154v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521285.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C31",
+      "assembly_name": "ASM3052128v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520935.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C50",
+      "assembly_name": "ASM3052093v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520985.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C48",
+      "assembly_name": "ASM3052098v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521405.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C21",
+      "assembly_name": "ASM3052140v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521445.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C18",
+      "assembly_name": "ASM3052144v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521465.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C8",
+      "assembly_name": "ASM3052146v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521085.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C43",
+      "assembly_name": "ASM3052108v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521345.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C26",
+      "assembly_name": "ASM3052134v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521015.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C46",
+      "assembly_name": "ASM3052101v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520775.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C68",
+      "assembly_name": "ASM3052077v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521145.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C40",
+      "assembly_name": "ASM3052114v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520805.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C59",
+      "assembly_name": "ASM3052080v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520885.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C56",
+      "assembly_name": "ASM3052088v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521005.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C47",
+      "assembly_name": "ASM3052100v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002931335.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "Z001",
+      "assembly_name": "ASM293133v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520895.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C54",
+      "assembly_name": "ASM3052089v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521115.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C42",
+      "assembly_name": "ASM3052111v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521315.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C30",
+      "assembly_name": "ASM3052131v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521525.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C4",
+      "assembly_name": "ASM3052152v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521225.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C37",
+      "assembly_name": "ASM3052122v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521365.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C25",
+      "assembly_name": "ASM3052136v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520865.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C55",
+      "assembly_name": "ASM3052086v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521045.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C44",
+      "assembly_name": "ASM3052104v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521245.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C32",
+      "assembly_name": "ASM3052124v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521505.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C5",
+      "assembly_name": "ASM3052150v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521255.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C33",
+      "assembly_name": "ASM3052125v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521385.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C23",
+      "assembly_name": "ASM3052138v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_044004465.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CMP",
+      "assembly_name": "ASM4400446v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520765.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C58",
+      "assembly_name": "ASM3052076v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521155.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C39",
+      "assembly_name": "ASM3052115v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520825.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C70",
+      "assembly_name": "ASM3052082v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_002931295.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "Z002",
+      "assembly_name": "ASM293129v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521485.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C6",
+      "assembly_name": "ASM3052148v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521205.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C34",
+      "assembly_name": "ASM3052120v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520835.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C61",
+      "assembly_name": "ASM3052083v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030520965.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C49",
+      "assembly_name": "ASM3052096v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521305.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C29",
+      "assembly_name": "ASM3052130v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_030521105.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "C41",
+      "assembly_name": "ASM3052110v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCF_044004635.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "CMM",
+      "assembly_name": "ASM4400463v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_REFSEQ"
+    },
+    {
+      "accession": "GCA_033376255.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX10-E4",
+      "assembly_name": "ASM3337625v1",
+      "assembly_level": "Chromosome",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_033378095.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX10-E2",
+      "assembly_name": "ASM3337809v1",
+      "assembly_level": "Chromosome",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_033377235.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX10-E1",
+      "assembly_name": "ASM3337723v1",
+      "assembly_level": "Chromosome",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032912885.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MAI1050",
+      "assembly_name": "ASM3291288v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916885.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-R6C",
+      "assembly_name": "ASM3291688v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916865.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-R2C",
+      "assembly_name": "ASM3291686v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917855.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX11-E9",
+      "assembly_name": "ASM3291785v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913505.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-I22B",
+      "assembly_name": "ASM3291350v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917785.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-L2B",
+      "assembly_name": "ASM3291778v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915845.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-I18A",
+      "assembly_name": "ASM3291584v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916045.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z14B",
+      "assembly_name": "ASM3291604v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917255.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-L3D",
+      "assembly_name": "ASM3291725v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917275.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-G23P",
+      "assembly_name": "ASM3291727v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917545.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-V9C",
+      "assembly_name": "ASM3291754v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917565.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I10B",
+      "assembly_name": "ASM3291756v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917345.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A2B",
+      "assembly_name": "ASM3291734v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917705.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E112",
+      "assembly_name": "ASM3291770v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916285.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-P88B",
+      "assembly_name": "ASM3291628v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917875.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX11-E8",
+      "assembly_name": "ASM3291787v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913025.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V12",
+      "assembly_name": "ASM3291302v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913165.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E96-2",
+      "assembly_name": "ASM3291316v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917485.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-N32A",
+      "assembly_name": "ASM3291748v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917375.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I12D",
+      "assembly_name": "ASM3291737v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032912935.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-L3A",
+      "assembly_name": "ASM3291293v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913095.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V1",
+      "assembly_name": "ASM3291309v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-G23O",
+      "assembly_name": "ASM3291730v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917245.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-O5B",
+      "assembly_name": "ASM3291724v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913465.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-J12A",
+      "assembly_name": "ASM3291346v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917635.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-N32B",
+      "assembly_name": "ASM3291763v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913485.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-I22A",
+      "assembly_name": "ASM3291348v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-P87B",
+      "assembly_name": "ASM3291630v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916465.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A3B",
+      "assembly_name": "ASM3291646v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913325.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-5-15",
+      "assembly_name": "ASM3291332v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917605.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I10C",
+      "assembly_name": "ASM3291760v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916385.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A4C",
+      "assembly_name": "ASM3291638v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032912985.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I12A",
+      "assembly_name": "ASM3291298v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917425.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I12C",
+      "assembly_name": "ASM3291742v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917685.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-113",
+      "assembly_name": "ASM3291768v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917525.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-H6A",
+      "assembly_name": "ASM3291752v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917435.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I12B",
+      "assembly_name": "ASM3291743v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913445.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-S2P",
+      "assembly_name": "ASM3291344v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916165.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-V56C",
+      "assembly_name": "ASM3291616v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913005.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-H8B",
+      "assembly_name": "ASM3291300v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917365.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A2A",
+      "assembly_name": "ASM3291736v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916405.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A4B",
+      "assembly_name": "ASM3291640v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916935.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-6",
+      "assembly_name": "ASM3291693v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916965.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E129B",
+      "assembly_name": "ASM3291696v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913035.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V10",
+      "assembly_name": "ASM3291303v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917835.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E93",
+      "assembly_name": "ASM3291783v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917405.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A3A",
+      "assembly_name": "ASM3291740v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916145.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-V20C",
+      "assembly_name": "ASM3291614v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917625.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E79",
+      "assembly_name": "ASM3291762v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913105.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V5-1",
+      "assembly_name": "ASM3291310v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917045.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-S2D",
+      "assembly_name": "ASM3291704v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917465.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-V9A",
+      "assembly_name": "ASM3291746v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913065.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V8",
+      "assembly_name": "ASM3291306v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913115.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V3-1",
+      "assembly_name": "ASM3291311v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913405.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A5B",
+      "assembly_name": "ASM3291340v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913185.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-18",
+      "assembly_name": "ASM3291318v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917735.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-L2A",
+      "assembly_name": "ASM3291773v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916245.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-E18A",
+      "assembly_name": "ASM3291624v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913285.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-10",
+      "assembly_name": "ASM3291328v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916225.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-E14A",
+      "assembly_name": "ASM3291622v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913415.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z1A",
+      "assembly_name": "ASM3291341v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913385.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z2C",
+      "assembly_name": "ASM3291338v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917805.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-G23H",
+      "assembly_name": "ASM3291780v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032912855.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z16A",
+      "assembly_name": "ASM3291285v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916205.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-H6D",
+      "assembly_name": "ASM3291620v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916005.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z18D",
+      "assembly_name": "ASM3291600v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913245.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-11",
+      "assembly_name": "ASM3291324v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916105.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z5B",
+      "assembly_name": "ASM3291610v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916185.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-V20A",
+      "assembly_name": "ASM3291618v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917665.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E80B",
+      "assembly_name": "ASM3291766v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916485.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-6",
+      "assembly_name": "ASM3291648v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913225.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-8",
+      "assembly_name": "ASM3291322v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916905.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-1",
+      "assembly_name": "ASM3291690v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913265.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "N20-16",
+      "assembly_name": "ASM3291326v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916505.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-5",
+      "assembly_name": "ASM3291650v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915985.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z18C",
+      "assembly_name": "ASM3291598v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916125.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z2A",
+      "assembly_name": "ASM3291612v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916065.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z6C",
+      "assembly_name": "ASM3291606v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913345.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z17C",
+      "assembly_name": "ASM3291334v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916565.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E95-1",
+      "assembly_name": "ASM3291656v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916025.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z17A",
+      "assembly_name": "ASM3291602v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916765.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E86-2",
+      "assembly_name": "ASM3291676v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916705.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E91-2",
+      "assembly_name": "ASM3291670v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915945.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z19C",
+      "assembly_name": "ASM3291594v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916265.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-I5R",
+      "assembly_name": "ASM3291626v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916585.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-4",
+      "assembly_name": "ASM3291658v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916605.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E91-3",
+      "assembly_name": "ASM3291660v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913205.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-2",
+      "assembly_name": "ASM3291320v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913305.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "N20-13",
+      "assembly_name": "ASM3291330v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916825.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A2C",
+      "assembly_name": "ASM3291682v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032912845.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-I16C",
+      "assembly_name": "ASM3291284v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916625.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E91-1",
+      "assembly_name": "ASM3291662v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916805.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E85-3",
+      "assembly_name": "ASM3291680v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913365.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z19B",
+      "assembly_name": "ASM3291336v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915905.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-E4B",
+      "assembly_name": "ASM3291590v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913085.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "NT20-V6-1",
+      "assembly_name": "ASM3291308v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032913525.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z2B",
+      "assembly_name": "ASM3291352v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916365.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-A5C",
+      "assembly_name": "ASM3291636v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916725.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-3",
+      "assembly_name": "ASM3291672v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915865.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-I16D",
+      "assembly_name": "ASM3291586v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917715.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-S3E",
+      "assembly_name": "ASM3291771v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916745.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-2",
+      "assembly_name": "ASM3291674v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917765.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-C3D",
+      "assembly_name": "ASM3291776v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916845.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-H6B",
+      "assembly_name": "ASM3291684v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917055.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E119D",
+      "assembly_name": "ASM3291705v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916545.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E100-2",
+      "assembly_name": "ASM3291654v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917325.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-N26B",
+      "assembly_name": "ASM3291732v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916665.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-5",
+      "assembly_name": "ASM3291666v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916685.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E87-4",
+      "assembly_name": "ASM3291668v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917075.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E119C",
+      "assembly_name": "ASM3291707v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916785.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E86-1",
+      "assembly_name": "ASM3291678v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915965.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-E3B",
+      "assembly_name": "ASM3291596v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916645.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E99-2",
+      "assembly_name": "ASM3291664v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917165.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E95-2",
+      "assembly_name": "ASM3291716v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916445.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-7",
+      "assembly_name": "ASM3291644v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916085.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX19-Z11C",
+      "assembly_name": "ASM3291608v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917125.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E127E",
+      "assembly_name": "ASM3291712v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916425.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E125C",
+      "assembly_name": "ASM3291642v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917105.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E119B",
+      "assembly_name": "ASM3291710v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917175.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-9",
+      "assembly_name": "ASM3291717v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917225.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E97-2",
+      "assembly_name": "ASM3291722v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917025.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-E137-4",
+      "assembly_name": "ASM3291702v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917135.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX14-E106-12",
+      "assembly_name": "ASM3291713v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032915925.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX18-E3A",
+      "assembly_name": "ASM3291592v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916525.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-E137-2",
+      "assembly_name": "ASM3291652v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916925.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX17-E160A",
+      "assembly_name": "ASM3291692v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917495.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX13-E94",
+      "assembly_name": "ASM3291749v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916345.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-V9B",
+      "assembly_name": "ASM3291634v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032916985.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-216",
+      "assembly_name": "ASM3291698v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917005.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-117",
+      "assembly_name": "ASM3291700v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917205.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX15-E125E",
+      "assembly_name": "ASM3291720v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_032917585.1",
+      "organism_name": "Clavibacter michiganensis subsp. michiganensis",
+      "tax_id": 33013,
+      "strain": "MX16-H6C",
+      "assembly_name": "ASM3291758v1",
+      "assembly_level": "Scaffold",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    },
+    {
+      "accession": "GCA_054589015.1",
+      "organism_name": "Clavibacter michiganensis",
+      "tax_id": 28447,
+      "strain": "MAFF 212519",
+      "assembly_name": "ASM5458901v1",
+      "assembly_level": "Contig",
+      "source_database": "SOURCE_DATABASE_GENBANK"
+    }
+  ],
+  "panel_cleanup": "non-C. michiganensis (NCBI ANI), subsp. insidiosus, duplicates and RefSeq-suppressed incomplete assemblies moved to test_data/parked_panel_removed/"
+}

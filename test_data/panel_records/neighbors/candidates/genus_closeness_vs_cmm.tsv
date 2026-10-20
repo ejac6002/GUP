@@ -1,0 +1,53 @@
+genus	ANI	Cmm_aligned_pct	rep_aligned_pct	usable_genomes	complete	named_species	representative	accession	type_strain	in_panel
+Clavibacter	100.0	100.0	100.0	673	284	13	Clavibacter michiganensis	GCF_021216655.1	True	yes
+Frigoribacterium	78.02	15.02	16.72	122	16	3	Frigoribacterium salinisoli	GCF_054781095.1	True	
+Planctomonas	77.6	13.86	14.23	6	0	2	Planctomonas psychrotolerans	GCF_008642235.1	True	
+Microcella	78.33	12.46	15.48	40	12	9	Microcella daejeonensis	GCF_026625045.1	True	
+Agromyces	78.02	12.09	9.34	252	32	43	Agromyces aureus	GCF_001660485.1	True	
+Plantibacter	77.31	11.9	9.74	76	10	5	Plantibacter auratus	GCF_056716175.1	True	
+Orlajensenia	76.9	11.7	10.45	6	0	2	Orlajensenia leifsoniae	GCF_004570845.1	True	yes
+Conyzicola	77.28	11.69	11.83	10	0	2	Conyzicola nivalis	GCF_014639655.1	True	
+Microterricola	77.31	11.5	10.12	8	2	3	Microterricola viridarii	GCF_900104895.1	True	
+Cnuibacter	77.57	11.32	8.78	8	4	1	Cnuibacter physcomitrellae	GCF_002096055.1	True	
+Schumannella	77.48	11.31	10.23	10	0	2	Schumannella luteola	GCF_054779335.1	True	
+Herbiconiux	77.35	10.87	8.12	62	14	13	Herbiconiux salviae	GCF_013113715.1	True	
+Cryobacterium	77.24	10.61	8.17	272	16	35	Cryobacterium soli	GCF_003611035.1	True	
+Curtobacterium	77.04	10.37	8.98	638	136	17	Curtobacterium pomorum	GCF_044497295.1	True	yes
+Protaetiibacter	77.78	10.15	11.07	8	6	3	Protaetiibacter intestinalis	GCF_003627075.1	True	
+Labedella	76.41	9.92	8.73	12	2	4	Labedella gwakjiensis	GCF_003014675.1	True	
+Frondihabitans	77.0	9.65	8.16	26	6	3	Frondihabitans cladoniiphilus	GCF_039544345.1	True	
+Naasia	77.5	9.57	9.53	11	2	2	Naasia aerilata	GCF_030296595.1	True	
+Lacisediminihabitans	76.52	9.41	8.0	6	2	1	Lacisediminihabitans profunda	GCF_008040105.1	True	
+Marisediminicola	76.87	9.24	9.3	12	2	2	Marisediminicola antarctica	GCF_009930795.1	True	
+Galbitalea	76.98	8.57	9.51	8	2	1	Galbitalea soli	GCF_013410525.1	True	
+Glaciihabitans	76.41	8.57	9.12	13	3	2	Glaciihabitans arcticus	GCF_004310685.1	True	
+Parafrigoribacterium	75.95	8.44	9.57	8	0	3	Parafrigoribacterium soli	GCF_040227235.1	True	
+Homoserinibacter	77.26	8.42	10.0	8	4	1	Homoserinibacter chengtaonis	GCF_011751865.2	True	
+Pseudolysinimonas	76.76	8.31	8.14	12	8	2	Pseudolysinimonas kribbensis	GCF_039531715.1	True	
+Amnibacterium	76.5	7.89	8.21	16	0	5	Amnibacterium endophyticum	GCF_042680685.1	True	
+Microbacterium	76.41	7.88	6.09	2398	326	184	Microbacterium chionoecetis	GCF_039905635.1	True	
+Gryllotalpicola	76.93	7.79	7.15	14	2	6	Gryllotalpicola protaetiae	GCF_003627055.1	True	
+Leifsonia	76.8	7.44	9.36	86	16	5	Leifsonia xyli subsp. cynodontis DSM 46306	GCF_000470775.1	True	yes
+Humibacter	76.12	7.43	6.0	14	2	6	Humibacter ginsenosidimutans	GCF_007859675.1	True	
+Ruicaihuangia	76.13	7.37	6.5	12	6	3	Ruicaihuangia jiafui	GCF_011751885.2	True	
+Agreia	76.22	7.26	6.85	24	4	2	Agreia pratensis	GCF_900177685.1	True	
+Subtercola	75.83	6.63	5.18	38	4	5	Subtercola endophyticus	GCF_021044565.1	True	
+Leucobacter	75.81	6.3	5.97	180	32	28	Leucobacter allii	GCF_022919155.1	True	
+Agrococcus	76.3	5.66	7.17	78	10	14	Agrococcus chionoecetis	GCF_039880525.1	True	
+Glaciibacter	75.26	5.33	3.78	10	0	3	Glaciibacter kafniensis	GCF_039538945.1	True	
+Antiquaquibacter	75.17	4.6	5.36	8	2	3	Antiquaquibacter oligotrophicus	GCF_020535405.1	True	
+Terrimesophilobacter	75.47	4.58	6.41	6	0	1	Terrimesophilobacter mesophilus	GCF_014200375.1	True	
+Mycetocola	74.51	4.23	4.05	62	14	9	Mycetocola tolaasinivorans	GCF_055397235.2	True	
+Salinibacterium	74.51	3.86	4.31	62	14	2	Salinibacterium xinjiangense	GCF_014645015.1	True	
+Okibacterium	75.23	3.82	3.62	8	2	2	Okibacterium endophyticum	GCF_054780075.1	True	
+Homoserinimonas	75.4	3.78	4.54	16	2	4	Homoserinimonas hongtaonis	GCF_003065485.1	True	
+Rathayibacter	75.01	3.37	2.4	358	30	11	Rathayibacter soli	GCF_030866825.1	True	yes
+Gulosibacter	74.47	2.86	2.75	30	4	8	Gulosibacter molinativorax	GCF_003010915.2	True	
+Paramicrobacterium	74.72	1.93	1.8	18	6	5	Paramicrobacterium chengjingii	GCF_011751765.2	True	
+Lysinibacter	73.21	1.58	1.37	6	2	1	Lysinibacter cavernae	GCF_042651105.1	True	
+Rhodoglobus	74.41	1.4	1.67	15	7	3	Rhodoglobus vestalii	GCF_006788895.1	True	
+Pseudoclavibacter	74.83	1.34	2.03	21	2	3	Pseudoclavibacter soli DSM 23366	GCF_000423505.1	True	
+Aurantimicrobium	75.71	0.78	1.51	30	8	2	Aurantimicrobium photophilum	GCF_003194085.1	True	
+Rhodoluna	0	0	0	24	14	3	Rhodoluna lacicola	GCF_000699505.1	True	
+Canibacter	0	0	0	6	0	2	Canibacter zhoujuaniae	GCF_011752005.1	True	
+Aquiluna	0	0	0	6	6	1	Aquiluna borgnonia	GCF_013283855.1	True	

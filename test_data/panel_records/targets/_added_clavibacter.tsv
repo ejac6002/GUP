@@ -1,0 +1,37 @@
+file	source
+GCF_014802555.1_ASM1480255v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_015351075.1_ASM1535107v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_015351105.1_ASM1535110v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_027858075.1_ASM2785807v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_030816895.1_ASM3081689v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_032917815.1_ASM3291781v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_059419925.1_ASM5941992v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_059422605.1_ASM5942260v1_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCF_979252985.1_AC415_genomic.fna	BLAST database (Clavibacter sp.), downloaded from NCBI
+GCA_003576105.1_ASM357610v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_000785165.1_ASM78516v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter capsici ani=94.91 status=Inconclusive)
+GCF_000958465.1_ASM95846v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_002151125.1_ASM215112v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter lycopersici ani=92.79 status=Inconclusive)
+GCF_002151165.1_ASM215116v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter michiganensis ani=95.82 status=Inconclusive)
+GCF_002151185.1_ASM215118v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter tessellarius ani=94.82 status=Inconclusive)
+GCF_002240565.1_ASM224056v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_002931135.1_ASM293113v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter californiensis ani=89.55 status=Inconclusive)
+GCF_002931155.1_ASM293115v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter californiensis ani=89.53 status=Inconclusive)
+GCF_003076335.1_ASM307633v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_003076355.1_ASM307635v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_003576095.1_ASM357609v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_003576195.1_ASM357619v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter seminis ani=99.99 status=Failed)
+GCF_003693415.1_ASM369341v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_016907085.1_ASM1690708v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter michiganensis ani=93.85 status=Inconclusive)
+GCF_017876895.1_ASM1787689v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter phaseoli ani=95.49 status=Inconclusive)
+GCF_018598325.1_ASM1859832v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter tessellarius ani=98.4 status=Failed)
+GCF_030814585.1_ASM3081458v1_genomic.fna	restored from parked_panel_removed (was: not C. michiganensis by NCBI ANI: best=Clavibacter phaseoli ani=95.49 status=Inconclusive)
+GCF_042646685.1_ASM4264668v1_genomic.fna	restored from parked_panel_removed (was: subsp. insidiosus (C. insidiosus; separate species under current taxonomy))
+GCF_002151115.1_ASM215111v1_genomic.fna	restored from parked_panel_removed (was parked as not C. michiganensis; C. capsici by NCBI ANI) for genus target
+GCF_002931175.1_ASM293117v1_genomic.fna	restored from parked_panel_removed (was parked as not C. michiganensis; C. californiensis by NCBI ANI) for genus target
+GCF_016907095.1_ASM1690709v1_genomic.fna	restored from parked_panel_removed (was parked as not C. michiganensis; C. phaseoli by NCBI ANI) for genus target
+GCF_040546435.1_ASM4054643v1_genomic.fna	restored from parked_panel_removed (was parked as not C. michiganensis; closest C. phaseoli (ANI 95.5, Inconclusive)) for genus target
+GCA_984165245.1_Clavibacter_sp._M18T1_genomic.fna	NCBI Complete Genome 2026-05 (labeled C. sepedonicus; closest C. lycopersici ANI 88.3, likely novel species), downloaded from NCBI
+GCF_002150985.1_ASM215098v1_genomic.fna	added from NCBI (C. michiganensis)
+GCF_030521185.1_ASM3052118v1_genomic.fna	added from NCBI (C. michiganensis)
+GCF_030521415.1_ASM3052141v1_genomic.fna	added from NCBI (C. michiganensis)

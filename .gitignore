@@ -1,0 +1,16 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Run outputs (~434 GB)
+output/
+
+# Genomes and BLAST volumes (~27 GB); rebuilt from test_data/panel_records and blast_database/build_records
+test_data/target_genome/
+test_data/neighbor_genomes/
+test_data/blast_database/volumes/
+test_data/blast_database/excl_panel/
+*.fna
+*.fna.gz

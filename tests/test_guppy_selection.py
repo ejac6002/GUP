@@ -90,7 +90,7 @@ def _write_training_log(path):
         rows.append({
             "candidate_id": f"P{i}", "template_id": f"region_{i}|ctg_({i}..{i + 119})",
             "start_pos": i, "end_pos": i + 119, "sequence": "GGCCATGC" * 15,
-            "mappability_mean": m, "mup_presence_estimation_pct": 95.0, "internal": "GGGG",
+            "mappability_mean": m, "mup_conservation_pct": 95.0, "internal": "GGGG",
             "left_tm": 60.0, "right_tm": 61.0, "internal_tm": 70.0, "left_gc": 55.0,
             "right_gc": 60.0, "penalty": random.random(), "amplicon_length": 150,
             "template_gc_content": 0.6, "test_errors": 0, "pass": m > 0.5,

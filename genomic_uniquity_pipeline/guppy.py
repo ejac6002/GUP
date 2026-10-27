@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 from scipy.special import logit, ndtr
 from sklearn import __version__ as sklearn_version
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -35,7 +36,7 @@ DEFAULT_PENALTY_SHARE = 0.25
 # A feature counts as unfamiliar beyond the training range widened by this share of its span.
 NOVELTY_MARGIN = 0.1
 # Features fixed by Primer3 on the marker; mappability and MUP presence shift with the panels.
-PAIR_FIELDS = [f for f in FEATURE_FIELDS if f not in ("mappability_mean", "mup_presence_pct")]
+PAIR_FIELDS = [f for f in FEATURE_FIELDS if f not in ("mappability_mean", "mup_conservation_pct")]
 
 
 def _float(value) -> float:
@@ -120,6 +121,19 @@ def feature_matrix(rows: Sequence[dict]) -> np.ndarray:
     return np.array([[_float(row.get(f)) for f in FEATURE_FIELDS] for row in rows], dtype=float)
 
 
+class FillEmptyColumns(BaseEstimator, TransformerMixin):
+    """Zero the features that had no values at fit time; histogram boosting cannot bin them."""
+
+    def fit(self, X, y=None):
+        self.empty_ = np.isnan(np.asarray(X, dtype=float)).all(axis=0)
+        return self
+
+    def transform(self, X):
+        X = np.array(X, dtype=float, copy=True)
+        X[:, self.empty_] = 0.0
+        return X
+
+
 def build_model(model_type: str = "logistic"):
     if model_type == "logistic":
         return make_pipeline(
@@ -128,10 +142,10 @@ def build_model(model_type: str = "logistic"):
             LogisticRegression(class_weight="balanced", max_iter=2000),
         )
     if model_type == "boosted":
-        return HistGradientBoostingClassifier(
+        return make_pipeline(FillEmptyColumns(), HistGradientBoostingClassifier(
             max_depth=3, learning_rate=0.05, max_iter=200,
             class_weight="balanced", random_state=0,
-        )
+        ))
     raise ValueError(f"model_type must be one of {MODEL_TYPES}, got {model_type!r}")
 
 
@@ -141,7 +155,10 @@ def _sensitivity_logit(rows: Sequence[dict]) -> np.ndarray:
 
 
 def _build_regressor():
-    return HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=200, random_state=0)
+    return make_pipeline(
+        FillEmptyColumns(),
+        HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=200, random_state=0),
+    )
 
 
 class TwoHeadModel:
@@ -407,10 +424,6 @@ def primer_feature_row(primer, marker=None) -> dict:
             "start_pos": marker.start_pos, "end_pos": marker.end_pos,
             "mup_length": marker.length_bp, "sequence": marker.sequence,
             "mappability_mean": marker.kmer_mappability_score,
-            "mup_presence_estimation_pct": (
-                round(100.0 * float(marker.presence_fraction_targets), 1)
-                if marker.presence_fraction_targets is not None else ""
-            ),
         })
     full = training_row(row, run_id="", fingerprint="", target_label="", logged_at="")
     return {f: full[f] for f in FEATURE_FIELDS}
@@ -509,4 +522,6 @@ def main(argv: Sequence[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    # Saved models must reference this module by its package path, not __main__, to load in the pipeline.
+    from genomic_uniquity_pipeline.guppy import main as package_main
+    package_main()

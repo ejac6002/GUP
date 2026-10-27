@@ -1114,5 +1114,43 @@
   "strain": "Leaf264",
   "level": "Contig",
   "tier": "forced (BLAST hit)"
+ },
+ {
+  "accession": "GCF_050632125.1",
+  "genus": "Leifsonia",
+  "species": "Leifsonia xyli",
+  "organism": "Leifsonia xyli subsp. cynodontis",
+  "strain": "P13",
+  "biosample": "SAMN48544560",
+  "level": "Complete Genome",
+  "level_rank": 3,
+  "tier": 2,
+  "completeness": 85.49,
+  "contamination": 6.41,
+  "n50": 3824471,
+  "contigs": 1,
+  "length": 3824471,
+  "assembly_name": "ASM5063212v1",
+  "refseq": true,
+  "added": "NCBI refresh 2026-10-20"
+ },
+ {
+  "accession": "GCF_050632205.1",
+  "genus": "Leifsonia",
+  "species": "Leifsonia xyli",
+  "organism": "Leifsonia xyli subsp. cynodontis",
+  "strain": "P12",
+  "biosample": "SAMN48544572",
+  "level": "Complete Genome",
+  "level_rank": 3,
+  "tier": 2,
+  "completeness": 85.83,
+  "contamination": 8.15,
+  "n50": 3779723,
+  "contigs": 1,
+  "length": 3779723,
+  "assembly_name": "ASM5063220v1",
+  "refseq": true,
+  "added": "NCBI refresh 2026-10-20"
  }
 ]

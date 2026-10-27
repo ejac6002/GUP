@@ -9,7 +9,7 @@ def _row(**overrides):
     row = {
         "candidate_id": "P00001", "template_id": "region_1|ctg_(11..30)", "contig": "ctg",
         "start_pos": 11, "end_pos": 30, "sequence": "GGCCAATTGGCCAATTGGCC",
-        "mappability_mean": 0.8, "mup_presence_estimation_pct": 95.0,
+        "mappability_mean": 0.8, "mup_conservation_pct": 95.0,
         "left": "ACGT", "right": "TGCA", "internal": "GGGG",
         "left_tm": 60.1, "right_tm": 61.2, "internal_tm": 70.0, "left_gc": 55.0, "right_gc": 60.0,
         "penalty": 0.5, "amplicon_length": 150, "template_gc_content": 0.625,
@@ -34,17 +34,20 @@ def test_training_row_maps_features_and_label():
     assert out["marker_gc"] == 60.0
     assert out["template_gc"] == 62.5
     assert out["amplicon_length"] == 150
+    assert out["mup_conservation_pct"] == 95.0
+    assert out["mup_presence_pct"] == ""
     assert out["has_probe"] == 1
     assert out["pass"] == 1
 
 
 def test_training_row_reads_older_column_names():
     old = _row(product_size=120, target_presence_pct=88.0, internal=None, **{"pass": False})
-    for key in ("amplicon_length", "mup_presence_estimation_pct", "start_pos", "end_pos"):
+    for key in ("amplicon_length", "mup_conservation_pct", "start_pos", "end_pos"):
         old.pop(key)
     out = training_log.training_row(old, run_id="r", fingerprint="f", target_label="l", logged_at="t")
     assert out["amplicon_length"] == 120
     assert out["mup_presence_pct"] == 88.0
+    assert out["mup_conservation_pct"] == ""
     assert out["mup_length"] == 20
     assert out["has_probe"] == 0
     assert out["pass"] == 0

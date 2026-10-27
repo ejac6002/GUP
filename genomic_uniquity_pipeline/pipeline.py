@@ -4,8 +4,7 @@
 
 from __future__ import annotations
 import argparse, csv, hashlib, json, logging, random, re, shutil, tempfile, time, webbrowser
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
 from types import SimpleNamespace
@@ -28,7 +27,9 @@ from .adapters import (
     select_genmap_bedgraphs_for_scoring,
     )
 from .identity_check import PanelIdentity, run_identity_check
-from .kmer_uniqueness import run_kmer_uniqueness
+from .kmer_uniqueness import (
+    CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack, run_kmer_uniqueness,
+)
 from .legacy_pipeline import (
     AmpliconResult,
     FastaRecord, 
@@ -86,6 +87,7 @@ _EXPLICIT_INCOMPLETE_STATUSES = frozenset({"incomplete", "aborted", "failed"})
 _PANEL_CACHE_NAMES = (
     "unique_regions.fasta",
     "kmer_uniqueness_stats.json",
+    CONSERVATION_FILE,
     "mappability",
     "mappability_panel",
     "mappability_targets",
@@ -155,7 +157,7 @@ def build_panel_reuse_key(
     coordinate_reference = str(cfg.get("coordinate_reference") or "")
     uniqueness_key = {
         "schema": 2,
-        "version": 3,
+        "version": 4,
         "targets_sha256": panel_content_fingerprint(targets),
         "neighbors_sha256": panel_content_fingerprint(neighbors),
         "coordinate_reference": coordinate_reference,
@@ -347,12 +349,90 @@ def write_genmap_reference_selection(reference: Path, destination: Path) -> Path
     return destination
 
 
-def primer3_templates(markers, reference: Path, flank: int) -> list[FastaRecord]:
+def low_conservation_spans(
+    track: ConservationTrack, contig: str, left: int, right: int, min_fraction: float,
+) -> list[tuple[int, int]]:
+    """``(offset, length)`` runs in 0-based ``[left, right)`` found in under ``min_fraction`` of targets."""
+    fractions = track.base_fractions(contig, left, right)
+    if fractions is None:
+        return []
+    spans: list[tuple[int, int]] = []
+    run_start = None
+    for offset, low in enumerate((fractions < min_fraction).tolist()):
+        if low and run_start is None:
+            run_start = offset
+        elif not low and run_start is not None:
+            spans.append((run_start, offset - run_start))
+            run_start = None
+    if run_start is not None:
+        spans.append((run_start, len(fractions) - run_start))
+    return spans
+
+
+_COMPLEMENT = str.maketrans("ACGTRYKMBDHVN", "TGCAYRMKVHDBN")
+
+
+def pair_conservation_pct(
+    primer: PrimerSet, marker: Marker | None, track: ConservationTrack | None,
+) -> float | None:
+    """Lower bound (%) on targets carrying all of a pair's oligos exactly.
+
+    Each oligo's share comes from its best covering k-mer; missing shares are
+    summed, so the bound holds even if different targets lack different oligos.
+    """
+    if track is None or marker is None or marker.start_pos is None:
+        return None
+    template = primer.template_sequence.upper()
+    offset = template.find(marker.sequence.upper())
+    if offset < 0:
+        return None
+    template_left = int(marker.start_pos) - 1 - offset
+    missing = 0.0
+    for oligo in (primer.left, primer.right, primer.internal):
+        if not oligo:
+            continue
+        oligo = oligo.upper()
+        at = template.find(oligo)
+        if at < 0:
+            at = template.find(oligo.translate(_COMPLEMENT)[::-1])
+        if at < 0:
+            return None
+        share = track.oligo_fraction(
+            marker.contig, template_left + at, template_left + at + len(oligo),
+        )
+        if share is None:
+            return None
+        missing += 1.0 - share
+    return round(100.0 * max(0.0, 1.0 - missing), 1)
+
+
+def annotate_pair_conservation(
+    primers: Sequence[PrimerSet], markers: Sequence[Marker], track: ConservationTrack | None,
+) -> list[PrimerSet]:
+    by_id = {marker.marker_id: marker for marker in markers}
+    return [
+        replace(primer, mup_conservation_pct=pair_conservation_pct(
+            primer, by_id.get(primer.template_id.split("|", 1)[-1]), track,
+        ))
+        for primer in primers
+    ]
+
+
+def primer3_templates(
+    markers,
+    reference: Path,
+    flank: int,
+    *,
+    conservation: ConservationTrack | None = None,
+    min_conservation: float = 0.0,
+) -> list[FastaRecord]:
     """Primer3 templates: each marker plus ``flank`` bp either side on ``reference``.
 
     The header carries ``core=<offset>,<length>`` (0-based) so Primer3 can keep the
-    probe inside the unique region. A marker whose sequence is not found at its
-    coordinates on the reference falls back to the bare region.
+    probe inside the unique region, and ``lowcons=<offset>:<length>,…`` for bases
+    found in fewer than ``min_conservation`` of targets, which no oligo may cover.
+    A marker whose sequence is not found at its coordinates on the reference
+    falls back to the bare region.
     """
     contigs = {record.id: record.sequence for record in read_fasta(reference)} if flank > 0 else {}
     records = []
@@ -360,15 +440,18 @@ def primer3_templates(markers, reference: Path, flank: int) -> list[FastaRecord]
         start, end = int(marker.start_pos), int(marker.end_pos)
         contig = contigs.get(marker.contig, "")
         if not contig or contig[start - 1:end] != marker.sequence:
-            records.append(FastaRecord(marker.marker_id, marker.marker_id, marker.sequence))
-            continue
-        left = max(0, start - 1 - flank)
-        right = min(len(contig), end + flank)
-        records.append(FastaRecord(
-            marker.marker_id,
-            f"{marker.marker_id} core={start - 1 - left},{end - start + 1}",
-            contig[left:right],
-        ))
+            left, right, header = start - 1, end, marker.marker_id
+            sequence = marker.sequence
+        else:
+            left = max(0, start - 1 - flank)
+            right = min(len(contig), end + flank)
+            header = f"{marker.marker_id} core={start - 1 - left},{end - start + 1}"
+            sequence = contig[left:right]
+        if conservation is not None and min_conservation > 0:
+            spans = low_conservation_spans(conservation, marker.contig, left, right, min_conservation)
+            if spans:
+                header += " lowcons=" + ",".join(f"{offset}:{length}" for offset, length in spans)
+        records.append(FastaRecord(marker.marker_id, header, sequence))
     return records
 
 
@@ -618,8 +701,10 @@ def panel_cache_available(run_dir: Path, key: dict) -> PanelReusePlan:
         and _canonical_json(saved_design) == _canonical_json(design_key)
     )
 
-    reuse_uniqueness = uniqueness_match and _unique_regions_usable(
-        run_dir / "unique_regions.fasta"
+    reuse_uniqueness = (
+        uniqueness_match
+        and _unique_regions_usable(run_dir / "unique_regions.fasta")
+        and (run_dir / CONSERVATION_FILE).is_file()
     )
     reuse_genmap = bool(
         genmap_match
@@ -706,7 +791,7 @@ def _marker_from_dict(data: dict) -> Marker:
 
 
 def _primer_from_dict(data: dict) -> PrimerSet:
-    return PrimerSet(**{field.name: data[field.name] for field in fields(PrimerSet)})
+    return PrimerSet(**{field.name: data[field.name] for field in fields(PrimerSet) if field.name in data})
 
 
 def _test_from_dict(data: dict) -> AmpliconResult:
@@ -1352,6 +1437,8 @@ def primer_args(cfg: dict) -> SimpleNamespace:
         min_target_sensitivity=float(
             (cfg.get("filters") or {}).get("min_target_sensitivity", 1.0)
         ),
+        # k-mer counts understate oligo conservation; 0.99 would mask most sites that pass.
+        min_site_conservation=float(primer.get("min_site_conservation", 0.85) or 0.0),
         amplicon_timeout=resources.get("timeout_seconds", 360),
         seqkit_mode=seqkit_mode(resources),
         stop_failed_pairs=bool(resources.get("stop_failed_pairs", True)),
@@ -1443,160 +1530,38 @@ def kmer_evidence(
     return evidence
 
 
-_COMPLEMENT = str.maketrans("ACGTRYKMBDHVN", "TGCAYRMKVHDBN")
-
-
-def _marker_hits_in_assembly(path: Path, queries: Sequence[str]) -> list[bool]:
-    """Return per-query exact presence on either strand of one assembly FASTA.
-
-    Contigs are joined with a separator so a match cannot span two contigs.
-    """
-    sequence = "\n".join(record.sequence.upper() for record in read_fasta(path))
-    return [
-        query in sequence or query.translate(_COMPLEMENT)[::-1] in sequence
-        for query in queries
-    ]
-
-
-# Set once per worker process by the pool initializer so each task only
-# pickles an assembly path, not the full marker list.
-_PRESENCE_WORKER_QUERIES: list[str] = []
-
-
-def _init_presence_worker(queries: list[str]) -> None:
-    global _PRESENCE_WORKER_QUERIES
-    _PRESENCE_WORKER_QUERIES = queries
-
-
-def _presence_worker_task(path: Path) -> list[bool]:
-    return _marker_hits_in_assembly(path, _PRESENCE_WORKER_QUERIES)
-
-
-def annotate_marker_panel_presence(
+def annotate_marker_conservation(
     markers: Sequence[Marker],
-    targets: Sequence[Path],
-    neighbors: Sequence[Path],
+    track: ConservationTrack | None,
     *,
-    workers: int = 1,
-    on_progress=None,
     on_status=None,
 ) -> None:
-    """Fill presence_* fields via exact marker-sequence search in panel FASTAs.
+    """Fill presence_* fields from M.U.P.'s per-base target conservation.
 
-    Scans one assembly at a time per worker so peak RAM scales with
-    ``workers`` rather than panel size. Workers are separate processes:
-    FASTA parsing and substring search hold the GIL, so threads would
-    serialize on one core.
+    ``presence_fraction_targets`` is the region's best ~50 bp of conserved k-mers,
+    which tracks SeqKit sensitivity better than exact whole-region presence.
+    Regions hold only neighbor-free k-mers, so no neighbor carries one whole.
     """
     marker_list = list(markers)
-    queries = [marker.sequence.upper() for marker in marker_list]
-    target_hits = [0] * len(marker_list)
-    neighbor_hits = [0] * len(marker_list)
-    target_list = list(targets)
-    neighbor_list = list(neighbors)
-    load_total = max(1, len(target_list) + len(neighbor_list))
-    parallel = max(1, min(int(workers), load_total))
-
-    def status(message: str) -> None:
-        logging.info("%s", message)
-        if on_status is not None:
-            on_status(message)
-        else:
-            from .tool_output import append_tool_output, tool_output_enabled
-
-            if tool_output_enabled():
-                append_tool_output(message)
-
-    def detail(message: str) -> None:
-        logging.info("%s", message)
-        from .tool_output import append_tool_output, tool_output_enabled
-
-        if tool_output_enabled():
-            append_tool_output(message)
-
-    status(
-        f"===== MUP panel presence: {len(marker_list)} marker(s) × "
-        f"{len(target_list)} target(s) + {len(neighbor_list)} neighbor(s) "
-        f"(workers={parallel}) ====="
+    for marker in marker_list:
+        fraction = (
+            track.region_fraction(marker.contig, int(marker.start_pos), int(marker.end_pos))
+            if track is not None and marker.start_pos is not None and marker.end_pos is not None
+            else None
+        )
+        marker.presence_fraction_targets = fraction
+        marker.presence_in_all_targets = None if fraction is None else fraction >= 1.0
+        marker.presence_neighbor_count = 0
+        marker.presence_in_neighbors = False
+    scored = [m.presence_fraction_targets for m in marker_list if m.presence_fraction_targets is not None]
+    message = (
+        f"MUP conservation: {len(scored)}/{len(marker_list)} marker(s) scored; "
+        f"{sum(1 for value in scored if value >= 0.99)} with ≥99% of targets over their best "
+        f"{CONSERVATION_WINDOW_KMERS} k-mers"
     )
-
-    def _scan_panel(
-        paths: Sequence[Path],
-        *,
-        label: str,
-        hit_counts: list[int],
-        progress_offset: int,
-        pool: ProcessPoolExecutor | None,
-    ) -> None:
-        if not paths:
-            return
-        total = len(paths)
-        done = 0
-        if pool is None:
-            for path in paths:
-                detail(f"panel {label} {done + 1}/{total}: {path.name}")
-                for index, hit in enumerate(_marker_hits_in_assembly(path, queries)):
-                    if hit:
-                        hit_counts[index] += 1
-                done += 1
-                if on_progress is not None:
-                    on_progress(progress_offset + done, load_total)
-            return
-
-        futures = {pool.submit(_presence_worker_task, path): path for path in paths}
-        for future in as_completed(futures):
-            path = futures[future]
-            for index, hit in enumerate(future.result()):
-                if hit:
-                    hit_counts[index] += 1
-            done += 1
-            detail(f"panel {label} {done}/{total}: {path.name}")
-            if on_progress is not None:
-                on_progress(progress_offset + done, load_total)
-
-    def _scan_all(pool: ProcessPoolExecutor | None) -> None:
-        _scan_panel(
-            target_list, label="target", hit_counts=target_hits,
-            progress_offset=0, pool=pool,
-        )
-        _scan_panel(
-            neighbor_list,
-            label="neighbor",
-            hit_counts=neighbor_hits,
-            progress_offset=len(target_list),
-            pool=pool,
-        )
-
-    if parallel == 1:
-        _scan_all(None)
-    else:
-        with ProcessPoolExecutor(
-            max_workers=parallel,
-            initializer=_init_presence_worker,
-            initargs=(queries,),
-        ) as pool:
-            _scan_all(pool)
-
-    target_total = len(target_list)
-    marker_total = max(1, len(marker_list))
-    for marker_index, marker in enumerate(marker_list, 1):
-        hits = target_hits[marker_index - 1]
-        n_hits = neighbor_hits[marker_index - 1]
-        marker.presence_fraction_targets = (
-            hits / target_total if target_total else 0.0
-        )
-        marker.presence_in_all_targets = bool(target_total) and hits == target_total
-        marker.presence_neighbor_count = n_hits
-        marker.presence_in_neighbors = n_hits > 0
-        if on_progress is not None:
-            on_progress(load_total + marker_index, load_total + marker_total)
-
-    present_all = sum(1 for m in marker_list if m.presence_in_all_targets)
-    neighbor_contaminated = sum(1 for m in marker_list if m.presence_in_neighbors)
-    status(
-        f"MUP panel presence summary: {present_all}/{len(marker_list)} marker(s) in all "
-        f"targets; {neighbor_contaminated}/{len(marker_list)} also hit ≥1 neighbor"
-    )
+    logging.info("%s", message)
+    if on_status is not None:
+        on_status(message)
 
 
 def estimate_seqkit_jobs(
@@ -1659,14 +1624,7 @@ def estimate_stage_seconds(
     genmap_assemblies = 1 + n_neighbors
     baseline_genmap = baseline_targets + baseline_neighbors
     genmap_seconds = max(20.0, 30.0 * (genmap_assemblies / baseline_genmap))
-    presence_assemblies = n_targets + n_neighbors
     baseline_presence = baseline_targets + baseline_neighbors
-    presence_seconds = max(
-        10.0,
-        15.0
-        * (presence_assemblies / baseline_presence)
-        * (5.0 / max(workers, 1)) ** 0.5,
-    )
     # Candidate-first Python k-mer scan over all targets + neighbors.
     assemblies = n_targets + n_neighbors
     uniqueness_seconds = max(
@@ -1677,7 +1635,7 @@ def estimate_stage_seconds(
         "stage panels": stage_seconds,
         "MUP": uniqueness_seconds,
         "coordinate recovery": max(1.0, 0.02 * n_targets),
-        "MUP panel presence": presence_seconds,
+        "MUP conservation": 1.0,
         "GenMap": genmap_seconds,
         "k-mer evidence": 2.0,
         "filter and rank": 0.5,
@@ -1958,7 +1916,7 @@ def _run_configured_impl(cfg: dict) -> dict:
         "stage panels",
         "MUP",
         "coordinate recovery",
-        "MUP panel presence",
+        "MUP conservation",
         "GenMap",
         "k-mer evidence",
         "filter and rank",
@@ -2187,7 +2145,7 @@ def _run_configured_impl(cfg: dict) -> dict:
             for stage_name in (
                 "MUP",
                 "coordinate recovery",
-                "MUP panel presence",
+                "MUP conservation",
                 "GenMap",
                 "k-mer evidence",
                 "filter and rank",
@@ -2218,7 +2176,11 @@ def _run_configured_impl(cfg: dict) -> dict:
                 f"min_target_fraction={float(uniqueness_cfg.get('min_target_fraction', 0.95))})"
             )
             bar.update(status="MUP")
-            if reused_uniqueness and _unique_regions_usable(output / "unique_regions.fasta"):
+            if (
+                reused_uniqueness
+                and _unique_regions_usable(output / "unique_regions.fasta")
+                and (output / CONSERVATION_FILE).is_file()
+            ):
                 bar.print(
                     "skipped M.U.P. (identical target/neighbor FASTA content)"
                 )
@@ -2299,23 +2261,10 @@ def _run_configured_impl(cfg: dict) -> dict:
             bar.advance(status="coordinate recovery")
             bar.print(f"recovered {len(markers)} M.U.P. marker(s)")
 
-            bar.print("scoring marker presence across target/neighbor panels")
-            bar.begin_subprogress(status="MUP panel presence")
-            def presence_progress(done: int, total: int) -> None:
-                bar.set_subprogress(done, max(1, total))
-                bar.set_item_progress(done, max(1, total), label="panel")
-
-            annotate_marker_panel_presence(
-                markers,
-                targets,
-                neighbors,
-                workers=workers,
-                on_progress=presence_progress,
-                on_status=bar.print,
-            )
-            bar.clear_item_progress()
-            bar.end_subprogress(status="MUP panel presence")
-            bar.advance(status="MUP panel presence")
+            bar.update(status="MUP conservation")
+            conservation = ConservationTrack.load(output / CONSERVATION_FILE)
+            annotate_marker_conservation(markers, conservation, on_status=bar.print)
+            bar.advance(status="MUP conservation")
 
             bar.print("computing GenMap mappability")
             bar.begin_subprogress(status="GenMap")
@@ -2626,13 +2575,23 @@ def _run_configured_impl(cfg: dict) -> dict:
             bar.set_subprogress(0, 100)
             # Without a probe the primers alone give specificity, so they stay in the region.
             flank = primer_config.template_flank if primer_config.assay == "qpcr" else 0
-            templates = primer3_templates(filtered_markers, map_reference, flank)
+            templates = primer3_templates(
+                filtered_markers, map_reference, flank,
+                conservation=conservation,
+                min_conservation=primer_config.min_site_conservation,
+            )
             write_fasta(templates, filtered_fasta)
             if flank > 0:
                 flanked = sum("core=" in record.description for record in templates)
                 bar.print(
                     f"Primer3 templates: {flanked}/{len(templates)} region(s) widened by "
                     f"{flank} bp per side; probe kept inside the unique region"
+                )
+            if primer_config.min_site_conservation > 0:
+                masked = sum("lowcons=" in record.description for record in templates)
+                bar.print(
+                    f"Primer3 templates: {masked}/{len(templates)} with bases in under "
+                    f"{primer_config.min_site_conservation:.0%} of targets kept free of oligos"
                 )
             bar.set_subprogress(20, 100)
             guppy_cfg = cfg.get("guppy") or {}
@@ -2650,6 +2609,7 @@ def _run_configured_impl(cfg: dict) -> dict:
             novel_slots = int(guppy_cfg.get("novel_slots") or 0)
 
             def choose_regions(all_primers: list[PrimerSet]) -> list[PrimerSet]:
+                all_primers = annotate_pair_conservation(all_primers, filtered_markers, conservation)
                 scores: dict[str, float] = {}
                 pair_novelty: dict[str, list[str]] = {}
                 if guppy_bundle is not None:
@@ -2884,7 +2844,7 @@ def _run_configured_impl(cfg: dict) -> dict:
                 "sequence": marker.sequence, "mappability_mean": marker.kmer_mappability_score,
                 "k": marker.k, "e": marker.e, "composite_score": marker.score,
                 "rank": ranked_ids.get(marker.marker_id), "source_run_id": output.name,
-                "mup_presence_estimation_pct": (
+                "mup_region_conservation_pct": (
                     round(100.0 * float(marker.presence_fraction_targets), 1)
                     if marker.presence_fraction_targets is not None
                     else ""

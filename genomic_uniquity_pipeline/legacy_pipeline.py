@@ -66,6 +66,7 @@ class PrimerSet:
     product_size: int
     penalty: float
     template_sequence: str
+    mup_conservation_pct: float | None = None #lower bound on targets carrying all oligos, from M.U.P. k-mers
 
 #The result of testing one primer against one assembly
 @dataclass(frozen=True)
@@ -450,6 +451,7 @@ def rank_targets_for_representative(paths: Sequence[Path]) -> list[Path]:
 
 
 _CORE = re.compile(r"\bcore=(\d+),(\d+)\b")
+_LOWCONS = re.compile(r"\blowcons=([\d:,]+)")
 
 
 def internal_excluded_regions(core_start: int, core_length: int, template_length: int) -> str:
@@ -463,6 +465,14 @@ def internal_excluded_regions(core_start: int, core_length: int, template_length
     return " ".join(spans)
 
 
+def low_conservation_regions(description: str) -> str:
+    """Primer3 ``start,length`` spans from a template's ``lowcons=`` header field."""
+    found = _LOWCONS.search(description)
+    if not found:
+        return ""
+    return " ".join(span.replace(":", ",") for span in found[1].split(",") if span)
+
+
 #Convert unique regions into the Primer3 input format
 def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) -> None:
     #create Primer3 record for each unique region
@@ -473,12 +483,19 @@ def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) ->
                 continue
             fh.write(f"SEQUENCE_ID=region_{n}|{rec.id}\n")
             fh.write(f"SEQUENCE_TEMPLATE={sequence}\n")
+            low = low_conservation_regions(rec.description)
+            if low:
+                fh.write(f"SEQUENCE_EXCLUDED_REGION={low}\n")
             core = _CORE.search(rec.description)
+            internal = []
             if core and args.assay == "qpcr":
                 # Flanked template: primers may use the flanks, the probe must sit in the unique core.
-                excluded = internal_excluded_regions(int(core[1]), int(core[2]), len(sequence))
-                if excluded:
-                    fh.write(f"SEQUENCE_INTERNAL_EXCLUDED_REGION={excluded}\n")
+                internal.append(internal_excluded_regions(int(core[1]), int(core[2]), len(sequence)))
+            if args.assay == "qpcr":
+                internal.append(low)
+            excluded = " ".join(span for span in internal if span)
+            if excluded:
+                fh.write(f"SEQUENCE_INTERNAL_EXCLUDED_REGION={excluded}\n")
             fh.write("PRIMER_TASK=generic\nPRIMER_PICK_LEFT_PRIMER=1\nPRIMER_PICK_RIGHT_PRIMER=1\n")
             fh.write(f"PRIMER_PICK_INTERNAL_OLIGO={1 if args.assay == 'qpcr' else 0}\n")
             fh.write(f"PRIMER_NUM_RETURN={args.primers_per_region}\n")
@@ -1657,11 +1674,15 @@ def _results_html_index(
             "Used to choose which regions are tested when guppy.enabled is true; empty when "
             "Guppy is off. Pass/fail is still decided only by SeqKit and BLAST."
         )),
-        ("mup_presence_estimation_pct", html.escape(
-            "Exact marker-sequence presence across the target panel (0–100%). "
-            "Computed after M.U.P. (Marker Uniquity Probability) discovery by searching "
-            "each target FASTA for the full marker region. Discovery itself may use a "
-            "softer k-mer threshold (e.g. ≥95%); this column is the hard exact-match rate."
+        ("mup_conservation_pct", html.escape(
+            "M.U.P.'s estimate, before SeqKit, of the share of targets carrying this pair's "
+            "primers and probe exactly (0–100%). Each oligo counts the targets holding its "
+            "best-shared 31-mer and the shortfalls are summed, so it is a cautious estimate "
+            "that usually sits a few points below strict_sensitivity."
+        )),
+        ("mup_region_conservation_pct", html.escape(
+            "Share of targets carrying the region's best-conserved ~50 bp (20 consecutive "
+            "31-mers), from M.U.P.'s k-mer counts. Used to rank regions before Primer3."
         )),
         ("strict_sensitivity", html.escape(
             "Fraction of target assemblies that yield a correct-size amplicon when both "
@@ -2090,7 +2111,7 @@ def write_reports(
         write_fragmented_tsv(fragmented_targets, work)
     fields = ["candidate_id", "template_id", "left", "right", "internal", "left_tm",
               "right_tm", "mup_length", "amplicon_length", "penalty", "guppy_score",
-              "mup_presence_estimation_pct",
+              "mup_conservation_pct", "mup_region_conservation_pct",
               "strict_sensitivity", "tolerant_sensitivity",
               "off_target_count", "seqkit_hit_species",
               "blast_off_target_hits", "blast_hit_species", "specificity", "test_errors",

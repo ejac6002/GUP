@@ -3,9 +3,10 @@
 
 Discover marker regions shared by most targets and absent from neighbors using
 packed canonical DNA k-mers (k ≤ 31). Speed path: collect representative
-k-mers, find which of them occur in any neighbor, then count only the
-remaining candidates across targets before merging accepted stretches. Panel
-scans run in worker processes because the k-mer loop holds the GIL.
+k-mers, find which of them occur in any neighbor, count every representative
+k-mer across targets (saved as a per-base conservation track for primer
+placement), then merge accepted stretches of neighbor-free k-mers. Panel scans
+run in worker processes because the k-mer loop holds the GIL.
 """
 from __future__ import annotations
 
@@ -18,6 +19,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence
+
+import numpy as np
+from numpy.lib.stride_tricks import sliding_window_view
 
 from .legacy_pipeline import (
     FastaRecord,
@@ -37,6 +41,10 @@ _BASE_TO_BITS = {
     ord("a"): 0, ord("c"): 1, ord("g"): 2, ord("t"): 3,
 }
 _COMPLEMENT = (3, 2, 1, 0)  # A↔T, C↔G for 2-bit codes
+
+CONSERVATION_FILE = "mup_conservation.npz"
+# Best run of 20 consecutive k-mers (~50 bp): room for one oligo, short enough to dodge SNPs.
+CONSERVATION_WINDOW_KMERS = 20
 
 
 @dataclass(frozen=True)
@@ -442,6 +450,85 @@ def regions_to_fasta_records(regions: Sequence[UniqueRegion]) -> list[FastaRecor
     return records
 
 
+def write_conservation_track(
+    representative: Path,
+    target_counts: dict[int, int],
+    path: Path,
+    *,
+    k: int,
+    n_targets: int,
+) -> Path:
+    """Save, per representative contig, how many targets contain the k-mer starting at each base."""
+    names: list[str] = []
+    arrays: dict[str, np.ndarray] = {}
+    for index, record in enumerate(read_fasta(representative)):
+        hits = np.zeros(len(record.sequence), dtype=np.uint16)
+        for start, packed in _iter_canonical_kmers(record.sequence.upper(), k):
+            hits[start] = target_counts.get(packed, 0)
+        names.append(record.id.split()[0])
+        arrays[f"c{index}"] = hits
+    np.savez_compressed(
+        path, contigs=np.array(names), n_targets=n_targets, k=k, **arrays,
+    )
+    return path
+
+
+@dataclass(frozen=True)
+class ConservationTrack:
+    """Per-base target conservation on the representative, from M.U.P.'s k-mer counts.
+
+    A target containing a k-mer contains every oligo inside it, so the k-mer
+    counts give lower bounds on how many targets carry an oligo exactly.
+    """
+
+    kmer_hits: dict[str, np.ndarray]
+    n_targets: int
+    k: int
+
+    @classmethod
+    def load(cls, path: Path) -> "ConservationTrack":
+        with np.load(path) as data:
+            names = [str(name) for name in data["contigs"]]
+            hits = {name: data[f"c{index}"] for index, name in enumerate(names)}
+            return cls(hits, int(data["n_targets"]), int(data["k"]))
+
+    def base_fractions(self, contig: str, start: int, end: int) -> np.ndarray | None:
+        """Share of targets for each base in 0-based ``[start, end)``: best k-mer covering it."""
+        hits = self.kmer_hits.get(contig)
+        if hits is None or start < 0 or end > len(hits) or end <= start:
+            return None
+        low = max(0, start - self.k + 1)
+        pad = self.k - 1 - (start - low)
+        padded = np.concatenate([np.zeros(pad, dtype=hits.dtype), hits[low:end]])
+        return sliding_window_view(padded, self.k).max(axis=1) / self.n_targets
+
+    def oligo_fraction(self, contig: str, start: int, end: int) -> float | None:
+        """Lower bound on the share of targets carrying 0-based ``[start, end)`` exactly."""
+        hits = self.kmer_hits.get(contig)
+        if hits is None or start < 0 or end > len(hits) or end <= start:
+            return None
+        if end - start > self.k:
+            return None
+        first = max(0, end - self.k)
+        last = min(start, len(hits) - self.k)
+        if last < first:
+            return 0.0
+        return int(hits[first:last + 1].max()) / self.n_targets
+
+    def region_fraction(
+        self, contig: str, start: int, end: int, window: int = CONSERVATION_WINDOW_KMERS,
+    ) -> float | None:
+        """Conservation of 1-based ``start..end``: the best ``window`` k-mers' weakest share."""
+        hits = self.kmer_hits.get(contig)
+        if hits is None or start < 1 or end > len(hits):
+            return None
+        kmers = hits[start - 1:end - self.k + 1]
+        if kmers.size == 0:
+            return None
+        width = min(window, kmers.size)
+        return float(sliding_window_view(kmers, width).min(axis=1).max()) / self.n_targets
+
+
 def _resolve_representative(
     targets: Sequence[Path],
     representative: str | Path | None,
@@ -570,7 +657,6 @@ def run_kmer_uniqueness(
     emit_progress(n_neighbors + 1)
 
     candidates = representative_kmers - neighbor_kmers
-    del representative_kmers
     status(f"candidate k-mers (rep − neighbors): {len(candidates):,}")
     if not candidates:
         raise PipelineError(
@@ -578,13 +664,14 @@ def run_kmer_uniqueness(
             "after neighbor subtraction"
         )
 
+    # Neighbor-shared k-mers are counted too: Primer3 may place primers in the flanks.
     status(
-        f"counting candidates across {n_targets} target(s) "
+        f"counting all representative k-mers across {n_targets} target(s) "
         f"(workers={max(1, int(workers))})"
     )
     target_counts = count_targets_for_candidates(
         targets,
-        candidates,
+        representative_kmers,
         k,
         workers=workers,
         on_progress=_offset_progress(
@@ -594,7 +681,13 @@ def run_kmer_uniqueness(
         ),
         on_status=detail,
     )
+    del representative_kmers
     emit_progress(n_neighbors + 1 + n_targets)
+
+    write_conservation_track(
+        rep_path, target_counts, work / CONSERVATION_FILE, k=k, n_targets=n_targets,
+    )
+    status(f"per-base target conservation → {CONSERVATION_FILE}")
 
     status("merging accepted stretches on representative")
     regions = discover_unique_regions_on_representative(

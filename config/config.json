@@ -42,7 +42,8 @@
       200
     ],
     "num_return": 4,
-    "template_flank": 150
+    "template_flank": 150,
+    "min_site_conservation": 0.85
   },
   "blast": {
     "enabled": true,
@@ -90,7 +91,7 @@
   },
   "uniqueness": {
     "k": 31,
-    "min_target_fraction": 0.75,
+    "min_target_fraction": 0.80,
     "min_region_length": 75,
     "max_gap": 0,
     "method": "kmer"

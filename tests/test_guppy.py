@@ -13,7 +13,7 @@ def _results_row(i: int, mappability: float, passed: bool, penalty: float) -> di
         "candidate_id": f"P{i:05d}", "template_id": f"region_{i}|ctg_({i * 1000}..{i * 1000 + 119})",
         "contig": "ctg", "start_pos": i * 1000, "end_pos": i * 1000 + 119,
         "sequence": "GGCCATGC" * 15, "mappability_mean": mappability,
-        "mup_presence_estimation_pct": 95.0, "internal": "GGGG",
+        "mup_conservation_pct": 95.0, "internal": "GGGG",
         "left_tm": 60 + random.random(), "right_tm": 61 + random.random(), "internal_tm": 70.0,
         "left_gc": 55.0, "right_gc": 60.0, "penalty": penalty, "amplicon_length": 150,
         "template_gc_content": 0.62, "test_errors": 0, "strict_sensitivity": 1.0,
@@ -159,6 +159,7 @@ def test_primer_feature_row_matches_training_log(training_tsv, tmp_path):
         candidate_id="P1", template_id="region_1|ctg_(101..220)", left="ACGT", right="TGCA",
         internal="GGGG", left_tm=60.0, right_tm=61.0, internal_tm=70.0, left_gc=55.0,
         right_gc=60.0, product_size=150, penalty=0.2, template_sequence=template,
+        mup_conservation_pct=93.0,
     )
     marker = Marker(
         marker_id="ctg_(101..220)", genome_name="g", contig="ctg", start_pos=101, end_pos=220,
@@ -169,14 +170,14 @@ def test_primer_feature_row_matches_training_log(training_tsv, tmp_path):
     assert list(features) == training_log.FEATURE_FIELDS
     assert features["mup_length"] == 120
     assert features["amplicon_length"] == 150
-    assert features["mup_presence_pct"] == 95.0
+    assert features["mup_conservation_pct"] == 93.0
 
     log = tmp_path / "one.tsv"
     results_row = {**{("amplicon_length" if k == "product_size" else k): v
                       for k, v in primer.__dict__.items()},
                    "template_gc_content": (template.count("G") + template.count("C")) / len(template),
                    "start_pos": 101, "end_pos": 220, "sequence": seq, "mappability_mean": 0.8,
-                   "mup_presence_estimation_pct": 95.0, "pass": True, "test_errors": 0}
+                   "pass": True, "test_errors": 0}
     training_log.append_training_rows(log, [results_row], run_id="r", fingerprint="f", target_label="l")
     with log.open(newline="") as fh:
         logged = next(csv.DictReader(fh, delimiter="\t"))

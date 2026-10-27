@@ -3,6 +3,7 @@ from pathlib import Path
 
 from genomic_uniquity_pipeline.legacy_pipeline import AmpliconResult, PrimerSet
 from genomic_uniquity_pipeline import pipeline as pipeline
+from genomic_uniquity_pipeline.kmer_uniqueness import CONSERVATION_FILE, write_conservation_track
 
 
 def _base_config(tmp_path, target, neighbor, output, index):
@@ -54,6 +55,9 @@ def _patch_tools(monkeypatch, calls):
         calls.append("MUP")
         result = Path(work) / "unique_regions.fasta"
         result.write_text(">region_1|contigA:1-4\nACGT\n", encoding="utf-8")
+        write_conservation_track(
+            Path(target_paths[0]), {}, Path(work) / CONSERVATION_FILE, k=31, n_targets=len(target_paths),
+        )
         return result
 
     def fake_index(fasta_dir, index_path, **_kwargs):
@@ -286,7 +290,7 @@ def test_guppy_chooses_regions_and_reuse_keeps_the_choice(monkeypatch, tmp_path)
         log_rows.append({
             "candidate_id": f"P{i}", "template_id": f"region_{i}|c_({i}..{i + 99})",
             "start_pos": i, "end_pos": i + 99, "sequence": "GGCCATGC" * 12,
-            "mappability_mean": m, "mup_presence_estimation_pct": 95.0, "left_tm": 60.0,
+            "mappability_mean": m, "mup_conservation_pct": 95.0, "left_tm": 60.0,
             "right_tm": 61.0, "left_gc": 55.0, "right_gc": 60.0, "penalty": stdlib_random.random(),
             "amplicon_length": 150, "template_gc_content": 0.6, "test_errors": 0, "pass": m > 0.5,
         })

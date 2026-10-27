@@ -966,7 +966,7 @@ class StickyLoadingBar:
         """Print a log line above the sticky bars.
 
         When the shared tool-output log is enabled, the same line is mirrored
-        there so Python stages (MUP, MUP panel presence, …) show up alongside
+        there so Python stages (MUP, GenMap, …) show up alongside
         external-tool stdout.
         """
         try:

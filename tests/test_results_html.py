@@ -118,7 +118,7 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
     assert "how it works" in html
     tsv = (tmp_path / "results.tsv").read_text(encoding="utf-8")
     assert "blast_off_target_hits" in tsv.splitlines()[0]
-    assert "mup_presence_estimation_pct" in tsv.splitlines()[0]
+    assert "mup_conservation_pct" in tsv.splitlines()[0]
     assert "Cache-Control" in html
     assert "no-cache" in html
     assert "pageshow" in html

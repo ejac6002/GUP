@@ -9,10 +9,12 @@ RUN_ID_FILE = "training_run_id.txt"
 
 # Features are limited to values known before SeqKit runs, so a model can rank regions for testing.
 FEATURE_FIELDS = [
-    "mup_length", "marker_gc", "mappability_mean", "mup_presence_pct",
+    "mup_length", "marker_gc", "mappability_mean", "mup_conservation_pct",
     "left_tm", "right_tm", "internal_tm", "left_gc", "right_gc", "penalty",
     "amplicon_length", "template_gc", "has_probe",
 ]
+# Exact whole-region target presence, logged by runs before the conservation track; kept, not modelled.
+RETIRED_FIELDS = ["mup_presence_pct"]
 LABEL_FIELDS = [
     "test_errors", "strict_sensitivity", "tolerant_sensitivity",
     "off_target_count", "blast_off_target_hits", "pass",
@@ -20,7 +22,7 @@ LABEL_FIELDS = [
 TRAINING_FIELDS = [
     "run_id", "logged_at", "design_fingerprint", "target_label", "selected_by", "guppy_score",
     "candidate_id", "template_id", "contig", "start_pos", "end_pos",
-    *FEATURE_FIELDS, *LABEL_FIELDS,
+    *FEATURE_FIELDS, *RETIRED_FIELDS, *LABEL_FIELDS,
 ]
 
 
@@ -83,7 +85,7 @@ def training_row(
         "mup_length": mup_length,
         "marker_gc": _gc_pct(sequence),
         "mappability_mean": _first(row, "mappability_mean"),
-        "mup_presence_pct": _first(row, "mup_presence_estimation_pct", "target_presence_pct"),
+        "mup_conservation_pct": _first(row, "mup_conservation_pct"),
         "left_tm": _first(row, "left_tm"),
         "right_tm": _first(row, "right_tm"),
         "internal_tm": _first(row, "internal_tm"),
@@ -93,6 +95,7 @@ def training_row(
         "amplicon_length": _first(row, "amplicon_length", "primer_length", "product_size"),
         "template_gc": "" if _blank(template_gc) else template_gc,
         "has_probe": int(bool(row.get("internal"))),
+        "mup_presence_pct": _first(row, "mup_presence_estimation_pct", "target_presence_pct"),
         "test_errors": _first(row, "test_errors"),
         "strict_sensitivity": _first(row, "strict_sensitivity"),
         "tolerant_sensitivity": _first(row, "tolerant_sensitivity"),

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from genomic_uniquity_pipeline.legacy_pipeline import AmpliconResult, PrimerSet
 from genomic_uniquity_pipeline import pipeline as pipeline
+from genomic_uniquity_pipeline.kmer_uniqueness import CONSERVATION_FILE, write_conservation_track
 
 
 def test_configured_workflow_connects_stages(monkeypatch, tmp_path):
@@ -18,6 +19,9 @@ def test_configured_workflow_connects_stages(monkeypatch, tmp_path):
         calls.append("MUP")
         result = Path(work) / "unique_regions.fasta"
         result.write_text(">region_1|contigA:1-4\nACGT\n", encoding="utf-8")
+        write_conservation_track(
+            Path(target_paths[0]), {}, Path(work) / CONSERVATION_FILE, k=31, n_targets=len(target_paths),
+        )
         return result
 
     def fake_index(fasta_dir, index_path, **_kwargs):

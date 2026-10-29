@@ -1587,9 +1587,12 @@ def estimate_seqkit_jobs_expected(
     return int(int(n_primers) * (int(n_targets) + neighbor_fraction * int(n_neighbors)))
 
 
-# Worker-seconds per SeqKit locate run on a ~3.4 Mb assembly: ~0.5–0.8 s for one pair;
-# ~2.5 s for ~90 primers with 8 in parallel (1,061 assemblies took 327 s at workers=8).
-_SEQKIT_SECONDS_PER_JOB = {"per_pair": 0.8, "per_assembly": 2.1}
+# Worker-seconds per SeqKit locate job on a ~3.4 Mb assembly: ~0.8 s for one pair (per_pair);
+# per_assembly costs ~1 s plus ~8 ms per pair (3,599 pairs on 1,014 assemblies took 62 min at workers=8).
+_SEQKIT_SECONDS_PER_JOB = {"per_pair": 0.8}
+_SEQKIT_ASSEMBLY_SECONDS = (1.0, 0.008)
+# Primer3 pairs reaching SeqKit per region kept (3,599 pairs from max_candidates=1,500).
+_PAIRS_PER_REGION = 2.4
 
 
 def estimate_stage_seconds(
@@ -1600,50 +1603,132 @@ def estimate_stage_seconds(
     workers: int,
     seqkit_mode: str = "per_pair",
 ) -> dict[str, float]:
-    """Heuristic wall-time weights for the sticky pipeline bar.
+    """Wall-time guesses per stage, used to size the bar when no earlier run was timed.
 
-    SeqKit uses the expected job count (per_pair: every target, about half the
-    pairs on neighbors; per_assembly: one run per assembly); workers≥8 get a
-    small thermal/queue-mode factor. M.U.P. scales with full target+neighbor
-    panel scans.
+    Constants come from clavibacter runs (508 targets + 590 neighbors, workers=8,
+    max_candidates=1,500). Earlier runs' measured times replace these when available.
     """
     n_targets = max(1, int(n_targets))
     n_neighbors = max(1, int(n_neighbors))
     workers = max(1, int(workers))
-    baseline_targets = 1
-    baseline_neighbors = 18
-    jobs = estimate_seqkit_jobs_expected(
-        n_targets, n_neighbors, n_primers=max_candidates, mode=seqkit_mode,
-    )
-    thermal = 1.15 if workers >= 8 else 1.0
-    seqkit_seconds = max(
-        20.0 if seqkit_mode == "per_assembly" else 60.0,
-        jobs * _SEQKIT_SECONDS_PER_JOB[seqkit_mode] / workers * thermal,
-    )
-    # GenMap defaults to annotation-reference + neighbors (not all targets).
-    genmap_assemblies = 1 + n_neighbors
-    baseline_genmap = baseline_targets + baseline_neighbors
-    genmap_seconds = max(20.0, 30.0 * (genmap_assemblies / baseline_genmap))
-    baseline_presence = baseline_targets + baseline_neighbors
-    # Candidate-first Python k-mer scan over all targets + neighbors.
+    max_candidates = max(1, int(max_candidates))
     assemblies = n_targets + n_neighbors
-    uniqueness_seconds = max(
-        45.0, 1.8 * assemblies * (5.0 / max(workers, 1)) ** 0.35
-    )
-    stage_seconds = max(20.0, 45.0 * ((n_targets + n_neighbors) / baseline_presence) ** 0.5)
+    pairs = _PAIRS_PER_REGION * max_candidates
+    if seqkit_mode == "per_assembly":
+        base, per_pair = _SEQKIT_ASSEMBLY_SECONDS
+        seqkit_seconds = assemblies * (base + per_pair * pairs) / workers
+    else:
+        jobs = estimate_seqkit_jobs_expected(
+            n_targets, n_neighbors, n_primers=max_candidates, mode=seqkit_mode,
+        )
+        seqkit_seconds = jobs * _SEQKIT_SECONDS_PER_JOB[seqkit_mode] / workers
     return {
-        "stage panels": stage_seconds,
-        "MUP": uniqueness_seconds,
-        "coordinate recovery": max(1.0, 0.02 * n_targets),
+        "stage panels": max(5.0, 0.04 * assemblies),
+        "MUP": max(30.0, 2.5 * assemblies / workers),
+        "coordinate recovery": 1.0,
         "MUP conservation": 1.0,
-        "GenMap": genmap_seconds,
-        "k-mer evidence": 2.0,
+        # GenMap indexes the annotation reference plus the neighbors.
+        "GenMap": max(20.0, 1.0 * (1 + n_neighbors)),
+        "k-mer evidence": 1.0,
         "filter and rank": 0.5,
-        "Primer3": 10.0,
-        "SeqKit": seqkit_seconds,
-        "BLAST": 180.0,
-        "reports": max(2.0, 0.05 * n_targets),
+        "Primer3": max(10.0, 0.6 * max_candidates),
+        "SeqKit": max(20.0, seqkit_seconds),
+        "BLAST": max(60.0, 0.05 * pairs),
+        "reports": max(2.0, 0.15 * max_candidates),
     }
+
+
+_STAGE_TIMINGS_NAME = "stage_timings.json"
+_COMPLETED_STAGE = re.compile(r"\] completed (.+?) \(took (\d+(?::\d+)+);")
+# Stages a reused panel cache skips, by how much of the cache is reused.
+_REUSED_STAGES = {
+    "upstream": ("MUP", "coordinate recovery", "MUP conservation", "GenMap",
+                 "k-mer evidence", "filter and rank", "Primer3", "SeqKit"),
+    "genmap": ("MUP", "GenMap"),
+    "uniqueness": ("MUP",),
+}
+
+
+def _clock_seconds(text: str) -> float:
+    seconds = 0
+    for part in text.split(":"):
+        seconds = seconds * 60 + int(part)
+    return float(seconds)
+
+
+def read_stage_timings(run_dir: Path) -> dict[str, float]:
+    """Measured seconds per stage for one finished run (``stage_timings.json`` or its log)."""
+    path = run_dir / _STAGE_TIMINGS_NAME
+    if path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return {str(k): float(v) for k, v in data.items()}
+        except (OSError, ValueError, TypeError, AttributeError):
+            return {}
+    log = run_dir / "tool_output.log"
+    if not log.is_file():
+        return {}
+    timings: dict[str, float] = {}
+    with log.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            if "] completed " in line and (found := _COMPLETED_STAGE.search(line)):
+                timings[found[1]] = _clock_seconds(found[2])
+    return timings if "reports" in timings else {}
+
+
+def historical_stage_seconds(
+    archive_dir: Path,
+    slug: str,
+    panel_key: dict,
+    estimate: Callable[[int], dict[str, float]],
+    *,
+    runs: int = 3,
+) -> dict[str, float]:
+    """Median measured seconds per stage over the last ``runs`` finished runs on the same panels.
+
+    Each run's times are rescaled by ``estimate(max_candidates)`` now versus then, so a
+    changed ``max_candidates`` still sizes the bar. The median keeps a run that reused
+    (skipped) a stage from shrinking that stage.
+    """
+    uniqueness = panel_key.get("uniqueness") or {}
+    panels = (uniqueness.get("targets_sha256"), uniqueness.get("neighbors_sha256"))
+    now = estimate(int((panel_key.get("design") or {}).get("max_candidates") or 40))
+    pattern = re.compile(rf"^run_(\d+)_{re.escape(slug)}(_\d+)?$")
+    candidates = sorted(
+        (int(found[1]), path) for path in (archive_dir.iterdir() if archive_dir.is_dir() else [])
+        if path.is_dir() and (found := pattern.match(path.name))
+    )
+    samples: dict[str, list[float]] = {}
+    used = 0
+    for _, path in reversed(candidates):
+        key = (load_panel_fingerprint(path) or {}).get("key") or {}
+        then_uniqueness = key.get("uniqueness") or {}
+        if (then_uniqueness.get("targets_sha256"), then_uniqueness.get("neighbors_sha256")) != panels:
+            continue
+        timings = read_stage_timings(path)
+        if not timings:
+            continue
+        then = estimate(int((key.get("design") or {}).get("max_candidates") or 40))
+        for stage, seconds in timings.items():
+            scale = now[stage] / then[stage] if stage in now and then.get(stage) else 1.0
+            samples.setdefault(stage, []).append(seconds * scale)
+        used += 1
+        if used >= runs:
+            break
+    return {stage: float(sorted(values)[len(values) // 2]) for stage, values in samples.items()}
+
+
+def planned_stage_seconds(
+    estimate: dict[str, float],
+    history: dict[str, float],
+    *,
+    reuse: str | None = None,
+) -> dict[str, float]:
+    """Seconds per stage for sizing the bar: measured history first, estimates otherwise."""
+    planned = {stage: max(0.5, history.get(stage, seconds)) for stage, seconds in estimate.items()}
+    for stage in _REUSED_STAGES.get(reuse or "", ()):
+        planned[stage] = 1.0
+    return planned
 
 
 def primer_oligo_records(
@@ -1929,12 +2014,24 @@ def _run_configured_impl(cfg: dict) -> dict:
     max_candidates = int(resources.get("max_candidates", 40))
     workers = int(resources.get("workers", 5))
     mode = seqkit_mode(resources)
-    stage_seconds = estimate_stage_seconds(
-        n_targets=len(targets),
-        n_neighbors=len(neighbors),
-        max_candidates=max_candidates,
-        workers=workers,
-        seqkit_mode=mode,
+    planned_reuse = None
+    if panel_snapshot is not None:
+        planned_reuse = next(
+            (kind for kind in ("upstream", "genmap", "uniqueness") if panel_snapshot.get(f"reuse_{kind}")),
+            None,
+        )
+    def estimate_for(candidates: int) -> dict[str, float]:
+        return estimate_stage_seconds(
+            n_targets=len(targets),
+            n_neighbors=len(neighbors),
+            max_candidates=candidates,
+            workers=workers,
+            seqkit_mode=mode,
+        )
+
+    stage_history = historical_stage_seconds(archive_dir, slug, panel_key, estimate_for)
+    stage_seconds = planned_stage_seconds(
+        estimate_for(max_candidates), stage_history, reuse=planned_reuse,
     )
     seqkit_jobs_full = estimate_seqkit_jobs(
         len(score_targets), len(score_neighbors), n_primers=max_candidates, mode=mode,
@@ -1998,7 +2095,11 @@ def _run_configured_impl(cfg: dict) -> dict:
             )
         bar.print(
             f"weighted runtime hint: ~{eta_minutes:.0f} min "
-            f"(GenMap uses 1 reference target + neighbors"
+            + (
+                f"(stage times from the last finished {slug} runs) "
+                if stage_history else "(estimated; no finished run to time from yet) "
+            )
+            + f"(GenMap uses 1 reference target + neighbors"
             + (
                 f" (up to {int(cfg['mappability'].get('neighbor_index_genomes_per_species') or 0)}"
                 " per species)"
@@ -2673,8 +2774,13 @@ def _run_configured_impl(cfg: dict) -> dict:
                 "assemblies" if primer_config.seqkit_mode == "per_assembly" else "amplicons"
             )
 
+            # Share of the SeqKit stage spent locating; the rest is writing its results
+            # (measured: 46 of 62 min locating, 2 min presence matrix, 14 min checkpoint).
+            locate_share, matrix_share = 0.75, 0.04
+            seqkit_planned = stage_seconds["SeqKit"]
+
             def primer_test_progress(done: int, total: int) -> None:
-                bar.set_subprogress(done, max(1, total))
+                bar.set_subprogress(done, max(1, total), span_end=locate_share)
                 bar.set_item_progress(done, max(1, total), label=progress_label)
 
             tests = test_primers(
@@ -2682,10 +2788,21 @@ def _run_configured_impl(cfg: dict) -> dict:
                 on_progress=primer_test_progress,
             )
             bar.clear_item_progress()
+            bar.print(f"SeqKit done; writing presence_matrix.tsv ({len(tests):,} test(s))")
+            bar.begin_timed_span(
+                locate_share, locate_share + matrix_share, matrix_share * seqkit_planned,
+                status="SeqKit: writing presence matrix",
+            )
             write_presence_matrix(tests, output)
             rows = evaluate(
                 primers, tests, score_targets, score_neighbors, primer_config,
                 species_by_assembly=panel_species(score_neighbors, identity),
+            )
+            bar.print("saving upstream_checkpoint.json (lets a rerun resume at BLAST; large panels take minutes)")
+            bar.begin_timed_span(
+                locate_share + matrix_share, 1.0,
+                (1.0 - locate_share - matrix_share) * seqkit_planned,
+                status="SeqKit: saving checkpoint",
             )
             write_upstream_checkpoint(
                 output,
@@ -2857,6 +2974,7 @@ def _run_configured_impl(cfg: dict) -> dict:
         rows.sort(
             key=lambda r: (
                 0 if r.get("pass") else 1,
+                -float(r.get("strict_sensitivity") or 0),
                 -float(r.get("tolerant_sensitivity") or 0),
                 int(r.get("blast_off_target_hits") or 0),
                 int(r.get("off_target_count") or 0),
@@ -2928,6 +3046,9 @@ def _run_configured_impl(cfg: dict) -> dict:
         results_html = (output / "results.html").resolve()
         result["results_html"] = str(results_html)
         write_run_status(output, "complete")
+        (output / _STAGE_TIMINGS_NAME).write_text(
+            json.dumps(bar.stage_seconds, indent=2) + "\n", encoding="utf-8",
+        )
         bar.print(f"results ready under {output}")
         bar.print(f"open results.html in a browser: {results_html}")
         bar.print(f"  {results_html_uri(results_html)}")
@@ -3025,7 +3146,7 @@ def main():
             "stage_panels",
             "MUP",
             "coordinate_recovery",
-            "MUP_panel_presence",
+            "MUP_conservation",
             "GenMap",
             "kmer_evidence",
             "filter_and_rank",
@@ -3039,7 +3160,7 @@ def main():
             "stage_panels": 45.0,
             "MUP": 900.0,
             "coordinate_recovery": 1.0,
-            "MUP_panel_presence": 15.0,
+            "MUP_conservation": 1.0,
             "GenMap": 30.0,
             "kmer_evidence": 2.0,
             "filter_and_rank": 0.5,

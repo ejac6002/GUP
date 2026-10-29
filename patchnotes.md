@@ -207,11 +207,13 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
   - analysing guppy's performance
 - Added an index column to make it easier to count passing/total markers.
 
-## **GUP 0.2.03** - OCT 26-27 2026.
+## **GUP 0.2.03** - OCT 26-29 2026.
 
 - Working on implementing a fix for MUP to prevent low estimates for primers that actually end up passing
   - Replacing estimate with k-mer conservation. 
   - Steering Primer3 onto conserved spots, mark positions that fewer than 99% of targets share as off-limits.
+  - Now that the program runs (slightly) faster, testing with lower constraints, 5000 max candidates to get as much training data/primers as possible.
+  - Editing the format of the result table to have 1.0 strict sensitivity passing pairs always be at the top.
 
 ## **GUP 0.0.00** TEMPLATE.
 

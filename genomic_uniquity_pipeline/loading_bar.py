@@ -217,6 +217,7 @@ class StickyLoadingBar:
         self.show_stats = show_stats
         self.stats_interval = max(0.05, float(stats_interval))
         self._stage_weights = self._normalize_weights(stage_weights, self.total)
+        self.stage_seconds: dict[str, float] = {}
         self._on_quit = on_quit
         self._tty = hasattr(sys.stdout, "isatty") and sys.stdout.isatty()
         self._stdin_tty = (
@@ -942,6 +943,7 @@ class StickyLoadingBar:
             now = time.monotonic()
             step_elapsed = max(0.0, now - self._step_started)
             step_name = status or self.status or "step"
+            self.stage_seconds[step_name] = round(step_elapsed, 1)
             stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             self.current = min(self.total, self.current + 1)
             self._timed_span = None

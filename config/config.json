@@ -83,7 +83,7 @@
     "blast_priority_cpu_pause_percent": 95,
     "blast_cpu_pause_percent": 85,
     "timeout_seconds": 600,
-    "max_candidates": 500,
+    "max_candidates": 300,
     "target_mismatches": 2,
     "neighbor_mismatches": 3,
     "seqkit_mode": "per_assembly",
@@ -91,8 +91,8 @@
   },
   "uniqueness": {
     "k": 31,
-    "min_target_fraction": 0.80,
-    "min_region_length": 75,
+    "min_target_fraction": 0.60,
+    "min_region_length": 80,
     "max_gap": 0,
     "method": "kmer"
   },
@@ -115,7 +115,7 @@
   "guppy": {
     "enabled": true,
     "model": "/Users/130e/Downloads/GenomicUniquityPipeline/models/guppy.joblib",
-    "explore_regions": 4,
+    "explore_regions": 20,
     "explore_seed": null,
     "penalty_slots": 10,
     "novel_slots": 5

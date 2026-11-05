@@ -91,7 +91,7 @@
   },
   "uniqueness": {
     "k": 31,
-    "min_target_fraction": 0.60,
+    "min_target_fraction": 0.70,
     "min_region_length": 80,
     "max_gap": 0,
     "method": "kmer"

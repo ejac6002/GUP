@@ -3,7 +3,7 @@
 #and writes machine-readable results and reports.
 
 from __future__ import annotations
-import argparse, csv, hashlib, json, logging, random, re, shutil, tempfile, time, webbrowser
+import argparse, csv, hashlib, json, logging, os, random, re, shutil, tempfile, time, webbrowser
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
@@ -99,6 +99,18 @@ _UPSTREAM_CACHE_NAMES = (
     "presence_matrix.tsv",
     "primer3",
 )
+_ARCHIVE_BULK_NAMES = (
+    _UPSTREAM_CHECKPOINT_NAME,
+    "presence_matrix.tsv",
+    "in_silico_tests",
+    "targets",
+    "neighbors",
+    "mappability",
+    "mappability_panel",
+    "mappability_targets",
+    "blast_db_check",
+)
+_SLIM_RESULTS_MIN_BYTES = 50 * 1024 * 1024
 
 
 def _sha256_file(path: Path) -> str:
@@ -941,7 +953,9 @@ def next_archive_run_number(archive_dir: Path) -> int:
     return highest + 1
 
 
-def archive_existing_output(output: Path, archive_dir: Path, slug: str) -> Path | None:
+def archive_existing_output(
+    output: Path, archive_dir: Path, slug: str, *, slim: bool = True,
+) -> Path | None:
     """Move a non-empty prior run directory into archive/run_NNN_<slug>[_incomplete].
 
     Returns the archive destination, or None if there was nothing to move.
@@ -972,7 +986,39 @@ def archive_existing_output(output: Path, archive_dir: Path, slug: str) -> Path 
     except OSError:
         shutil.copytree(output, dest)
         shutil.rmtree(output)
+    if slim:
+        slim_archived_run(dest)
     return dest
+
+
+def slim_archived_run(run_dir: Path) -> int:
+    """Delete bulk artifacts an archived run no longer needs; return bytes freed.
+
+    Reuse only reads the live output folder, so archived runs keep just the reports,
+    logs, fingerprint, markers and a ``results.json`` without its per-assembly tests.
+    """
+    freed = 0
+    for name in _ARCHIVE_BULK_NAMES:
+        path = run_dir / name
+        if path.is_dir() and not path.is_symlink():
+            freed += sum(f.stat().st_size for f in path.rglob("*") if f.is_file() and not f.is_symlink())
+            shutil.rmtree(path)
+        elif path.exists() or path.is_symlink():
+            freed += path.lstat().st_size
+            path.unlink()
+    results = run_dir / "results.json"
+    if results.is_file() and results.stat().st_size > _SLIM_RESULTS_MIN_BYTES:
+        payload = json.loads(results.read_text(encoding="utf-8"))
+        if isinstance(payload, dict) and "tests" in payload:
+            before = results.stat().st_size
+            mtime = results.stat().st_mtime
+            payload.pop("tests")
+            temp = results.with_suffix(".json.tmp")
+            temp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            os.utime(temp, (mtime, mtime))
+            temp.replace(results)
+            freed += before - results.stat().st_size
+    return freed
 
 
 def validate_config(cfg: dict) -> None:

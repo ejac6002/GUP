@@ -2097,7 +2097,6 @@ def write_reports(
     json_path = work / "results.json"
     json_path.write_text(json.dumps({
                                      "candidates": rows,
-                                     "tests": [asdict(x) for x in tests],
                                      "target_panel": target_summaries,
                                      "neighbor_panel": neighbor_summaries,
                                      "annotation_reference": map_reference_name,

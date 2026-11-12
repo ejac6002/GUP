@@ -27,6 +27,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import zipfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
@@ -67,6 +68,8 @@ class PrimerSet:
     penalty: float
     template_sequence: str
     mup_conservation_pct: float | None = None #lower bound on targets carrying all oligos, from M.U.P. k-mers
+    left_start: int | None = None #0-based start of the forward primer on the template
+    right_start: int | None = None #0-based position of the reverse primer's 5' base on the template
 
 #The result of testing one primer against one assembly
 @dataclass(frozen=True)
@@ -519,6 +522,16 @@ def parse_boulder(path: Path) -> list[dict[str, str]]:
         records.append(current)
     return records
 
+def _primer_start(value: str | None) -> int | None:
+    """Primer3 position field ``start,length`` → 0-based start on the template."""
+    if not value or "," not in value:
+        return None
+    try:
+        return int(value.split(",", 1)[0])
+    except ValueError:
+        return None
+
+
 #Turn primer3 output into primer pairs, sorting best to worst
 def build_primer_sets(primer3_output: Path) -> list[PrimerSet]:
     result: list[PrimerSet] = []
@@ -543,7 +556,9 @@ def build_primer_sets(primer3_output: Path) -> list[PrimerSet]:
                 right_gc=float(record[f"PRIMER_RIGHT_{i}_GC_PERCENT"]),
                 product_size=int(record[f"{prefix}_PRODUCT_SIZE"]),
                 penalty=float(record.get(f"{prefix}_PENALTY", "inf")),
-                template_sequence=record["SEQUENCE_TEMPLATE"]
+                template_sequence=record["SEQUENCE_TEMPLATE"],
+                left_start=_primer_start(record.get(f"PRIMER_LEFT_{i}")),
+                right_start=_primer_start(record.get(f"PRIMER_RIGHT_{i}")),
                 ))
     if not result:
         raise PipelineError("Primer3 returned no primer pairs; inspect primer3 output")
@@ -1645,6 +1660,21 @@ def _results_html_index(
             "Primer3 sequence ID for the filtered unique-region marker template "
             "(region_n|marker_id)."
         )),
+        ("locus", html.escape(
+            "Passing pairs only; empty for failing pairs. Where the amplicon sits on the "
+            "annotation reference, from that assembly's NCBI gene annotation. "
+            "genic: NAME — the whole amplicon is inside one named gene. "
+            "intergenic — it overlaps no gene. "
+            "mixed: NAME, NAME — it crosses a gene boundary or overlaps more than one gene. "
+            "Names are the gene symbol when NCBI has one, otherwise the locus tag. "
+            "Passing pairs are listed with the highest genomity first."
+        )),
+        ("genomity", html.escape(
+            "Passing pairs only; empty for failing pairs. Fraction of the amplicon, from "
+            "0 to 1, that lies inside a gene on the annotation reference. 1 is fully genic, "
+            "0 is intergenic, and a mixed amplicon falls between them. Passing pairs are "
+            "ordered by this score, highest first."
+        )),
         ("left", html.escape("Forward primer sequence (5′→3′).")),
         ("right", html.escape("Reverse primer sequence (5′→3′).")),
         ("internal", html.escape(
@@ -1668,21 +1698,6 @@ def _results_html_index(
         ("penalty", html.escape(
             "Primer3 pair penalty (lower is better). Reflects deviation from ideal Tm, size, "
             "GC, and related design constraints—not SeqKit sensitivity."
-        )),
-        ("guppy_score", html.escape(
-            "Guppy's predicted chance (0–1) that this pair passes, made before SeqKit ran. "
-            "Used to choose which regions are tested when guppy.enabled is true; empty when "
-            "Guppy is off. Pass/fail is still decided only by SeqKit and BLAST."
-        )),
-        ("mup_conservation_pct", html.escape(
-            "M.U.P.'s estimate, before SeqKit, of the share of targets carrying this pair's "
-            "primers and probe exactly (0–100%). Each oligo counts the targets holding its "
-            "best-shared 31-mer and the shortfalls are summed, so it is a cautious estimate "
-            "that usually sits a few points below strict_sensitivity."
-        )),
-        ("mup_region_conservation_pct", html.escape(
-            "Share of targets carrying the region's best-conserved ~50 bp (20 consecutive "
-            "31-mers), from M.U.P.'s k-mer counts. Used to rank regions before Primer3."
         )),
         ("strict_sensitivity", html.escape(
             "Fraction of target assemblies that yield a correct-size amplicon when both "
@@ -2108,9 +2123,8 @@ def write_reports(
         write_identity_tsv(identity_check, work)
     if fragmented_targets:
         write_fragmented_tsv(fragmented_targets, work)
-    fields = ["candidate_id", "template_id", "left", "right", "internal", "left_tm",
-              "right_tm", "mup_length", "amplicon_length", "penalty", "guppy_score",
-              "mup_conservation_pct", "mup_region_conservation_pct",
+    fields = ["candidate_id", "template_id", "locus", "genomity", "left", "right", "internal", "left_tm",
+              "right_tm", "mup_length", "amplicon_length", "penalty",
               "strict_sensitivity", "tolerant_sensitivity",
               "off_target_count", "seqkit_hit_species",
               "blast_off_target_hits", "blast_hit_species", "specificity", "test_errors",
@@ -2396,4 +2410,14 @@ def write_reports(
                 {process_section}
                 {map_html}
                 </body></html>"""
-    (work / "results.html").write_text(document, encoding="utf-8")
+    html_path = work / "results.html"
+    html_path.write_text(document, encoding="utf-8")
+    write_results_html_zip(html_path)
+
+
+def write_results_html_zip(html_path: Path) -> Path:
+    """Zip results.html beside itself, with the HTML as the only archive member."""
+    zip_path = html_path.with_name(html_path.name + ".zip")
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.write(html_path, arcname=html_path.name)
+    return zip_path

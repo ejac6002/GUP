@@ -26,6 +26,7 @@ from .adapters import (
     species_from_title,
     select_genmap_bedgraphs_for_scoring,
     )
+from .gene_locus import annotate_locus_column, cache_gff, load_gff, report_sort_key
 from .identity_check import PanelIdentity, run_identity_check
 from .kmer_uniqueness import (
     CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack, run_kmer_uniqueness,
@@ -3017,16 +3018,7 @@ def _run_configured_impl(cfg: dict) -> dict:
         (output / "markers.json").write_text(
             json.dumps([marker.to_dict() for marker in markers], indent=2)
         )
-        rows.sort(
-            key=lambda r: (
-                0 if r.get("pass") else 1,
-                -float(r.get("strict_sensitivity") or 0),
-                -float(r.get("tolerant_sensitivity") or 0),
-                int(r.get("blast_off_target_hits") or 0),
-                int(r.get("off_target_count") or 0),
-                float(r.get("penalty") or 0),
-            )
-        )
+        rows.sort(key=report_sort_key)
         training_cfg = cfg.get("training_log") or {}
         if training_cfg.get("enabled"):
             run_id = new_run_id(slug)
@@ -3066,6 +3058,16 @@ def _run_configured_impl(cfg: dict) -> dict:
             bar.print(f"region selection check: {region_report['verdict']}")
         bar.print("writing reports")
         bar.update(status="reports")
+        gff_path = cache_gff(map_reference, cache_dir) if map_reference is not None else None
+        genes = load_gff(gff_path) if gff_path is not None else None
+        labeled = annotate_locus_column(rows, genes)
+        rows.sort(key=report_sort_key)
+        if genes is None:
+            bar.print("locus: gene annotation unavailable; locus column left blank")
+        else:
+            bar.print(
+                f"locus: {labeled} passing pair(s) labeled from {len(genes)} gene(s)"
+            )
         bar.enable_soft_creep()
         try:
             write_reports(
@@ -3090,13 +3092,16 @@ def _run_configured_impl(cfg: dict) -> dict:
             "passing_primers": sum(row["pass"] for row in rows),
         }
         results_html = (output / "results.html").resolve()
+        results_zip = results_html.with_name(results_html.name + ".zip")
         result["results_html"] = str(results_html)
+        result["results_html_zip"] = str(results_zip)
         write_run_status(output, "complete")
         (output / _STAGE_TIMINGS_NAME).write_text(
             json.dumps(bar.stage_seconds, indent=2) + "\n", encoding="utf-8",
         )
         bar.print(f"results ready under {output}")
         bar.print(f"open results.html in a browser: {results_html}")
+        bar.print(f"zipped results.html: {results_zip}")
         bar.print(f"  {results_html_uri(results_html)}")
         if cfg.get("open_results_in_browser"):
             if open_results_in_browser(results_html):

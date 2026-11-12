@@ -1,0 +1,114 @@
+# test_gene_locus.py - genic / intergenic / mixed labels for passing amplicons
+from genomic_uniquity_pipeline.gene_locus import (
+    amplicon_interval,
+    annotate_locus_column,
+    genomity,
+    locus_label,
+    parse_gff,
+    report_sort_key,
+)
+from genomic_uniquity_pipeline.legacy_pipeline import write_reports
+
+
+GFF = """\
+##gff-version 3
+NZ_1	RefSeq	gene	100	160	.	+	.	ID=gene1;gene=celA;locus_tag=CMM_RS00010
+NZ_1	RefSeq	CDS	100	160	.	+	0	ID=cds1;Parent=gene1;gene=celA
+NZ_1	RefSeq	gene	200	240	.	+	.	ID=gene2;locus_tag=CMM_RS00020
+NZ_1	RefSeq	pseudogene	300	340	.	+	.	ID=gene3;gene=pat-1
+"""
+
+
+def _row(**overrides):
+    # Marker AAAA at genome 100-103. Template is TT + marker + GG.
+    # Left primer TTAA starts at template 0; right primer site ends at template 7.
+    base = {
+        "candidate_id": "P1",
+        "pass": True,
+        "contig": "NZ_1",
+        "sequence": "AAAA",
+        "start_pos": 100,
+        "template_sequence": "TTAAAAGG",
+        "left": "TTAA",
+        "right": "CCTT",
+        "left_start": 0,
+        "right_start": 7,
+    }
+    base.update(overrides)
+    return base
+
+
+def test_parse_gff_prefers_gene_symbols_over_cds_duplicates():
+    genes = parse_gff(GFF)
+    assert [(gene.name, gene.start, gene.end) for gene in genes] == [
+        ("celA", 100, 160),
+        ("CMM_RS00020", 200, 240),
+        ("pat-1", 300, 340),
+    ]
+
+
+def test_amplicon_interval_maps_template_coordinates_onto_the_reference():
+    assert amplicon_interval(_row()) == ("NZ_1", 98, 105)
+
+
+def test_locus_label_is_genic_intergenic_or_mixed():
+    genes = parse_gff(GFF)
+    assert locus_label("NZ_1", 110, 130, genes) == "genic: celA"
+    assert locus_label("NZ_1", 170, 190, genes) == "intergenic"
+    assert locus_label("NZ_1", 150, 180, genes) == "mixed: celA"
+    assert locus_label("NZ_1", 150, 210, genes) == "mixed: celA, CMM_RS00020"
+    assert genomity("NZ_1", 110, 130, genes) == 1.0
+    assert genomity("NZ_1", 170, 190, genes) == 0.0
+    assert genomity("NZ_1", 150, 169, genes) == 0.55
+
+
+def test_only_passing_rows_are_labeled():
+    genes = parse_gff(GFF)
+    passing = _row()
+    failing = _row(candidate_id="P2", **{"pass": False})
+    unlabeled = _row(candidate_id="P3", sequence="NNNN")
+    assert annotate_locus_column([passing, failing, unlabeled], genes) == 1
+    assert passing["locus"] == "mixed: celA"
+    assert passing["genomity"] == 0.75
+    assert failing["locus"] == ""
+    assert failing["genomity"] == ""
+    assert unlabeled["locus"] == ""
+    blank = _row()
+    assert annotate_locus_column([blank], None) == 0
+    assert blank["genomity"] == ""
+
+
+def test_passing_pairs_sort_highest_genomity_first():
+    rows = [
+        {"pass": True, "genomity": 0.0, "strict_sensitivity": 1, "tolerant_sensitivity": 1,
+         "blast_off_target_hits": 0, "off_target_count": 0, "penalty": 1, "candidate_id": "low"},
+        {"pass": True, "genomity": 1.0, "strict_sensitivity": 1, "tolerant_sensitivity": 1,
+         "blast_off_target_hits": 0, "off_target_count": 0, "penalty": 9, "candidate_id": "high"},
+        {"pass": False, "genomity": "", "strict_sensitivity": 1, "tolerant_sensitivity": 1,
+         "blast_off_target_hits": 0, "off_target_count": 0, "penalty": 0, "candidate_id": "fail"},
+    ]
+    assert [row["candidate_id"] for row in sorted(rows, key=report_sort_key)] == ["high", "low", "fail"]
+
+
+def test_results_table_has_locus_as_the_third_column(tmp_path):
+    reference = tmp_path / "ref.fasta"
+    reference.write_text(">NZ_1\n" + ("A" * 20) + "\n", encoding="utf-8")
+    row = _row(
+        contig="ctg", sequence="A" * 10, start_pos=1, end_pos=10,
+        template_sequence="A" * 10, left="A", right="T",
+        left_start=0, right_start=9, locus="genic: celA",
+    )
+    row.update({
+        "template_id": "t1", "internal": None, "left_tm": 60, "right_tm": 60,
+        "product_size": 10, "penalty": 1, "strict_sensitivity": 1,
+        "tolerant_sensitivity": 1, "off_target_count": 0, "specificity": 1,
+        "test_errors": 0,
+    })
+    write_reports([row], [], tmp_path, target_paths=[reference], target_label="locus")
+    header = (tmp_path / "results.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
+    assert header[:4] == ["candidate_id", "template_id", "locus", "genomity"]
+    assert "genic: celA" in (tmp_path / "results.tsv").read_text(encoding="utf-8")
+    html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    assert "<th>locus</th>" in html
+    assert "genic: celA" in html
+    assert "Passing pairs only" in html

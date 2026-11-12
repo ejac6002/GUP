@@ -167,16 +167,13 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
   - `results.html` now displays lengths seperately, as `marker_length` and `product_size`.
 - When a primer gets a hit during SeqKit/BLAST, `results.html` now has a column indicating which species it was found in. If the organism is not recognisable, it says "unknown species"
 
-## **GUP 0.2.01** - OCT 2 2026.
+## **GUP 0.2.01**
 
 - Starting to implement machine learning. I named it "guppy"
   - Created `training_log.py` for training the model based on data.
     - This will allow the model to rank markers in `results.html`
   - Decreasing MUP penalty in order for guppy to have more markers to test/train with.
   - Also testing a system to attempt re-validation for NCBI data that is excluded due to errors instead of biological invalidation, to try to maintain maximum testing data.
-
-## **GUP 0.2.01 (cont.) -** OCT 5-7 2026.
-
 - Continuing to create training data for guppy. 
   - Going to try testing against neighbors (Rathayibacter, Curtobacterium, Liefsona) in order to feed guppy more data.
     - Lowering constraints, both runs failed to complete due to the current constraints.
@@ -191,15 +188,12 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
   - Guppy training data is weighted - Doing a clavibacter test with 0.45 target presence to get more markers in a test, so guppy has more fail data to ensure not to prioritize data that is likely to fail.
     - Resulted in 9,554 markers tested.
 
-## **GUP 0.2.02 -** OCT 8 2026.
+## **GUP 0.2.02**
 
 - Added 3 new NCBI Clavibacter targets meeting the quality threshold. (CA00002, C38, C20) Total is now 500 targets.
 - Trying to see if there's anything else to implement that could potentially speed up the program.
 - While creating more training data, I realized that low-match primers were passing because it was using tolerant sensitivity instead of strict, which doesn't make scientific sense.
   - I am now redoing lower MUP runs while allowing more markers. Hoping to end up with ~1000 rows of training data in `training_data.tsv`.
-
-## **GUP 0.2.02 (cont.) -** OCT 12-20 2026.
-
 - Made the `results.html` table also include genomes where `tolerant_sensitivity` has faliure points, so the viewer could potentially find patterns where some genomes consistently miss markers found in all the other targets.
 - Continuing to test with different constraints to review results and give guppy more data.
   - This included a 40% mup run which oddly yielded 2 passing markers,
@@ -218,19 +212,25 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
     - Also adding more new plant pathogen data to the BLAST database.
   - changing archiving to only include basic data, because currently the archive folder is 490gb.
 
-## **GUP 0.0.00** TEMPLATE.
+## **GUP 0.2.04**
 
-- `` ::::::::::: BUILT
+- Going back to michiganesnsis only. This is just for validation before moving forward with the project.
+- Adding a column to `results.html` that shows whether a passing primer is genic, intergenic, or mixed.
+  - Also checks if the NCBI accession has a name for the genes. 
+    - NCBI accession comes from the NCBI Datasets API 
+    - `https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_059725325.1/download?include_annotation_type=GENOME_GFF&filename=ncbi_dataset.zip`
+    - ``datasets download genome accession GCF_059725325.1 --include gff3 --filename ncbi_dataset.zip``
+  -
 
-## **GUP 0.0.00** TEMPLATE.
+## **GUP 0.2.0**
 
-- `` ::::::::::: BUILT
+-
 
-## **GUP 0.0.00** TEMPLATE.
+## **GUP 0.2.0**
 
-- `` ::::::::::: BUILT
+-
 
-## **GUP 0.0.00** TEMPLATE.
+## **GUP 0.2.0**
 
-- `` ::::::::::: BUILT
+-
 

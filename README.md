@@ -7,7 +7,7 @@ The main runnable path (`./run_pipeline.sh` → `pipeline.py`) coordinates **M.U
 
 Config and panels under this repo are for development/testing unless you deliberately point them at study data. Wet-lab validation is still required for any assay claims.
 
-Evan Jacob  9186887819
+Evan Jacob  
 [evan.jacob@okstate.edu](mailto:evan.jacob@okstate.edu)
 
 ## -- Architecture --
@@ -34,6 +34,7 @@ Configuration: `config/config.json` (panels, filters, scoring, BLAST DBs, resour
 **Typical per-run outputs** under `output_prefix`: `results.html` (how-it-works flowchart, target/neighbor panel lists, results table + column index + color-coded annotated target map; click a `candidate_id` to jump to its marker), `results.json`, `results.tsv` (includes `mup_conservation_pct` and `mup_region_conservation_pct`, plus `seqkit_hit_species` / `blast_hit_species`: the top 3 species behind SeqKit neighbor hits and BLAST hits), `markers.json`, `presence_matrix.tsv`, `annotated_<target>.txt` (plain-text companion map), plus intermediate M.U.P./GenMap/Primer3/BLAST/SeqKit artifacts.
 
 **Primer pass (green)** requires:
+
 1. full target coverage at the configured tolerant SeqKit mismatch level,
 2. zero SeqKit neighbor hits at the neighbor mismatch level,
 3. no SeqKit test errors,
@@ -82,8 +83,6 @@ After changing either panel, regenerate the manifests and the panel-excluded BLA
 .venv/bin/python test_data/panel_records/make_manifests.py
 DEPENDENCIES/rebuild_blast_excl_panel.sh
 ```
-
-
 
 ## -- Quick Start --
 

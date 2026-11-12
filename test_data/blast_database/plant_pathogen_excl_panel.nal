@@ -1,8 +1,8 @@
 #
-# Alias file created 11/05/2026 11:34:41
+# Alias file created 11/12/2026 09:13:09
 #
 TITLE bacterial_plant_pathogen_excl_target_neighbor_panel
 DBLIST "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/blast_database/plant_pathogen_full" 
 SEQIDLIST /Users/130e/Downloads/GenomicUniquityPipeline/test_data/blast_database/excl_panel/keep_accessions.txt
-NSEQ 1871007
-LENGTH 96719982899
+NSEQ 1872822
+LENGTH 96729539407

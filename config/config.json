@@ -9,7 +9,7 @@
   "archive_dir": "/Users/130e/Downloads/GenomicUniquityPipeline/output/archive",
   "archive_label": "clavibacter",
   "open_results_in_browser": false,
-  "marker_type": "genus_specific",
+  "marker_type": "species_specific",
   "assay": "qpcr",
   "mappability": {
     "k": 25,
@@ -25,9 +25,9 @@
       55,
       80
     ],
-    "mappability_threshold": 0.5,
+    "mappability_threshold": 0.6,
     "max_blast_hits": 0,
-    "min_target_sensitivity": 0.99,
+    "min_target_sensitivity": 1.0,
     "max_scored_target_contigs": 300
   },
   "primer3": {
@@ -83,7 +83,7 @@
     "blast_priority_cpu_pause_percent": 95,
     "blast_cpu_pause_percent": 85,
     "timeout_seconds": 600,
-    "max_candidates": 300,
+    "max_candidates": 250,
     "target_mismatches": 2,
     "neighbor_mismatches": 3,
     "seqkit_mode": "per_assembly",
@@ -91,14 +91,14 @@
   },
   "uniqueness": {
     "k": 31,
-    "min_target_fraction": 0.70,
-    "min_region_length": 80,
+    "min_target_fraction": 0.75,
+    "min_region_length": 100,
     "max_gap": 0,
     "method": "kmer"
   },
   "identity_check": {
     "enabled": true,
-    "target_species": "Clavibacter",
+    "target_species": "Clavibacter michiganensis",
     "min_ani": 96.0,
     "local_check": {
       "enabled": true,

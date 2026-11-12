@@ -197,11 +197,25 @@ def test_validate_config_checks_local_settings():
 
 
 SKANI = shutil.which("skani") or str(Path.home() / "micromamba/envs/genomic-uniquity-tools/bin/skani")
-DATA = Path("test_data/target_genome")
+
+
+def _panel_fasta(name: str) -> Path:
+    """These genomes left the target panel when it was cut to the C. michiganensis keep list."""
+    for folder in (
+        Path("test_data/target_genome"),
+        Path("test_data/neighbor_genomes"),
+        Path("test_data/panel_records/parked/neighbor_over_cap"),
+    ):
+        path = folder / name
+        if path.is_file():
+            return path
+    return Path("test_data/target_genome") / name
+
+
 LIVE = [
-    DATA / "GCA_032912845.1_ASM3291284v1_genomic.fna",
-    DATA / "GCA_032912855.1_ASM3291285v1_genomic.fna",
-    DATA / "GCA_003576105.1_ASM357610v1_genomic.fna",
+    _panel_fasta("GCA_032912845.1_ASM3291284v1_genomic.fna"),
+    _panel_fasta("GCA_032912855.1_ASM3291285v1_genomic.fna"),
+    _panel_fasta("GCA_003576105.1_ASM357610v1_genomic.fna"),
 ]
 
 

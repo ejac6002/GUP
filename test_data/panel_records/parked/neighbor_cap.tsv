@@ -1,0 +1,1041 @@
+capped_at	species	quality_rank	action	file	accession	strain	assembly_level	contig_n50	contigs	length_bp	folder_before	folder_after
+2026-11-11T22:02:00Z	Clavibacter californiensis	1	kept	GCF_059995245.1_ASM5999524v1_genomic.fna	GCF_059995245.1	A6264	Complete Genome	3195585	1	3195585	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	2	kept	GCF_021952865.1_ASM2195286v1_genomic.fna	GCF_021952865.1	CFBP 8216	Complete Genome	3165486	2	3243492	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	3	kept	GCF_059958895.1_ASM5995889v1_genomic.fna	GCF_059958895.1	A6306	Complete Genome	3152812	1	3152812	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	4	kept	GCF_059422605.1_ASM5942260v1_genomic.fna	GCF_059422605.1	GW821-FHT01D01	Scaffold	165381	34	3379753	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	5	kept	GCF_002931175.1_ASM293117v1_genomic.fna	GCF_002931175.1	AY1B2	Scaffold	129022	44	3344729	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	6	kept	GCF_002931135.1_ASM293113v1_genomic.fna	GCF_002931135.1	AY1B3	Scaffold	107145	63	3351081	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	7	kept	GCF_002931155.1_ASM293115v1_genomic.fna	GCF_002931155.1	AY1A6	Scaffold	86096	77	3407787	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter californiensis	8	kept	GCF_059419925.1_ASM5941992v1_genomic.fna	GCF_059419925.1	GW821-FHT05A03	Contig	3293717	2	3385727	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	1	kept	GCF_011801225.1_ASM1180122v1_genomic.fna	GCF_011801225.1	1207	Complete Genome	3102272	2	3245347	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	2	kept	GCF_011801245.1_ASM1180124v1_genomic.fna	GCF_011801245.1	1106	Complete Genome	3049220	2	3192248	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	3	kept	GCF_011801265.1_ASM1180126v1_genomic.fna	GCF_011801265.1	1101	Complete Genome	3047556	2	3189899	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	4	kept	GCF_002151115.1_ASM215111v1_genomic.fna	GCF_002151115.1	CFBP7576	Scaffold	21810	374	3387658	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	5	kept	GCF_047529985.1_ASM4752998v1_genomic.fna	GCF_047529985.1	Sh2088	Contig	2632945	3	3254436	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	6	kept	GCF_000785165.1_ASM78516v1_genomic.fna	GCF_000785165.1	CF11	Contig	165058	57	3118634	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter capsici	7	kept	GCF_032916325.1_ASM3291632v1_genomic.fna	GCF_032916325.1	RA1B	Contig	63112	98	3027076	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter davisi	1	kept	GCF_052751415.1_ASM5275141v1_genomic.fna	GCF_052751415.1	CFBP 8619	Complete Genome	3313938	1	3313938	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter davisi	2	kept	GCF_052606105.1_ASM5260610v1_genomic.fna	GCF_052606105.1	CFBP 8614	Complete Genome	3313936	1	3313936	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter davisi	3	kept	GCF_047532835.1_ASM4753283v1_genomic.fna	GCF_047532835.1	Sh2126	Contig	737835	16	3340150	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter davisi	4	kept	GCF_027858075.1_ASM2785807v1_genomic.fna	GCF_027858075.1	CT19	Contig	245788	19	3292577	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter davisi	5	kept	GCF_001618005.1_ASM161800v1_genomic.fna	GCF_001618005.1	DOAB 609	Contig	103036	61	3296908	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter lycopersici	1	kept	GCA_984165245.1_Clavibacter_sp._M18T1_genomic.fna	GCA_984165245.1		Complete Genome	3223322	1	3223322	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter lycopersici	2	kept	GCF_002151125.1_ASM215112v1_genomic.fna	GCF_002151125.1	CFBP8019	Contig	339261	18	3024150	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter lycopersici	3	kept	GCF_979252985.1_AC415_genomic.fna	GCF_979252985.1		Contig	205977	22	2887983	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter lycopersici	4	kept	GCF_003576415.1_ASM357641v1_genomic.fna	GCF_003576415.1	CFBP 8616	Contig	6251	961	3094659	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	1	kept	GCF_000958465.1_ASM95846v1_genomic.fna	GCF_000958465.1	R1-1	Complete Genome	3207520	4	3408062	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	2	kept	GCF_003076335.1_ASM307633v1_genomic.fna	GCF_003076335.1	R1-3	Complete Genome	3193464	4	3391447	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	3	kept	GCF_003076355.1_ASM307635v1_genomic.fna	GCF_003076355.1	ATCC 10253	Complete Genome	3186916	2	3235785	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	4	kept	GCF_000355695.1_ASM35569v1_genomic.fna	GCF_000355695.1	type strain: NCPPB 2581	Complete Genome	3063596	1	3063596	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	5	kept	GCA_033376255.1_ASM3337625v1_genomic.fna	GCA_033376255.1	MX10-E4	Chromosome	3279972	1	3280072	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	6	kept	GCA_033378095.1_ASM3337809v1_genomic.fna	GCA_033378095.1	MX10-E2	Chromosome	3248366	1	3248466	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	7	kept	GCA_033377235.1_ASM3337723v1_genomic.fna	GCA_033377235.1	MX10-E1	Chromosome	614703	16	3333791	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	8	kept	GCF_900168345.1_IMG-taxon_2708742539_annotated_assembly_genomic.fna	GCF_900168345.1	VKM Ac-1403	Scaffold	2018315	14	3295723	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	9	kept	GCF_015351195.1_ASM1535119v1_genomic.fna	GCF_015351195.1	VKM Ac-1790	Scaffold	808662	12	3298479	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	10	kept	GCF_019455805.1_ASM1945580v1_genomic.fna	GCF_019455805.1	0317	Scaffold	803811	16	3360296	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	11	kept	GCA_032916885.1_ASM3291688v1_genomic.fna	GCA_032916885.1	MX18-R6C	Scaffold	503350	21	3274836	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	12	kept	GCF_003697295.1_ASM369729v1_genomic.fna	GCF_003697295.1	CFBP 4999	Scaffold	470783	41	3369978	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	13	kept	GCA_032916865.1_ASM3291686v1_genomic.fna	GCA_032916865.1	MX17-R2C	Scaffold	321623	38	3293044	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	14	kept	GCA_032917855.1_ASM3291785v1_genomic.fna	GCA_032917855.1	MX11-E9	Scaffold	193143	44	3389235	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	15	kept	GCF_002931335.1_ASM293133v1_genomic.fna	GCF_002931335.1	Z001	Scaffold	182878	40	3302504	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	16	kept	GCF_003693415.1_ASM369341v1_genomic.fna	GCF_003693415.1	CFBP 2404	Scaffold	92023	77	3291155	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	17	kept	GCA_032916285.1_ASM3291628v1_genomic.fna	GCA_032916285.1	MX19-P88B	Scaffold	70651	81	3383153	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	18	kept	GCA_032917875.1_ASM3291787v1_genomic.fna	GCA_032917875.1	MX11-E8	Scaffold	68997	104	3284293	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	19	kept	GCA_032916305.1_ASM3291630v1_genomic.fna	GCA_032916305.1	MX19-P87B	Scaffold	60398	95	3377651	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	20	kept	GCA_032917835.1_ASM3291783v1_genomic.fna	GCA_032917835.1	MX13-E93	Scaffold	43992	161	3261794	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	21	kept	GCA_032917735.1_ASM3291773v1_genomic.fna	GCA_032917735.1	MX15-L2A	Scaffold	27579	211	3471030	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	22	kept	GCF_014893555.1_ASM1489355v1_genomic.fna	GCF_014893555.1	1217	Scaffold	26032	227	3305305	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	23	kept	GCA_032916245.1_ASM3291624v1_genomic.fna	GCA_032916245.1	MX18-E18A	Scaffold	26022	246	3405174	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	24	kept	GCA_032916225.1_ASM3291622v1_genomic.fna	GCA_032916225.1	MX18-E14A	Scaffold	23146	251	3334751	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	25	kept	GCA_032917665.1_ASM3291766v1_genomic.fna	GCA_032917665.1	MX13-E80B	Scaffold	17398	367	3456996	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter michiganensis	26	parked	GCA_032916485.1_ASM3291648v1_genomic.fna	GCA_032916485.1	MX14-E106-6	Scaffold	17336	311	3275816	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	27	parked	GCA_032916905.1_ASM3291690v1_genomic.fna	GCA_032916905.1	MX13-E87-1	Scaffold	16763	329	3350531	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	28	parked	GCA_032916505.1_ASM3291650v1_genomic.fna	GCA_032916505.1	MX14-E106-5	Scaffold	15628	370	3265873	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	29	parked	GCA_032916565.1_ASM3291656v1_genomic.fna	GCA_032916565.1	MX13-E95-1	Scaffold	14299	375	3212005	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	30	parked	GCA_032916765.1_ASM3291676v1_genomic.fna	GCA_032916765.1	MX13-E86-2	Scaffold	13704	446	3330393	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	31	parked	GCA_032916705.1_ASM3291670v1_genomic.fna	GCA_032916705.1	MX13-E91-2	Scaffold	13501	406	3323827	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	32	parked	GCA_032916585.1_ASM3291658v1_genomic.fna	GCA_032916585.1	MX14-E106-4	Scaffold	12851	404	3244826	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	33	parked	GCA_032916605.1_ASM3291660v1_genomic.fna	GCA_032916605.1	MX13-E91-3	Scaffold	12285	458	3373239	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	34	parked	GCA_032916825.1_ASM3291682v1_genomic.fna	GCA_032916825.1	MX16-A2C	Scaffold	11135	499	3360175	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	35	parked	GCA_032916625.1_ASM3291662v1_genomic.fna	GCA_032916625.1	MX13-E91-1	Scaffold	11108	500	3354952	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	36	parked	GCA_032916805.1_ASM3291680v1_genomic.fna	GCA_032916805.1	MX13-E85-3	Scaffold	10691	519	3290676	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	37	parked	GCA_032916365.1_ASM3291636v1_genomic.fna	GCA_032916365.1	MX16-A5C	Scaffold	10250	547	3423519	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	38	parked	GCA_032916725.1_ASM3291672v1_genomic.fna	GCA_032916725.1	MX13-E87-3	Scaffold	10228	545	3295160	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	39	parked	GCA_032917715.1_ASM3291771v1_genomic.fna	GCA_032917715.1	MX15-S3E	Scaffold	9963	506	3259123	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	40	parked	GCA_032916745.1_ASM3291674v1_genomic.fna	GCA_032916745.1	MX13-E87-2	Scaffold	9527	619	3359044	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	41	parked	GCA_032917765.1_ASM3291776v1_genomic.fna	GCA_032917765.1	MX15-C3D	Scaffold	8635	531	3002885	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	42	parked	GCA_032916845.1_ASM3291684v1_genomic.fna	GCA_032916845.1	MX16-H6B	Scaffold	8521	562	3291351	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	43	parked	GCA_032917055.1_ASM3291705v1_genomic.fna	GCA_032917055.1	MX14-E119D	Scaffold	7864	650	3282697	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	44	parked	GCA_032916545.1_ASM3291654v1_genomic.fna	GCA_032916545.1	MX13-E100-2	Scaffold	7750	728	3279873	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	45	parked	GCA_032917325.1_ASM3291732v1_genomic.fna	GCA_032917325.1	MX16-N26B	Scaffold	7612	738	3267919	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	46	parked	GCA_032916665.1_ASM3291666v1_genomic.fna	GCA_032916665.1	MX13-E87-5	Scaffold	7608	742	3267128	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	47	parked	GCA_032916685.1_ASM3291668v1_genomic.fna	GCA_032916685.1	MX13-E87-4	Scaffold	7539	715	3303206	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	48	parked	GCA_032917075.1_ASM3291707v1_genomic.fna	GCA_032917075.1	MX14-E119C	Scaffold	7517	713	3381187	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	49	parked	GCA_032916785.1_ASM3291678v1_genomic.fna	GCA_032916785.1	MX13-E86-1	Scaffold	7429	773	3292251	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	50	parked	GCA_032916645.1_ASM3291664v1_genomic.fna	GCA_032916645.1	MX13-E99-2	Scaffold	7214	721	3246152	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	51	parked	GCA_032917165.1_ASM3291716v1_genomic.fna	GCA_032917165.1	MX13-E95-2	Scaffold	7195	737	3227533	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	52	parked	GCA_032916445.1_ASM3291644v1_genomic.fna	GCA_032916445.1	MX14-E106-7	Scaffold	7161	770	3196394	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	53	parked	GCA_032917125.1_ASM3291712v1_genomic.fna	GCA_032917125.1	MX15-E127E	Scaffold	6844	791	3285065	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	54	parked	GCA_032916425.1_ASM3291642v1_genomic.fna	GCA_032916425.1	MX15-E125C	Scaffold	6781	861	3327641	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	55	parked	GCA_032917105.1_ASM3291710v1_genomic.fna	GCA_032917105.1	MX14-E119B	Scaffold	6568	841	3339079	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	56	parked	GCA_032917175.1_ASM3291717v1_genomic.fna	GCA_032917175.1	MX14-E106-9	Scaffold	6535	787	3239881	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	57	parked	GCA_032917225.1_ASM3291722v1_genomic.fna	GCA_032917225.1	MX13-E97-2	Scaffold	6487	868	3247847	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	58	parked	GCA_032917025.1_ASM3291702v1_genomic.fna	GCA_032917025.1	MX16-E137-4	Scaffold	6392	856	3304915	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	59	parked	GCA_032917135.1_ASM3291713v1_genomic.fna	GCA_032917135.1	MX14-E106-12	Scaffold	6326	933	3202327	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	60	parked	GCA_032916525.1_ASM3291652v1_genomic.fna	GCA_032916525.1	MX16-E137-2	Scaffold	6278	859	3217221	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	61	parked	GCA_032916925.1_ASM3291692v1_genomic.fna	GCA_032916925.1	MX17-E160A	Scaffold	5495	697	2744161	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	62	parked	GCA_032917495.1_ASM3291749v1_genomic.fna	GCA_032917495.1	MX13-E94	Scaffold	4191	1516	3562284	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	63	parked	GCA_032916345.1_ASM3291634v1_genomic.fna	GCA_032916345.1	MX16-V9B	Scaffold	3705	1835	3464947	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	64	parked	GCA_032916985.1_ASM3291698v1_genomic.fna	GCA_032916985.1	MX16-216	Scaffold	3274	1822	3154472	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	65	parked	GCA_032917005.1_ASM3291700v1_genomic.fna	GCA_032917005.1	MX15-117	Scaffold	3229	1817	3108633	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	66	parked	GCA_032917205.1_ASM3291720v1_genomic.fna	GCA_032917205.1	MX15-E125E	Scaffold	2520	1844	2963311	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	67	parked	GCA_032917585.1_ASM3291758v1_genomic.fna	GCA_032917585.1	MX16-H6C	Scaffold	2206	2375	3550208	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	68	parked	GCF_002151005.1_ASM215100v1_genomic.fna	GCF_002151005.1	CAYO001	Contig	3331441	1	3331441	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	69	parked	GCF_040743325.1_ASM4074332v1_genomic.fna	GCF_040743325.1	MAI1009	Contig	3320793	3	3419003	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	70	parked	GCF_016907085.1_ASM1690708v1_genomic.fna	GCF_016907085.1	PvP098	Contig	3319545	1	3319545	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	71	parked	GCF_040743305.1_ASM4074330v1_genomic.fna	GCF_040743305.1	MAI1001	Contig	3302627	4	3443660	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	72	parked	GCF_002150935.1_ASM215093v1_genomic.fna	GCF_002150935.1	CASJ002	Contig	3284808	1	3284808	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	73	parked	GCF_002150985.1_ASM215098v1_genomic.fna	GCF_002150985.1	CA00002	Contig	3281486	1	3281486	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	74	parked	GCF_002240565.1_ASM224056v1_genomic.fna	GCF_002240565.1	LMG 3663	Contig	3244133	3	3387165	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	75	parked	GCF_042646685.1_ASM4264668v1_genomic.fna	GCF_042646685.1	ICMP 2621	Contig	3227409	12	3567325	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	76	parked	GCF_002150945.1_ASM215094v1_genomic.fna	GCF_002150945.1	CASJ006	Contig	3215422	2	3365919	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	77	parked	GCF_011799785.1_ASM1179978v1_genomic.fna	GCF_011799785.1	OP3	Contig	3189274	5	3466104	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	78	parked	GCF_062039291.1_ASM62039291v1_genomic.fna	GCF_062039291.1	Cmm-1379	Contig	3166431	7	3461039	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	79	parked	GCA_032912885.1_ASM3291288v1_genomic.fna	GCA_032912885.1	MAI1050	Contig	2210784	6	3441926	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	80	parked	GCF_037285395.1_ASM3728539v1_genomic.fna	GCF_037285395.1	CFBP 9079	Contig	2062333	43	3447663	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	81	parked	GCF_037285375.1_ASM3728537v1_genomic.fna	GCF_037285375.1	CFBP 9078	Contig	2062329	41	3447127	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	82	parked	GCF_037285355.1_ASM3728535v1_genomic.fna	GCF_037285355.1	CFBP 9080	Contig	2062328	41	3447121	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	83	parked	GCF_002151305.1_ASM215130v1_genomic.fna	GCF_002151305.1	CASJ008	Contig	2059966	32	3387802	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	84	parked	GCF_009796005.1_ASM979600v1_genomic.fna	GCF_009796005.1	CFBP6885	Contig	791554	25	3327889	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	85	parked	GCF_009796225.1_ASM979622v1_genomic.fna	GCF_009796225.1	CFBP7158	Contig	511187	23	3285302	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	86	parked	GCF_009796075.1_ASM979607v1_genomic.fna	GCF_009796075.1	CFBP7589	Contig	472445	35	3316741	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	87	parked	GCF_002151165.1_ASM215116v1_genomic.fna	GCF_002151165.1	CFBP7494	Contig	439451	15	3313860	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	88	parked	GCF_009793205.1_ASM979320v1_genomic.fna	GCF_009793205.1	CFBP7314	Contig	399369	30	3268866	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	89	parked	GCF_009793195.1_ASM979319v1_genomic.fna	GCF_009793195.1	CFBP7315	Contig	341712	31	3311336	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	90	parked	GCF_009796015.1_ASM979601v1_genomic.fna	GCF_009796015.1	CFBP7316	Contig	327493	29	3258979	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	91	parked	GCF_009793225.1_ASM979322v1_genomic.fna	GCF_009793225.1	CFBP7568	Contig	313355	61	3347875	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	92	parked	GCF_030520925.1_ASM3052092v1_genomic.fna	GCF_030520925.1	C53	Contig	301029	46	3317376	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	93	parked	GCF_030521065.1_ASM3052106v1_genomic.fna	GCF_030521065.1	C45	Contig	297543	50	3347426	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	94	parked	GCF_030521545.1_ASM3052154v1_genomic.fna	GCF_030521545.1	C3	Contig	285706	27	3219634	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	95	parked	GCF_030521285.1_ASM3052128v1_genomic.fna	GCF_030521285.1	C31	Contig	281461	34	3156240	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	96	parked	GCF_030521185.1_ASM3052118v1_genomic.fna	GCF_030521185.1	C38	Contig	279224	50	3342280	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	97	parked	GCF_030520935.1_ASM3052093v1_genomic.fna	GCF_030520935.1	C50	Contig	279224	50	3342280	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	98	parked	GCF_030520985.1_ASM3052098v1_genomic.fna	GCF_030520985.1	C48	Contig	259622	65	3385061	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	99	parked	GCF_030521405.1_ASM3052140v1_genomic.fna	GCF_030521405.1	C21	Contig	258771	46	3387424	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	100	parked	GCF_030521445.1_ASM3052144v1_genomic.fna	GCF_030521445.1	C18	Contig	258731	45	3346254	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	101	parked	GCF_030521465.1_ASM3052146v1_genomic.fna	GCF_030521465.1	C8	Contig	255269	63	3415064	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	102	parked	GCF_030521415.1_ASM3052141v1_genomic.fna	GCF_030521415.1	C20	Contig	255249	50	3058618	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	103	parked	GCF_030521085.1_ASM3052108v1_genomic.fna	GCF_030521085.1	C43	Contig	252162	42	3302361	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	104	parked	GCF_009793285.1_ASM979328v1_genomic.fna	GCF_009793285.1	CFBP2494	Contig	247148	39	3316980	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	105	parked	GCF_030521345.1_ASM3052134v1_genomic.fna	GCF_030521345.1	C26	Contig	244537	45	3422263	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	106	parked	GCF_030521015.1_ASM3052101v1_genomic.fna	GCF_030521015.1	C46	Contig	229199	51	3385853	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	107	parked	GCF_030520775.1_ASM3052077v1_genomic.fna	GCF_030520775.1	C68	Contig	222040	47	3351655	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	108	parked	GCF_030521145.1_ASM3052114v1_genomic.fna	GCF_030521145.1	C40	Contig	220744	48	3289939	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	109	parked	GCF_030520805.1_ASM3052080v1_genomic.fna	GCF_030520805.1	C59	Contig	218968	32	3292590	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	110	parked	GCF_009796145.1_ASM979614v1_genomic.fna	GCF_009796145.1	CFBP1940	Contig	213601	35	3296592	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	111	parked	GCF_030520885.1_ASM3052088v1_genomic.fna	GCF_030520885.1	C56	Contig	203484	54	3346867	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	112	parked	GCF_030521005.1_ASM3052100v1_genomic.fna	GCF_030521005.1	C47	Contig	199457	54	3272850	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	113	parked	GCF_009793185.1_ASM979318v1_genomic.fna	GCF_009793185.1	ATCC 14456	Contig	186317	41	3296963	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	114	parked	GCF_030520895.1_ASM3052089v1_genomic.fna	GCF_030520895.1	C54	Contig	180294	42	3364907	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	115	parked	GCF_030521115.1_ASM3052111v1_genomic.fna	GCF_030521115.1	C42	Contig	179981	65	3260160	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	116	parked	GCF_030521315.1_ASM3052131v1_genomic.fna	GCF_030521315.1	C30	Contig	176868	28	3247911	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	117	parked	GCF_030521525.1_ASM3052152v1_genomic.fna	GCF_030521525.1	C4	Contig	176568	33	3239786	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	118	parked	GCF_030521225.1_ASM3052122v1_genomic.fna	GCF_030521225.1	C37	Contig	175004	56	3357653	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	119	parked	GCF_009796245.1_ASM979624v1_genomic.fna	GCF_009796245.1	CFBP7311	Contig	174366	46	3301380	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	120	parked	GCF_030521365.1_ASM3052136v1_genomic.fna	GCF_030521365.1	C25	Contig	172337	44	3417812	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	121	parked	GCF_030520865.1_ASM3052086v1_genomic.fna	GCF_030520865.1	C55	Contig	171727	51	3418633	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	122	parked	GCA_032913505.1_ASM3291350v1_genomic.fna	GCA_032913505.1	MX19-I22B	Contig	164762	60	3456274	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	123	parked	GCF_030521045.1_ASM3052104v1_genomic.fna	GCF_030521045.1	C44	Contig	154368	67	3364495	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	124	parked	GCF_030521245.1_ASM3052124v1_genomic.fna	GCF_030521245.1	C32	Contig	152565	55	3376794	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	125	parked	GCF_030521505.1_ASM3052150v1_genomic.fna	GCF_030521505.1	C5	Contig	152107	51	3295300	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	126	parked	GCF_030521255.1_ASM3052125v1_genomic.fna	GCF_030521255.1	C33	Contig	151394	55	3372150	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	127	parked	GCF_009796265.1_ASM979626v1_genomic.fna	GCF_009796265.1	CFBP7312	Contig	151287	43	3319896	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	128	parked	GCF_030521385.1_ASM3052138v1_genomic.fna	GCF_030521385.1	C23	Contig	150424	50	3422864	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	129	parked	GCF_044004465.1_ASM4400446v1_genomic.fna	GCF_044004465.1	CMP	Contig	140551	49	3459854	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	130	parked	GCF_030520765.1_ASM3052076v1_genomic.fna	GCF_030520765.1	C58	Contig	136390	48	3249338	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	131	parked	GCF_030521155.1_ASM3052115v1_genomic.fna	GCF_030521155.1	C39	Contig	134904	50	3347921	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	132	parked	GCF_009796045.1_ASM979604v1_genomic.fna	GCF_009796045.1	CFBP7488	Contig	129635	55	3299275	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	133	parked	GCF_030520825.1_ASM3052082v1_genomic.fna	GCF_030520825.1	C70	Contig	129617	63	3372122	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	134	parked	GCF_002931295.1_ASM293129v1_genomic.fna	GCF_002931295.1	Z002	Contig	128628	44	3315456	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	135	parked	GCF_009796125.1_ASM979612v1_genomic.fna	GCF_009796125.1	CFBP1465	Contig	127804	66	3328034	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	136	parked	GCF_030521485.1_ASM3052148v1_genomic.fna	GCF_030521485.1	C6	Contig	126591	54	3266969	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	137	parked	GCF_030521205.1_ASM3052120v1_genomic.fna	GCF_030521205.1	C34	Contig	124920	56	3376355	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	138	parked	GCF_030520835.1_ASM3052083v1_genomic.fna	GCF_030520835.1	C61	Contig	116463	43	3233702	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	139	parked	GCF_030520965.1_ASM3052096v1_genomic.fna	GCF_030520965.1	C49	Contig	114849	88	3080482	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	140	parked	GCF_030521305.1_ASM3052130v1_genomic.fna	GCF_030521305.1	C29	Contig	110281	52	3296227	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	141	parked	GCF_030521105.1_ASM3052110v1_genomic.fna	GCF_030521105.1	C41	Contig	107118	63	3288693	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	142	parked	GCA_032917785.1_ASM3291778v1_genomic.fna	GCA_032917785.1	MX15-L2B	Contig	100304	1186	3880297	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	143	parked	GCF_032655875.1_ASM3265587v1_genomic.fna	GCF_032655875.1	MX15-M3C2	Contig	97771	889	3741676	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	144	parked	GCF_002151105.1_ASM215110v1_genomic.fna	GCF_002151105.1	CA00001	Contig	95272	107	3466390	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	145	parked	GCA_032915845.1_ASM3291584v1_genomic.fna	GCA_032915845.1	MX19-I18A	Contig	86407	87	3416887	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	146	parked	GCA_032916045.1_ASM3291604v1_genomic.fna	GCA_032916045.1	MX19-Z14B	Contig	82797	81	3287356	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	147	parked	GCA_032917255.1_ASM3291725v1_genomic.fna	GCA_032917255.1	MX15-L3D	Contig	81243	84	3358660	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	148	parked	GCA_032917275.1_ASM3291727v1_genomic.fna	GCA_032917275.1	MX15-G23P	Contig	80545	99	3357874	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	149	parked	GCF_032655805.1_ASM3265580v1_genomic.fna	GCF_032655805.1	MX15-M3C	Contig	76267	112	3477034	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	150	parked	GCA_032917545.1_ASM3291754v1_genomic.fna	GCA_032917545.1	MX16-V9C	Contig	75761	86	3434775	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	151	parked	GCF_032654945.1_ASM3265494v1_genomic.fna	GCF_032654945.1	MX14-E106-3	Contig	75761	163	3374158	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	152	parked	GCF_032655455.1_ASM3265545v1_genomic.fna	GCF_032655455.1	MX16-O5C	Contig	75589	90	3430552	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	153	parked	GCA_032917565.1_ASM3291756v1_genomic.fna	GCA_032917565.1	MX16-I10B	Contig	72539	83	3311451	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	154	parked	GCA_032917705.1_ASM3291770v1_genomic.fna	GCA_032917705.1	MX14-E112	Contig	72310	82	3363137	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	155	parked	GCA_032917345.1_ASM3291734v1_genomic.fna	GCA_032917345.1	MX16-A2B	Contig	72310	90	3436409	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	156	parked	GCA_032913025.1_ASM3291302v1_genomic.fna	GCA_032913025.1	NT20-V12	Contig	67756	90	3411907	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	157	parked	GCA_032913165.1_ASM3291316v1_genomic.fna	GCA_032913165.1	MX13-E96-2	Contig	67689	115	3458340	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	158	parked	GCA_032917485.1_ASM3291748v1_genomic.fna	GCA_032917485.1	MX16-N32A	Contig	66601	121	3271371	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	159	parked	GCA_032917375.1_ASM3291737v1_genomic.fna	GCA_032917375.1	MX16-I12D	Contig	66571	95	3311608	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	160	parked	GCA_032912935.1_ASM3291293v1_genomic.fna	GCA_032912935.1	MX15-L3A	Contig	65894	189	3454944	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	161	parked	GCA_032913095.1_ASM3291309v1_genomic.fna	GCA_032913095.1	NT20-V1	Contig	65544	95	3409314	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	162	parked	GCA_032917305.1_ASM3291730v1_genomic.fna	GCA_032917305.1	MX15-G23O	Contig	65016	95	3274108	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	163	parked	GCF_032655665.1_ASM3265566v1_genomic.fna	GCF_032655665.1	MX13-E99-1	Contig	64638	184	3503071	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	164	parked	GCA_032917245.1_ASM3291724v1_genomic.fna	GCA_032917245.1	MX16-O5B	Contig	63922	103	3436402	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	165	parked	GCF_032655625.1_ASM3265562v1_genomic.fna	GCF_032655625.1	MX15-E125H	Contig	63072	170	3547635	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	166	parked	GCA_032913465.1_ASM3291346v1_genomic.fna	GCA_032913465.1	MX19-J12A	Contig	63039	90	3346503	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	167	parked	GCA_032917635.1_ASM3291763v1_genomic.fna	GCA_032917635.1	MX16-N32B	Contig	62381	111	3377037	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	168	parked	GCF_032655755.1_ASM3265575v1_genomic.fna	GCF_032655755.1	MX15-M3D	Contig	62142	173	3396071	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	169	parked	GCF_032655735.1_ASM3265573v1_genomic.fna	GCF_032655735.1	MX11-E43	Contig	62111	151	3411028	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	170	parked	GCA_032913485.1_ASM3291348v1_genomic.fna	GCA_032913485.1	MX19-I22A	Contig	61381	101	3426833	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	171	parked	GCA_032916465.1_ASM3291646v1_genomic.fna	GCA_032916465.1	MX16-A3B	Contig	59566	149	3440695	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	172	parked	GCA_032913325.1_ASM3291332v1_genomic.fna	GCA_032913325.1	NT20-5-15	Contig	58442	113	3384257	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	173	parked	GCA_032917605.1_ASM3291760v1_genomic.fna	GCA_032917605.1	MX16-I10C	Contig	58374	90	3311204	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	174	parked	GCA_032916385.1_ASM3291638v1_genomic.fna	GCA_032916385.1	MX16-A4C	Contig	58176	265	3481822	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	175	parked	GCA_032912985.1_ASM3291298v1_genomic.fna	GCA_032912985.1	MX16-I12A	Contig	58074	100	3356453	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	176	parked	GCA_032917425.1_ASM3291742v1_genomic.fna	GCA_032917425.1	MX16-I12C	Contig	57578	92	3311041	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	177	parked	GCA_032917685.1_ASM3291768v1_genomic.fna	GCA_032917685.1	MX15-113	Contig	56984	265	3504681	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	178	parked	GCF_009796185.1_ASM979618v1_genomic.fna	GCF_009796185.1	CFBP5842	Contig	56685	127	3343022	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	179	parked	GCA_032917525.1_ASM3291752v1_genomic.fna	GCA_032917525.1	MX16-H6A	Contig	55947	122	3432514	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	180	parked	GCA_032917435.1_ASM3291743v1_genomic.fna	GCA_032917435.1	MX16-I12B	Contig	55117	114	3309930	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	181	parked	GCA_032913445.1_ASM3291344v1_genomic.fna	GCA_032913445.1	MX16-S2P	Contig	55071	116	3449902	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	182	parked	GCA_032916165.1_ASM3291616v1_genomic.fna	GCA_032916165.1	MX17-V56C	Contig	54523	118	3366240	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	183	parked	GCF_032655605.1_ASM3265560v1_genomic.fna	GCF_032655605.1	MX15-212	Contig	54463	146	3483332	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	184	parked	GCA_032913005.1_ASM3291300v1_genomic.fna	GCA_032913005.1	MX16-H8B	Contig	54368	120	3437423	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	185	parked	GCA_032917365.1_ASM3291736v1_genomic.fna	GCA_032917365.1	MX16-A2A	Contig	54236	115	3435927	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	186	parked	GCF_032654925.1_ASM3265492v1_genomic.fna	GCF_032654925.1	MX13-E97-1	Contig	54167	213	3470405	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	187	parked	GCF_032655565.1_ASM3265556v1_genomic.fna	GCF_032655565.1	MX15-G23M	Contig	53533	108	3357587	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	188	parked	GCA_032916405.1_ASM3291640v1_genomic.fna	GCA_032916405.1	MX16-A4B	Contig	53492	136	3441518	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	189	parked	GCF_032655615.1_ASM3265561v1_genomic.fna	GCF_032655615.1	MX15-G23Q	Contig	53234	190	3391469	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	190	parked	GCF_032655845.1_ASM3265584v1_genomic.fna	GCF_032655845.1	MX15-M3B	Contig	51740	808	3659436	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	191	parked	GCA_032916935.1_ASM3291693v1_genomic.fna	GCA_032916935.1	MX13-E87-6	Contig	50015	117	3430762	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	192	parked	GCA_032916965.1_ASM3291696v1_genomic.fna	GCA_032916965.1	MX15-E129B	Contig	49433	148	3383313	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	193	parked	GCF_032655825.1_ASM3265582v1_genomic.fna	GCF_032655825.1	MX15-E130I	Contig	47445	302	3509062	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	194	parked	GCF_032655675.1_ASM3265567v1_genomic.fna	GCF_032655675.1	MX13-E96-1	Contig	44704	433	3518495	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	195	parked	GCF_032655725.1_ASM3265572v1_genomic.fna	GCF_032655725.1	MX14-E111	Contig	44230	507	3605846	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	196	parked	GCA_032913035.1_ASM3291303v1_genomic.fna	GCA_032913035.1	NT20-V10	Contig	44042	161	3391869	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	197	parked	GCA_032917405.1_ASM3291740v1_genomic.fna	GCA_032917405.1	MX16-A3A	Contig	42409	162	3435207	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	198	parked	GCA_032916145.1_ASM3291614v1_genomic.fna	GCA_032916145.1	MX17-V20C	Contig	42074	128	3305769	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	199	parked	GCA_032917625.1_ASM3291762v1_genomic.fna	GCA_032917625.1	MX13-E79	Contig	40678	156	3476695	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	200	parked	GCA_032913105.1_ASM3291310v1_genomic.fna	GCA_032913105.1	NT20-V5-1	Contig	38181	146	3402953	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	201	parked	GCA_032917045.1_ASM3291704v1_genomic.fna	GCA_032917045.1	MX16-S2D	Contig	37813	148	3384738	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	202	parked	GCF_032655785.1_ASM3265578v1_genomic.fna	GCF_032655785.1	MX15-S3C	Contig	36956	342	3482521	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	203	parked	GCA_032917465.1_ASM3291746v1_genomic.fna	GCA_032917465.1	MX16-V9A	Contig	35876	176	3431781	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	204	parked	GCA_032913065.1_ASM3291306v1_genomic.fna	GCA_032913065.1	NT20-V8	Contig	35313	202	3393067	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	205	parked	GCF_032654965.1_ASM3265496v1_genomic.fna	GCF_032654965.1	MX15-115	Contig	35212	180	3462340	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	206	parked	GCA_032913115.1_ASM3291311v1_genomic.fna	GCA_032913115.1	NT20-V3-1	Contig	34519	154	3396573	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	207	parked	GCA_032913405.1_ASM3291340v1_genomic.fna	GCA_032913405.1	MX16-A5B	Contig	34475	167	3497387	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	208	parked	GCF_032655705.1_ASM3265570v1_genomic.fna	GCF_032655705.1	MX15-S3F	Contig	34174	374	3594733	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	209	parked	GCF_032654955.1_ASM3265495v1_genomic.fna	GCF_032654955.1	NT20-20	Contig	34162	156	3369895	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	210	parked	GCF_032656405.1_ASM3265640v1_genomic.fna	GCF_032656405.1	MX15-M3A	Contig	32846	784	3597358	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	211	parked	GCF_032655405.1_ASM3265540v1_genomic.fna	GCF_032655405.1	MX15-112	Contig	28407	204	3465039	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	212	parked	GCF_032655445.1_ASM3265544v1_genomic.fna	GCF_032655445.1	MX16-W	Contig	28075	210	3383199	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	213	parked	GCA_032913185.1_ASM3291318v1_genomic.fna	GCA_032913185.1	NT20-18	Contig	27914	199	3325891	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	214	parked	GCF_032655435.1_ASM3265543v1_genomic.fna	GCF_032655435.1	MX16-P35C	Contig	27722	202	3381052	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	215	parked	GCF_009792925.1_ASM979292v1_genomic.fna	GCF_009792925.1	NZ2541	Contig	26602	228	3321838	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	216	parked	GCA_032913285.1_ASM3291328v1_genomic.fna	GCA_032913285.1	NT20-10	Contig	24279	225	3342505	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	217	parked	GCA_032913415.1_ASM3291341v1_genomic.fna	GCA_032913415.1	MX19-Z1A	Contig	23039	255	3316721	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	218	parked	GCA_032913385.1_ASM3291338v1_genomic.fna	GCA_032913385.1	MX19-Z2C	Contig	22929	276	3337657	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	219	parked	GCA_032917805.1_ASM3291780v1_genomic.fna	GCA_032917805.1	MX15-G23H	Contig	21958	296	3328239	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	220	parked	GCA_032912855.1_ASM3291285v1_genomic.fna	GCA_032912855.1	MX19-Z16A	Contig	21813	226	3177394	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	221	parked	GCF_032655065.1_ASM3265506v1_genomic.fna	GCF_032655065.1	N20-17	Contig	21329	246	3255960	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	222	parked	GCF_009796095.1_ASM979609v1_genomic.fna	GCF_009796095.1	NZ5026	Contig	21022	263	3283188	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	223	parked	GCA_032916205.1_ASM3291620v1_genomic.fna	GCA_032916205.1	MX16-H6D	Contig	20826	271	3235813	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	224	parked	GCA_032916005.1_ASM3291600v1_genomic.fna	GCA_032916005.1	MX19-Z18D	Contig	20305	269	3289167	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	225	parked	GCA_032913245.1_ASM3291324v1_genomic.fna	GCA_032913245.1	NT20-11	Contig	20099	313	3361538	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	226	parked	GCA_032916105.1_ASM3291610v1_genomic.fna	GCA_032916105.1	MX19-Z5B	Contig	19677	268	3185718	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	227	parked	GCF_032655125.1_ASM3265512v1_genomic.fna	GCF_032655125.1	MX19-Z5C	Contig	19675	275	3282215	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	228	parked	GCF_032655285.1_ASM3265528v1_genomic.fna	GCF_032655285.1	MX17-R165D	Contig	19522	468	3414984	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	229	parked	GCA_032916185.1_ASM3291618v1_genomic.fna	GCA_032916185.1	MX17-V20A	Contig	19471	246	3266620	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	230	parked	GCF_009796055.1_ASM979605v1_genomic.fna	GCF_009796055.1	NZ1811	Contig	19108	333	3273907	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	231	parked	GCF_009796155.1_ASM979615v1_genomic.fna	GCF_009796155.1	ATCC 10202	Contig	18232	334	3275372	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	232	parked	GCA_054589015.1_ASM5458901v1_genomic.fna	GCA_054589015.1	MAFF 212519	Contig	18207	354	3306021	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	233	parked	GCF_009796175.1_ASM979617v1_genomic.fna	GCF_009796175.1	CFBP2500	Contig	18192	332	3305560	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	234	parked	GCA_032913225.1_ASM3291322v1_genomic.fna	GCA_032913225.1	NT20-8	Contig	17322	329	3331291	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	235	parked	GCF_002151065.1_ASM215106v1_genomic.fna	GCF_002151065.1	CASJ003	Contig	17203	423	3252315	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	236	parked	GCF_002151055.1_ASM215105v1_genomic.fna	GCF_002151055.1	CASJ005	Contig	16466	313	3195950	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	237	parked	GCA_032913265.1_ASM3291326v1_genomic.fna	GCA_032913265.1	N20-16	Contig	15983	303	3271424	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	238	parked	GCA_032915985.1_ASM3291598v1_genomic.fna	GCA_032915985.1	MX19-Z18C	Contig	15344	342	3259802	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	239	parked	GCF_009793305.1_ASM979330v1_genomic.fna	GCF_009793305.1	ARZ28	Contig	15055	434	3281597	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	240	parked	GCA_032916125.1_ASM3291612v1_genomic.fna	GCA_032916125.1	MX19-Z2A	Contig	14784	334	3167413	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	241	parked	GCA_032916065.1_ASM3291606v1_genomic.fna	GCA_032916065.1	MX19-Z6C	Contig	14716	354	3263916	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	242	parked	GCF_002159015.1_ASM215901v1_genomic.fna	GCF_002159015.1	CASJ004	Contig	14451	469	3308147	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	243	parked	GCA_032913345.1_ASM3291334v1_genomic.fna	GCA_032913345.1	MX19-Z17C	Contig	14341	432	3274974	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	244	parked	GCA_032916025.1_ASM3291602v1_genomic.fna	GCA_032916025.1	MX19-Z17A	Contig	13927	363	3192603	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	245	parked	GCA_032915945.1_ASM3291594v1_genomic.fna	GCA_032915945.1	MX19-Z19C	Contig	13445	382	3236563	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	246	parked	GCA_032916265.1_ASM3291626v1_genomic.fna	GCA_032916265.1	MX16-I5R	Contig	12935	385	3090733	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	247	parked	GCF_032655365.1_ASM3265536v1_genomic.fna	GCF_032655365.1	MX17-E154D	Contig	12048	622	3292099	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	248	parked	GCA_032913205.1_ASM3291320v1_genomic.fna	GCA_032913205.1	NT20-2	Contig	11707	440	3303842	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	249	parked	GCA_032913305.1_ASM3291330v1_genomic.fna	GCA_032913305.1	N20-13	Contig	11349	415	3160894	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	250	parked	GCA_032912845.1_ASM3291284v1_genomic.fna	GCA_032912845.1	MX19-I16C	Contig	11133	437	3197459	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	251	parked	GCA_032915905.1_ASM3291590v1_genomic.fna	GCA_032915905.1	MX18-E4B	Contig	10530	463	3129624	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	252	parked	GCA_032913365.1_ASM3291336v1_genomic.fna	GCA_032913365.1	MX19-Z19B	Contig	10530	530	3219300	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	253	parked	GCA_032913085.1_ASM3291308v1_genomic.fna	GCA_032913085.1	NT20-V6-1	Contig	10390	498	3223721	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	254	parked	GCA_032913525.1_ASM3291352v1_genomic.fna	GCA_032913525.1	MX19-Z2B	Contig	10251	593	3213198	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	255	parked	GCF_044004635.1_ASM4400463v1_genomic.fna	GCF_044004635.1	CMM	Contig	10181	503	3154189	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	256	parked	GCA_032915865.1_ASM3291586v1_genomic.fna	GCA_032915865.1	MX19-I16D	Contig	10073	629	3274603	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	257	parked	GCF_003576095.1_ASM357609v1_genomic.fna	GCF_003576095.1	CFBP 1195	Contig	7817	805	3203451	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	258	parked	GCA_032915965.1_ASM3291596v1_genomic.fna	GCA_032915965.1	MX18-E3B	Contig	7246	783	3213972	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	259	parked	GCA_032916085.1_ASM3291608v1_genomic.fna	GCA_032916085.1	MX19-Z11C	Contig	7063	572	2873020	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	260	parked	GCF_032655245.1_ASM3265524v1_genomic.fna	GCF_032655245.1	MX18-R6E	Contig	6718	848	3341657	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	261	parked	GCA_032915925.1_ASM3291592v1_genomic.fna	GCA_032915925.1	MX18-E3A	Contig	6318	850	3066328	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter michiganensis	262	parked	GCA_003576105.1_ASM357610v1_genomic.fna	GCA_003576105.1	CFBP 6488	Contig	2990	1892	3225538	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	1	kept	GCF_052047575.1_ASM5204757v1_genomic.fna	GCF_052047575.1	CIC349	Complete Genome	3073701	1	3073701	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	2	kept	GCF_052045535.1_ASM5204553v1_genomic.fna	GCF_052045535.1	CDK091	Complete Genome	3072024	1	3072024	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	3	kept	GCF_052046005.1_ASM5204600v1_genomic.fna	GCF_052046005.1	CDK044	Complete Genome	3072024	3	3125097	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	4	kept	GCF_023277865.1_ASM2327786v1_genomic.fna	GCF_023277865.1	419B	Complete Genome	3072014	1	3072014	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	5	kept	GCF_021923125.1_ASM2192312v1_genomic.fna	GCF_021923125.1	A6096	Complete Genome	3069018	1	3069018	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	6	kept	GCF_052048215.1_ASM5204821v1_genomic.fna	GCF_052048215.1	CIC296	Complete Genome	3068945	1	3068945	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	7	kept	GCF_023279165.1_ASM2327916v1_genomic.fna	GCF_023279165.1	44	Complete Genome	3068930	2	3142110	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	8	kept	GCF_051295245.1_ASM5129524v1_genomic.fna	GCF_051295245.1	CIC400	Complete Genome	3068926	1	3068926	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	9	kept	GCF_051122375.1_ASM5112237v1_genomic.fna	GCF_051122375.1	CDK032	Complete Genome	3067282	3	3191185	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	10	kept	GCF_023277845.1_ASM2327784v1_genomic.fna	GCF_023277845.1	CIBA	Complete Genome	3065326	1	3065326	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	11	kept	GCF_052049005.1_ASM5204900v1_genomic.fna	GCF_052049005.1	CIC056	Complete Genome	3065253	1	3065253	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	12	kept	GCF_009739635.2_ASM973963v2_genomic.fna	GCF_009739635.2	06-1	Complete Genome	3065242	1	3065242	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	13	kept	GCF_056585215.1_ASM5658521v1_genomic.fna	GCF_056585215.1	VRP0019	Complete Genome	3065239	1	3065239	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	14	kept	GCF_009739615.2_ASM973961v2_genomic.fna	GCF_009739615.2	7580	Complete Genome	3065236	1	3065236	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	15	kept	GCF_056585235.1_ASM5658523v1_genomic.fna	GCF_056585235.1	VRP0014	Complete Genome	3065232	1	3065232	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	16	kept	GCF_023539135.1_ASM2353913v1_genomic.fna	GCF_023539135.1	CNK-2	Complete Genome	3065216	1	3065216	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	17	kept	GCF_052048995.1_ASM5204899v1_genomic.fna	GCF_052048995.1	CIC252	Complete Genome	3065153	1	3065153	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	18	kept	GCF_056585195.1_ASM5658519v1_genomic.fna	GCF_056585195.1	VRP0021	Complete Genome	3065104	1	3065104	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	19	kept	GCF_051295305.1_ASM5129530v1_genomic.fna	GCF_051295305.1	CIC365	Complete Genome	3064755	1	3064755	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	20	kept	GCF_051295235.1_ASM5129523v1_genomic.fna	GCF_051295235.1	CIC369	Complete Genome	3064420	1	3064420	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	21	kept	GCF_009739595.2_ASM973959v2_genomic.fna	GCF_009739595.2	HF4	Complete Genome	3064293	1	3064293	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	22	kept	GCF_023277825.1_ASM2327782v1_genomic.fna	GCF_023277825.1	SL1	Complete Genome	3064238	1	3064238	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	23	kept	GCF_051294955.1_ASM5129495v1_genomic.fna	GCF_051294955.1	CDK039	Complete Genome	3063843	2	3147131	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	24	kept	GCF_052045425.1_ASM5204542v1_genomic.fna	GCF_052045425.1	CDK110	Complete Genome	3063835	1	3063835	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	25	kept	GCF_051046825.1_ASM5104682v1_genomic.fna	GCF_051046825.1	STE-U 9951	Complete Genome	3063824	1	3063824	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	26	parked	GCF_051046845.1_ASM5104684v1_genomic.fna	GCF_051046845.1	STE-U 9948	Complete Genome	3063813	1	3063813	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	27	parked	GCF_052046735.1_ASM5204673v1_genomic.fna	GCF_052046735.1	CDK046	Complete Genome	3063175	3	3163640	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	28	parked	GCF_051046835.1_ASM5104683v1_genomic.fna	GCF_051046835.1	STE-U 9949	Complete Genome	3063173	1	3063173	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	29	parked	GCF_052045995.1_ASM5204599v1_genomic.fna	GCF_052045995.1	CDK045	Complete Genome	3063173	3	3146143	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	30	parked	GCF_052045545.1_ASM5204554v1_genomic.fna	GCF_052045545.1	CDK057	Complete Genome	3063148	1	3063148	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	31	parked	GCF_050308175.1_CN26_MX_genomic.fna	GCF_050308175.1	CN26	Complete Genome	3061248	1	3061248	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	32	parked	GCF_052047585.1_ASM5204758v1_genomic.fna	GCF_052047585.1	CIC359	Complete Genome	3060413	1	3060413	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	33	parked	GCF_052048225.1_ASM5204822v1_genomic.fna	GCF_052048225.1	CIC251	Complete Genome	3060407	1	3060407	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	34	parked	GCF_050308135.1_CN21_MX_genomic.fna	GCF_050308135.1	CN21	Complete Genome	3060393	1	3060393	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	35	parked	GCF_050308285.1_ASM5030828v1_genomic.fna	GCF_050308285.1	CN17	Complete Genome	3060391	1	3060391	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	36	parked	GCF_050308325.1_ASM5030832v1_genomic.fna	GCF_050308325.1	CN8	Complete Genome	3060389	1	3060389	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	37	parked	GCF_050308245.1_ASM5030824v1_genomic.fna	GCF_050308245.1	CN27	Complete Genome	3060379	1	3060379	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	38	parked	GCF_050308215.1_ASM5030821v1_genomic.fna	GCF_050308215.1	CN30	Complete Genome	3060377	1	3060377	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	39	parked	GCF_050308275.1_ASM5030827v1_genomic.fna	GCF_050308275.1	CN18	Complete Genome	3060376	1	3060376	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	40	parked	GCF_050308205.1_ASM5030820v1_genomic.fna	GCF_050308205.1	CN9	Complete Genome	3060376	1	3060376	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	41	parked	GCF_050308185.1_ASM5030818v1_genomic.fna	GCF_050308185.1	CN23	Complete Genome	3060376	1	3060376	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	42	parked	GCF_050308265.1_ASM5030826v1_genomic.fna	GCF_050308265.1	CN19	Complete Genome	3060374	1	3060374	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	43	parked	GCF_050308255.1_ASM5030825v1_genomic.fna	GCF_050308255.1	CN25	Complete Genome	3060374	1	3060374	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	44	parked	GCF_050308235.1_ASM5030823v1_genomic.fna	GCF_050308235.1	CN28	Complete Genome	3060368	1	3060368	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	45	parked	GCF_050308225.1_ASM5030822v1_genomic.fna	GCF_050308225.1	CN31	Complete Genome	3060363	1	3060363	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	46	parked	GCF_050308315.1_ASM5030831v1_genomic.fna	GCF_050308315.1	CN11	Complete Genome	3060343	1	3060343	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	47	parked	GCF_055472345.1_ASM5547234v1_genomic.fna	GCF_055472345.1	VRP0052	Complete Genome	3060336	1	3060336	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	48	parked	GCF_055470765.1_ASM5547076v1_genomic.fna	GCF_055470765.1	VRP0062	Complete Genome	3060336	1	3060336	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	49	parked	GCF_055470835.1_ASM5547083v1_genomic.fna	GCF_055470835.1	VRP0059	Complete Genome	3060331	1	3060331	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	50	parked	GCF_055470755.1_ASM5547075v1_genomic.fna	GCF_055470755.1	VRP0063	Complete Genome	3060331	1	3060331	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	51	parked	GCF_055470705.1_ASM5547070v1_genomic.fna	GCF_055470705.1	VRP0066	Complete Genome	3060331	1	3060331	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	52	parked	GCF_050308335.1_ASM5030833v1_genomic.fna	GCF_050308335.1	CN3	Complete Genome	3060330	1	3060330	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	53	parked	GCF_050308195.1_ASM5030819v1_genomic.fna	GCF_050308195.1	CN6	Complete Genome	3060330	1	3060330	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	54	parked	GCF_056585275.1_ASM5658527v1_genomic.fna	GCF_056585275.1	VRP0126	Complete Genome	3060329	1	3060329	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	55	parked	GCF_055470695.1_ASM5547069v1_genomic.fna	GCF_055470695.1	VRP0065	Complete Genome	3060329	1	3060329	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	56	parked	GCF_050308305.1_ASM5030830v1_genomic.fna	GCF_050308305.1	CN12	Complete Genome	3060329	1	3060329	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	57	parked	GCF_055470565.1_ASM5547056v1_genomic.fna	GCF_055470565.1	VRP0069	Complete Genome	3060313	1	3060313	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	58	parked	GCF_055471585.1_ASM5547158v1_genomic.fna	GCF_055471585.1	VRP0055	Complete Genome	3060310	1	3060310	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	59	parked	GCF_055471115.1_ASM5547111v1_genomic.fna	GCF_055471115.1	VRP0057	Complete Genome	3060305	1	3060305	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	60	parked	GCF_055470675.1_ASM5547067v1_genomic.fna	GCF_055470675.1	VRP0068	Complete Genome	3060303	1	3060303	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	61	parked	GCF_055470725.1_ASM5547072v1_genomic.fna	GCF_055470725.1	VRP0064	Complete Genome	3060302	1	3060302	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	62	parked	GCF_055470775.1_ASM5547077v1_genomic.fna	GCF_055470775.1	VRP0060	Complete Genome	3060301	1	3060301	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	63	parked	GCF_055470845.1_ASM5547084v1_genomic.fna	GCF_055470845.1	VRP0061	Complete Genome	3060293	1	3060293	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	64	parked	GCF_055470715.1_ASM5547071v1_genomic.fna	GCF_055470715.1	VRP0070	Complete Genome	3060293	1	3060293	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	65	parked	GCF_055470575.1_ASM5547057v1_genomic.fna	GCF_055470575.1	VRP0067	Complete Genome	3060291	1	3060291	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	66	parked	GCF_050308295.1_ASM5030829v1_genomic.fna	GCF_050308295.1	CN16	Complete Genome	3060289	1	3060289	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	67	parked	GCF_055470785.1_ASM5547078v1_genomic.fna	GCF_055470785.1	VRP0058	Complete Genome	3060287	1	3060287	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	68	parked	GCF_055472315.1_ASM5547231v1_genomic.fna	GCF_055472315.1	VRP0053	Complete Genome	3060284	1	3060284	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	69	parked	GCF_055471125.1_ASM5547112v1_genomic.fna	GCF_055471125.1	VRP0056	Complete Genome	3060284	1	3060284	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	70	parked	GCF_055471595.1_ASM5547159v1_genomic.fna	GCF_055471595.1	VRP0054	Complete Genome	3060261	1	3060261	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	71	parked	GCF_055470685.1_ASM5547068v1_genomic.fna	GCF_055470685.1	VRP0071	Complete Genome	3060249	1	3060249	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	72	parked	GCF_001643055.1_ASM164305v1_genomic.fna	GCF_001643055.1	DOAB 395	Contig	188793	25	3077355	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter nebraskensis	73	parked	GCF_000966585.1_ASM96658v1_genomic.fna	GCF_000966585.1	DOAB 397	Contig	142187	28	3059794	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter phaseoli	1	kept	GCF_059995205.1_ASM5999520v1_genomic.fna	GCF_059995205.1	A6104	Complete Genome	3154243	1	3154243	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	2	kept	GCF_059995215.1_ASM5999521v1_genomic.fna	GCF_059995215.1	A6108	Complete Genome	3111949	1	3111949	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	3	kept	GCF_021923065.1_ASM2192306v1_genomic.fna	GCF_021923065.1	CFBP 8217	Complete Genome	3103717	2	3221227	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	4	kept	GCF_021922925.1_ASM2192292v1_genomic.fna	GCF_021922925.1	LPPA 982	Complete Genome	3103693	2	3226754	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	5	kept	GCF_015351135.1_ASM1535113v1_genomic.fna	GCF_015351135.1	VKM Ac-2886	Scaffold	2249679	22	3361839	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	6	kept	GCF_022815625.1_ASM2281562v1_genomic.fna	GCF_022815625.1	VKM Ac-2921	Scaffold	763097	11	3180202	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	7	kept	GCF_017876895.1_ASM1787689v1_genomic.fna	GCF_017876895.1	PvP036	Contig	3129984	1	3129984	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	8	kept	GCF_030814585.1_ASM3081458v1_genomic.fna	GCF_030814585.1	PvP112	Contig	3129973	1	3129973	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	9	kept	GCF_040546435.1_ASM4054643v1_genomic.fna	GCF_040546435.1	PvP092	Contig	3109368	1	3109368	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	10	kept	GCF_016907095.1_ASM1690709v1_genomic.fna	GCF_016907095.1	PvP097	Contig	3100314	1	3100314	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	11	kept	GCF_003576405.1_ASM357640v1_genomic.fna	GCF_003576405.1	CFBP 8615	Contig	10006	620	3129032	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter phaseoli	12	kept	GCF_003576445.1_ASM357644v1_genomic.fna	GCF_003576445.1	CFBP 8627	Contig	5336	1009	3051974	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter quasicaliforniensis	1	kept	GCF_021919125.1_ASM2191912v1_genomic.fna	GCF_021919125.1	A6099	Complete Genome	3260953	2	3325806	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter quasicaliforniensis	2	kept	GCF_051201705.1_ASM5120170v1_genomic.fna	GCF_051201705.1	A6308	Complete Genome	3257311	1	3257311	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter quasicaliforniensis	3	kept	GCF_015351125.1_ASM1535112v1_genomic.fna	GCF_015351125.1	VKM Ac-2542	Scaffold	1206839	6	3341639	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter quasicaliforniensis	4	kept	GCF_015351105.1_ASM1535110v1_genomic.fna	GCF_015351105.1	VKM Ac-2872	Scaffold	884001	17	3510193	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter quasicaliforniensis	5	kept	GCF_015351075.1_ASM1535107v1_genomic.fna	GCF_015351075.1	VKM Ac-2873	Scaffold	534200	16	3312563	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter rahimiani	1	kept	GCF_052654495.1_ASM5265449v1_genomic.fna	GCF_052654495.1	km1a	Complete Genome	3178958	1	3178958	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter rahimiani	2	kept	GCF_030816895.1_ASM3081689v1_genomic.fna	GCF_030816895.1	B3I6	Contig	3218484	1	3218484	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter rahimiani	3	kept	GCF_032917815.1_ASM3291781v1_genomic.fna	GCF_032917815.1	MX14-G9D	Contig	12218	452	3186446	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter seminis	1	kept	GCF_051201715.1_ASM5120171v1_genomic.fna	GCF_051201715.1	A4868	Complete Genome	3267398	1	3267398	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter seminis	2	kept	GCF_000698005.1_Cm26808.1_genomic.fna	GCF_000698005.1	LMG 26808	Contig	383307	70	3420753	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter seminis	3	kept	GCF_003576195.1_ASM357619v1_genomic.fna	GCF_003576195.1	CFBP 7493	Contig	8769	782	3275699	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	1	kept	GCF_024532035.1_ASM2453203v1_genomic.fna	GCF_024532035.1	K496	Complete Genome	3266016	2	3401445	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	2	kept	GCF_000069225.1_ASM6922v1_genomic.fna	GCF_000069225.1	ATCC 33113	Complete Genome	3258645	3	3403786	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	3	kept	GCF_002240585.1_ASM224058v1_genomic.fna	GCF_002240585.1	CFIA-CsR14	Contig	3265846	6	3411659	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	4	kept	GCF_002240555.1_ASM224055v1_genomic.fna	GCF_002240555.1	CFIA-Cs3N	Contig	3205544	5	3363942	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	5	kept	GCF_051069335.1_ASM5106933v1_genomic.fna	GCF_051069335.1	GBBC 231	Contig	54756	99	3297549	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	6	kept	GCF_051069275.1_ASM5106927v1_genomic.fna	GCF_051069275.1	GBBC 233	Contig	54756	103	3334757	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	7	kept	GCF_051069415.1_ASM5106941v1_genomic.fna	GCF_051069415.1	GBBC 220	Contig	54413	101	3308669	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	8	kept	GCF_051069495.1_ASM5106949v1_genomic.fna	GCF_051069495.1	GBBC 214	Contig	53453	104	3309209	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	9	kept	GCF_051069475.1_ASM5106947v1_genomic.fna	GCF_051069475.1	GBBC 213	Contig	53405	103	3309470	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	10	kept	GCF_051068355.1_ASM5106835v1_genomic.fna	GCF_051068355.1	LMG 6600	Contig	53363	105	3308564	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	11	kept	GCF_051069455.1_ASM5106945v1_genomic.fna	GCF_051069455.1	GBBC 219	Contig	51949	104	3309051	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	12	kept	GCF_051069175.1_ASM5106917v1_genomic.fna	GCF_051069175.1	GBBC 241	Contig	51948	102	3312770	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	13	kept	GCF_051069135.1_ASM5106913v1_genomic.fna	GCF_051069135.1	GBBC 254	Contig	51948	106	3310230	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	14	kept	GCF_051068395.1_ASM5106839v1_genomic.fna	GCF_051068395.1	LMG 5963	Contig	51944	103	3307771	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	15	kept	GCF_051069355.1_ASM5106935v1_genomic.fna	GCF_051069355.1	GBBC 229	Contig	51086	105	3336008	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	16	kept	GCF_051068275.1_ASM5106827v1_genomic.fna	GCF_051068275.1	PD1093	Contig	49941	104	3302739	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	17	kept	GCF_051069375.1_ASM5106937v1_genomic.fna	GCF_051069375.1	GBBC 230	Contig	49936	103	3311222	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	18	kept	GCF_051068495.1_ASM5106849v1_genomic.fna	GCF_051068495.1	LMG 2895	Contig	49936	104	3310243	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	19	kept	GCF_051069095.1_ASM5106909v1_genomic.fna	GCF_051069095.1	GBBC 258	Contig	49936	108	3312544	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	20	kept	GCF_051068235.1_ASM5106823v1_genomic.fna	GCF_051068235.1	PD323	Contig	49934	107	3308450	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	21	kept	GCF_051068515.1_ASM5106851v1_genomic.fna	GCF_051068515.1	LMG 2889	Contig	49934	107	3307111	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	22	kept	GCF_051068255.1_ASM5106825v1_genomic.fna	GCF_051068255.1	PD10	Contig	49900	105	3283901	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	23	kept	GCF_051069015.1_ASM5106901v1_genomic.fna	GCF_051069015.1	GBBC 277	Contig	49801	104	3307646	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	24	kept	GCF_051068415.1_ASM5106841v1_genomic.fna	GCF_051068415.1	LMG 5922	Contig	49800	102	3288546	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	25	kept	GCF_051069215.1_ASM5106921v1_genomic.fna	GCF_051069215.1	GBBC 236	Contig	49800	104	3296782	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	26	parked	GCF_051069295.1_ASM5106929v1_genomic.fna	GCF_051069295.1	GBBC 232	Contig	49800	105	3335418	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	27	parked	GCF_051069435.1_ASM5106943v1_genomic.fna	GCF_051069435.1	GBBC 227	Contig	49800	106	3312508	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	28	parked	GCF_051069115.1_ASM5106911v1_genomic.fna	GCF_051069115.1	GBBC 251	Contig	49800	107	3334330	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	29	parked	GCF_051069235.1_ASM5106923v1_genomic.fna	GCF_051069235.1	GBBC 239	Contig	49794	105	3310331	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	30	parked	GCF_051068335.1_ASM5106833v1_genomic.fna	GCF_051068335.1	LMG 6526	Contig	49719	105	3308260	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	31	parked	GCF_051069395.1_ASM5106939v1_genomic.fna	GCF_051069395.1	GBBC 228	Contig	49707	111	3307607	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	32	parked	GCF_051071705.1_ASM5107170v1_genomic.fna	GCF_051071705.1	2666-10	Contig	49665	107	3332460	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	33	parked	GCF_051069255.1_ASM5106925v1_genomic.fna	GCF_051069255.1	GBBC 235	Contig	49663	106	3309414	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	34	parked	GCF_051069555.1_ASM5106955v1_genomic.fna	GCF_051069555.1	GBBC 1882	Contig	49662	103	3309674	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	35	parked	GCF_051068475.1_ASM5106847v1_genomic.fna	GCF_051068475.1	LMG 5842	Contig	49662	106	3304343	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	36	parked	GCF_051069195.1_ASM5106919v1_genomic.fna	GCF_051069195.1	GBBC 240	Contig	49662	110	3306038	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	37	parked	GCF_051069035.1_ASM5106903v1_genomic.fna	GCF_051069035.1	GBBC 276	Contig	49662	111	3329581	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	38	parked	GCF_051068295.1_ASM5106829v1_genomic.fna	GCF_051068295.1	LMG 6715	Contig	49659	107	3308251	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	39	parked	GCF_051068975.1_ASM5106897v1_genomic.fna	GCF_051068975.1	GBBC 280	Contig	49659	107	3304781	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	40	parked	GCF_051069315.1_ASM5106931v1_genomic.fna	GCF_051069315.1	GBBC 234	Contig	48552	105	3310690	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	41	parked	GCF_051069155.1_ASM5106915v1_genomic.fna	GCF_051069155.1	GBBC 250	Contig	48552	107	3334370	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	42	parked	GCF_051071765.1_ASM5107176v1_genomic.fna	GCF_051071765.1	1705700	Contig	48550	109	3306636	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	43	parked	GCF_051068375.1_ASM5106837v1_genomic.fna	GCF_051068375.1	LMG 5964	Contig	48549	105	3307615	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	44	parked	GCF_051068315.1_ASM5106831v1_genomic.fna	GCF_051068315.1	LMG 6709	Contig	48253	106	3302876	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	45	parked	GCF_051069055.1_ASM5106905v1_genomic.fna	GCF_051069055.1	GBBC 275	Contig	48131	107	3307111	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	46	parked	GCF_051068455.1_ASM5106845v1_genomic.fna	GCF_051068455.1	LMG 5870	Contig	48131	111	3296190	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	47	parked	GCF_051068435.1_ASM5106843v1_genomic.fna	GCF_051068435.1	LMG 5875	Contig	48086	111	3307847	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	48	parked	GCF_051069515.1_ASM5106951v1_genomic.fna	GCF_051069515.1	GBBC 1958	Contig	47290	107	3330899	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	49	parked	GCF_051069075.1_ASM5106907v1_genomic.fna	GCF_051069075.1	GBBC 273	Contig	47173	105	3308833	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter sepedonicus	50	parked	GCF_014802555.1_ASM1480255v1_genomic.fna	GCF_014802555.1		Contig	29268	153	3253570	target_genome	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Clavibacter tessellarius	1	kept	GCF_037888935.1_ASM3788893v1_genomic.fna	GCF_037888935.1	ARGTr 8-1	Complete Genome	3263998	2	3317076	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	2	kept	GCF_021922985.1_ASM2192298v1_genomic.fna	GCF_021922985.1	ATCC 33566	Complete Genome	3254008	4	3366694	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	3	kept	GCF_056114625.1_ASM5611462v1_genomic.fna	GCF_056114625.1	Sh2113	Complete Genome	3233958	1	3233958	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	4	kept	GCF_042683505.1_ASM4268350v1_genomic.fna	GCF_042683505.1	ICMP 7221	Contig	3261850	4	3467245	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	5	kept	GCF_047653775.1_ASM4765377v1_genomic.fna	GCF_047653775.1	Sh2121	Contig	1867808	10	3267116	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	6	kept	GCF_047532755.1_ASM4753275v1_genomic.fna	GCF_047532755.1	Sh2036	Contig	856389	9	3323623	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	7	kept	GCF_047653765.1_ASM4765376v1_genomic.fna	GCF_047653765.1	Sh2122	Contig	548461	10	3227054	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	8	kept	GCF_018598325.1_ASM1859832v1_genomic.fna	GCF_018598325.1	CFBP 3399	Contig	98267	68	3264462	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter tessellarius	9	kept	GCF_002151185.1_ASM215118v1_genomic.fna	GCF_002151185.1	CFBP8017	Contig	95162	65	3172268	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter vidaverae	1	kept	GCF_052046745.1_ASM5204674v1_genomic.fna	GCF_052046745.1	CDK015	Complete Genome	3138742	1	3138742	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter vidaverae	2	kept	GCF_014775655.1_ASM1477565v1_genomic.fna	GCF_014775655.1	DM1	Complete Genome	3098336	1	3098336	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter vidaverae	3	kept	GCF_001280205.1_ASM128020v1_genomic.fna	GCF_001280205.1	PF008	Complete Genome	3056296	3	3241713	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	1	kept	GCF_052654485.1_ASM5265448v1_genomic.fna	GCF_052654485.1	km3a	Complete Genome	3107837	1	3107837	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	2	kept	GCF_047530535.1_ASM4753053v1_genomic.fna	GCF_047530535.1	Sh2358	Contig	2539128	3	3120367	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	3	kept	GCF_047529975.1_ASM4752997v1_genomic.fna	GCF_047529975.1	Sh3003	Contig	1569100	2	3135505	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	4	kept	GCF_047530555.1_ASM4753055v1_genomic.fna	GCF_047530555.1	Sh2130	Contig	980792	7	3093574	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	5	kept	GCF_047345555.1_ASM4734555v1_genomic.fna	GCF_047345555.1	Sh2141	Contig	930678	14	3221176	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Clavibacter zhangzhiyongii	6	kept	GCF_016900975.1_ASM1690097v1_genomic.fna	GCF_016900975.1	DM3	Contig	8159	684	3018524	target_genome	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	1	kept	GCF_048755835.1_ASM4875583v1_genomic.fna	GCF_048755835.1	G77	Complete Genome	3393262	1	3393262	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	2	kept	GCF_003234265.2_ASM323426v2_genomic.fna	GCF_003234265.2	MCSS17_015	Complete Genome	3318982	1	3318982	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	3	kept	GCF_003224435.2_ASM322443v2_genomic.fna	GCF_003224435.2	MCPF17_050	Complete Genome	3273239	1	3273239	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	4	kept	GCF_003234475.1_ASM323447v1_genomic.fna	GCF_003234475.1	MCBD17_008	Scaffold	176883	34	3425119	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	5	kept	GCF_003224335.1_ASM322433v1_genomic.fna	GCF_003224335.1	MCJR17_055	Contig	471897	12	3287344	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	6	kept	GCF_003224355.1_ASM322435v1_genomic.fna	GCF_003224355.1	MCBD17_029	Contig	407335	28	3285849	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	7	kept	GCF_003224415.1_ASM322441v1_genomic.fna	GCF_003224415.1	MCBD17_023	Contig	371613	31	3272095	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	8	kept	GCF_003224375.1_ASM322437v1_genomic.fna	GCF_003224375.1	MCPF17_015	Contig	339610	23	3286000	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	9	kept	GCF_003234855.1_ASM323485v1_genomic.fna	GCF_003234855.1	MCBD17_032	Contig	244541	26	3320482	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	10	kept	GCF_003224295.1_ASM322429v1_genomic.fna	GCF_003224295.1	MCPF17_046	Contig	196447	36	3318859	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aetherium	11	kept	GCF_003234525.1_ASM323452v1_genomic.fna	GCF_003234525.1	MCBD17_021	Contig	190428	33	3268599	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	1	kept	GCF_059008105.1_ASM5900810v1_genomic.fna	GCF_059008105.1	Sh3027	Complete Genome	3592443	2	3673702	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	2	kept	GCF_016267665.1_ASM1626766v1_genomic.fna	GCF_016267665.1	YC1	Complete Genome	3301309	2	3378526	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	3	kept	GCF_062024709.1_ASM62024709v1_genomic.fna	GCF_062024709.1	FA1.1M3	Scaffold	174606	41	3638012	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	4	kept	GCF_020297365.1_ASM2029736v1_genomic.fna	GCF_020297365.1	PL-347	Scaffold	79107	68	3318042	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	5	kept	GCF_018598555.1_ASM1859855v1_genomic.fna	GCF_018598555.1	CFBP 8824	Contig	174189	35	3603541	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	6	kept	GCF_018598545.1_ASM1859854v1_genomic.fna	GCF_018598545.1	CFBP 8823	Contig	99874	65	3749403	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium aurantiacum	7	kept	GCF_018598365.1_ASM1859836v1_genomic.fna	GCF_018598365.1	CFBP 8818	Contig	96990	73	3718276	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium caseinilyticum	1	kept	GCF_054956955.1_ASM5495695v1_genomic.fna	GCF_054956955.1	RM9	Complete Genome	3474087	2	3535914	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium caseinilyticum	2	kept	GCF_030362955.1_ASM3036295v1_genomic.fna	GCF_030362955.1	RHCKG23	Contig	366090	25	3550351	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium caseinilyticum	3	kept	GCF_003234185.1_ASM323418v1_genomic.fna	GCF_003234185.1	MCSS17_008	Contig	249265	36	3252144	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	1	kept	GCF_001865055.2_ASM186505v2_genomic.fna	GCF_001865055.2	MCBA15_004	Complete Genome	3630731	1	3630731	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	2	kept	GCF_001864935.2_ASM186493v2_genomic.fna	GCF_001864935.2	MCBA15_012	Complete Genome	3577139	1	3577139	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	3	kept	GCF_030178475.1_ASM3017847v1_genomic.fna	GCF_030178475.1	A02	Complete Genome	3544040	2	3555568	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	4	kept	GCF_021049325.1_ASM2104932v1_genomic.fna	GCF_021049325.1	C1	Complete Genome	3473005	4	3685999	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	5	kept	GCF_013347145.1_ASM1334714v1_genomic.fna	GCF_013347145.1	csp3	Chromosome	100101	74	3365398	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	6	kept	GCF_007672875.1_ASM767287v1_genomic.fna	GCF_007672875.1	DE0401	Scaffold	579728	26	3529803	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	7	kept	GCF_042429055.1_ASM4242905v1_genomic.fna	GCF_042429055.1	JCM 1344	Scaffold	484941	35	3652764	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	8	kept	GCF_024997915.1_ASM2499791v1_genomic.fna	GCF_024997915.1	LMG 8786	Scaffold	368151	25	3589241	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	9	kept	GCF_014646735.1_ASM1464673v1_genomic.fna	GCF_014646735.1	JCM 1345	Scaffold	310940	32	3590183	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	10	kept	GCF_051965675.1_ASM5196567v1_genomic.fna	GCF_051965675.1	SAFR-003	Scaffold	281461	43	3409322	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	11	kept	GCF_053615855.1_ASM5361585v1_genomic.fna	GCF_053615855.1	NPDC055882	Scaffold	199974	45	4056288	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	12	kept	GCF_006715175.1_ASM671517v1_genomic.fna	GCF_006715175.1	DSM 20528	Contig	3612036	1	3612036	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	13	kept	GCF_024919515.1_ASM2491951v1_genomic.fna	GCF_024919515.1	ATCC BAA-143	Contig	428670	19	3519267	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	14	kept	GCF_003349855.1_ASM334985v1_genomic.fna	GCF_003349855.1	AG1037	Contig	392006	24	3542685	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	15	kept	GCF_013359825.1_ASM1335982v1_genomic.fna	GCF_013359825.1	DSM 20512	Contig	88436	127	3674993	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	16	kept	GCF_030226625.1_ASM3022662v1_genomic.fna	GCF_030226625.1	UMB7856-SM462G	Contig	38910	158	3589863	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	17	kept	GCF_001705035.1_ASM170503v1_genomic.fna	GCF_001705035.1	UCD-KPL2560	Contig	36322	156	3480487	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citreum	18	kept	GCF_001475775.1_ASM147577v1_genomic.fna	GCF_001475775.1	NS330	Contig	29468	241	3453097	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citri	1	kept	GCF_040685235.1_ASM4068523v1_genomic.fna	GCF_040685235.1	NPDC089185	Scaffold	282073	39	3419488	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citri	2	kept	GCF_030363035.1_ASM3036303v1_genomic.fna	GCF_030363035.1	RHCKG28	Contig	353684	23	3452592	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citri	3	kept	GCF_001742745.1_ASM174274v1_genomic.fna	GCF_001742745.1	ER1/6	Contig	323543	19	3368952	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium citri	4	kept	GCF_903970945.1_ASM90397094v1_genomic.fna	GCF_903970945.1	ME26	Contig	70481	118	3572048	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	1	kept	GCF_044497295.1_KT1_genomic.fna	GCF_044497295.1	KT1	Complete Genome	3901239	1	3901239	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	2	kept	GCF_046996355.2_ASM4699635v2_genomic.fna	GCF_046996355.2	PD 8683	Complete Genome	3857795	2	3970624	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	3	kept	GCF_046996385.2_ASM4699638v2_genomic.fna	GCF_046996385.2	PD 8681	Complete Genome	3833316	2	3944401	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	4	kept	GCF_048401695.1_ASM4840169v1_genomic.fna	GCF_048401695.1	GBBC 3622	Complete Genome	3832617	2	3943679	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	5	kept	GCF_003234255.2_ASM323425v2_genomic.fna	GCF_003234255.2	MCSS17_016	Complete Genome	3823576	2	4369335	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	6	kept	GCF_047922955.1_ASM4792295v1_genomic.fna	GCF_047922955.1	GBBC 3621	Complete Genome	3813417	2	3924162	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	7	kept	GCF_046996325.2_ASM4699632v2_genomic.fna	GCF_046996325.2	PD 8705	Complete Genome	3811849	2	3922827	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	8	kept	GCF_018350285.1_ASM1835028v1_genomic.fna	GCF_018350285.1	BRIP:70606	Complete Genome	3811118	2	3930926	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	9	kept	GCF_003234705.2_ASM323470v2_genomic.fna	GCF_003234705.2	MCLR17_058	Complete Genome	3810013	1	3810013	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	10	kept	GCF_003234775.2_ASM323477v2_genomic.fna	GCF_003234775.2	MCLR17_031	Complete Genome	3789944	1	3789944	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	11	kept	GCF_003234605.2_ASM323460v2_genomic.fna	GCF_003234605.2	MCPF17_021	Complete Genome	3783472	2	3845758	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	12	kept	GCF_003234335.2_ASM323433v2_genomic.fna	GCF_003234335.2	MCLR17_054	Complete Genome	3777357	3	3945964	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	13	kept	GCF_017909455.1_ASM1790945v1_genomic.fna	GCF_017909455.1	BRIP:70614	Complete Genome	3777090	2	3896911	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	14	kept	GCF_025451795.1_ASM2545179v1_genomic.fna	GCF_025451795.1	AGQB44	Complete Genome	3761049	1	3761049	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	15	kept	GCA_062041862.1_ASM62041862v1_genomic.fna	GCA_062041862.1	G3	Complete Genome	3759045	1	3759045	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	16	kept	GCF_003234225.2_ASM323422v2_genomic.fna	GCF_003234225.2	MCSS17_005	Complete Genome	3758921	1	3758921	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	17	kept	GCF_024925425.1_ASM2492542v1_genomic.fna	GCF_024925425.1	GBBC 3199	Complete Genome	3745652	1	3745652	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	18	kept	GCA_062041863.1_ASM62041863v1_genomic.fna	GCA_062041863.1	D2II	Complete Genome	3739690	1	3739690	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	19	kept	GCF_009363215.3_ASM936321v3_genomic.fna	GCF_009363215.3	P990	Complete Genome	3736959	4	3931704	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	20	kept	GCF_024925305.1_ASM2492530v1_genomic.fna	GCF_024925305.1	GBBC 3198	Complete Genome	3734688	1	3734688	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	21	kept	GCF_046996345.2_ASM4699634v2_genomic.fna	GCF_046996345.2	PD 8682	Complete Genome	3733941	2	3844988	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	22	kept	GCF_038442685.1_ASM3844268v1_genomic.fna	GCF_038442685.1	NCPPB 1446	Complete Genome	3727221	2	3839641	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	23	kept	GCF_051136235.1_ASM5113623v1_genomic.fna	GCF_051136235.1	Lu_Au_056	Complete Genome	3714382	1	3714382	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	24	kept	GCF_024925445.1_ASM2492544v1_genomic.fna	GCF_024925445.1	GBBC 3146	Complete Genome	3711507	1	3711507	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	25	kept	GCF_044341725.1_ASM4434172v1_genomic.fna	GCF_044341725.1	NRRL B-59340	Complete Genome	3693651	1	3693651	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	26	parked	GCF_979258745.1_AC268_genomic.fna	GCF_979258745.1		Complete Genome	3674048	1	3674048	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	27	parked	GCF_013348005.1_ASM1334800v1_genomic.fna	GCF_013348005.1	Cff1037	Complete Genome	3667996	2	3781436	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	28	parked	GCF_043591885.1_ASM4359188v1_genomic.fna	GCF_043591885.1	NRRL B-729	Complete Genome	3657828	2	3779364	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	29	parked	GCF_019448195.1_ASM1944819v1_genomic.fna	GCF_019448195.1	DSM 20129	Complete Genome	3657770	2	3779300	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	30	parked	GCF_025451935.1_ASM2545193v1_genomic.fna	GCF_025451935.1	HS 17	Complete Genome	3656547	2	3764482	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	31	parked	GCF_025677645.1_ASM2567764v1_genomic.fna	GCF_025677645.1	AGQB46	Complete Genome	3656541	2	3764468	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	32	parked	GCF_058450905.1_ASM5845090v1_genomic.fna	GCF_058450905.1	CGMCC37175	Complete Genome	3653221	1	3653221	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	33	parked	GCF_003234445.2_ASM323444v2_genomic.fna	GCF_003234445.2	MCLR17_036	Complete Genome	3635022	1	3635022	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	34	parked	GCF_047226345.1_NIBZ1289_ONT_genomic.fna	GCF_047226345.1	NIB Z 1289	Complete Genome	3602707	3	3762211	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	35	parked	GCF_047226375.1_NBC5214_ONT_genomic.fna	GCF_047226375.1	NBC 5214	Complete Genome	3602701	2	3748070	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	36	parked	GCA_047226385.1_MD416_ONT_genomic.fna	GCA_047226385.1	MD416	Complete Genome	3587901	2	3672218	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	37	parked	GCF_025452035.2_ASM2545203v2_genomic.fna	GCF_025452035.2	HS 27	Complete Genome	3587544	2	3671850	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	38	parked	GCF_059772265.1_ASM5977226v1_genomic.fna	GCF_059772265.1		Complete Genome	3586923	1	3586923	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	39	parked	GCF_003234895.2_ASM323489v2_genomic.fna	GCF_003234895.2	MCBD17_026	Complete Genome	3558442	3	3656015	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	40	parked	GCF_047225255.1_AGES1891_18_ONT_genomic.fna	GCF_047225255.1	AGES 1891/18	Complete Genome	3546374	3	3753783	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	41	parked	GCF_050995285.1_ASM5099528v1_genomic.fna	GCF_050995285.1	2P04AnA	Chromosome	3752687	1	3752787	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	42	parked	GCF_050995295.1_ASM5099529v1_genomic.fna	GCF_050995295.1	2P04AnE	Chromosome	3733569	1	3733669	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	43	parked	GCF_014156405.1_ASM1415640v1_genomic.fna	GCF_014156405.1	208	Scaffold	619700	12	3831024	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	44	parked	GCF_013205045.1_ASM1320504v1_genomic.fna	GCF_013205045.1	VKM Ac-2852	Scaffold	594544	12	3867593	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	45	parked	GCF_004103915.1_ASM410391v1_genomic.fna	GCF_004103915.1	CFBP3418	Scaffold	588507	15	3827578	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	46	parked	GCF_017700795.1_Cff043_1_genomic.fna	GCF_017700795.1	BRIP 70607	Scaffold	543482	22	3921519	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	47	parked	GCF_000686685.1_ASM68668v1_genomic.fna	GCF_000686685.1	UNCCL17	Scaffold	470927	24	3908295	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	48	parked	GCF_017700735.1_Cff200_1_genomic.fna	GCF_017700735.1	BRIP 70615	Scaffold	464800	14	3886219	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	49	parked	GCF_017700745.1_Cff060_1_genomic.fna	GCF_017700745.1	BRIP 70610	Scaffold	378803	17	3671545	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	50	parked	GCF_015351095.1_ASM1535109v1_genomic.fna	GCF_015351095.1	VKM Ac-1386	Scaffold	360579	19	3898852	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	51	parked	GCF_051965555.1_ASM5196555v1_genomic.fna	GCF_051965555.1	SAFR-008	Scaffold	347384	25	3714811	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	52	parked	GCF_015351035.1_ASM1535103v1_genomic.fna	GCF_015351035.1	VKM Ac-1795	Scaffold	277395	39	3944926	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	53	parked	GCF_062024705.1_ASM62024705v1_genomic.fna	GCF_062024705.1	FA1.1M11	Scaffold	257178	32	3368627	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	54	parked	GCF_062024706.1_ASM62024706v1_genomic.fna	GCF_062024706.1	FA1.1M10	Scaffold	241901	40	3643567	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	55	parked	GCF_003234745.1_ASM323474v1_genomic.fna	GCF_003234745.1	MCLR17_039	Scaffold	235715	39	3819069	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	56	parked	GCF_017700755.1_Cff535_1_genomic.fna	GCF_017700755.1	BRIP 70624	Scaffold	195659	28	3679082	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	57	parked	GCF_015351025.1_ASM1535102v1_genomic.fna	GCF_015351025.1	VKM Ac-1376	Scaffold	195312	68	3767497	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	58	parked	GCF_040685955.1_ASM4068595v1_genomic.fna	GCF_040685955.1	NPDC087799	Scaffold	191154	40	3806299	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	59	parked	GCF_062024703.1_ASM62024703v1_genomic.fna	GCF_062024703.1	FA1.1M12	Scaffold	171369	49	3827454	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	60	parked	GCF_001864985.1_ASM186498v1_genomic.fna	GCF_001864985.1	MMLR14_006	Scaffold	164155	37	3601746	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	61	parked	GCF_062024717.1_ASM62024717v1_genomic.fna	GCF_062024717.1	P1B5	Scaffold	156299	35	3407829	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	62	parked	GCF_045371185.1_ASM4537118v1_genomic.fna	GCF_045371185.1	179-A 5C3 PDA NHS	Scaffold	154704	58	3841754	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	63	parked	GCF_062024716.1_ASM62024716v1_genomic.fna	GCF_062024716.1	FA1M8	Scaffold	154637	43	3368734	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	64	parked	GCF_017700815.1_Cff014_1_genomic.fna	GCF_017700815.1	BRIP 70601	Scaffold	151068	38	3804919	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	65	parked	GCF_003234395.1_ASM323439v1_genomic.fna	GCF_003234395.1	MCLR17_051	Scaffold	127188	43	3785722	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	66	parked	GCF_050031755.1_ASM5003175v1_genomic.fna	GCF_050031755.1	1F1	Scaffold	125682	151	3783683	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	67	parked	GCF_003234405.1_ASM323440v1_genomic.fna	GCF_003234405.1	MCLR17_045	Scaffold	103294	58	3764851	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	68	parked	GCF_001864855.1_ASM186485v1_genomic.fna	GCF_001864855.1	MCBA15_005	Scaffold	69186	220	3772244	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	69	parked	GCF_001864975.1_ASM186497v1_genomic.fna	GCF_001864975.1	MMLR14_002	Scaffold	63704	213	3808678	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	70	parked	GCF_001865135.1_ASM186513v1_genomic.fna	GCF_001865135.1	MMLR14_014	Scaffold	54704	234	3822836	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	71	parked	GCF_026241855.1_ASM2624185v1_genomic.fna	GCF_026241855.1	LMG 3596	Contig	3697705	2	3783190	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	72	parked	GCF_025000425.1_ASM2500042v1_genomic.fna	GCF_025000425.1	Carlos 6	Contig	3669637	2	3789435	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	73	parked	GCF_005938005.2_ASM593800v2_genomic.fna	GCF_005938005.2	KBS0715	Contig	3473918	2	3575377	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	74	parked	GCF_025000465.1_ASM2500046v1_genomic.fna	GCF_025000465.1	Carlos 2	Contig	3234878	3	3828449	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	75	parked	GCF_025000525.1_ASM2500052v1_genomic.fna	GCF_025000525.1	Carlos 1	Contig	3181195	8	3911891	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	76	parked	GCF_024919435.1_ASM2491943v1_genomic.fna	GCF_024919435.1	LMG 3648	Contig	2353577	6	3739845	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	77	parked	GCF_025000105.1_ASM2500010v1_genomic.fna	GCF_025000105.1	AGES 1212/18	Contig	1858322	14	3692696	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	78	parked	GCF_024919455.1_ASM2491945v1_genomic.fna	GCF_024919455.1	LMG 3647	Contig	1103431	5	3789584	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	79	parked	GCF_024919485.1_ASM2491948v1_genomic.fna	GCF_024919485.1	Carlos 5	Contig	1088420	7	3877662	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	80	parked	GCF_040223925.2_ASM4022392v2_genomic.fna	GCF_040223925.2	WHRI 8282	Contig	987595	8	3679308	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	81	parked	GCF_025000535.1_ASM2500053v1_genomic.fna	GCF_025000535.1	ATCC BAA-144	Contig	973892	9	3644912	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	82	parked	GCF_026241795.1_ASM2624179v1_genomic.fna	GCF_026241795.1	LMG 3651	Contig	818922	14	3871908	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	83	parked	GCF_024997955.1_ASM2499795v1_genomic.fna	GCF_024997955.1	LMG 3640	Contig	812850	10	3808016	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	84	parked	GCF_024919395.1_ASM2491939v1_genomic.fna	GCF_024919395.1	GBBC 3345	Contig	812841	14	3989879	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	85	parked	GCF_025000485.1_ASM2500048v1_genomic.fna	GCF_025000485.1	Cf21675	Contig	802778	15	3659698	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	86	parked	GCF_024997845.1_ASM2499784v1_genomic.fna	GCF_024997845.1	LMG 3645	Contig	738350	12	3822566	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	87	parked	GCF_025000365.1_ASM2500036v1_genomic.fna	GCF_025000365.1	Carlos 4	Contig	638927	13	3823324	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	88	parked	GCF_024753165.1_ASM2475316v1_genomic.fna	GCF_024753165.1	F30-1	Contig	620385	15	3822908	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	89	parked	GCF_031844325.1_ASM3184432v1_genomic.fna	GCF_031844325.1	BRB10	Contig	555299	29	3849503	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	90	parked	GCF_026241835.1_ASM2624183v1_genomic.fna	GCF_026241835.1	LMG 3702	Contig	539520	18	4021540	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	91	parked	GCF_021271025.1_ASM2127102v1_genomic.fna	GCF_021271025.1	20TX0166	Contig	502963	35	3986426	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	92	parked	GCF_025000385.1_ASM2500038v1_genomic.fna	GCF_025000385.1	GBBC 3248	Contig	487516	12	3675413	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	93	parked	GCF_024919385.1_ASM2491938v1_genomic.fna	GCF_024919385.1	LMG 7241	Contig	470676	20	3732596	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	94	parked	GCF_024749835.1_ASM2474983v1_genomic.fna	GCF_024749835.1	IRBAB180553	Contig	386650	21	3699480	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	95	parked	GCF_024749905.1_ASM2474990v1_genomic.fna	GCF_024749905.1	IRBAB180526	Contig	386650	23	3700768	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	96	parked	GCF_024749845.1_ASM2474984v1_genomic.fna	GCF_024749845.1	IRBAB180546	Contig	386468	21	3715142	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	97	parked	GCF_024749825.1_ASM2474982v1_genomic.fna	GCF_024749825.1	IRBAB180533	Contig	371091	20	3698981	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	98	parked	GCF_024919575.1_ASM2491957v1_genomic.fna	GCF_024919575.1	LMG 7239	Contig	363236	24	3778394	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	99	parked	GCF_025000345.1_ASM2500034v1_genomic.fna	GCF_025000345.1	GBBC 3204	Contig	322311	28	3733919	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	100	parked	GCF_030209645.1_ASM3020964v1_genomic.fna	GCF_030209645.1	ME-Dv--P-122a	Contig	285580	20	3769316	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	101	parked	GCF_026241805.1_ASM2624180v1_genomic.fna	GCF_026241805.1	GBBC 3406	Contig	255518	31	3752228	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	102	parked	GCF_003234665.1_ASM323466v1_genomic.fna	GCF_003234665.1	MCLR17_059	Contig	250661	25	3729778	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	103	parked	GCF_003234135.1_ASM323413v1_genomic.fna	GCF_003234135.1	MCPF17_018	Contig	215655	30	3658022	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	104	parked	GCF_003224215.1_ASM322421v1_genomic.fna	GCF_003224215.1	MCLR17_043	Contig	199100	30	3695116	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	105	parked	GCF_003224385.1_ASM322438v1_genomic.fna	GCF_003224385.1	MCPF17_003	Contig	192290	34	3695248	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	106	parked	GCF_003234355.1_ASM323435v1_genomic.fna	GCF_003234355.1	MCLR17_053	Contig	188091	42	3786104	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	107	parked	GCF_003234305.1_ASM323430v1_genomic.fna	GCF_003234305.1	MCLR17_055	Contig	185098	34	3752819	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	108	parked	GCF_018598645.1_ASM1859864v1_genomic.fna	GCF_018598645.1	CFBP 3401	Contig	180245	52	3771893	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	109	parked	GCF_003234215.1_ASM323421v1_genomic.fna	GCF_003234215.1	MCSS17_006	Contig	179677	29	3739706	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	110	parked	GCF_003234695.1_ASM323469v1_genomic.fna	GCF_003234695.1	MCLR17_042	Contig	178162	37	3838097	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	111	parked	GCF_003234485.1_ASM323448v1_genomic.fna	GCF_003234485.1	MCLR17_034	Contig	175314	35	3820963	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	112	parked	GCF_050031965.1_ASM5003196v1_genomic.fna	GCF_050031965.1	5B7	Contig	174068	46	3764557	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	113	parked	GCF_003234595.1_ASM323459v1_genomic.fna	GCF_003234595.1	MCPF17_051	Contig	172450	36	3558624	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	114	parked	GCF_003234735.1_ASM323473v1_genomic.fna	GCF_003234735.1	MCLR17_040	Contig	162204	39	3761440	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	115	parked	GCF_018598295.1_ASM1859829v1_genomic.fna	GCF_018598295.1	CFBP 8825	Contig	160656	47	3707673	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	116	parked	GCF_024749815.1_ASM2474981v1_genomic.fna	GCF_024749815.1	IRBAB180529	Contig	155021	52	3699338	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	117	parked	GCF_024749805.1_ASM2474980v1_genomic.fna	GCF_024749805.1	IRBAB180519	Contig	154960	48	3699030	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	118	parked	GCF_024919475.1_ASM2491947v1_genomic.fna	GCF_024919475.1	GBBC 3201	Contig	153379	56	3631269	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	119	parked	GCF_003234435.1_ASM323443v1_genomic.fna	GCF_003234435.1	MCLR17_044	Contig	146549	47	3789494	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	120	parked	GCF_018598625.1_ASM1859862v1_genomic.fna	GCF_018598625.1	CFBP 8821	Contig	141498	47	3667557	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	121	parked	GCF_018598265.1_ASM1859826v1_genomic.fna	GCF_018598265.1	CFBP 3423	Contig	135748	52	3906894	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	122	parked	GCF_018598425.1_ASM1859842v1_genomic.fna	GCF_018598425.1	CFBP 8820	Contig	134257	56	3841555	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	123	parked	GCF_018598505.1_ASM1859850v1_genomic.fna	GCF_018598505.1	CFBP 2402	Contig	133935	50	3768077	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	124	parked	GCF_024749925.1_ASM2474992v1_genomic.fna	GCF_024749925.1	IRBAB180527	Contig	132884	57	3703018	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	125	parked	GCF_018598475.1_ASM1859847v1_genomic.fna	GCF_018598475.1	CFBP 8822	Contig	130352	47	3715976	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	126	parked	GCF_003234295.1_ASM323429v1_genomic.fna	GCF_003234295.1	MCLR17_057	Contig	121544	47	3728355	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	127	parked	GCF_018598405.1_ASM1859840v1_genomic.fna	GCF_018598405.1	CFBP 8819	Contig	121286	63	3722562	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	128	parked	GCF_003224275.1_ASM322427v1_genomic.fna	GCF_003224275.1	MCSS17_011	Contig	120122	63	3632003	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	129	parked	GCF_018598385.1_ASM1859838v1_genomic.fna	GCF_018598385.1	CFBP 1384	Contig	106844	64	4024422	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium flaccumfaciens	130	parked	GCF_903970855.1_ASM90397085v1_genomic.fna	GCF_903970855.1	ME12	Contig	85768	87	3707131	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	1	kept	GCF_047324335.1_Curtsp57_v1.0_genomic.fna	GCF_047324335.1	CT11-57	Complete Genome	4034330	1	4034330	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	2	kept	GCF_048756585.1_L3-7_genomic.fna	GCF_048756585.1	L3-7	Complete Genome	3902894	1	3902894	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	3	kept	GCF_003234655.2_ASM323465v2_genomic.fna	GCF_003234655.2	MCLR17_007	Complete Genome	3712529	2	3795294	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	4	kept	GCF_900086645.1_IMG-taxon_2602042068_annotated_assembly_genomic.fna	GCF_900086645.1	9128	Chromosome	3943501	1	3943601	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	5	kept	GCF_003762905.1_ASM376290v1_genomic.fna	GCF_003762905.1	ZW137	Scaffold	926185	10	3904333	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	6	kept	GCF_044746705.1_ASM4474670v1_genomic.fna	GCF_044746705.1	NPDC090217	Scaffold	620378	16	4017602	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	7	kept	GCF_003755165.1_ASM375516v1_genomic.fna	GCF_003755165.1	PhB130	Scaffold	593642	18	3954222	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	8	kept	GCF_004346855.1_ASM434685v1_genomic.fna	GCF_004346855.1	PhB136	Scaffold	539138	13	4111802	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	9	kept	GCF_044746585.1_ASM4474658v1_genomic.fna	GCF_044746585.1	NPDC090223	Scaffold	535707	17	3743754	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	10	kept	GCF_044746685.1_ASM4474668v1_genomic.fna	GCF_044746685.1	NPDC090221	Scaffold	505166	20	3745150	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	11	kept	GCF_015350905.1_ASM1535090v1_genomic.fna	GCF_015350905.1	VKM Ac-2865	Scaffold	428310	16	3728652	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	12	kept	GCF_007673775.1_ASM767377v1_genomic.fna	GCF_007673775.1	DE0339	Scaffold	339362	53	3774591	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	13	kept	GCF_015350975.1_ASM1535097v1_genomic.fna	GCF_015350975.1	VKM Ac-1395	Scaffold	335218	23	3916099	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	14	kept	GCF_022815645.1_ASM2281564v1_genomic.fna	GCF_022815645.1	VKM Ac-2922	Scaffold	204240	37	3734777	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	15	kept	GCF_001424385.1_Leaf183_genomic.fna	GCF_001424385.1	Leaf183	Scaffold	101459	94	3580776	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	16	kept	GCF_001865015.1_ASM186501v1_genomic.fna	GCF_001865015.1	MMLR14_010	Scaffold	89178	174	3901504	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	17	kept	GCF_001864835.1_ASM186483v1_genomic.fna	GCF_001864835.1	MCBA15_001	Scaffold	69149	111	3783004	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	18	kept	GCF_026672405.1_ASM2667240v1_genomic.fna	GCF_026672405.1	SL109	Contig	3737071	2	3984646	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	19	kept	GCF_026540735.1_ASM2654073v1_genomic.fna	GCF_026540735.1	GC_Cur_1	Contig	121821	56	3619184	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	20	kept	GCF_026544205.1_ASM2654420v1_genomic.fna	GCF_026544205.1	GC_Cur_3	Contig	103394	66	3756491	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium guangdongense	21	kept	GCF_026540755.1_ASM2654075v1_genomic.fna	GCF_026540755.1	GC_Cur_2	Contig	94776	69	3808420	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	1	kept	GCF_003234795.2_ASM323479v2_genomic.fna	GCF_003234795.2	MCLR17_032	Complete Genome	3710209	1	3710209	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	2	kept	GCF_018885305.1_ASM1888530v1_genomic.fna	GCF_018885305.1	L6-1	Complete Genome	3402814	1	3402814	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	3	kept	GCF_011759505.1_ASM1175950v1_genomic.fna	GCF_011759505.1	WW7	Scaffold	890499	9	3486446	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	4	kept	GCF_025000405.1_ASM2500040v1_genomic.fna	GCF_025000405.1	LMG 19917	Scaffold	726492	12	3497544	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	5	kept	GCF_034045095.1_ASM3404509v1_genomic.fna	GCF_034045095.1	CFBP9011	Scaffold	430978	21	3616265	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	6	kept	GCF_003234145.1_ASM323414v1_genomic.fna	GCF_003234145.1	MCPF17_011	Scaffold	266980	25	3438685	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	7	kept	GCF_003234045.1_ASM323404v1_genomic.fna	GCF_003234045.1	MCPF17_047	Scaffold	226968	35	3542790	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	8	kept	GCF_039527405.1_ASM3952740v1_genomic.fna	GCF_039527405.1	JCM 12140	Scaffold	74179	70	3492972	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	9	kept	GCF_030407555.1_ASM3040755v1_genomic.fna	GCF_030407555.1	APC 4022	Scaffold	48812	121	3513056	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	10	kept	GCF_024169165.1_ASM2416916v1_genomic.fna	GCF_024169165.1	P420/07	Contig	3588765	1	3588765	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	11	kept	GCF_016907335.1_ASM1690733v1_genomic.fna	GCF_016907335.1	DSM 14013	Contig	3515806	1	3515806	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	12	kept	GCF_003234035.1_ASM323403v1_genomic.fna	GCF_003234035.1	MCPF17_031	Contig	309694	26	3525301	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	13	kept	GCF_003234615.1_ASM323461v1_genomic.fna	GCF_003234615.1	MCPF17_001	Contig	169097	38	3501781	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	14	kept	GCF_003224255.1_ASM322425v1_genomic.fna	GCF_003224255.1	MCBD17_030	Contig	131226	52	3603586	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	15	kept	GCF_019748535.1_ASM1974853v1_genomic.fna	GCF_019748535.1	S/N-208-OC-R1	Contig	77464	135	3558670	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium herbarum	16	kept	GCF_030433875.1_ASM3043387v1_genomic.fna	GCF_030433875.1	PsM8	Contig	40607	248	3633411	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	1	kept	GCF_022655355.1_ASM2265535v1_genomic.fna	GCF_022655355.1	DN_7.5	Complete Genome	3670823	1	3670823	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	2	kept	GCF_044749005.1_ASM4474900v1_genomic.fna	GCF_044749005.1	NPDC089706	Scaffold	259919	27	3872270	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	3	kept	GCF_014646995.1_ASM1464699v1_genomic.fna	GCF_014646995.1	JCM 1480	Scaffold	146615	42	3598074	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	4	kept	GCF_047238015.1_ASM4723801v1_genomic.fna	GCF_047238015.1	1P10AnD	Contig	3673312	2	3678944	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	5	kept	GCF_986269555.1_iCore61_v1_genomic.fna	GCF_986269555.1		Contig	3668071	2	3669671	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	6	kept	GCF_016907595.1_ASM1690759v1_genomic.fna	GCF_016907595.1	DSM 20542	Contig	3620063	1	3620063	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	7	kept	GCF_049341865.1_ASM4934186v1_genomic.fna	GCF_049341865.1	RRHDQ10	Contig	525957	13	3309236	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium luteum	8	kept	GCF_013359885.1_ASM1335988v1_genomic.fna	GCF_013359885.1	ATCC 15830	Contig	181849	75	3703208	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	1	kept	GCF_051903255.1_Sarah_Curtobacterium_sp_SP.BCp_genomic.fna	GCF_051903255.1	SP.BCp	Complete Genome	3656497	1	3656497	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	2	kept	GCF_030406605.1_ASM3040660v1_genomic.fna	GCF_030406605.1	458	Chromosome	570157	11	3679716	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	3	kept	GCF_044749145.1_ASM4474914v1_genomic.fna	GCF_044749145.1	NPDC089689	Scaffold	336616	29	3671215	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	4	kept	GCF_002412165.1_ASM241216v1_genomic.fna	GCF_002412165.1	Ferrero	Scaffold	138897	50	3694888	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	5	kept	GCF_001475545.1_ASM147554v1_genomic.fna	GCF_001475545.1	NS184	Contig	44951	209	3585292	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	6	kept	GCF_976781375.1_1869344_genomic.fna	GCF_976781375.1		Contig	19591	272	3572820	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phoenicis	7	kept	GCF_051548005.1_ASM5154800v1_genomic.fna	GCF_051548005.1	LF1	Contig	19591	272	3572820	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	1	kept	GCF_003234815.2_ASM323481v2_genomic.fna	GCF_003234815.2	MCBD17_035	Complete Genome	3404808	2	3461313	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	2	kept	GCF_003234885.2_ASM323488v2_genomic.fna	GCF_003234885.2	MCBD17_003	Complete Genome	3398439	3	3451810	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	3	kept	GCF_003234515.1_ASM323451v1_genomic.fna	GCF_003234515.1	MCBD17_034	Scaffold	412603	22	3469524	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	4	kept	GCF_001422205.1_Leaf261_genomic.fna	GCF_001422205.1	Leaf261	Contig	605121	14	3926430	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	5	kept	GCF_003242985.1_ASM324298v1_genomic.fna	GCF_003242985.1	MCBD17_031	Contig	285103	25	3468825	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	6	kept	GCF_003234875.1_ASM323487v1_genomic.fna	GCF_003234875.1	MCBD17_028	Contig	250339	34	3462573	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	7	kept	GCF_003234555.1_ASM323455v1_genomic.fna	GCF_003234555.1	MCBD17_019	Contig	205041	35	3413772	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium phyllosphaerae	8	kept	GCF_003234565.1_ASM323456v1_genomic.fna	GCF_003234565.1	MCBD17_013	Contig	187258	38	3385998	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	1	kept	GCF_025643395.1_ASM2564339v1_genomic.fna	GCF_025643395.1	Arg-1	Complete Genome	3685167	1	3685167	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	2	kept	GCF_057839425.1_ASM5783942v1_genomic.fna	GCF_057839425.1	KH_037	Complete Genome	3679125	1	3679125	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	3	kept	GCF_025451515.1_ASM2545151v1_genomic.fna	GCF_025451515.1	LMG 3711	Complete Genome	3623294	2	3707575	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	4	kept	GCF_025451635.1_ASM2545163v1_genomic.fna	GCF_025451635.1	LMG 3716	Complete Genome	3603388	1	3603388	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	5	kept	GCF_047226435.1_GBBC3473_ONT_genomic.fna	GCF_047226435.1	GBBC 3473	Complete Genome	3567335	2	3711736	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	6	kept	GCF_015351015.1_ASM1535101v1_genomic.fna	GCF_015351015.1	VKM Ac-1796	Scaffold	569948	17	3599838	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	7	kept	GCF_015350855.1_ASM1535085v1_genomic.fna	GCF_015350855.1	VKM Ac-2889	Scaffold	390350	16	3599081	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	8	kept	GCF_902506155.1_CURTO8I2_assembly_genomic.fna	GCF_902506155.1		Scaffold	204699	32	3635120	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	9	kept	GCF_001864905.1_ASM186490v1_genomic.fna	GCF_001864905.1	MCBA15_007	Scaffold	83663	175	3768639	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	10	kept	GCF_000349565.1_Curtobacterium_flaccumfaciens_UCD-AKU_genomic.fna	GCF_000349565.1	UCD-AKU	Scaffold	65500	130	3705324	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	11	kept	GCF_025447295.1_ASM2544729v1_genomic.fna	GCF_025447295.1	HS 56	Contig	3638557	5	3719339	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	12	kept	GCF_025447325.1_ASM2544732v1_genomic.fna	GCF_025447325.1	LMG 3712	Contig	3619989	8	3788499	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	13	kept	GCF_025000505.1_ASM2500050v1_genomic.fna	GCF_025000505.1	Carlos 7	Contig	3607295	2	3716511	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	14	kept	GCF_025000565.1_ASM2500056v1_genomic.fna	GCF_025000565.1	Carlos 3	Contig	3593480	3	3808592	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	15	kept	GCF_025000185.1_ASM2500018v1_genomic.fna	GCF_025000185.1	AGES 1137/18	Contig	860823	8	3704890	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	16	kept	GCF_026241875.1_ASM2624187v1_genomic.fna	GCF_026241875.1	LMG 3715	Contig	842133	9	3592148	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	17	kept	GCF_006438835.1_ASM643883v1_genomic.fna	GCF_006438835.1	S5.26	Contig	645198	15	3812089	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	18	kept	GCF_001424595.1_Leaf154_genomic.fna	GCF_001424595.1	Leaf154	Contig	461801	10	3640711	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	19	kept	GCF_030209655.1_ASM3020965v1_genomic.fna	GCF_030209655.1	MEB011	Contig	352868	20	3658679	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	20	kept	GCF_028656115.1_ASM2865611v1_genomic.fna	GCF_028656115.1	ICMP22405	Contig	331016	22	3797382	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	21	kept	GCF_018598445.1_ASM1859844v1_genomic.fna	GCF_018598445.1	CFBP 3415	Contig	162040	43	3693818	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	22	kept	GCF_018598605.1_ASM1859860v1_genomic.fna	GCF_018598605.1	CFBP 3422	Contig	156772	45	3587123	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	23	kept	GCF_018598465.1_ASM1859846v1_genomic.fna	GCF_018598465.1	CFBP 3417	Contig	122864	48	3731936	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	24	kept	GCF_059816105.1_ASM5981610v1_genomic.fna	GCF_059816105.1	AH10	Contig	95623	56	3705100	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	25	kept	GCF_018598335.1_ASM1859833v1_genomic.fna	GCF_018598335.1	CFBP 2403	Contig	94466	54	3616077	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium poinsettiae	26	parked	GCF_000834535.1_ASM83453v1_genomic.fna	GCF_000834535.1	MEB126	Contig	91243	92	3684420	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	1	kept	GCF_979257775.1_AC143_genomic.fna	GCF_979257775.1		Complete Genome	3966132	1	3966132	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	2	kept	GCF_019844075.1_ASM1984407v1_genomic.fna	GCF_019844075.1	TC1	Complete Genome	3954930	3	4160677	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	3	kept	GCF_057812125.1_ASM5781212v1_genomic.fna	GCF_057812125.1	ABR8	Complete Genome	3951737	1	3951737	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	4	kept	GCF_003234365.2_ASM323436v2_genomic.fna	GCF_003234365.2	MCJR17_020	Complete Genome	3883234	2	4031094	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	5	kept	GCF_003755065.1_ASM375506v1_genomic.fna	GCF_003755065.1	JUb34	Scaffold	1006435	8	3839052	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	6	kept	GCF_003752345.1_ASM375234v1_genomic.fna	GCF_003752345.1	PhB170	Scaffold	619929	17	4004385	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	7	kept	GCF_044748425.1_ASM4474842v1_genomic.fna	GCF_044748425.1	NPDC089991	Scaffold	602071	16	3942536	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	8	kept	GCF_015350945.1_ASM1535094v1_genomic.fna	GCF_015350945.1	VKM Ac-2884	Scaffold	600426	21	3880364	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	9	kept	GCF_003752545.1_ASM375254v1_genomic.fna	GCF_003752545.1	PhB172	Scaffold	548110	14	3947653	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	10	kept	GCF_003752665.1_ASM375266v1_genomic.fna	GCF_003752665.1	PhB171	Scaffold	508411	18	4005633	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	11	kept	GCF_003752535.1_ASM375253v1_genomic.fna	GCF_003752535.1	PhB131	Scaffold	508361	18	4005035	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	12	kept	GCF_013204965.1_ASM1320496v1_genomic.fna	GCF_013204965.1	VKM Ac-2861	Scaffold	505664	17	4036777	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	13	kept	GCF_015350995.1_ASM1535099v1_genomic.fna	GCF_015350995.1	VKM Ac-1393	Scaffold	468125	23	3949888	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	14	kept	GCF_003751745.1_ASM375174v1_genomic.fna	GCF_003751745.1	PhB141	Scaffold	452532	20	4004353	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	15	kept	GCF_003752025.1_ASM375202v1_genomic.fna	GCF_003752025.1	PhB115	Scaffold	405095	14	3972148	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	16	kept	GCF_004340725.1_ASM434072v1_genomic.fna	GCF_004340725.1	PhB128	Scaffold	348056	26	4045514	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	17	kept	GCF_004341785.1_ASM434178v1_genomic.fna	GCF_004341785.1	PhB138	Scaffold	348056	27	4045246	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	18	kept	GCF_004346515.1_ASM434651v1_genomic.fna	GCF_004346515.1	PhB191	Scaffold	318570	24	4003714	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	19	kept	GCF_015350935.1_ASM1535093v1_genomic.fna	GCF_015350935.1	VKM Ac-2887	Scaffold	242003	62	4192313	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	20	kept	GCF_001864895.1_ASM186489v1_genomic.fna	GCF_001864895.1	MCBA15_009	Scaffold	91647	82	3649950	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	21	kept	GCF_001864845.1_ASM186484v1_genomic.fna	GCF_001864845.1	MCBA15_003	Scaffold	79474	89	3634776	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	22	kept	GCF_003751685.1_ASM375168v1_genomic.fna	GCF_003751685.1	PhB78	Contig	609550	15	3997074	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	23	kept	GCF_003814955.1_ASM381495v1_genomic.fna	GCF_003814955.1	PhB137	Contig	518337	12	3994575	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	24	kept	GCF_023242305.1_ASM2324230v1_genomic.fna	GCF_023242305.1	MWU13-2055	Contig	503950	22	4008313	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	25	kept	GCF_004341255.1_ASM434125v1_genomic.fna	GCF_004341255.1	PhB142	Contig	439932	26	4137696	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pomorum	26	parked	GCF_004340115.1_ASM434011v1_genomic.fna	GCF_004340115.1	PhB134	Contig	439932	28	4136694	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	27	parked	GCF_054060195.1_ASM5406019v1_genomic.fna	GCF_054060195.1	PvP017	Contig	391094	19	3763389	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	28	parked	GCF_044909335.1_ASM4490933v1_genomic.fna	GCF_044909335.1	AB7	Contig	381845	18	3814316	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	29	parked	GCF_018598525.1_ASM1859852v1_genomic.fna	GCF_018598525.1	CFBP 3400	Contig	176511	48	3773592	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	30	parked	GCF_025642935.1_ASM2564293v1_genomic.fna	GCF_025642935.1	RIT-PI-V	Contig	99618	54	3645224	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	31	parked	GCF_037911255.1_ASM3791125v1_genomic.fna	GCF_037911255.1	RIT_GXS8	Contig	89603	81	3753291	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	32	parked	GCF_037723785.1_ASM3772378v1_genomic.fna	GCF_037723785.1	RIT_BL8	Contig	89595	78	3752605	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pomorum	33	parked	GCF_902706105.1_n18060v0.1_genomic.fna	GCF_902706105.1		Contig	76126	143	4110440	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	1	kept	GCF_003234115.2_ASM323411v2_genomic.fna	GCF_003234115.2	MCPF17_002	Complete Genome	3822211	1	3822211	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	2	kept	GCF_001806325.1_ASM180632v1_genomic.fna	GCF_001806325.1	BH-2-1-1	Complete Genome	3795948	1	3795948	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	3	kept	GCF_059492135.1_ASM5949213v1_genomic.fna	GCF_059492135.1	CT11-22	Complete Genome	3788949	1	3788949	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	4	kept	GCF_051903265.1_Sarah_Curtobacterium_sp_SP.BCo_genomic.fna	GCF_051903265.1	SP.BCo	Complete Genome	3698865	1	3698865	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	5	kept	GCF_048755855.1_L1-20_genomic.fna	GCF_048755855.1	L1-20	Complete Genome	3671878	2	3958732	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	6	kept	GCF_014138325.1_ASM1413832v1_genomic.fna	GCF_014138325.1	WPL5_2	Scaffold	904263	16	3578474	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	7	kept	GCF_900101675.1_IMG-taxon_2595698215_annotated_assembly_genomic.fna	GCF_900101675.1	UNCCL20	Scaffold	807293	9	3853880	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	8	kept	GCF_900113095.1_IMG-taxon_2616644843_annotated_assembly_genomic.fna	GCF_900113095.1	YR515	Scaffold	627137	12	3831031	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	9	kept	GCF_007673235.1_ASM767323v1_genomic.fna	GCF_007673235.1	DE0370	Scaffold	427892	62	3894605	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	10	kept	GCF_044759965.1_ASM4475996v1_genomic.fna	GCF_044759965.1	NPDC098951	Scaffold	397851	29	3746335	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	11	kept	GCF_007680845.1_ASM768084v1_genomic.fna	GCF_007680845.1	DE0005	Scaffold	330409	29	3869897	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	12	kept	GCF_018613895.1_ASM1861389v1_genomic.fna	GCF_018613895.1	ISL-83	Scaffold	269933	44	3616123	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	13	kept	GCF_004361695.1_ASM436169v1_genomic.fna	GCF_004361695.1	JUb65	Scaffold	244290	26	3799683	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	14	kept	GCF_044745045.1_ASM4474504v1_genomic.fna	GCF_044745045.1	NPDC087082	Scaffold	192154	34	3814082	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	15	kept	GCF_044746255.1_ASM4474625v1_genomic.fna	GCF_044746255.1	NPDC086286	Scaffold	173249	44	3862802	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	16	kept	GCF_044745115.1_ASM4474511v1_genomic.fna	GCF_044745115.1	NPDC087081	Scaffold	138818	43	3888219	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	17	kept	GCF_052045775.1_ASM5204577v1_genomic.fna	GCF_052045775.1	22159	Scaffold	98680	79	3567611	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	18	kept	GCF_001865095.1_ASM186509v1_genomic.fna	GCF_001865095.1	MCBA15_013	Scaffold	92686	219	3948212	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	19	kept	GCF_001865105.1_ASM186510v1_genomic.fna	GCF_001865105.1	MCBA15_016	Scaffold	63018	281	3947873	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	20	kept	GCF_001865065.1_ASM186506v1_genomic.fna	GCF_001865065.1	MCBA15_008	Scaffold	62756	143	4023578	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	21	kept	GCF_030705415.1_ASM3070541v1_genomic.fna	GCF_030705415.1	A7_M15	Scaffold	26707	247	3834085	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	22	kept	GCF_031453355.1_ASM3145335v1_genomic.fna	GCF_031453355.1	SORGH_AS_0776	Contig	3877562	1	3877562	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	23	kept	GCF_900215175.1_IMG-taxon_2521172612_annotated_assembly_genomic.fna	GCF_900215175.1	314Chir4.1	Contig	854549	8	3786558	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	24	kept	GCF_042428945.1_ASM4242894v1_genomic.fna	GCF_042428945.1	JCM 1350	Contig	853123	21	3599476	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	25	kept	GCF_050585845.1_ASM5058584v1_genomic.fna	GCF_050585845.1	AB451	Contig	626937	16	3645929	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium pusillum	26	parked	GCF_049341845.1_ASM4934184v1_genomic.fna	GCF_049341845.1	RRHDQ66	Contig	371013	31	3918171	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	27	parked	GCF_037144815.1_ASM3714481v1_genomic.fna	GCF_037144815.1	USHLN213	Contig	266130	42	3971622	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	28	parked	GCF_031455235.1_ASM3145523v1_genomic.fna	GCF_031455235.1	320	Contig	265236	33	3905917	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	29	parked	GCF_020882855.1_ASM2088285v1_genomic.fna	GCF_020882855.1	GD1	Contig	115627	71	3754907	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	30	parked	GCF_040544915.1_ASM4054491v1_genomic.fna	GCF_040544915.1	1544	Contig	99292	61	3877447	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	31	parked	GCF_013359865.1_ASM1335986v1_genomic.fna	GCF_013359865.1	ATCC 19096	Contig	95887	86	3608174	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	32	parked	GCF_047977705.1_ASM4797770v1_genomic.fna	GCF_047977705.1	LFS084	Contig	88389	75	3778058	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	33	parked	GCF_047977765.1_ASM4797776v1_genomic.fna	GCF_047977765.1	LFS082	Contig	88389	85	3802924	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	34	parked	GCF_025407985.1_ASM2540798v1_genomic.fna	GCF_025407985.1	C2H10	Contig	56581	288	3802199	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	35	parked	GCA_980575325.1_SBL_JL2023_all_bin.14_genomic.fna	GCA_980575325.1		Contig	16955	316	3785327	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium pusillum	36	parked	GCF_047303425.1_ASM4730342v1_genomic.fna	GCF_047303425.1	CT11-133	Contig	13705	580	3788304	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	1	kept	GCF_043535255.1_ASM4353525v1_genomic.fna	GCF_043535255.1	SGAir0571	Complete Genome	3532011	1	3532011	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	2	kept	GCF_005490985.1_ASM549098v1_genomic.fna	GCF_005490985.1	SGAir0471	Complete Genome	3531991	1	3531991	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	3	kept	GCF_020162095.1_ASM2016209v1_genomic.fna	GCF_020162095.1	TXMA1	Complete Genome	3454876	1	3454876	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	4	kept	GCF_044745105.1_ASM4474510v1_genomic.fna	GCF_044745105.1	NPDC087080	Scaffold	333254	20	3443702	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	5	kept	GCF_056153665.1_ASM5615366v1_genomic.fna	GCF_056153665.1	179-I 3D1 NHS	Scaffold	140927	65	3451206	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	6	kept	GCF_040545555.1_ASM4054555v1_genomic.fna	GCF_040545555.1	1257	Contig	255276	28	3384541	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	7	kept	GCF_023614135.1_ASM2361413v1_genomic.fna	GCF_023614135.1	YYCK 275	Contig	195547	31	3459584	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	8	kept	GCF_028307415.1_ASM2830741v1_genomic.fna	GCF_028307415.1	20TX0008	Contig	110062	81	3600416	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	9	kept	GCF_001475745.1_ASM147574v1_genomic.fna	GCF_001475745.1	NS263	Contig	44334	164	3369825	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	10	kept	GCF_001476135.1_ASM147613v1_genomic.fna	GCF_001476135.1	NS359	Contig	39494	188	3420440	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium subtropicum	11	kept	GCF_003989515.1_ASM398951v1_genomic.fna	GCF_003989515.1	HSID17257	Contig	30871	254	3349123	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	1	kept	GCF_000772085.1_ASM77208v1_genomic.fna	GCF_000772085.1	MR_MD2014	Complete Genome	3443800	1	3443800	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	2	kept	GCF_003234175.2_ASM323417v2_genomic.fna	GCF_003234175.2	MCSS17_007	Complete Genome	3309445	1	3309445	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	3	kept	GCF_044753165.1_ASM4475316v1_genomic.fna	GCF_044753165.1	NPDC088465	Scaffold	783501	14	3465293	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	4	kept	GCF_044755625.1_ASM4475562v1_genomic.fna	GCF_044755625.1	NPDC092190	Scaffold	506687	19	3414112	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	5	kept	GCF_045370965.1_ASM4537096v1_genomic.fna	GCF_045370965.1	179-B 9B NHS	Scaffold	129980	46	3471607	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	6	kept	GCF_017834105.1_ASM1783410v1_genomic.fna	GCF_017834105.1	1310	Contig	888602	11	3436050	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	7	kept	GCF_031844345.1_ASM3184434v1_genomic.fna	GCF_031844345.1	BRD11	Contig	478133	14	3548932	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	8	kept	GCF_023712625.1_ASM2371262v1_genomic.fna	GCF_023712625.1	ODYSSEY 48 V2	Contig	346312	78	3484469	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	9	kept	GCF_030362975.1_ASM3036297v1_genomic.fna	GCF_030362975.1	RHCJP20	Contig	278466	25	3509344	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	10	kept	GCF_030803485.1_ASM3080348v1_genomic.fna	GCF_030803485.1	260	Contig	256273	29	3391018	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Curtobacterium uvaldense	11	kept	GCF_023712445.1_ASM2371244v1_genomic.fna	GCF_023712445.1	P97	Contig	219850	244	3614853	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia aquatica	1	kept	GCF_030433685.1_ASM3043368v1_genomic.fna	GCF_030433685.1	F6_8S_P_1B	Contig	3847518	2	3889869	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia aquatica	2	kept	GCF_009765225.1_ASM976522v1_genomic.fna	GCF_009765225.1	AG29	Contig	3638105	3	3680396	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia lichenia	1	kept	GCF_030866825.1_ASM3086682v1_genomic.fna	GCF_030866825.1	SW19	Complete Genome	4740677	1	4740677	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia lichenia	2	kept	GCF_012317045.1_ASM1231704v1_genomic.fna	GCF_012317045.1	PS1209	Complete Genome	4091164	1	4091164	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia lichenia	3	kept	GCF_051161895.1_ASM5116189v1_genomic.fna	GCF_051161895.1	Le1	Contig	3970647	3	4032972	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia lichenia	4	kept	GCF_058244615.1_ASM5824461v1_genomic.fna	GCF_058244615.1	McL0627	Contig	1354974	6	4126315	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia lichenia	5	kept	GCF_001428745.1_Root227_genomic.fna	GCF_001428745.1	Root227	Contig	1071516	7	4067614	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia poae	1	kept	GCF_001424905.1_Root112D2_genomic.fna	GCF_001424905.1	Root112D2	Scaffold	2282167	3	3406696	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia poae	2	kept	GCF_054780215.1_ASM5478021v1_genomic.fna	GCF_054780215.1	JCM 23226	Scaffold	471799	15	4055250	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia poae	3	kept	GCF_042882245.1_ASM4288224v1_genomic.fna	GCF_042882245.1	NPDC058230	Scaffold	295971	17	3741540	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia poae	4	kept	GCF_042881905.1_ASM4288190v1_genomic.fna	GCF_042881905.1	NPDC058248	Scaffold	279779	52	3918339	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia poae	5	kept	GCF_042880955.1_ASM4288095v1_genomic.fna	GCF_042880955.1	NPDC058292	Scaffold	90423	97	3958921	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	1	kept	GCF_049993355.1_McL0607_genomic.fna	GCF_049993355.1	McL0607	Complete Genome	3892563	1	3892563	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	2	kept	GCF_000470775.1_ASM47077v1_genomic.fna	GCF_000470775.1	DSM 46306	Complete Genome	2686418	1	2686418	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	3	kept	GCF_051059105.1_ASM5105910v1_genomic.fna	GCF_051059105.1	P73	Chromosome	4151649	3	4289811	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	4	kept	GCF_040050925.1_ASM4005092v1_genomic.fna	GCF_040050925.1	NPDC080035	Chromosome	4073717	1	4073817	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	5	kept	GCF_042789575.1_ASM4278957v1_genomic.fna	GCF_042789575.1	NPDC056824	Scaffold	171035	32	4000735	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	6	kept	GCF_042791795.1_ASM4279179v1_genomic.fna	GCF_042791795.1	NPDC056665	Scaffold	134577	59	4248010	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	7	kept	GCF_055720965.1_ASM5572096v1_genomic.fna	GCF_055720965.1	PARNA 1/14	Scaffold	111882	78	3906838	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	8	kept	GCF_013410375.1_ASM1341037v1_genomic.fna	GCF_013410375.1	DSM 15165	Contig	4418190	1	4418190	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	9	kept	GCF_964020955.1_ASM4NB11S_genomic.fna	GCF_964020955.1		Contig	4235312	3	4389968	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	10	kept	GCF_041260585.1_ASM4126058v1_genomic.fna	GCF_041260585.1	EB34	Contig	1593872	4	3855054	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia shinshuensis	11	kept	GCF_001423695.1_Leaf336_genomic.fna	GCF_001423695.1	Leaf336	Contig	1337426	5	4157793	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	1	kept	GCF_900100265.1_IMG-taxon_2639762589_annotated_assembly_genomic.fna	GCF_900100265.1	466MF	Chromosome	4141347	1	4141447	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	2	kept	GCF_900107895.1_IMG-taxon_2639762661_annotated_assembly_genomic.fna	GCF_900107895.1	21MFCrub1.1	Chromosome	3937779	1	3937879	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	3	kept	GCF_900114505.1_IMG-taxon_2639762620_annotated_assembly_genomic.fna	GCF_900114505.1	98AMF	Chromosome	3102601	2	4141231	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	4	kept	GCF_900100405.1_IMG-taxon_2642422515_annotated_assembly_genomic.fna	GCF_900100405.1	157MF	Chromosome	2620292	3	4141652	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	5	kept	GCF_058138205.1_ASM5813820v1_genomic.fna	GCF_058138205.1	RCC_180	Chromosome	2541597	2	3861539	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	6	kept	GCF_900099795.1_IMG-taxon_2639762662_annotated_assembly_genomic.fna	GCF_900099795.1	197AMF	Chromosome	2226606	3	4141280	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	7	kept	GCF_900103945.1_IMG-taxon_2639763200_annotated_assembly_genomic.fna	GCF_900103945.1	509MF	Chromosome	2129424	2	4141489	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	8	kept	GCF_900110095.1_IMG-taxon_2639763199_annotated_assembly_genomic.fna	GCF_900110095.1	467MF	Chromosome	2123419	2	4141508	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	9	kept	GCF_004362795.1_ASM436279v1_genomic.fna	GCF_004362795.1	115AMFTsu3.1	Scaffold	2274565	5	4051791	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	10	kept	GCF_043083605.1_ASM4308360v1_genomic.fna	GCF_043083605.1	NPDC014704	Scaffold	898879	19	4198343	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	11	kept	GCF_030433675.1_ASM3043367v1_genomic.fna	GCF_030433675.1	F6_8S_P_1A	Scaffold	639050	11	4198603	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	12	kept	GCF_052044215.1_ASM5204421v1_genomic.fna	GCF_052044215.1	22587	Scaffold	322101	28	3850431	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	13	kept	GCF_900114565.1_IMG-taxon_2639762526_annotated_assembly_genomic.fna	GCF_900114565.1	CL147	Scaffold	122900	49	3775309	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	14	kept	GCF_900108465.1_IMG-taxon_2639762567_annotated_assembly_genomic.fna	GCF_900108465.1	CL154	Scaffold	118024	54	3775874	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	15	kept	GCF_039531365.1_ASM3953136v1_genomic.fna	GCF_039531365.1	JCM 15679	Contig	3917230	1	3917230	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	16	kept	GCF_013408745.1_ASM1340874v1_genomic.fna	GCF_013408745.1	DSM 23871	Contig	3917147	1	3917147	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	17	kept	GCF_030209575.1_ASM3020957v1_genomic.fna	GCF_030209575.1	fls2-241-R2A-40a	Contig	3749333	4	3753110	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	18	kept	GCF_052115085.1_ASM5211508v1_genomic.fna	GCF_052115085.1	2TAF2	Contig	2515065	10	3985950	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	19	kept	GCF_000380665.1_ASM38066v1_genomic.fna	GCF_000380665.1	109	Contig	2274272	5	4053762	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	20	kept	GCF_031455295.1_ASM3145529v1_genomic.fna	GCF_031455295.1	1010	Contig	2211577	7	3875751	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	21	kept	GCF_040545055.1_ASM4054505v1_genomic.fna	GCF_040545055.1	563	Contig	719949	9	4020257	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia soli	22	kept	GCF_056755275.1_ASM5675527v1_genomic.fna	GCF_056755275.1	HAY1-4F	Contig	29031	824	4139044	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia stereocauli	1	kept	GCF_039548895.1_ASM3954889v1_genomic.fna	GCF_039548895.1	YIM 134122	Scaffold	1846753	5	3582055	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia tongyongensis	1	kept	GCF_049994905.1_McL0618_genomic.fna	GCF_049994905.1	McL0618	Complete Genome	4224326	1	4224326	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia tongyongensis	2	kept	GCF_039613825.1_McL0608_genomic.fna	GCF_039613825.1	McL0608	Complete Genome	4196112	1	4196112	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	1	kept	GCF_050632125.1_ASM5063212v1_genomic.fna	GCF_050632125.1	P13	Complete Genome	3824471	1	3824471	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	2	kept	GCF_050632205.1_ASM5063220v1_genomic.fna	GCF_050632205.1	P12	Complete Genome	3779723	1	3779723	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	3	kept	GCF_041888815.1_ASM4188881v1_genomic.fna	GCF_041888815.1	LS-T14	Complete Genome	3687394	1	3687394	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	4	kept	GCF_042465655.1_ASM4246565v1_genomic.fna	GCF_042465655.1	T36S-04	Complete Genome	3687393	1	3687393	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	5	kept	GCF_001647635.1_ASM164763v1_genomic.fna	GCF_001647635.1	SE134	Complete Genome	3596761	1	3596761	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	6	kept	GCF_040686855.1_ASM4068685v1_genomic.fna	GCF_040686855.1	NPDC077715	Scaffold	673385	12	3833837	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	7	kept	GCF_013359685.1_ASM1335968v1_genomic.fna	GCF_013359685.1	C5G2	Scaffold	200906	37	4091029	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	8	kept	GCF_056754895.1_ASM5675489v1_genomic.fna	GCF_056754895.1	KNZ13-11D	Contig	3919375	2	3986321	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	9	kept	GCF_031456835.1_ASM3145683v1_genomic.fna	GCF_031456835.1	3821	Contig	3788128	1	3788128	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	10	kept	GCF_052114085.1_ASM5211408v1_genomic.fna	GCF_052114085.1	RAF41	Contig	3644244	10	3647809	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	11	kept	GCF_050632865.1_ASM5063286v1_genomic.fna	GCF_050632865.1	L10	Contig	1431640	4	3729354	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia virtsii	12	kept	GCF_052115525.1_ASM5211552v1_genomic.fna	GCF_052115525.1	2MCAF36	Contig	328661	27	4063258	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia williamsii	1	kept	GCF_030433735.1_ASM3043373v1_genomic.fna	GCF_030433735.1	F6_8S_P_1C	Scaffold	514875	20	3883459	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia williamsii	2	kept	GCF_056755495.1_ASM5675549v1_genomic.fna	GCF_056755495.1	KNZ12-8B	Contig	23808	280	3992742	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia xyli	1	kept	GCF_000007665.1_ASM766v1_genomic.fna	GCF_000007665.1	CTCB07	Complete Genome	2584158	1	2584158	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Leifsonia xyli	2	kept	GCF_001708285.1_ASM170828v1_genomic.fna	GCF_001708285.1	gdw1	Contig	101891	48	2548085	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Orlajensenia leifsoniae	1	kept	GCF_001427485.1_Root60_genomic.fna	GCF_001427485.1	Root60	Scaffold	2520966	5	3614809	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Orlajensenia leifsoniae	2	kept	GCF_001425325.1_Root1293_genomic.fna	GCF_001425325.1	Root1293	Contig	2520499	2	3611286	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Orlajensenia leifsoniae	3	kept	GCF_001422325.1_Leaf264_genomic.fna	GCF_001422325.1	Leaf264	Contig	701121	11	4540635	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter agropyri	1	kept	GCF_054822035.1_ASM5482203v1_genomic.fna	GCF_054822035.1	617	Contig	191802	29	3092803	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter caricis	1	kept	GCF_022815585.1_ASM2281558v1_genomic.fna	GCF_022815585.1	VKM Ac-2924	Scaffold	880020	25	4211565	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter caricis	2	kept	GCF_001423045.1_Leaf296_genomic.fna	GCF_001423045.1	Leaf296	Scaffold	84940	110	4022070	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter caricis	3	kept	GCF_920939495.1_Leaf248_v1_genomic.fna	GCF_920939495.1		Contig	2735697	6	4110455	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter caricis	4	kept	GCF_001423055.1_Leaf299_genomic.fna	GCF_001423055.1	Leaf299	Contig	944197	8	4017524	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	1	kept	GCF_009834185.1_ASM983418v1_genomic.fna	GCF_009834185.1	VKM Ac-2760	Complete Genome	4294749	3	4612414	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	2	kept	GCF_009834205.1_ASM983420v1_genomic.fna	GCF_009834205.1	VKM Ac-2802	Complete Genome	4219997	3	4316394	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	3	kept	GCF_009866655.1_ASM986665v1_genomic.fna	GCF_009866655.1	VKM Ac-2804	Chromosome	4087733	1	4087833	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	4	kept	GCF_004366415.1_ASM436641v1_genomic.fna	GCF_004366415.1	PhB151	Scaffold	1343488	16	4457523	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	5	kept	GCF_003751665.1_ASM375166v1_genomic.fna	GCF_003751665.1	PhB127	Scaffold	939012	13	4446714	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	6	kept	GCF_022815525.1_ASM2281552v1_genomic.fna	GCF_022815525.1	VKM Ac-2927	Scaffold	748896	14	4550370	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	7	kept	GCF_013266705.1_ASM1326670v1_genomic.fna	GCF_013266705.1	VKM Ac-2835	Scaffold	688111	10	4260933	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	8	kept	GCF_003752065.1_ASM375206v1_genomic.fna	GCF_003752065.1	PhB93	Scaffold	627421	22	4364609	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	9	kept	GCF_003751395.1_ASM375139v1_genomic.fna	GCF_003751395.1	PhB152	Scaffold	626341	21	4560507	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	10	kept	GCF_022815465.1_ASM2281546v1_genomic.fna	GCF_022815465.1	VKM Ac-2925	Scaffold	623486	14	4488266	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	11	kept	GCF_004362935.1_ASM436293v1_genomic.fna	GCF_004362935.1	PhB1	Scaffold	581285	21	4363423	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	12	kept	GCF_022815495.1_ASM2281549v1_genomic.fna	GCF_022815495.1	VKM Ac-2929	Scaffold	567791	26	4530953	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	13	kept	GCF_013205025.1_ASM1320502v1_genomic.fna	GCF_013205025.1	VKM Ac-2857	Scaffold	487597	14	4606669	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	14	kept	GCF_013205055.1_ASM1320505v1_genomic.fna	GCF_013205055.1	VKM Ac-2856	Scaffold	483839	18	4270253	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	15	kept	GCF_013204935.1_ASM1320493v1_genomic.fna	GCF_013204935.1	VKM Ac-2858	Scaffold	483839	20	4270581	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	16	kept	GCF_022815545.1_ASM2281554v1_genomic.fna	GCF_022815545.1	VKM Ac-2928	Scaffold	466292	19	4317942	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	17	kept	GCF_003751705.1_ASM375170v1_genomic.fna	GCF_003751705.1	PhB185	Scaffold	393447	19	4547973	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	18	kept	GCF_003751825.1_ASM375182v1_genomic.fna	GCF_003751825.1	PhB186	Scaffold	393346	18	4569911	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	19	kept	GCF_034045295.1_ASM3404529v1_genomic.fna	GCF_034045295.1	CFBP9033	Scaffold	350118	34	4341678	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	20	kept	GCF_022815565.1_ASM2281556v1_genomic.fna	GCF_022815565.1	VKM Ac-2926	Scaffold	184835	37	4315382	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	21	kept	GCF_900177245.1_IMG-taxon_2708742461_annotated_assembly_genomic.fna	GCF_900177245.1	VKM Ac-2121	Contig	1280863	5	3946460	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	22	kept	GCF_004345345.1_ASM434534v1_genomic.fna	GCF_004345345.1	PhB179	Contig	436106	21	4714856	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter festucae	23	kept	GCF_004341225.1_ASM434122v1_genomic.fna	GCF_004341225.1	PhB192	Contig	436014	22	4712396	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	1	kept	GCF_004011115.1_ASM401111v1_genomic.fna	GCF_004011115.1	NCCPB 2253	Complete Genome	3436894	1	3436894	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	2	kept	GCF_013249015.1_ASM1324901v1_genomic.fna	GCF_013249015.1	VKM Ac-2828	Scaffold	420217	28	3044700	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	3	kept	GCF_003149025.1_ASM314902v1_genomic.fna	GCF_003149025.1	VKM Ac-1602	Scaffold	188097	50	3380746	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	4	kept	GCF_002933035.1_ASM293303v1_genomic.fna	GCF_002933035.1	DSM 7484	Scaffold	113244	80	3389548	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	5	kept	GCF_002932965.1_ASM293296v1_genomic.fna	GCF_002932965.1	FH154	Scaffold	58795	110	3183142	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter iranicus	6	kept	GCF_002933115.1_ASM293311v1_genomic.fna	GCF_002933115.1	TRS5	Contig	60351	98	3188086	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	1	kept	GCF_004011135.1_ASM401113v1_genomic.fna	GCF_004011135.1	DSM 15932	Complete Genome	4359758	1	4359758	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	2	kept	GCF_009834225.1_ASM983422v1_genomic.fna	GCF_009834225.1	VKM Ac-2759	Complete Genome	3938869	4	4162637	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	3	kept	GCF_009807175.1_ASM980717v1_genomic.fna	GCF_009807175.1	VKM Ac-2803	Contig	3988627	4	4287976	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	4	kept	GCF_001423885.1_Leaf185_genomic.fna	GCF_001423885.1	Leaf185	Contig	1080438	9	4105523	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	5	kept	GCF_001423005.1_Leaf294_genomic.fna	GCF_001423005.1	Leaf294	Contig	1080425	10	4108248	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter oskolensis	6	kept	GCF_009807095.1_ASM980709v1_genomic.fna	GCF_009807095.1	VKM Ac-2754	Contig	431504	24	3972026	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	1	kept	GCF_004011095.1_ASM401109v1_genomic.fna	GCF_004011095.1	DSM 7485	Complete Genome	3103889	1	3103889	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	2	kept	GCF_900215645.1_IMG-taxon_2716884894_annotated_assembly_genomic.fna	GCF_900215645.1	VKM Ac-1601	Scaffold	321699	46	3222676	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	3	kept	GCF_002933215.1_ASM293321v1_genomic.fna	GCF_002933215.1	Z007	Scaffold	91005	71	3055270	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	4	kept	GCF_002932135.1_ASM293213v1_genomic.fna	GCF_002932135.1	AY1G4	Scaffold	81313	74	3144693	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	5	kept	GCF_002931915.1_ASM293191v1_genomic.fna	GCF_002931915.1	AY1H6	Scaffold	73421	81	3092670	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	6	kept	GCF_002932875.1_ASM293287v1_genomic.fna	GCF_002932875.1	DSM 7486	Scaffold	72699	92	3174114	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	7	kept	GCF_002931675.1_ASM293167v1_genomic.fna	GCF_002931675.1	AY2B6	Scaffold	72640	96	3355400	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	8	kept	GCF_002931735.1_ASM293173v1_genomic.fna	GCF_002931735.1	AY2B4	Scaffold	69749	77	3058275	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	9	kept	GCF_002932535.1_ASM293253v1_genomic.fna	GCF_002932535.1	AY1D6	Scaffold	69727	104	3366710	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	10	kept	GCF_002931935.1_ASM293193v1_genomic.fna	GCF_002931935.1	AY1H5	Scaffold	69054	84	3056583	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	11	kept	GCF_002932675.1_ASM293267v1_genomic.fna	GCF_002932675.1	AY1B9	Scaffold	67569	101	3199580	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	12	kept	GCF_002932375.1_ASM293237v1_genomic.fna	GCF_002932375.1	AY1D8	Scaffold	64455	102	3342301	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	13	kept	GCF_002930835.1_ASM293083v1_genomic.fna	GCF_002930835.1	AY1I9	Scaffold	64436	96	3096313	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	14	kept	GCF_002931815.1_ASM293181v1_genomic.fna	GCF_002931815.1	ICMP 2576	Scaffold	63015	111	3219282	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	15	kept	GCF_002930915.1_ASM293091v1_genomic.fna	GCF_002930915.1	AY1E7	Scaffold	62993	92	3273408	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	16	kept	GCF_002931855.1_ASM293185v1_genomic.fna	GCF_002931855.1	ICMP 2572	Scaffold	62974	103	3286079	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	17	kept	GCF_002931095.1_ASM293109v1_genomic.fna	GCF_002931095.1	AY2A5	Scaffold	62957	108	3343962	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	18	kept	GCF_002931255.1_ASM293125v1_genomic.fna	GCF_002931255.1	AY2A3	Scaffold	62869	115	3338203	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	19	kept	GCF_002932895.1_ASM293289v1_genomic.fna	GCF_002932895.1	AY1A8	Scaffold	62791	104	3201429	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	20	kept	GCF_002931475.1_ASM293147v1_genomic.fna	GCF_002931475.1	AY2A9	Scaffold	61674	114	3383516	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	21	kept	GCF_002931895.1_ASM293189v1_genomic.fna	GCF_002931895.1	AY1H7	Scaffold	59917	121	3330118	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	22	kept	GCF_002932075.1_ASM293207v1_genomic.fna	GCF_002932075.1	AY1G7	Scaffold	43006	131	3347619	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	23	kept	GCF_002933255.1_ASM293325v1_genomic.fna	GCF_002933255.1	CS6	Scaffold	31937	177	3190266	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	24	kept	GCF_002933175.1_ASM293317v1_genomic.fna	GCF_002933175.1	Z022	Scaffold	28863	171	3013906	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	25	kept	GCF_002933195.1_ASM293319v1_genomic.fna	GCF_002933195.1	Z015	Contig	81908	96	3151710	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rathayi	26	parked	GCF_002931955.1_ASM293195v1_genomic.fna	GCF_002931955.1	AY1C8	Contig	72749	86	3141871	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter rhapontici	1	kept	GCF_003044275.1_Rcar_genomic.fna	GCF_003044275.1	DSM 15933	Contig	3868017	2	4119949	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rhapontici	2	kept	GCF_023743255.1_ASM2374325v1_genomic.fna	GCF_023743255.1	ZW T2_19	Contig	34308	213	4007079	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rubneri	1	kept	GCF_979253095.1_AC451_genomic.fna	GCF_979253095.1		Contig	3981626	2	4162065	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter rubneri	2	kept	GCF_017355185.1_ASM1735518v1_genomic.fna	GCF_017355185.1	SD072	Contig	69363	117	3884209	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tanaceti	1	kept	GCF_009834165.1_ASM983416v1_genomic.fna	GCF_009834165.1	VKM Ac-2761	Complete Genome	3214120	1	3214120	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tanaceti	2	kept	GCF_015351305.1_ASM1535130v1_genomic.fna	GCF_015351305.1	VKM Ac-2878	Scaffold	860400	10	2929428	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tanaceti	3	kept	GCF_004340625.1_ASM434062v1_genomic.fna	GCF_004340625.1	VKM Ac-2596	Scaffold	218347	25	3193474	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tanaceti	4	kept	GCF_015351245.1_ASM1535124v1_genomic.fna	GCF_015351245.1	VKM Ac-2879	Contig	860400	9	2929329	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	1	kept	GCF_014770315.1_ASM1477031v1_genomic.fna	GCF_014770315.1	FH232	Complete Genome	2401933	1	2401933	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	2	kept	GCF_001465855.1_ASM146585v1_genomic.fna	GCF_001465855.1	WAC3373	Complete Genome	2346032	1	2346032	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	3	kept	GCF_014770185.1_ASM1477018v1_genomic.fna	GCF_014770185.1	FH79	Complete Genome	2343780	1	2343780	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	4	kept	GCF_000875675.1_ASM87567v1_genomic.fna	GCF_000875675.1	70137	Complete Genome	2328288	1	2328288	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	5	kept	GCF_018801225.1_ASM1880122v1_genomic.fna	GCF_018801225.1	CS36	Chromosome	2407465	1	2407565	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	6	kept	GCF_018801185.1_ASM1880118v1_genomic.fna	GCF_018801185.1	SA03-04	Chromosome	2362133	1	2362233	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	7	kept	GCF_018801045.1_ASM1880104v1_genomic.fna	GCF_018801045.1	SA19-07	Chromosome	2362133	1	2362233	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	8	kept	GCF_018801145.1_ASM1880114v1_genomic.fna	GCF_018801145.1	SA03-19	Chromosome	2362132	1	2362232	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	9	kept	GCF_018801125.1_ASM1880112v1_genomic.fna	GCF_018801125.1	SA08-08	Chromosome	2362132	1	2362232	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	10	kept	GCF_018801065.1_ASM1880106v1_genomic.fna	GCF_018801065.1	SA19-06	Chromosome	2362132	1	2362232	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	11	kept	GCF_018801085.1_ASM1880108v1_genomic.fna	GCF_018801085.1	SA19-02	Chromosome	2362131	1	2362231	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	12	kept	GCF_018801105.1_ASM1880110v1_genomic.fna	GCF_018801105.1	SA08-09	Chromosome	2362128	1	2362228	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	13	kept	GCF_018801165.1_ASM1880116v1_genomic.fna	GCF_018801165.1	SA03-14	Chromosome	2362126	1	2362226	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	14	kept	GCF_018801205.1_ASM1880120v1_genomic.fna	GCF_018801205.1	CS39	Chromosome	2346904	1	2347004	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	15	kept	GCF_018800945.1_ASM1880094v1_genomic.fna	GCF_018800945.1	WA40-23C	Chromosome	2335901	1	2336001	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	16	kept	GCF_018801025.1_ASM1880102v1_genomic.fna	GCF_018801025.1	SA19-14	Chromosome	2333871	1	2333971	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	17	kept	GCF_018800825.1_ASM1880082v1_genomic.fna	GCF_018800825.1	WAC7056	Chromosome	2333844	1	2333944	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	18	kept	GCF_018801245.1_ASM1880124v1_genomic.fna	GCF_018801245.1	CS28	Chromosome	2333327	1	2333427	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	19	kept	GCF_002933075.1_ASM293307v1_genomic.fna	GCF_002933075.1	FH140	Scaffold	569310	20	2315058	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	20	kept	GCF_002931795.1_ASM293179v1_genomic.fna	GCF_002931795.1	FH81	Scaffold	565257	17	2311096	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	21	kept	GCF_002932475.1_ASM293247v1_genomic.fna	GCF_002932475.1	FH86	Scaffold	564890	20	2311208	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	22	kept	GCF_002932935.1_ASM293293v1_genomic.fna	GCF_002932935.1	FH89	Scaffold	564885	17	2310917	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	23	kept	GCF_002933095.1_ASM293309v1_genomic.fna	GCF_002933095.1	FH139	Scaffold	564732	19	2311697	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	24	kept	GCF_002933055.1_ASM293305v1_genomic.fna	GCF_002933055.1	FH138	Scaffold	564620	21	2311609	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	25	kept	GCF_002931615.1_ASM293161v1_genomic.fna	GCF_002931615.1	FH149	Scaffold	564457	20	2313376	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter toxicus	26	parked	GCF_002932575.1_ASM293257v1_genomic.fna	GCF_002932575.1	FH145	Scaffold	562214	19	2309869	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	27	parked	GCF_002932645.1_ASM293264v1_genomic.fna	GCF_002932645.1	FH82	Scaffold	536118	21	2311479	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	28	parked	GCF_002933125.1_ASM293312v1_genomic.fna	GCF_002933125.1	FH128	Scaffold	532509	25	2313491	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	29	parked	GCF_002932415.1_ASM293241v1_genomic.fna	GCF_002932415.1	FH183	Scaffold	528762	30	2319044	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	30	parked	GCF_002933235.1_ASM293323v1_genomic.fna	GCF_002933235.1	FH100	Scaffold	397891	43	2362225	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	31	parked	GCF_002932455.1_ASM293245v1_genomic.fna	GCF_002932455.1	FH146	Scaffold	393926	23	2312465	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	32	parked	GCF_002933015.1_ASM293301v1_genomic.fna	GCF_002933015.1	FH141	Scaffold	356451	27	2310834	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	33	parked	GCF_002932995.1_ASM293299v1_genomic.fna	GCF_002932995.1	FH99	Scaffold	341678	31	2309197	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	34	parked	GCF_002932715.1_ASM293271v1_genomic.fna	GCF_002932715.1	FH147	Scaffold	341070	25	2308425	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	35	parked	GCF_002933155.1_ASM293315v1_genomic.fna	GCF_002933155.1	FH137	Scaffold	338113	33	2309331	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	36	parked	GCF_000425325.1_ASM42532v1_genomic.fna	GCF_000425325.1	DSM 7488	Scaffold	279051	35	2299693	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	37	parked	GCF_002932615.1_ASM293261v1_genomic.fna	GCF_002932615.1	FH142	Contig	564884	15	2310024	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	38	parked	GCF_002932495.1_ASM293249v1_genomic.fna	GCF_002932495.1	FH85	Contig	463650	27	2309417	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter toxicus	39	parked	GCF_002932295.1_ASM293229v1_genomic.fna	GCF_002932295.1	FH78	Contig	337931	35	2308093	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	1	kept	GCF_009834265.1_ASM983426v1_genomic.fna	GCF_009834265.1	VKM Ac-2805	Complete Genome	3597743	1	3597743	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	2	kept	GCF_009834245.1_ASM983424v1_genomic.fna	GCF_009834245.1	VKM Ac-2801	Complete Genome	3577774	2	3628592	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	3	kept	GCF_001641005.1_ASM164100v1_genomic.fna	GCF_001641005.1	NCPPB 1953	Complete Genome	3354681	1	3354681	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	4	kept	GCF_009866585.1_ASM986658v1_genomic.fna	GCF_009866585.1	VKM Ac-2762	Chromosome	3449514	1	3449614	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	5	kept	GCF_002931595.1_ASM293159v1_genomic.fna	GCF_002931595.1	AY2B9	Scaffold	208471	44	3454691	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	6	kept	GCF_002932235.1_ASM293223v1_genomic.fna	GCF_002932235.1	AY1E3	Scaffold	171705	57	3527205	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	7	kept	GCF_002932035.1_ASM293203v1_genomic.fna	GCF_002932035.1	AY1F6	Scaffold	153611	48	3522070	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	8	kept	GCF_002932815.1_ASM293281v1_genomic.fna	GCF_002932815.1	AY1B4	Scaffold	150738	63	3539003	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	9	kept	GCF_002930845.1_ASM293084v1_genomic.fna	GCF_002930845.1	AY1A7	Scaffold	149988	50	3634034	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	10	kept	GCF_002930885.1_ASM293088v1_genomic.fna	GCF_002930885.1	AY1F2	Scaffold	137916	63	3638985	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	11	kept	GCF_002930935.1_ASM293093v1_genomic.fna	GCF_002930935.1	AY1A2	Scaffold	136110	53	3520296	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	12	kept	GCF_002931985.1_ASM293198v1_genomic.fna	GCF_002931985.1	AY1H2	Scaffold	130603	47	3540902	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	13	kept	GCF_002932595.1_ASM293259v1_genomic.fna	GCF_002932595.1	AY1D3	Scaffold	130386	66	3613323	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	14	kept	GCF_002931115.1_ASM293111v1_genomic.fna	GCF_002931115.1	AY1E6	Scaffold	128401	47	3485306	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	15	kept	GCF_002932165.1_ASM293216v1_genomic.fna	GCF_002932165.1	AY1F8	Scaffold	125813	51	3538185	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	16	kept	GCF_002932325.1_ASM293232v1_genomic.fna	GCF_002932325.1	AY1E2	Scaffold	124873	56	3540869	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	17	kept	GCF_002931195.1_ASM293119v1_genomic.fna	GCF_002931195.1	AY1C2	Scaffold	123797	49	3439740	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	18	kept	GCF_002931485.1_ASM293148v1_genomic.fna	GCF_002931485.1	GSPB 2748	Scaffold	121208	73	3193866	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	19	kept	GCF_002932315.1_ASM293231v1_genomic.fna	GCF_002932315.1	AY1C9	Scaffold	120473	67	3564279	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	20	kept	GCF_002932635.1_ASM293263v1_genomic.fna	GCF_002932635.1	AY1D1	Scaffold	118651	73	3663794	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	21	kept	GCF_002930955.1_ASM293095v1_genomic.fna	GCF_002930955.1	AY1A4	Scaffold	115236	65	3553245	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	22	kept	GCF_002932095.1_ASM293209v1_genomic.fna	GCF_002932095.1	AY1G1	Scaffold	115214	68	3584486	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	23	kept	GCF_002932155.1_ASM293215v1_genomic.fna	GCF_002932155.1	AY1F9	Scaffold	114195	61	3582986	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	24	kept	GCF_002931775.1_ASM293177v1_genomic.fna	GCF_002931775.1	AY1F4	Scaffold	111873	55	3631397	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	25	kept	GCF_002932795.1_ASM293279v1_genomic.fna	GCF_002932795.1	AY1B5	Scaffold	111574	61	3673503	neighbor_genomes	neighbor_genomes
+2026-11-11T22:02:00Z	Rathayibacter tritici	26	parked	GCF_002931975.1_ASM293197v1_genomic.fna	GCF_002931975.1	AY1F3	Scaffold	111077	74	3624054	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	27	parked	GCF_002931705.1_ASM293170v1_genomic.fna	GCF_002931705.1	AY1C5	Scaffold	108307	70	3650703	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	28	parked	GCF_002931535.1_ASM293153v1_genomic.fna	GCF_002931535.1	AY1C6	Scaffold	108170	53	3512721	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	29	parked	GCF_002932755.1_ASM293275v1_genomic.fna	GCF_002932755.1	AY1B6	Scaffold	107034	57	3490063	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	30	parked	GCF_002932775.1_ASM293277v1_genomic.fna	GCF_002932775.1	AY1B8	Scaffold	100053	59	3510234	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	31	parked	GCF_002932195.1_ASM293219v1_genomic.fna	GCF_002932195.1	AY1C4	Scaffold	98234	77	3549997	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	32	parked	GCF_002932245.1_ASM293224v1_genomic.fna	GCF_002932245.1	AY1E4	Scaffold	89442	75	3556340	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	33	parked	GCF_002932555.1_ASM293255v1_genomic.fna	GCF_002932555.1	AY1D4	Scaffold	89192	92	3591361	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	34	parked	GCF_002932105.1_ASM293210v1_genomic.fna	GCF_002932105.1	AY1C1	Scaffold	87288	74	3600018	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	35	parked	GCF_002930975.1_ASM293097v1_genomic.fna	GCF_002930975.1	AY1A3	Scaffold	85421	93	3716833	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	36	parked	GCF_002931695.1_ASM293169v1_genomic.fna	GCF_002931695.1	AY1E9	Scaffold	81801	79	3560125	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	37	parked	GCF_002932955.1_ASM293295v1_genomic.fna	GCF_002932955.1	ICMP 2628	Scaffold	80940	88	3262617	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	38	parked	GCF_002931825.1_ASM293182v1_genomic.fna	GCF_002931825.1	AY1E5	Scaffold	79819	98	3568458	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	39	parked	GCF_002931015.1_ASM293101v1_genomic.fna	GCF_002931015.1	AY1A1	Scaffold	79000	86	3519212	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	40	parked	GCF_002932255.1_ASM293225v1_genomic.fna	GCF_002932255.1	AY1C3	Scaffold	77826	84	3549155	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	41	parked	GCF_002932395.1_ASM293239v1_genomic.fna	GCF_002932395.1	AY1D9	Scaffold	75837	92	3466638	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	42	parked	GCF_002931275.1_ASM293127v1_genomic.fna	GCF_002931275.1	GSPB 2752	Scaffold	64684	102	3192100	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	43	parked	GCF_002932825.1_ASM293282v1_genomic.fna	GCF_002932825.1	AY1B1	Scaffold	63246	93	3491966	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	44	parked	GCF_002931755.1_ASM293175v1_genomic.fna	GCF_002931755.1	AY2B3	Scaffold	60181	110	3667561	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	45	parked	GCF_002932515.1_ASM293251v1_genomic.fna	GCF_002932515.1	AY1D5	Scaffold	55144	138	3607785	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	46	parked	GCF_002931415.1_ASM293141v1_genomic.fna	GCF_002931415.1	AY1E8	Scaffold	53653	138	3563042	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	47	parked	GCF_002930995.1_ASM293099v1_genomic.fna	GCF_002930995.1	ATCC 11402	Scaffold	49656	125	3169921	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	48	parked	GCF_002931315.1_ASM293131v1_genomic.fna	GCF_002931315.1	AY2B1	Scaffold	48420	151	3718194	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	49	parked	GCF_002932915.1_ASM293291v1_genomic.fna	GCF_002932915.1	RFBD1	Contig	188349	35	3464313	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	50	parked	GCF_002930875.1_ASM293087v1_genomic.fna	GCF_002930875.1	AY1A5	Contig	146221	53	3489824	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	51	parked	GCF_002932055.1_ASM293205v1_genomic.fna	GCF_002932055.1	AY1G9	Contig	116605	81	3603469	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	52	parked	GCF_002931865.1_ASM293186v1_genomic.fna	GCF_002931865.1	AY1C7	Contig	103858	63	3511467	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	53	parked	GCF_002931645.1_ASM293164v1_genomic.fna	GCF_002931645.1	AY2B5	Contig	101550	63	3609927	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	54	parked	GCF_002932735.1_ASM293273v1_genomic.fna	GCF_002932735.1	AY1B7	Contig	95860	71	3572326	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	55	parked	GCF_002932215.1_ASM293221v1_genomic.fna	GCF_002932215.1	AY1F7	Contig	87606	87	3644188	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	56	parked	GCF_002932355.1_ASM293235v1_genomic.fna	GCF_002932355.1	AY1E1	Contig	56366	117	3611515	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	57	parked	GCF_002932695.1_ASM293269v1_genomic.fna	GCF_002932695.1	AY1D2	Contig	48412	139	3689853	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	58	parked	GCF_002932855.1_ASM293285v1_genomic.fna	GCF_002932855.1	TRS19	Contig	43116	156	3428538	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	59	parked	GCF_002932425.1_ASM293242v1_genomic.fna	GCF_002932425.1	AY1D7	Contig	31966	214	3743743	neighbor_genomes	parked/neighbor_over_cap
+2026-11-11T22:02:00Z	Rathayibacter tritici	60	parked	GCF_002931635.1_ASM293163v1_genomic.fna	GCF_002931635.1	AY2B7	Contig	25912	242	3666340	neighbor_genomes	parked/neighbor_over_cap

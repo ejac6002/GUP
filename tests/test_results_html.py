@@ -1,4 +1,6 @@
 # test_results_html.py - results.html row coloring for pass / compute-error / fail
+import zipfile
+
 from genomic_uniquity_pipeline.legacy_pipeline import AmpliconResult, result_row_class, write_reports
 
 
@@ -79,6 +81,9 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
         target_label="demo_target",
     )
     html = (tmp_path / "results.html").read_text(encoding="utf-8")
+    with zipfile.ZipFile(tmp_path / "results.html.zip") as archive:
+        assert archive.namelist() == ["results.html"]
+        assert archive.read("results.html").decode("utf-8") == html
     assert "class='pass'" in html
     assert "class='error'" in html
     assert "class='fail'" in html
@@ -117,8 +122,11 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
     assert "SeqKit" in html
     assert "how it works" in html
     tsv = (tmp_path / "results.tsv").read_text(encoding="utf-8")
-    assert "blast_off_target_hits" in tsv.splitlines()[0]
-    assert "mup_conservation_pct" in tsv.splitlines()[0]
+    header = tsv.splitlines()[0]
+    assert "blast_off_target_hits" in header
+    assert "guppy_score" not in header.split("\t")
+    assert "mup_conservation_pct" not in header.split("\t")
+    assert "mup_region_conservation_pct" not in header.split("\t")
     assert "Cache-Control" in html
     assert "no-cache" in html
     assert "pageshow" in html

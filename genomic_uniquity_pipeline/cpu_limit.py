@@ -430,11 +430,48 @@ def run_adaptive_pool(
     return results
 
 
+class _StopRequested(BaseException):
+    """Raised from the SIGTERM handler so the duty-cycle loop can exit."""
+
+
+def _request_stop(signum: int, frame) -> None:
+    del signum, frame
+    raise _StopRequested
+
+
+def _terminate_group(pgid: int) -> None:
+    """Continue a stopped child group, then signal it to exit.
+
+    The pipeline process group is separate from this limiter. SIGTERM on the
+    limiter alone would leave GenMap, SeqKit, and BLAST running. Give the
+    pipeline a moment to write run_status.json before a hard kill.
+    """
+    for sig in (signal.SIGCONT, signal.SIGTERM):
+        try:
+            os.killpg(pgid, sig)
+        except ProcessLookupError:
+            return
+        except PermissionError:
+            return
+    deadline = time.monotonic() + 2.0
+    while time.monotonic() < deadline:
+        try:
+            os.kill(pgid, 0)
+        except ProcessLookupError:
+            return
+        time.sleep(0.05)
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        return
+
+
 def run_with_cpu_limit(argv: list[str], percent: float, slice_seconds: float = 0.2) -> int:
     """Run argv while capping average CPU share to ``percent`` of one core.
 
     Works by alternating SIGSTOP / SIGCONT on the child process group.
     ``percent`` should be in (0, 100]; 95 means ~95% duty cycle.
+    SIGTERM is handled like Ctrl-C: the child group is stopped cleanly.
     """
     if percent <= 0 or percent > 100:
         raise ValueError("percent must be in (0, 100]")
@@ -443,49 +480,57 @@ def run_with_cpu_limit(argv: list[str], percent: float, slice_seconds: float = 0
     work_time = slice_seconds * work
     sleep_time = slice_seconds * (1.0 - work)
 
-    proc = subprocess.Popen(argv, start_new_session=True)
-    pgid = proc.pid
-
+    previous = signal.signal(signal.SIGTERM, _request_stop)
+    proc = None
     try:
-        while True:
-            code = proc.poll()
-            if code is not None:
-                return code
-
-            if sleep_time <= 0:
-                time.sleep(slice_seconds)
-                continue
-
-            time.sleep(work_time)
-            if proc.poll() is not None:
-                return proc.wait()
-
-            try:
-                os.killpg(pgid, signal.SIGSTOP)
-            except ProcessLookupError:
-                return proc.wait()
-            except PermissionError:
-                # Sandbox / restricted environments: fall back to uncapped wait.
-                time.sleep(sleep_time)
-                continue
-
-            time.sleep(sleep_time)
-
-            try:
-                os.killpg(pgid, signal.SIGCONT)
-            except ProcessLookupError:
-                return proc.wait()
-            except PermissionError:
-                continue
-    except KeyboardInterrupt:
         try:
-            os.killpg(pgid, signal.SIGCONT)
-            os.killpg(pgid, signal.SIGTERM)
-        except ProcessLookupError:
-            pass
-        except PermissionError:
-            pass
-        return 130
+            # Install the handler before the banner. Stop can arrive as soon as
+            # that line is visible, and it has to reach the child group.
+            proc = subprocess.Popen(argv, start_new_session=True)
+            print(
+                f"cpu_limit: running at ~{percent:.0f}% duty cycle: {' '.join(argv)}",
+                flush=True,
+            )
+            while True:
+                code = proc.poll()
+                if code is not None:
+                    return code
+
+                if sleep_time <= 0:
+                    time.sleep(slice_seconds)
+                    continue
+
+                time.sleep(work_time)
+                if proc.poll() is not None:
+                    return proc.wait()
+
+                try:
+                    os.killpg(proc.pid, signal.SIGSTOP)
+                except ProcessLookupError:
+                    return proc.wait()
+                except PermissionError:
+                    # Sandbox / restricted environments: fall back to uncapped wait.
+                    time.sleep(sleep_time)
+                    continue
+
+                time.sleep(sleep_time)
+
+                try:
+                    os.killpg(proc.pid, signal.SIGCONT)
+                except ProcessLookupError:
+                    return proc.wait()
+                except PermissionError:
+                    continue
+        except KeyboardInterrupt:
+            if proc is not None:
+                _terminate_group(proc.pid)
+            return 130
+        except _StopRequested:
+            if proc is not None:
+                _terminate_group(proc.pid)
+            return 143
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -517,10 +562,6 @@ def main(argv: list[str] | None = None) -> int:
     if not command:
         parser.error("provide a command after --")
 
-    print(
-        f"cpu_limit: running at ~{args.limit:.0f}% duty cycle: {' '.join(command)}",
-        flush=True,
-    )
     return run_with_cpu_limit(command, args.limit, args.slice)
 
 

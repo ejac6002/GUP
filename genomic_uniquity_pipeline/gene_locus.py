@@ -29,6 +29,9 @@ class Gene:
     start: int  # 1-based inclusive
     end: int
     name: str
+    product: str = ""
+    synonym: str = ""
+    locus_tag: str = ""
 
 
 def accession_of(reference: Path) -> str | None:
@@ -47,24 +50,88 @@ def _attributes(field: str) -> dict[str, str]:
     return parsed
 
 
-def _gene_name(attrs: dict[str, str]) -> str:
-    for key in ("gene", "Name", "locus_tag"):
-        name = attrs.get(key, "").strip()
-        if name and name != "-":
-            return name
-    return ""
+def _clean(value: str) -> str:
+    value = value.strip()
+    return "" if not value or value == "-" else value
+
+
+def _identifiers(attrs: dict[str, str]) -> set[str]:
+    """Accessions and locus tags, which are not a gene's name."""
+    keys = ("locus_tag", "old_locus_tag", "protein_id", "ID")
+    return {cleaned for key in keys if (cleaned := _clean(attrs.get(key, "")))}
+
+
+def _named_value(attrs: dict[str, str], key: str) -> str:
+    """A name-bearing attribute, skipping values that only repeat an identifier."""
+    name = _clean(attrs.get(key, ""))
+    if not name:
+        return ""
+    if key != "gene" and name in _identifiers(attrs):
+        return ""
+    return name
+
+
+def _annotation_fields(
+    attrs: dict[str, str], child_products: Sequence[str] = (),
+) -> tuple[str, str, str, str]:
+    """name, product, synonym, and locus tag, each blank when NCBI has no value.
+
+    NCBI copies the locus tag into ``Name`` for genes that have no symbol, and
+    puts the descriptive name in ``product`` on the child CDS or RNA feature.
+    """
+    name = _named_value(attrs, "gene") or _named_value(attrs, "Name")
+    product = _named_value(attrs, "product")
+    if not product:
+        identifiers = _identifiers(attrs)
+        found: list[str] = []
+        for item in child_products:
+            if item and item not in identifiers and item not in found:
+                found.append(item)
+        product = " / ".join(found)
+    synonym = _named_value(attrs, "gene_synonym")
+    if synonym == name:
+        synonym = ""
+    locus_tag = _clean(attrs.get("locus_tag", ""))
+    if locus_tag == name:
+        locus_tag = ""
+    return name, product, synonym, locus_tag
+
+
+def gene_details(gene: Gene) -> str:
+    """Labeled annotation values, omitting any field NCBI left blank."""
+    parts = []
+    if gene.name:
+        parts.append(f"name: {gene.name}")
+    if gene.product:
+        parts.append(f"product: {gene.product}")
+    if gene.synonym:
+        parts.append(f"synonym: {gene.synonym}")
+    if gene.locus_tag:
+        parts.append(f"locus_tag: {gene.locus_tag}")
+    return "\n".join(parts)
 
 
 def parse_gff(text: str) -> list[Gene]:
-    """Gene and pseudogene features. CDS is used only when the file has no genes."""
-    genes: list[Gene] = []
-    cds: list[Gene] = []
+    """Gene and pseudogene features. CDS is used only when the file has no genes.
+
+    Each gene keeps its symbol, product, synonym, and locus tag separately.
+    A missing symbol still picks up ``product`` from the child CDS or RNA.
+    """
+    rows: list[tuple[str, int, int, dict[str, str], str]] = []
+    products: dict[str, list[str]] = {}
     for line in text.splitlines():
         if not line or line.startswith("#"):
             continue
         parts = line.split("\t")
         if len(parts) < 9:
             continue
+        attrs = _attributes(parts[8])
+        product = _clean(attrs.get("product", ""))
+        if product:
+            for parent in attrs.get("Parent", "").split(","):
+                parent = parent.strip()
+                if parent and product not in products.get(parent, []):
+                    products.setdefault(parent, []).append(product)
         kind = parts[2]
         if kind not in _GENE_TYPES and kind != "CDS":
             continue
@@ -74,16 +141,24 @@ def parse_gff(text: str) -> list[Gene]:
             continue
         if end < start:
             start, end = end, start
-        name = _gene_name(_attributes(parts[8]))
-        if not name:
+        rows.append((parts[0], start, end, attrs, kind))
+
+    genes: list[Gene] = []
+    cds: list[Gene] = []
+    for contig, start, end, attrs, kind in rows:
+        child_products = products.get(attrs.get("ID", "").strip(), [])
+        name, product, synonym, locus_tag = _annotation_fields(attrs, child_products)
+        if not any((name, product, synonym, locus_tag)):
             continue
-        feature = Gene(parts[0], start, end, name)
+        feature = Gene(contig, start, end, name, product, synonym, locus_tag)
         if kind in _GENE_TYPES:
             genes.append(feature)
         else:
             cds.append(feature)
     chosen = genes or cds
-    chosen.sort(key=lambda gene: (gene.contig, gene.start, gene.end, gene.name))
+    chosen.sort(key=lambda gene: (
+        gene.contig, gene.start, gene.end, gene.name, gene.product, gene.locus_tag,
+    ))
     return chosen
 
 
@@ -199,20 +274,22 @@ def locus_label(contig: str, start: int, end: int, genes: Sequence[Gene]) -> str
     ]
     if not overlapping:
         return "intergenic"
-    names: list[str] = []
+    labels: list[str] = []
     for gene in overlapping:
-        if gene.name not in names:
-            names.append(gene.name)
+        label = gene_details(gene)
+        if label and label not in labels:
+            labels.append(label)
     contained = [
         gene for gene in overlapping if gene.start <= start and gene.end >= end
     ]
-    contained_names = []
+    contained_labels = []
     for gene in contained:
-        if gene.name not in contained_names:
-            contained_names.append(gene.name)
-    if len(contained_names) == 1 and contained_names == names:
-        return f"genic: {contained_names[0]}"
-    return "mixed: " + ", ".join(names)
+        label = gene_details(gene)
+        if label and label not in contained_labels:
+            contained_labels.append(label)
+    if len(contained_labels) == 1 and contained_labels == labels:
+        return "genic\n" + contained_labels[0]
+    return "mixed\n" + "\n\n".join(labels)
 
 
 def annotate_locus_column(rows: Sequence[dict], genes: Sequence[Gene] | None) -> int:

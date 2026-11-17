@@ -219,8 +219,8 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
   - Also checks if the NCBI accession has a name for the genes. 
     - NCBI accession comes from the NCBI Datasets API 
     - `https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_059725325.1/download?include_annotation_type=GENOME_GFF&filename=ncbi_dataset.zip`
-    - ``datasets download genome accession GCF_059725325.1 --include gff3 --filename ncbi_dataset.zip``
-  -
+    - `datasets download genome accession GCF_059725325.1 --include gff3 --filename ncbi_dataset.zip`
+- Added GUI application via PySide6. This was done by the AI agent since this is beyond my knowledge.
 
 ## **GUP 0.2.0**
 

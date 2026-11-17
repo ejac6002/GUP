@@ -13,9 +13,14 @@ from genomic_uniquity_pipeline.legacy_pipeline import write_reports
 GFF = """\
 ##gff-version 3
 NZ_1	RefSeq	gene	100	160	.	+	.	ID=gene1;gene=celA;locus_tag=CMM_RS00010
-NZ_1	RefSeq	CDS	100	160	.	+	0	ID=cds1;Parent=gene1;gene=celA
+NZ_1	RefSeq	CDS	100	160	.	+	0	ID=cds1;Parent=gene1;gene=celA;product=cellulase
 NZ_1	RefSeq	gene	200	240	.	+	.	ID=gene2;locus_tag=CMM_RS00020
-NZ_1	RefSeq	pseudogene	300	340	.	+	.	ID=gene3;gene=pat-1
+NZ_1	RefSeq	pseudogene	300	340	.	+	.	ID=gene3;gene=pat-1;gene_synonym=pdx2
+NZ_1	RefSeq	gene	400	500	.	+	.	ID=gene4;Name=CMM_RS00030;locus_tag=CMM_RS00030
+NZ_1	RefSeq	CDS	400	500	.	+	0	ID=cds4;Parent=gene4;Name=WP_1;protein_id=WP_1;locus_tag=CMM_RS00030;product=DciA family protein
+NZ_1	RefSeq	gene	600	700	.	+	.	ID=gene5;Name=CMM_RS00040;locus_tag=CMM_RS00040
+NZ_1	RefSeq	tRNA	600	700	.	+	.	ID=rna5;Parent=gene5;product=tRNA-Ile
+NZ_1	RefSeq	gene	800	900	.	+	.	ID=gene6;locus_tag=CMM_RS00050
 """
 
 
@@ -40,11 +45,29 @@ def _row(**overrides):
 
 def test_parse_gff_prefers_gene_symbols_over_cds_duplicates():
     genes = parse_gff(GFF)
-    assert [(gene.name, gene.start, gene.end) for gene in genes] == [
-        ("celA", 100, 160),
-        ("CMM_RS00020", 200, 240),
-        ("pat-1", 300, 340),
+    assert [
+        (gene.name, gene.product, gene.synonym, gene.locus_tag, gene.start, gene.end)
+        for gene in genes
+    ] == [
+        ("celA", "cellulase", "", "CMM_RS00010", 100, 160),
+        ("", "", "", "CMM_RS00020", 200, 240),
+        ("pat-1", "", "pdx2", "", 300, 340),
+        ("", "DciA family protein", "", "CMM_RS00030", 400, 500),
+        ("", "tRNA-Ile", "", "CMM_RS00040", 600, 700),
+        ("", "", "", "CMM_RS00050", 800, 900),
     ]
+
+
+def test_cds_product_is_used_when_the_file_has_no_genes():
+    text = (
+        "NZ_1\tRefSeq\tCDS\t100\t160\t.\t+\t0\t"
+        "ID=cds1;Name=WP_1;protein_id=WP_1;locus_tag=CMM_RS00010;"
+        "product=chromosomal replication initiator protein DnaA\n"
+    )
+    gene = parse_gff(text)[0]
+    assert gene.name == ""
+    assert gene.product == "chromosomal replication initiator protein DnaA"
+    assert gene.locus_tag == "CMM_RS00010"
 
 
 def test_amplicon_interval_maps_template_coordinates_onto_the_reference():
@@ -53,10 +76,18 @@ def test_amplicon_interval_maps_template_coordinates_onto_the_reference():
 
 def test_locus_label_is_genic_intergenic_or_mixed():
     genes = parse_gff(GFF)
-    assert locus_label("NZ_1", 110, 130, genes) == "genic: celA"
+    assert locus_label("NZ_1", 110, 130, genes) == (
+        "genic\nname: celA\nproduct: cellulase\nlocus_tag: CMM_RS00010"
+    )
     assert locus_label("NZ_1", 170, 190, genes) == "intergenic"
-    assert locus_label("NZ_1", 150, 180, genes) == "mixed: celA"
-    assert locus_label("NZ_1", 150, 210, genes) == "mixed: celA, CMM_RS00020"
+    assert locus_label("NZ_1", 150, 180, genes) == (
+        "mixed\nname: celA\nproduct: cellulase\nlocus_tag: CMM_RS00010"
+    )
+    assert locus_label("NZ_1", 150, 210, genes) == (
+        "mixed\nname: celA\nproduct: cellulase\nlocus_tag: CMM_RS00010\n\n"
+        "locus_tag: CMM_RS00020"
+    )
+    assert locus_label("NZ_1", 310, 330, genes) == "genic\nname: pat-1\nsynonym: pdx2"
     assert genomity("NZ_1", 110, 130, genes) == 1.0
     assert genomity("NZ_1", 170, 190, genes) == 0.0
     assert genomity("NZ_1", 150, 169, genes) == 0.55
@@ -68,7 +99,9 @@ def test_only_passing_rows_are_labeled():
     failing = _row(candidate_id="P2", **{"pass": False})
     unlabeled = _row(candidate_id="P3", sequence="NNNN")
     assert annotate_locus_column([passing, failing, unlabeled], genes) == 1
-    assert passing["locus"] == "mixed: celA"
+    assert passing["locus"] == (
+        "mixed\nname: celA\nproduct: cellulase\nlocus_tag: CMM_RS00010"
+    )
     assert passing["genomity"] == 0.75
     assert failing["locus"] == ""
     assert failing["genomity"] == ""
@@ -96,7 +129,7 @@ def test_results_table_has_locus_as_the_third_column(tmp_path):
     row = _row(
         contig="ctg", sequence="A" * 10, start_pos=1, end_pos=10,
         template_sequence="A" * 10, left="A", right="T",
-        left_start=0, right_start=9, locus="genic: celA",
+        left_start=0, right_start=9, locus="genic\nname: celA",
     )
     row.update({
         "template_id": "t1", "internal": None, "left_tm": 60, "right_tm": 60,
@@ -107,8 +140,9 @@ def test_results_table_has_locus_as_the_third_column(tmp_path):
     write_reports([row], [], tmp_path, target_paths=[reference], target_label="locus")
     header = (tmp_path / "results.tsv").read_text(encoding="utf-8").splitlines()[0].split("\t")
     assert header[:4] == ["candidate_id", "template_id", "locus", "genomity"]
-    assert "genic: celA" in (tmp_path / "results.tsv").read_text(encoding="utf-8")
+    tsv = (tmp_path / "results.tsv").read_text(encoding="utf-8")
+    assert "genic\nname: celA" in tsv
     html = (tmp_path / "results.html").read_text(encoding="utf-8")
     assert "<th>locus</th>" in html
-    assert "genic: celA" in html
+    assert "<b>genic</b><br>name: celA" in html
     assert "Passing pairs only" in html

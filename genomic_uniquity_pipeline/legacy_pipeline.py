@@ -1660,13 +1660,15 @@ def _results_html_index(
             "Primer3 sequence ID for the filtered unique-region marker template "
             "(region_n|marker_id)."
         )),
-        ("locus", html.escape(
+        ("locus", (
             "Passing pairs only; empty for failing pairs. Where the amplicon sits on the "
             "annotation reference, from that assembly's NCBI gene annotation. "
-            "genic: NAME — the whole amplicon is inside one named gene. "
-            "intergenic — it overlaps no gene. "
-            "mixed: NAME, NAME — it crosses a gene boundary or overlaps more than one gene. "
-            "Names are the gene symbol when NCBI has one, otherwise the locus tag. "
+            "<b>genic</b> — the whole amplicon is inside one gene. "
+            "<b>intergenic</b> — it overlaps no gene. "
+            "<b>mixed</b> — it crosses a gene boundary or overlaps more than one gene. "
+            "name, product, synonym, and locus_tag each appear on their own line, and only "
+            "when NCBI has that value. A gene with no symbol still shows the product from "
+            "its CDS or RNA. A blank line separates genes in a mixed amplicon. "
             "Passing pairs are listed with the highest genomity first."
         )),
         ("genomity", html.escape(
@@ -2182,6 +2184,11 @@ def write_reports(
             if value is None and key in {"off_target_count", "specificity"}:
                 value = "not tested"
             text = html.escape(str(value))
+            if key == "locus" and text:
+                lines = text.split("\n")
+                if lines[0] in {"genic", "mixed", "intergenic"}:
+                    lines[0] = f"<b>{lines[0]}</b>"
+                text = "<br>".join(lines)
             if key == "candidate_id":
                 candidate = str(value or "").strip()
                 if candidate in linked_ids:

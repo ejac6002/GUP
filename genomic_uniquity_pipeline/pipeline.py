@@ -3,7 +3,7 @@
 #and writes machine-readable results and reports.
 
 from __future__ import annotations
-import argparse, csv, hashlib, json, logging, os, random, re, shutil, tempfile, time, webbrowser
+import argparse, csv, hashlib, json, logging, os, random, re, shutil, signal, tempfile, time, webbrowser
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
@@ -53,7 +53,7 @@ from .legacy_pipeline import (
     write_reports
     )
 # --- BEGIN AGENT-ADDED CODE ---
-from .loading_bar import StickyLoadingBar
+from .loading_bar import StickyLoadingBar, ui_events_enabled, write_ui_event
 # --- END AGENT-ADDED CODE ---
 
 from .models import Marker, Primer
@@ -914,6 +914,26 @@ def write_run_status(output: Path, status: str, **extra) -> None:
     output.mkdir(parents=True, exist_ok=True)
     payload = {"status": status, **extra}
     (output / _RUN_STATUS_NAME).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def note_stopped(output: Path) -> None:
+    """Mark a run incomplete when the desktop app stops it.
+
+    Terminal QUIT already writes incomplete before it signals the process.
+    Leave that reason in place, and leave a finished run alone.
+    """
+    status_path = output / _RUN_STATUS_NAME
+    if status_path.is_file():
+        try:
+            current = json.loads(status_path.read_text(encoding="utf-8")).get("status")
+        except (OSError, json.JSONDecodeError, TypeError, ValueError):
+            current = None
+        if current in {"complete", "incomplete"}:
+            return
+    try:
+        write_run_status(output, "incomplete", reason="stopped")
+    except OSError:
+        pass
 
 
 def is_incomplete_run(output: Path) -> bool:
@@ -1996,9 +2016,19 @@ def blast_primer_oligos(
 
 
 def run_configured(cfg: dict) -> dict:
+    output = Path(cfg["output_prefix"]).expanduser().resolve()
+
+    def _on_term(signum, frame):
+        del signum, frame
+        note_stopped(output)
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    previous = signal.signal(signal.SIGTERM, _on_term)
     try:
         return _run_configured_impl(cfg)
     finally:
+        signal.signal(signal.SIGTERM, previous)
         disable_tool_output_log()
 
 
@@ -2099,6 +2129,7 @@ def _run_configured_impl(cfg: dict) -> dict:
         suffix="Complete",
         stage_weights=stage_weights,
         on_quit=mark_quit_incomplete,
+        on_event=write_ui_event if ui_events_enabled() else None,
     ) as bar:
     # --- END AGENT-ADDED CODE ---
         bar.print(

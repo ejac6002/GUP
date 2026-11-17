@@ -8,6 +8,7 @@
 # loading_bar.py - terminal progress bar helpers
 from __future__ import annotations
 
+import json
 import math
 import os
 import random
@@ -50,6 +51,23 @@ _INVALID_REFRESHES = 10
 # Fixed left column so step + pipeline bars share the same start column.
 # Wide enough for names like "GenMap: k-mer evidence" / "Primer3 and SeqKit".
 _LEFT_LABEL_WIDTH = 32
+# Desktop app reads JSON progress lines. Subprogress can fire per item, so
+# repeat events are held unless the step moves by 1% or this long has passed.
+_UI_EVENT_INTERVAL = 0.25
+
+
+def ui_events_enabled() -> bool:
+    """True when the desktop app asked the pipeline for JSON progress lines."""
+    return os.environ.get("GUP_UI_EVENTS", "").strip().lower() in {"1", "true", "yes"}
+
+
+def write_ui_event(event: dict) -> None:
+    """Write one progress object as a single stderr line."""
+    try:
+        sys.stderr.write(json.dumps(event, separators=(",", ":")) + "\n")
+        sys.stderr.flush()
+    except (OSError, TypeError, ValueError):
+        pass
 
 
 def timed_span_fraction(elapsed: float, expected: float) -> float:
@@ -205,6 +223,7 @@ class StickyLoadingBar:
         enable_quit: bool = True,
         stage_weights: Sequence[float] | None = None,
         on_quit: Callable[[], None] | None = None,
+        on_event: Callable[[dict], None] | None = None,
     ) -> None:
 
         self.total = max(0, int(total))
@@ -219,6 +238,11 @@ class StickyLoadingBar:
         self._stage_weights = self._normalize_weights(stage_weights, self.total)
         self.stage_seconds: dict[str, float] = {}
         self._on_quit = on_quit
+        self._on_event = on_event
+        self._last_event_at = 0.0
+        self._last_event_frac = -1.0
+        self._last_event_stage = -1
+        self._last_event_status: str | None = None
         self._tty = hasattr(sys.stdout, "isatty") and sys.stdout.isatty()
         self._stdin_tty = (
             enable_quit
@@ -287,6 +311,13 @@ class StickyLoadingBar:
                     target=self._input_loop, name="sticky-bar-quit", daemon=True
                 )
                 self._input_thread.start()
+        elif self._on_event is not None:
+            # Pipes have no terminal to redraw, but the desktop app still needs
+            # timed spans and the step bar to move between real updates.
+            self._thread = threading.Thread(
+                target=self._heartbeat, name="sticky-bar-stats", daemon=True
+            )
+            self._thread.start()
 
         return self
 
@@ -916,8 +947,45 @@ class StickyLoadingBar:
                 sys.stdout.write(f"\033[{max(1, self._rows - self._reserved_rows())};1H")
             sys.stdout.flush()
         else:
-            sys.stdout.write(f"\r{self._step_line()} | {self._pipeline_line()}")
-            sys.stdout.flush()
+            # A pipe is the desktop app's log. Carriage-return bar redraws would
+            # land in that log, so progress goes out through on_event instead.
+            if self._on_event is None:
+                sys.stdout.write(f"\r{self._step_line()} | {self._pipeline_line()}")
+                sys.stdout.flush()
+        self._maybe_emit_unlocked()
+
+    def _maybe_emit_unlocked(self) -> None:
+        """Tell on_event the current bars, throttled so per-item updates do not flood."""
+        if self._on_event is None:
+            return
+        now = time.monotonic()
+        if (
+            now - self._last_event_at < _UI_EVENT_INTERVAL
+            and self.current == self._last_event_stage
+            and self.status == self._last_event_status
+            and abs(self._step_frac - self._last_event_frac) < 0.01
+        ):
+            return
+        payload = {
+            "type": "progress",
+            "stage": self.status,
+            "stage_index": self.current,
+            "stage_total": self.total,
+            "step_frac": round(self._step_frac, 4),
+            "elapsed": round(max(0.0, now - self._started), 1),
+        }
+        if self._item_done is not None and self._item_total is not None:
+            payload["item_done"] = self._item_done
+            payload["item_total"] = self._item_total
+            payload["item_label"] = self._item_label
+        self._last_event_at = now
+        self._last_event_frac = self._step_frac
+        self._last_event_stage = self.current
+        self._last_event_status = self.status
+        try:
+            self._on_event(payload)
+        except Exception:
+            pass
 
     def _draw(self) -> None:
 

@@ -1,7 +1,0 @@
-#
-# Alias file created 11/05/2026 11:34:18
-#
-TITLE bacterial_plant_pathogen_full
-DBLIST "volumes/ncbi_seqs_fixed" "volumes/ncbi_seqs_remaining" "volumes/ncbi_seqs_microbacteriaceae" "volumes/ncbi_seqs_agromyces_frigoribacterium" "volumes/ncbi_seqs_microbacteriaceae_extra" "volumes/ncbi_seqs_microbacteriaceae_soil" "volumes/ncbi_seqs_pathogen_renamed_taxa" 
-NSEQ 1923098
-LENGTH 99952039327

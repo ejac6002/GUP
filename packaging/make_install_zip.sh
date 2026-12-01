@@ -26,8 +26,11 @@ rsync -a \
   --exclude '*.fna.gz' \
   --exclude '*.fa.gz' \
   --exclude '*.fasta.gz' \
-  --exclude 'test_data/blast_database/volumes' \
-  --exclude 'test_data/blast_database/excl_panel' \
+  --exclude 'test_data/blast_database' \
+  --exclude 'test_data/panel_records' \
+  --exclude 'test_data/bydv' \
+  --exclude 'test_data/wsmv' \
+  --exclude 'test_data/zymoseptoria' \
   --exclude '_download' \
   "$ROOT/" "$STAGE/"
 

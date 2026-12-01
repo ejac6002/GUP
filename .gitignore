@@ -10,11 +10,14 @@ output/
 # Built install zip
 dist/
 
-# Genomes and BLAST volumes (~27 GB); rebuilt from test_data/panel_records and blast_database/build_records
+# Genomes, panel lists, and the local BLAST database stay on this machine.
 test_data/target_genome/
 test_data/neighbor_genomes/
-test_data/blast_database/volumes/
-test_data/blast_database/excl_panel/
+test_data/bydv/
+test_data/wsmv/
+test_data/zymoseptoria/
+test_data/panel_records/
+test_data/blast_database/
 *.fna
 *.fna.gz
 

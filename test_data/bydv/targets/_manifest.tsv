@@ -1,0 +1,56 @@
+file	accession	organism	isolate	host	location	contigs	length_bp	gc_percent
+AF235167.1.fna	AF235167.1	Barley yellow dwarf virus PAV	PAV-Ill			1	5665	48.56
+AJ810418.1.fna	AJ810418.1	Barley yellow dwarf virus PAV	ASL-1	Hordeum vulgare		1	5674	48.66
+AY855920.1.fna	AY855920.1	Barley yellow dwarf virus PAV	PAV-CN			1	5652	48.07
+D85783.1.fna	D85783.1	Barley yellow dwarf virus PAV	BYDV PAV serotype	Hordeum vulgare		1	5667	48.67
+EF043235.1.fna	EF043235.1	Barley yellow dwarf virus PAV	003	Triticum aestivum	USA: Kansas	1	5665	48.77
+EF521828.1.fna	EF521828.1	Barley yellow dwarf virus PAV	0109	Hordeum vulgare	USA: Iowa	1	5679	48.67
+EF521829.1.fna	EF521829.1	Barley yellow dwarf virus PAV	005PAV	Bromus secalinus	USA: Missouri	1	5666	48.55
+EF521831.1.fna	EF521831.1	Barley yellow dwarf virus PAV	011	Triticum aestivum	USA: Missouri	1	5666	48.66
+EF521832.1.fna	EF521832.1	Barley yellow dwarf virus PAV	012	Avena sp.	USA: Iowa	1	5665	48.65
+EF521833.1.fna	EF521833.1	Barley yellow dwarf virus PAV	015	Avena sp.	USA: Iowa	1	5647	48.65
+EF521834.1.fna	EF521834.1	Barley yellow dwarf virus PAV	013	Avena sp.	USA: Iowa	1	5665	48.56
+EF521835.1.fna	EF521835.1	Barley yellow dwarf virus PAV	016	Avena sp.	USA: Iowa	1	5665	48.44
+EF521836.1.fna	EF521836.1	Barley yellow dwarf virus PAV	020		USA: Oklahoma	1	5664	48.83
+EF521837.1.fna	EF521837.1	Barley yellow dwarf virus PAV	043		USA: California	1	5665	48.65
+EF521838.1.fna	EF521838.1	Barley yellow dwarf virus PAV	047		USA: New York	1	5666	48.78
+EF521840.1.fna	EF521840.1	Barley yellow dwarf virus PAV	048		USA: Oregon	1	5675	48.46
+EF521841.1.fna	EF521841.1	Barley yellow dwarf virus PAV	052		Sweden	1	5673	48.44
+EF521842.1.fna	EF521842.1	Barley yellow dwarf virus PAV	0101		USA: California	1	5665	48.49
+EF521843.1.fna	EF521843.1	Barley yellow dwarf virus PAV	0100		USA: California	1	5665	48.49
+EF521844.1.fna	EF521844.1	Barley yellow dwarf virus PAV	014	Hordeum vulgare	USA: Iowa	1	5664	48.66
+EF521845.1.fna	EF521845.1	Barley yellow dwarf virus PAV	045		USA: Arkansas	1	5664	48.78
+EF521846.1.fna	EF521846.1	Barley yellow dwarf virus PAV	068	Avena sp.	USA: Alaska	1	5665	48.54
+EF521847.1.fna	EF521847.1	Barley yellow dwarf virus PAV	050		USA: Iowa	1	5664	48.82
+EF521849.1.fna	EF521849.1	Barley yellow dwarf virus PAV	0102		USA: California	1	5671	48.47
+EF521850.1.fna	EF521850.1	Barley yellow dwarf virus PAV	064	Avena sp.	USA: Alaska	1	5706	48.25
+HE985229.1.fna	HE985229.1	Barley yellow dwarf virus PAV	M14	Triticum aestivum	Pakistan:Charsadda	1	5615	48.39
+KP771878.1.fna	KP771878.1	Barley yellow dwarf virus PAV	Kerman	Hordeum vulgare	Iran	1	5665	48.35
+KT252975.1.fna	KT252975.1	Barley yellow dwarf virus PAV	Chk04	Triticum aestivum	Pakistan	1	5654	48.64
+KT252976.1.fna	KT252976.1	Barley yellow dwarf virus PAV	DI144	Triticum aestivum	Pakistan	1	5653	48.77
+KT252977.1.fna	KT252977.1	Barley yellow dwarf virus PAV	Pr161	Triticum aestivum	Pakistan	1	5654	48.78
+KT252978.1.fna	KT252978.1	Barley yellow dwarf virus PAV	Mz47	Triticum aestivum	Pakistan	1	5471	48.82
+KU170668.1.fna	KU170668.1	Barley yellow dwarf virus PAV	BYDV-PAV-KS-SHKR	Triticum	USA: Kansas	1	5664	48.64
+KY593458.1.fna	KY593458.1	Barley yellow dwarf virus PAV	KS PAV	Triticum aestivum	USA: Labette county, Kansas	1	5641	48.87
+KY621333.1.fna	KY621333.1	Barley yellow dwarf virus PAV	BYDV-PAV-MI		USA: Ingham County, Michigan	1	5656	48.67
+LC530630.1.fna	LC530630.1	Barley yellow dwarf virus PAV	GJ	Avena sativa	South Korea	1	5664	48.71
+LC550017.1.fna	LC550017.1	Barley yellow dwarf virus PAV	JE	Avena sativa	South Korea	1	5664	48.43
+LC577865.1.fna	LC577865.1	Barley yellow dwarf virus PAV	PAV	Avena sativa	South Korea	1	5665	48.46
+LC577866.1.fna	LC577866.1	Barley yellow dwarf virus PAV	Gimje	Avena sativa	South Korea	1	5666	48.36
+LC577867.1.fna	LC577867.1	Barley yellow dwarf virus PAV	PAV	Avena sativa	South Korea	1	5666	48.27
+LC631804.1.fna	LC631804.1	Barley yellow dwarf virus PAV	PVA1		South Korea	1	5664	48.41
+LC735718.1.fna	LC735718.1	Barley yellow dwarf virus PAV	WL19b	Triticum aestivum	Japan:Okayama, Kurashiki	1	5699	48.66
+LC735719.1.fna	LC735719.1	Barley yellow dwarf virus PAV	BaA3_c8222		Japan:Okayama, Kurashiki	1	5672	48.59
+LC851785.1.fna	LC851785.1	Barley yellow dwarf virus PAV	P2	Hordeum vulgare	Australia	1	5656	48.74
+MK012661.1.fna	MK012661.1	Barley yellow dwarf virus PAV	Olustvere1-B	Hordeum vulgare	Estonia	1	5645	48.50
+MK962883.1.fna	MK962883.1	Barley yellow dwarf virus PAV	BYDV-PAV/Australia	Triticum aestivum	Australia	1	5674	48.66
+MN128941.1.fna	MN128941.1	Barley yellow dwarf virus PAV	BYDV-PAV-OH1	Triticum aestivum	USA: Ohio	1	5664	48.69
+MT345894.1.fna	MT345894.1	Barley yellow dwarf virus PAV	BR:wheat:18	Triticum aestivum	Brazil	1	5658	48.99
+MT345895.1.fna	MT345895.1	Barley yellow dwarf virus PAV	BR:oat:18	Avena strigosa	Brazil	1	5655	48.97
+MW916321.1.fna	MW916321.1	Barley yellow dwarf virus PAV	TR19	Triticum aestivum	Turkey	1	5672	49.19
+NC_004750.1.fna	NC_004750.1	Barley yellow dwarf virus PAV			Australia	1	5677	48.48
+OM046620.1.fna	OM046620.1	Barley yellow dwarf virus PAV	BYDV-PAV-Pecq	Hordeum vulgare var. hexastichon	Belgium: Pecq	1	5570	48.80
+OR771726.1.fna	OR771726.1	Barley yellow dwarf virus PAV	M3	Hordeum vulgare	Ireland: Meath	1	5619	47.89
+OR771727.1.fna	OR771727.1	Barley yellow dwarf virus PAV	P3F9	Hordeum vulgare	Ireland: Waterford	1	5681	48.42
+PP236874.1.fna	PP236874.1	Barley yellow dwarf virus PAV	GER-50	Triticum aestivum	Turkey	1	5660	48.66
+PV525533.1.fna	PV525533.1	Barley yellow dwarf virus PAV	TX-H3460	Triticum aestivum	USA: Texas	1	5696	48.75

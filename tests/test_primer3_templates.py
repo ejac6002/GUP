@@ -4,6 +4,8 @@ from types import SimpleNamespace
 
 from genomic_uniquity_pipeline.legacy_pipeline import (
     FastaRecord,
+    count_primer3_records,
+    count_primer3_tasks,
     internal_excluded_regions,
     primer3_input,
     write_fasta,
@@ -83,3 +85,11 @@ def test_primer3_input_keeps_probe_in_core_for_qpcr_only(tmp_path):
     pcr = tmp_path / "pcr.input"
     primer3_input(fasta, pcr, _primer3_args("pcr"))
     assert "SEQUENCE_INTERNAL_EXCLUDED_REGION" not in pcr.read_text()
+
+
+def test_primer3_record_counts_follow_finished_boulder_records(tmp_path):
+    path = tmp_path / "primer3.output"
+    path.write_bytes(b"SEQUENCE_ID=a\nPRIMER_LEFT_NUM_RETURNED=0\n=\nSEQUENCE_ID=b\n")
+    assert count_primer3_tasks(path) == 2
+    assert count_primer3_records(path) == 1
+    assert count_primer3_records(tmp_path / "missing.output") == 0

@@ -25,8 +25,8 @@ def test_result_row_class_pass_error_fail():
     )) == "error"
     assert result_row_class(_row(
         **{"pass": False}, strict_sensitivity=0.5, tolerant_sensitivity=0.5,
-        off_target_count=0, test_errors=0,
-    )) == "fail"
+        off_target_count=0, blast_off_target_hits=None, test_errors=0,
+    )) == "exclusive"
     assert result_row_class(_row(
         **{"pass": False}, tolerant_sensitivity=1.0, off_target_count=1, test_errors=3,
     )) == "fail"
@@ -62,6 +62,14 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
             "specificity": 0.0, "test_errors": 0, "pass": False,
             "contig": "ctg1", "start_pos": 41, "end_pos": 50, "sequence": "GGGGGGGGGG",
         },
+        {
+            "candidate_id": "P4", "template_id": "t4", "left": "A", "right": "T",
+            "internal": None, "left_tm": 60, "right_tm": 60, "product_size": 100,
+            "penalty": 1.0, "strict_sensitivity": 0.6, "tolerant_sensitivity": 0.8,
+            "off_target_count": 0, "blast_off_target_hits": None, "max_blast_hits": None,
+            "specificity": 1.0, "test_errors": 0, "pass": False,
+            "contig": "ctg1", "start_pos": 51, "end_pos": 60, "sequence": "CCCCCCCCCC",
+        },
     ]
     tests = [
         AmpliconResult("P2", "target", "a.fasta", 0, False, (), False, "out.fasta", "boom timeout"),
@@ -85,14 +93,19 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
         assert archive.namelist() == ["results.html"]
         assert archive.read("results.html").decode("utf-8") == html
     assert "class='pass'" in html
+    assert "class='exclusive'" in html
     assert "class='error'" in html
     assert "class='fail'" in html
-    assert ".error{background:#fff8e1}" in html
+    assert ".error{background:#ffe082}" in html
+    assert "class='row-legend'" in html
+    assert "biology OK but SeqKit/test errors" not in html
+    assert "in no neighbor, and BLAST found nothing" in html
     assert "Error</span>" in html
     assert "annotated_demo_target.txt" in html
     assert "Annotated target map" in html or "Annotated target FASTA" in html
     assert 'id="annotated-map"' in html or "id='annotated-map'" in html
     assert "map-pass" in html
+    assert "map-exclusive" in html
     assert "map-error" in html
     assert "map-fail" in html
     assert 'href="#marker-P1"' in html or "href='#marker-P1'" in html
@@ -103,13 +116,18 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
     assert 'id="top"' in html or "id='top'" in html
     assert "Computational error notes" not in html
     assert "<thead><tr><th class='row-index'>index</th><th>candidate_id" in html
-    assert [html.count(f"<td class='row-index'>{n}</td>") for n in (1, 2, 3, 4)] == [1, 1, 1, 0]
+    assert [html.count(f"<td class='row-index'>{n}</td>") for n in (1, 2, 3, 4, 5)] == [1, 1, 1, 1, 0]
     assert "<th>notes</th>" in html
     assert "<th>blast_off_target_hits</th>" in html
     assert "blast_off_target_hits" in html
     assert "boom timeout" in html
     assert 'id="neighbor-panel"' in html or "id='neighbor-panel'" in html
     assert "Neighbor genomes tested" in html
+    assert "panel.tsv" in html
+    panel = (tmp_path / "panel.tsv").read_text(encoding="utf-8").splitlines()
+    assert panel[0].startswith("role\tfile\taccession\t")
+    assert any(line.startswith("target\ttarget.fasta\t") for line in panel)
+    assert any(line.startswith("neighbor\tneighbor_a.fasta\t") for line in panel)
     assert "neighbor_a.fasta" in html
     assert "Clavibacter nebraskensis strain DEMO" in html
     assert "Test panels:" in html
@@ -135,6 +153,7 @@ def test_write_reports_marks_compute_error_rows_yellow(tmp_path):
     assert "<<< END P1[PASS]@1-10" in annotated
     assert ">>> START P2[ERROR]@21-30" in annotated
     assert ">>> START P3[FAIL]@41-50" in annotated
+    assert ">>> START P4[EXCLUSIVE]@51-60" in annotated
     assert "|" in annotated
     # Marker bases lowercase on covered lines.
     assert "aaaaaaaaaa" in annotated
@@ -222,7 +241,7 @@ def test_mup_length_column_sits_left_of_amplicon_length(tmp_path):
     lines = (tmp_path / "results.tsv").read_text(encoding="utf-8").splitlines()
     header = lines[0].split("\t")
     assert "product_size" not in header and "marker_length" not in header
-    assert header.index("mup_length") == header.index("amplicon_length") - 1
+    assert header.index("mup_length") < header.index("region_missing_targets") < header.index("amplicon_length")
     by_id = {line.split("\t")[0]: line.split("\t") for line in lines[1:]}
     assert by_id["P1"][header.index("mup_length")] == "117"
     assert by_id["P2"][header.index("mup_length")] == "110"
@@ -230,3 +249,23 @@ def test_mup_length_column_sits_left_of_amplicon_length(tmp_path):
     assert by_id["P3"][header.index("amplicon_length")] == "150"
     html = (tmp_path / "results.html").read_text(encoding="utf-8")
     assert html.index("<th>mup_length") < html.index("<th>amplicon_length")
+
+
+def test_output_keeps_a_panel_tsv_from_beside_the_genome_folders(tmp_path):
+    from genomic_uniquity_pipeline.legacy_pipeline import write_panel_tsv
+
+    source_root = tmp_path / "wsmv"
+    target_dir = source_root / "targets"
+    target_dir.mkdir(parents=True)
+    genome = target_dir / "NC_001886.1.fna"
+    genome.write_text(">NC_001886.1 Wheat streak mosaic virus isolate Sidney 81\nACGT\n", encoding="utf-8")
+    inventory = source_root / "panel.tsv"
+    inventory.write_text(
+        "role\tfile\taccession\torganism\tisolate\thost\tlocation\tcontigs\tlength_bp\tgc_percent\n"
+        "target\tNC_001886.1.fna\tNC_001886.1\tWheat streak mosaic virus\tSidney 81\t\t\t1\t9384\t44.63\n",
+        encoding="utf-8",
+    )
+    written = write_panel_tsv([genome], [], tmp_path / "output")
+    assert written is not None
+    assert written.read_text(encoding="utf-8") == inventory.read_text(encoding="utf-8")
+    assert "Sidney 81" in written.read_text(encoding="utf-8")

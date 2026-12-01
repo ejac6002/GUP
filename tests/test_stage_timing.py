@@ -2,6 +2,9 @@
 import json
 
 from genomic_uniquity_pipeline.pipeline import (
+    apply_region_count,
+    estimate_stage_seconds,
+    forecast_genmap_bytes,
     historical_stage_seconds,
     planned_stage_seconds,
     read_stage_timings,
@@ -52,6 +55,74 @@ def test_history_uses_same_panels_and_rescales_for_max_candidates(tmp_path):
     history = historical_stage_seconds(tmp_path, "clav", current, estimate)
 
     assert history == {"MUP": 300.0, "SeqKit": 2000.0}
+
+
+def test_panel_bytes_and_region_count_resize_the_long_stages(tmp_path):
+    small = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+        target_bytes=10 * int(3.4e6), neighbor_bytes=10 * int(3.4e6),
+    )
+    # Same assembly count with no byte counts uses the 3.4 Mb reference size.
+    counted = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+    )
+    assert small["MUP"] == counted["MUP"]
+    large = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+        target_bytes=10 * int(34e6), neighbor_bytes=10 * int(34e6),
+    )
+    assert large["MUP"] == small["MUP"] * 10
+    assert large["SeqKit"] > small["SeqKit"] * 5
+
+    planned = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+        target_bytes=10 * int(34e6), neighbor_bytes=10 * int(34e6),
+    )
+    many = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+        target_bytes=10 * int(34e6), neighbor_bytes=10 * int(34e6),
+        region_count=4000,
+    )
+    few = estimate_stage_seconds(
+        n_targets=10, n_neighbors=10, max_candidates=100, workers=1,
+        target_bytes=10 * int(34e6), neighbor_bytes=10 * int(34e6),
+        region_count=10,
+    )
+    # Primer3 designs every region. SeqKit stops at the pair cap.
+    assert many["Primer3"] == 0.6 * 4000
+    assert many["SeqKit"] == planned["SeqKit"]
+    assert few["Primer3"] < planned["Primer3"]
+    assert few["SeqKit"] < planned["SeqKit"]
+    assert many["GenMap"] == planned["GenMap"]
+
+    kept = apply_region_count(
+        planned, {"Primer3": 9000.0, "SeqKit": 4000.0}, many,
+        region_count=4000, max_candidates=100,
+    )
+    # Same panels were already timed, and the region count is above the pair cap.
+    assert "Primer3" not in kept
+    assert "SeqKit" not in kept
+    shrunk = apply_region_count(
+        planned, {"SeqKit": 4000.0}, few,
+        region_count=10, max_candidates=100,
+    )
+    assert shrunk["SeqKit"] == 400.0
+
+    reference = tmp_path / "GCF_ref.fna"
+    other = tmp_path / "GCF_other.fna"
+    neighbor = tmp_path / "neighbor.fna"
+    reference.write_bytes(b">Zymoseptoria tritici\nACGT\n")
+    other.write_bytes(b">Zymoseptoria tritici\nAC\n")
+    neighbor.write_bytes(b">Pyrenophora teres\nAAAA\n")
+    cfg = {
+        "coordinate_reference": "GCF_ref.fna",
+        "mappability": {"neighbor_index_genomes_per_species": 1, "target_index_genomes": 2},
+    }
+    index_bytes, target_bytes = forecast_genmap_bytes(
+        cfg, [reference, other], [neighbor], None,
+    )
+    assert index_bytes == reference.stat().st_size + neighbor.stat().st_size
+    assert target_bytes == reference.stat().st_size + other.stat().st_size
 
 
 def test_reused_stages_shrink_to_a_sliver():

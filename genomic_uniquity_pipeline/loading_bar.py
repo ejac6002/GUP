@@ -26,6 +26,8 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import datetime
 from typing import TypeVar
 
+from genomic_uniquity_pipeline.app.progress import format_duration, run_seconds_left
+
 T = TypeVar("T")
 
 # Spinner frames for the step-bar frontier (|, \, -, /).
@@ -43,6 +45,9 @@ _SOFT_STAGE_CAP = 0.95
 _TIMED_SPAN_ON_TIME = 0.9
 # Default sticky-bar redraw / spinner cadence.
 _HEARTBEAT_SECONDS = 0.1
+# Walking the process table is the slow part of a stats tick. Once a second
+# is enough for the CPU readout and keeps the tick from stalling behind ps.
+_CPU_SAMPLE_SECONDS = 1.0
 _QUIT_PROMPT = 'type "QUIT" to quit: '
 _INPUT_PAUSE_SECONDS = 8.0
 _QUIT_COMMAND = "QUIT"
@@ -61,12 +66,20 @@ def ui_events_enabled() -> bool:
     return os.environ.get("GUP_UI_EVENTS", "").strip().lower() in {"1", "true", "yes"}
 
 
+_event_lock = threading.Lock()
+
+
 def write_ui_event(event: dict) -> None:
     """Write one progress object as a single stderr line."""
     try:
-        sys.stderr.write(json.dumps(event, separators=(",", ":")) + "\n")
-        sys.stderr.flush()
-    except (OSError, TypeError, ValueError):
+        line = json.dumps(event, separators=(",", ":")) + "\n"
+    except (TypeError, ValueError):
+        return
+    try:
+        with _event_lock:
+            sys.stderr.write(line)
+            sys.stderr.flush()
+    except OSError:
         pass
 
 
@@ -113,15 +126,6 @@ def loading_bar(
         sys.stdout.flush()
 
     print(f" {suffix}")  # Print a newline at completion
-
-
-def _format_duration(seconds: float) -> str:
-    seconds = max(0, int(seconds))
-    hours, rem = divmod(seconds, 3600)
-    minutes, secs = divmod(rem, 60)
-    if hours:
-        return f"{hours:d}:{minutes:02d}:{secs:02d}"
-    return f"{minutes:d}:{secs:02d}"
 
 
 def _rss_mb() -> float:
@@ -224,6 +228,7 @@ class StickyLoadingBar:
         stage_weights: Sequence[float] | None = None,
         on_quit: Callable[[], None] | None = None,
         on_event: Callable[[dict], None] | None = None,
+        stage_names: Sequence[str] | None = None,
     ) -> None:
 
         self.total = max(0, int(total))
@@ -236,6 +241,17 @@ class StickyLoadingBar:
         self.show_stats = show_stats
         self.stats_interval = max(0.05, float(stats_interval))
         self._stage_weights = self._normalize_weights(stage_weights, self.total)
+        self._planned = (
+            [max(0.0, float(value)) for value in stage_weights]
+            if stage_weights is not None and len(stage_weights) == self.total
+            else []
+        )
+        self._stage_names = (
+            [str(name) for name in stage_names]
+            if stage_names is not None and len(stage_names) == self.total
+            else []
+        )
+        self._measured = False
         self.stage_seconds: dict[str, float] = {}
         self._on_quit = on_quit
         self._on_event = on_event
@@ -243,6 +259,7 @@ class StickyLoadingBar:
         self._last_event_frac = -1.0
         self._last_event_stage = -1
         self._last_event_status: str | None = None
+        self._last_cpu_sample_at = 0.0
         self._tty = hasattr(sys.stdout, "isatty") and sys.stdout.isatty()
         self._stdin_tty = (
             enable_quit
@@ -425,6 +442,7 @@ class StickyLoadingBar:
                 break
             for byte in data:
                 ch = chr(byte) if 0 <= byte < 256 else ""
+                payload = None
                 with self._lock:
                     if not self._active or self._quit_requested:
                         return
@@ -443,15 +461,16 @@ class StickyLoadingBar:
                         if submitted:
                             self._invalid_refreshes_left = _INVALID_REFRESHES
                             self._input_pause_until = 0.0
-                        self._draw_unlocked()
-                        continue
-                    if byte in (127, 8):
-                        self._quit_buffer = self._quit_buffer[:-1]
-                    elif byte == 27:
-                        self._quit_buffer = ""
-                    elif ch.isprintable() and len(self._quit_buffer) < 32:
-                        self._quit_buffer += ch
-                    self._draw_unlocked()
+                        payload = self._draw_unlocked()
+                    else:
+                        if byte in (127, 8):
+                            self._quit_buffer = self._quit_buffer[:-1]
+                        elif byte == 27:
+                            self._quit_buffer = ""
+                        elif ch.isprintable() and len(self._quit_buffer) < 32:
+                            self._quit_buffer += ch
+                        payload = self._draw_unlocked()
+                self._publish(payload)
 
     def _trigger_quit_unlocked(self) -> None:
         if self._quit_requested:
@@ -560,8 +579,13 @@ class StickyLoadingBar:
             if self._resize_pending:
                 time.sleep(0.08)
 
-            sample = _sample_cpu_percent(self._pid)
+            now = time.monotonic()
+            sample = None
+            if now - self._last_cpu_sample_at >= _CPU_SAMPLE_SECONDS:
+                self._last_cpu_sample_at = now
+                sample = _sample_cpu_percent(self._pid)
 
+            payloads: list[dict | None] = []
             with self._lock:
                 if sample is not None:
                     self._cpu_percent = sample
@@ -585,11 +609,13 @@ class StickyLoadingBar:
                         )
 
                 if self._active:
-                    self._draw_unlocked()
+                    payloads.append(self._draw_unlocked())
                     if self._invalid_refreshes_left > 0:
                         self._invalid_refreshes_left -= 1
                         if self._invalid_refreshes_left == 0:
-                            self._draw_unlocked()
+                            payloads.append(self._draw_unlocked())
+            for payload in payloads:
+                self._publish(payload)
 
     def enable_soft_creep(
         self,
@@ -696,8 +722,8 @@ class StickyLoadingBar:
             self._step_frac = max(self._step_frac, start * 0.999)
             if status is not None:
                 self.status = status
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def _timed_span_tick_unlocked(self) -> None:
         if self._timed_span is None:
@@ -723,6 +749,7 @@ class StickyLoadingBar:
         with self._lock:
             self._timed_span = None
             self._subprogress_active = True
+            self._measured = True
             total = max(1, int(total))
             frac = max(0.0, min(1.0, float(done) / float(total)))
             start = max(0.0, min(1.0, float(span_start)))
@@ -732,8 +759,8 @@ class StickyLoadingBar:
                 self._soft_creep_floor = max(self._soft_creep_floor, self._step_frac)
             if status is not None:
                 self.status = status
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def end_subprogress(self, status: str | None = None) -> None:
         """Mark the current step complete on the top bar (pipeline unchanged)."""
@@ -747,19 +774,20 @@ class StickyLoadingBar:
             self._soft_creep_in = random.randint(_SOFT_CREEP_EVERY_MIN, _SOFT_CREEP_EVERY_MAX)
             if status is not None:
                 self.status = status
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def begin_subprogress(self, status: str | None = None) -> None:
         """Start a real-progress step on the top bar."""
         with self._lock:
             self._timed_span = None
             self._subprogress_active = True
+            self._measured = False
             self._step_frac = 0.0
             if status is not None:
                 self.status = status
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def set_item_progress(
         self,
@@ -772,8 +800,8 @@ class StickyLoadingBar:
             self._item_done = max(0, int(done))
             self._item_total = max(0, int(total))
             self._item_label = str(label or "").strip()
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def clear_item_progress(self) -> None:
         """Hide the stats-line x/n counter."""
@@ -781,8 +809,8 @@ class StickyLoadingBar:
             self._item_done = None
             self._item_total = None
             self._item_label = ""
-            if not self._input_paused():
-                self._draw_unlocked()
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def _render_bar(self, *, spin: bool) -> str:
         """Step bar: ▒ fill with a |\\-/ spinner at the frontier while busy."""
@@ -908,11 +936,15 @@ class StickyLoadingBar:
         return text[: max(1, self._cols - 1)]
 
     def _stats_line(self) -> str:
-        elapsed = _format_duration(time.monotonic() - self._started)
+        now = time.monotonic()
+        elapsed = format_duration(now - self._started)
         text = (
             f"runtime {elapsed}  cpu {self._cpu_percent:.0f}%  "
             f"mem {_rss_mb():.0f}MB  pid {self._pid}"
         )
+        left = self._remaining_unlocked(now)
+        if left is not None:
+            text += f"  left {format_duration(left)}"
         if self._item_done is not None and self._item_total is not None:
             label = f"{self._item_label} " if self._item_label else ""
             text = f"{text}  {label}{self._item_done}/{self._item_total}"
@@ -925,7 +957,7 @@ class StickyLoadingBar:
             text = f"{_QUIT_PROMPT}{self._quit_buffer}"
         return text[: max(1, self._cols - 1)]
 
-    def _draw_unlocked(self) -> None:
+    def _draw_unlocked(self) -> dict | None:
 
         if not self._active:
             return
@@ -952,12 +984,25 @@ class StickyLoadingBar:
             if self._on_event is None:
                 sys.stdout.write(f"\r{self._step_line()} | {self._pipeline_line()}")
                 sys.stdout.flush()
-        self._maybe_emit_unlocked()
+        return self._maybe_emit_unlocked()
 
-    def _maybe_emit_unlocked(self) -> None:
-        """Tell on_event the current bars, throttled so per-item updates do not flood."""
-        if self._on_event is None:
+    def _publish(self, payload: dict | None) -> None:
+        """Deliver one progress event without holding the bar lock.
+
+        The desktop app reads these lines from a pipe. Writing while the lock
+        is held stalls every other update for as long as that pipe is full.
+        """
+        if not payload or self._on_event is None:
             return
+        try:
+            self._on_event(payload)
+        except Exception:
+            pass
+
+    def _maybe_emit_unlocked(self) -> dict | None:
+        """Build a progress event, throttled so per-item updates do not flood."""
+        if self._on_event is None:
+            return None
         now = time.monotonic()
         if (
             now - self._last_event_at < _UI_EVENT_INTERVAL
@@ -965,7 +1010,7 @@ class StickyLoadingBar:
             and self.status == self._last_event_status
             and abs(self._step_frac - self._last_event_frac) < 0.01
         ):
-            return
+            return None
         payload = {
             "type": "progress",
             "stage": self.status,
@@ -973,7 +1018,12 @@ class StickyLoadingBar:
             "stage_total": self.total,
             "step_frac": round(self._step_frac, 4),
             "elapsed": round(max(0.0, now - self._started), 1),
+            "cpu": round(self._cpu_percent),
+            "mem_mb": round(_rss_mb()),
         }
+        left = self._remaining_unlocked(now)
+        if left is not None:
+            payload["remaining"] = round(left, 1)
         if self._item_done is not None and self._item_total is not None:
             payload["item_done"] = self._item_done
             payload["item_total"] = self._item_total
@@ -982,15 +1032,13 @@ class StickyLoadingBar:
         self._last_event_frac = self._step_frac
         self._last_event_stage = self.current
         self._last_event_status = self.status
-        try:
-            self._on_event(payload)
-        except Exception:
-            pass
+        return payload
 
     def _draw(self) -> None:
 
         with self._lock:
-            self._draw_unlocked()
+            payload = self._draw_unlocked()
+        self._publish(payload)
 
     def update(self, current: int | None = None, status: str | None = None) -> None:
 
@@ -1001,8 +1049,9 @@ class StickyLoadingBar:
                 self.status = status
                 self._step_frac = 0.0
                 self._subprogress_active = False
-            if not self._input_paused():
-                self._draw_unlocked()
+                self._measured = False
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
 
     def advance(self, status: str = "", amount: float = 1.0) -> None:
         """Complete one pipeline stage on the bottom bar."""
@@ -1024,14 +1073,55 @@ class StickyLoadingBar:
             if status:
                 self.status = status
             self._step_started = now
-            if not self._input_paused():
-                self._draw_unlocked()
+            self._measured = False
+            payload = self._draw_unlocked() if not self._input_paused() else None
             message = (
                 f"[{stamp}] completed {step_name} "
-                f"(took {_format_duration(step_elapsed)}; "
+                f"(took {format_duration(step_elapsed)}; "
                 f"stage {self.current}/{self.total})"
             )
+        self._publish(payload)
         self.print(message)
+
+    def revise_stage_seconds(self, updates: dict[str, float]) -> None:
+        """Replace the planned seconds of stages that have not finished yet.
+
+        The pipeline calls this once M.U.P. knows how many regions it found,
+        so Primer3 and SeqKit stop using the pair cap as a stand-in.
+        """
+        with self._lock:
+            if not self._planned or not self._stage_names:
+                return
+            index = {name: slot for slot, name in enumerate(self._stage_names)}
+            changed = False
+            for name, seconds in updates.items():
+                slot = index.get(str(name))
+                if slot is None or slot < self.current:
+                    continue
+                self._planned[slot] = max(0.5, float(seconds))
+                changed = True
+            if not changed:
+                return
+            self._stage_weights = self._normalize_weights(self._planned, self.total)
+            payload = self._draw_unlocked() if not self._input_paused() else None
+        self._publish(payload)
+
+    def _remaining_unlocked(self, now: float) -> float | None:
+        """Seconds left from the plan, replaced by measured progress once it exists."""
+        if not self._planned:
+            return None
+        elapsed = max(0.0, now - self._step_started)
+        if self._item_total:
+            done = self._item_done or 0
+            fraction = done / self._item_total
+            return run_seconds_left(
+                self._planned, self.current, elapsed, fraction,
+                measured=True, items_done=done,
+            )
+        return run_seconds_left(
+            self._planned, self.current, elapsed, self._step_frac,
+            measured=self._measured, items_done=0,
+        )
     def print(self, message: str = "") -> None:
         """Print a log line above the sticky bars.
 
@@ -1058,9 +1148,11 @@ class StickyLoadingBar:
                 reserved = self._reserved_rows()
                 sys.stdout.write(f"\033[{self._rows - reserved};1H")
                 print(message)
-                self._draw_unlocked()
+                payload = self._draw_unlocked()
             else:
                 print(message)
+                payload = None
+        self._publish(payload)
 
 
 # Example usage simulating a task (python -m genomic_uniquity_pipeline.loading_bar)

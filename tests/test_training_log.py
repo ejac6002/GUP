@@ -98,6 +98,8 @@ def test_backfill_uses_saved_run_id_and_skips_incomplete(tmp_path):
 
 def test_validate_config_requires_path_when_enabled():
     cfg = json.loads(open("config/config.json").read())
+    cfg["targets"] = cfg.get("targets") or ["targets"]
+    cfg["neighbors"] = cfg.get("neighbors") or ["neighbors"]
     validate_config(cfg)
     cfg["training_log"] = {"enabled": True, "path": ""}
     try:

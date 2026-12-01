@@ -132,7 +132,7 @@ def test_min_target_sensitivity_allows_a_small_miss_budget(tmp_path, monkeypatch
     assert rows["P_two_miss"]["tolerant_sensitivity"] == 0.98
     assert rows["P_two_miss"]["off_target_count"] == 0
     assert rows["P_two_miss"]["pass"] is False
-    assert legacy.result_row_class(rows["P_two_miss"]) == "fail"
+    assert legacy.result_row_class(rows["P_two_miss"]) == "exclusive"
 
 
 def test_neighbor_hits_are_counted_exactly(tmp_path, monkeypatch):

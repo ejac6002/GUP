@@ -3,7 +3,7 @@
 #and writes machine-readable results and reports.
 
 from __future__ import annotations
-import argparse, csv, hashlib, json, logging, os, random, re, shutil, signal, tempfile, time, webbrowser
+import argparse, csv, hashlib, json, logging, os, random, re, shutil, signal, sys, tempfile, time, traceback, webbrowser
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
@@ -30,11 +30,13 @@ from .gene_locus import annotate_locus_column, cache_gff, load_gff, report_sort_
 from .identity_check import PanelIdentity, run_identity_check
 from .kmer_uniqueness import (
     CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack, run_kmer_uniqueness,
+    targets_missing_sequences,
 )
 from .legacy_pipeline import (
     AmpliconResult,
     FastaRecord, 
-    PipelineError, 
+    PipelineError,
+    format_run_failure, 
     PrimerSet,
     SEQKIT_MODES,
     assembly_species,
@@ -53,6 +55,7 @@ from .legacy_pipeline import (
     write_reports
     )
 # --- BEGIN AGENT-ADDED CODE ---
+from .app.progress import format_duration
 from .loading_bar import StickyLoadingBar, ui_events_enabled, write_ui_event
 # --- END AGENT-ADDED CODE ---
 
@@ -151,7 +154,10 @@ def seqkit_mode(resources: dict) -> str:
     """``per_pair`` (one run per pair per assembly) or ``per_assembly`` (one run per assembly)."""
     mode = str(resources.get("seqkit_mode", "per_pair"))
     if mode not in SEQKIT_MODES:
-        raise PipelineError(f"resources.seqkit_mode must be one of {SEQKIT_MODES}, got {mode!r}")
+        raise PipelineError(
+            f"resources.seqkit_mode must be one of {', '.join(SEQKIT_MODES)}, got {mode!r}.",
+            "Set it to per_pair or per_assembly.",
+        )
     return mode
 
 
@@ -200,7 +206,7 @@ def build_panel_reuse_key(
         "primer3": cfg.get("primer3") or {},
         "scoring": cfg.get("scoring") or {},
         "assay": cfg.get("assay", "qpcr"),
-        "max_candidates": resources.get("max_candidates", 40),
+        "max_candidates": resources.get("max_candidates", 100),
         "target_mismatches": resources.get("target_mismatches", 3),
         "neighbor_mismatches": resources.get("neighbor_mismatches", 4),
     }
@@ -535,11 +541,34 @@ _GENMAP_PROGRESS = re.compile(r"Progress:\s*([\d.]+)\s*%")
 _GENMAP_FILE = re.compile(r"File\s+(\d+)\s*/\s*(\d+)")
 
 
-def genmap_index_seconds(fastas: Iterable[Path]) -> float:
-    """Typical ``genmap index`` wall time for these FASTAs on the machines measured so far."""
-    size = sum(path.stat().st_size for path in fastas)
+def genmap_index_seconds_for_size(size: int) -> float:
+    """Typical ``genmap index`` wall time for this many FASTA bytes."""
     slowdown = 2.0 if size >= GENMAP_INT32_BYTES else 1.0
     return max(5.0, size / 1e9 * GENMAP_INDEX_SECONDS_PER_GB * slowdown)
+
+
+def genmap_index_seconds(fastas: Iterable[Path]) -> float:
+    """Typical ``genmap index`` wall time for these FASTAs on the machines measured so far."""
+    return genmap_index_seconds_for_size(sum(path.stat().st_size for path in fastas))
+
+
+def genmap_stage_seconds(index_bytes: int, *, target_index_bytes: int = 0) -> float:
+    """Whole GenMap stage from the indexed FASTA bytes.
+
+    The index build is most of the stage and prints nothing, so the map, the
+    bedGraph load, and an optional target-only index are sized from the same
+    seconds-per-byte measurement. Region count barely moves this: GenMap maps
+    the reference genome, then scoring each region is a short pass at the end.
+    """
+    index_seconds = genmap_index_seconds_for_size(index_bytes)
+    main = ("stage", "index", "map", "load")
+    main_share = sum(GENMAP_PHASE_WEIGHTS[name] for name in main)
+    stage = index_seconds * main_share / GENMAP_PHASE_WEIGHTS["index"]
+    if target_index_bytes > 0:
+        target_seconds = genmap_index_seconds_for_size(target_index_bytes)
+        target_share = GENMAP_PHASE_WEIGHTS["target_index"] + GENMAP_PHASE_WEIGHTS["target_map"]
+        stage += target_seconds * target_share / GENMAP_PHASE_WEIGHTS["target_index"]
+    return max(20.0, stage)
 
 
 class GenMapProgress:
@@ -668,7 +697,10 @@ def target_genmap_intervals(
         )
         genmap_mappability(index, map_dir, k, e, threads, log=log, selection=selection)
         if not bedgraphs():
-            raise PipelineError("GenMap target-panel run produced no bedGraph")
+            raise PipelineError(
+                "GenMap did not write a mappability file for the target panel.",
+                "Check that genmap is installed and that the GenMap index folder is writable, then start the run again.",
+            )
         marker.write_text(json.dumps(expected) + "\n", encoding="utf-8")
     scoring = select_genmap_bedgraphs_for_scoring(bedgraphs(), reference=reference)
     return load_genmap_bedgraphs(scoring), reused
@@ -1047,14 +1079,21 @@ def validate_config(cfg: dict) -> None:
     missing = [name for name in required if name not in cfg]
     
     if missing:
-        raise ValueError("missing config keys: " + ", ".join(missing))
+        raise ValueError(
+            "The config is missing: " + ", ".join(missing) + ".\n\n"
+            "How to fix it: Open a complete config, or fill in those fields in the app and save."
+        )
     
     for panel in ("targets", "neighbors"):
         value = cfg[panel]
         valid_accessions = isinstance(value, dict) and isinstance(value.get("accessions"), list)
         
         if not ((isinstance(value, list) and value) or (valid_accessions and value["accessions"])):
-            raise ValueError(f"{panel} must contain FASTA paths or an accession list")
+            raise ValueError(
+                f"The {panel} panel is empty.\n\n"
+                "How to fix it: Choose a folder of FASTA files (.fa, .fna, or .fasta), "
+                "or provide a list of NCBI accessions."
+            )
         
     mappability = cfg["mappability"]
 
@@ -1075,11 +1114,17 @@ def validate_config(cfg: dict) -> None:
         raise ValueError("filters must contain min_length, max_length, and gc_range")
     
     if filters["min_length"] > filters["max_length"]:
-        raise ValueError("filters.min_length cannot exceed filters.max_length")
+        raise ValueError(
+            "The minimum marker length is higher than the maximum.\n\n"
+            "How to fix it: Set filters.min_length to a number less than or equal to filters.max_length."
+        )
     
     if (not isinstance(filters["gc_range"], list) or len(filters["gc_range"]) != 2
             or filters["gc_range"][0] > filters["gc_range"][1]):
-        raise ValueError("filters.gc_range must be an ordered [minimum, maximum] pair")
+        raise ValueError(
+            "The GC range is not a minimum followed by a maximum.\n\n"
+            "How to fix it: Set filters.gc_range to two numbers, lowest first, such as [40, 65]."
+        )
     
     scoring = cfg["scoring"]
 
@@ -1096,8 +1141,9 @@ def validate_config(cfg: dict) -> None:
         ]
         if not blast_databases:
             raise ValueError(
-                "blast requires neighbor_db and/or broader_db when blast.enabled is true "
-                "(or set blast.enabled=false)"
+                "BLAST is turned on, but no database path is set.\n\n"
+                "How to fix it: Set blast.neighbor_db or blast.broader_db to a BLAST database, "
+                "or turn BLAST off."
             )
 
     identity = cfg.get("identity_check")
@@ -1200,11 +1246,18 @@ def recover_exact_coordinate(sequence: str, reference_records: Sequence[FastaRec
             start = record.sequence.upper().find(query, start + 1)
 
     if not matches:
-        raise PipelineError("Unique region does not exactly match the selected target reference")
+        raise PipelineError(
+            "A unique region does not exactly match the coordinate reference.",
+            "Set Coordinate reference to the target file those regions were called on, "
+            "or leave it blank to use the longest target.",
+        )
     
     if len(matches) > 1:
         locations = ", ".join(f"{contig}:{start}-{end}" for contig, start, end in matches[:5])
-        raise PipelineError(f"Unique region has ambiguous exact coordinates: {locations}")
+        raise PipelineError(
+            f"Unique region has ambiguous exact coordinates: {locations}.",
+            "The same sequence occurs more than once. Set Coordinate reference to the genome those regions were called on.",
+        )
     
     return matches[0]
 
@@ -1220,10 +1273,16 @@ def parse_unique_regions(output: Path, reference_records: Sequence[FastaRecord] 
             contig, start, end = recover_exact_coordinate(record.sequence, reference_records)
 
         if contig is None or start is None or end is None:
-            raise PipelineError(f"Unique-region header has no coordinates and no reference was supplied: {record.description}")
+            raise PipelineError(
+                f"A unique region has no coordinates and no reference genome was supplied: {record.description}",
+                "Set Coordinate reference to one target genome so the region can be placed.",
+            )
         
         if end < start or end - start + 1 != len(record.sequence):
-            raise PipelineError(f"Unique-region coordinates do not match sequence length: {record.description}")
+            raise PipelineError(
+                f"A unique region's coordinates do not match its sequence length: {record.description}",
+                "This file was produced by an interrupted run. Start again so M.U.P. rewrites the regions.",
+            )
         
         markers.append(Marker(
             marker_id = record.id,
@@ -1249,10 +1308,17 @@ def fasta_inputs(values: list[str]) -> list[Path]:
         elif path.is_file() and path.suffix.lower() in {".fa", ".fna", ".fasta"}:
             paths.append(path)
         else:
-            raise PipelineError(f"Configured FASTA input does not exist or has an unsupported type: {path}")
+            raise PipelineError(
+                f"This panel path is not a FASTA file or a folder of FASTA files: {path}",
+                "Choose a folder whose genome files end in .fa, .fna, or .fasta. "
+                "Files must sit directly in that folder. Compressed .gz files are not read.",
+            )
         
     if not paths:
-        raise PipelineError("Configured panel contains no FASTA files")
+        raise PipelineError(
+            "The panel folder has no FASTA files.",
+            "Add genome files ending in .fa, .fna, or .fasta directly to the folder, then start the run again.",
+        )
     return list(dict.fromkeys(paths))
 
 
@@ -1283,8 +1349,12 @@ def load_guppy(guppy_cfg: dict) -> tuple[dict | None, str]:
     except Exception as exc:  # any load failure falls back to the penalty ordering
         return None, f"Guppy: could not load {path} ({exc}); ranking regions by Primer3 penalty"
     rows = (bundle.get("metrics") or {}).get("rows", "?")
+    against = (
+        ", measured from this run's GC, temperature, and length targets"
+        if bundle.get("feature_space") == "relative" else ""
+    )
     return bundle, (
-        f"Guppy: ranking regions by predicted pass chance "
+        f"Guppy: ranking regions by predicted pass chance{against} "
         f"(model trained {bundle.get('trained_at', '?')} on {rows} row(s))"
     )
 
@@ -1300,20 +1370,22 @@ def _guppy_features(primers: Sequence[PrimerSet], markers: Sequence[Marker]) -> 
 
 def guppy_pair_scores(
     primers: Sequence[PrimerSet], markers: Sequence[Marker], bundle: dict,
+    ideals=None,
 ) -> dict[str, float]:
     """candidate_id -> Guppy's predicted chance that the pair passes."""
     from .guppy import pass_probability
-    probabilities = pass_probability(bundle, _guppy_features(primers, markers))
+    probabilities = pass_probability(bundle, _guppy_features(primers, markers), ideals)
     return {primer.candidate_id: p for primer, p in zip(primers, probabilities)}
 
 
 def guppy_pair_novelty(
     primers: Sequence[PrimerSet], markers: Sequence[Marker], bundle: dict,
+    ideals=None,
 ) -> dict[str, list[str]]:
     """candidate_id -> features outside Guppy's training range (only pairs with any)."""
     from .guppy import novel_features
     novelty = {
-        primer.candidate_id: novel_features(bundle, features)
+        primer.candidate_id: novel_features(bundle, features, ideals)
         for primer, features in zip(primers, _guppy_features(primers, markers))
     }
     return {cid: names for cid, names in novelty.items() if names}
@@ -1498,7 +1570,10 @@ def primer_args(cfg: dict) -> SimpleNamespace:
         probe_min_tm=primer.get("probe_min_tm", 63),
         probe_opt_tm=primer.get("probe_opt_tm", 65), 
         probe_max_tm=primer.get("probe_max_tm", 67),
-        max_candidates=resources.get("max_candidates", 40),
+        probe_min_size=primer.get("probe_min_size"),
+        probe_opt_size=primer.get("probe_opt_size"),
+        probe_max_size=primer.get("probe_max_size"),
+        max_candidates=resources.get("max_candidates", 100),
         target_mismatches=resources.get("target_mismatches", 3),
         neighbor_mismatches=resources.get("neighbor_mismatches", 4),
         min_target_sensitivity=float(
@@ -1656,8 +1731,15 @@ def estimate_seqkit_jobs_expected(
 
 # Worker-seconds per SeqKit locate job on a ~3.4 Mb assembly: ~0.8 s for one pair (per_pair);
 # per_assembly costs ~1 s plus ~8 ms per pair (3,599 pairs on 1,014 assemblies took 62 min at workers=8).
+_REFERENCE_ASSEMBLY_BYTES = 3.4e6
 _SEQKIT_SECONDS_PER_JOB = {"per_pair": 0.8}
 _SEQKIT_ASSEMBLY_SECONDS = (1.0, 0.008)
+# Primer3 designs one boulder record per region. 0.6 s is the bacterial prior;
+# the countdown switches to Primer3's own pace once a few records have finished.
+_PRIMER3_SECONDS_PER_REGION = 0.6
+# One worker, one reference-sized assembly, from the same runs as the old
+# "2.5 seconds per assembly" M.U.P. guess.
+_MUP_SECONDS_PER_REFERENCE = 2.5
 # Primer3 pairs reaching SeqKit per region kept (3,599 pairs from max_candidates=1,500).
 _PAIRS_PER_REGION = 2.4
 
@@ -1669,40 +1751,142 @@ def estimate_stage_seconds(
     max_candidates: int,
     workers: int,
     seqkit_mode: str = "per_pair",
+    target_bytes: int = 0,
+    neighbor_bytes: int = 0,
+    genmap_bytes: int = 0,
+    target_index_bytes: int = 0,
+    seqkit_targets: int | None = None,
+    seqkit_neighbors: int | None = None,
+    region_count: int | None = None,
 ) -> dict[str, float]:
     """Wall-time guesses per stage, used to size the bar when no earlier run was timed.
 
     Constants come from clavibacter runs (508 targets + 590 neighbors, workers=8,
-    max_candidates=1,500). Earlier runs' measured times replace these when available.
+    max_candidates=1,500, assemblies of about 3.4 Mb). Passing FASTA byte counts
+    scales M.U.P., GenMap, and SeqKit off that size. ``region_count`` is how many
+    regions M.U.P. found: Primer3 designs every one of them, while SeqKit and
+    BLAST only see up to ``max_candidates``. Earlier runs' measured times replace
+    these when available.
     """
     n_targets = max(1, int(n_targets))
     n_neighbors = max(1, int(n_neighbors))
     workers = max(1, int(workers))
     max_candidates = max(1, int(max_candidates))
     assemblies = n_targets + n_neighbors
-    pairs = _PAIRS_PER_REGION * max_candidates
+    kept = max_candidates if region_count is None else min(max_candidates, max(1, int(region_count)))
+    designed = kept if region_count is None else max(1, int(region_count))
+    pairs = _PAIRS_PER_REGION * kept
+    panel_bytes = max(0, int(target_bytes)) + max(0, int(neighbor_bytes))
+    if panel_bytes > 0:
+        scale = max(0.25, (panel_bytes / assemblies) / _REFERENCE_ASSEMBLY_BYTES)
+        mup_seconds = _MUP_SECONDS_PER_REFERENCE * (panel_bytes / _REFERENCE_ASSEMBLY_BYTES) / workers
+    else:
+        scale = 1.0
+        mup_seconds = _MUP_SECONDS_PER_REFERENCE * assemblies / workers
+    score_targets = n_targets if seqkit_targets is None else max(0, int(seqkit_targets))
+    score_neighbors = n_neighbors if seqkit_neighbors is None else max(0, int(seqkit_neighbors))
+    score_assemblies = max(1, score_targets + score_neighbors)
     if seqkit_mode == "per_assembly":
         base, per_pair = _SEQKIT_ASSEMBLY_SECONDS
-        seqkit_seconds = assemblies * (base + per_pair * pairs) / workers
+        seqkit_seconds = score_assemblies * (base + per_pair * pairs) * scale / workers
     else:
         jobs = estimate_seqkit_jobs_expected(
-            n_targets, n_neighbors, n_primers=max_candidates, mode=seqkit_mode,
+            score_targets, score_neighbors, n_primers=kept, mode=seqkit_mode,
         )
-        seqkit_seconds = jobs * _SEQKIT_SECONDS_PER_JOB[seqkit_mode] / workers
+        seqkit_seconds = jobs * _SEQKIT_SECONDS_PER_JOB[seqkit_mode] * scale / workers
+    if genmap_bytes > 0:
+        genmap_seconds = genmap_stage_seconds(
+            int(genmap_bytes), target_index_bytes=max(0, int(target_index_bytes)),
+        )
+    else:
+        genmap_seconds = max(20.0, 1.0 * (1 + n_neighbors))
     return {
-        "stage panels": max(5.0, 0.04 * assemblies),
-        "MUP": max(30.0, 2.5 * assemblies / workers),
+        "stage panels": max(5.0, 0.04 * assemblies * scale),
+        "MUP": max(30.0, mup_seconds),
         "coordinate recovery": 1.0,
         "MUP conservation": 1.0,
-        # GenMap indexes the annotation reference plus the neighbors.
-        "GenMap": max(20.0, 1.0 * (1 + n_neighbors)),
+        "GenMap": genmap_seconds,
         "k-mer evidence": 1.0,
         "filter and rank": 0.5,
-        "Primer3": max(10.0, 0.6 * max_candidates),
+        "Primer3": max(10.0, _PRIMER3_SECONDS_PER_REGION * designed),
         "SeqKit": max(20.0, seqkit_seconds),
         "BLAST": max(60.0, 0.05 * pairs),
         "reports": max(2.0, 0.15 * max_candidates),
     }
+
+
+def apply_region_count(
+    planned: dict[str, float],
+    history: dict[str, float],
+    revised: dict[str, float],
+    *,
+    region_count: int,
+    max_candidates: int,
+) -> dict[str, float]:
+    """Stage times to swap in once M.U.P.'s region count is known.
+
+    Primer3 follows that count. SeqKit and BLAST follow it only up to the pair
+    cap, because they never test more regions than ``max_candidates``. A finished
+    run on these same panels keeps its measured Primer3 time; the other two
+    shrink when this run has fewer regions than the cap they were timed at.
+    """
+    del planned
+    cap = max(1, int(max_candidates))
+    shrink = min(1.0, max(1, int(region_count)) / cap)
+    updates: dict[str, float] = {}
+    if "Primer3" not in history:
+        updates["Primer3"] = revised["Primer3"]
+    for name in ("SeqKit", "BLAST"):
+        if name not in history:
+            updates[name] = revised[name]
+        elif shrink < 1.0:
+            updates[name] = max(0.5, float(history[name]) * shrink)
+    return updates
+
+
+def _forecast_reference(cfg: dict, targets: Sequence[Path]) -> Path:
+    """The genome GenMap will index before marker coordinates exist."""
+    name = Path(str(cfg.get("coordinate_reference") or "")).name
+    if name:
+        match = next((path for path in targets if path.name == name), None)
+        if match is not None:
+            return match
+    return max(targets, key=lambda path: (path.stat().st_size, path.name.lower()))
+
+
+def forecast_genmap_bytes(
+    cfg: dict,
+    targets: Sequence[Path],
+    neighbors: Sequence[Path],
+    identity: PanelIdentity | None,
+) -> tuple[int, int]:
+    """``(main index bytes, target-index bytes)`` for the GenMap time guess.
+
+    A custom mappability panel is not known yet, so both numbers stay 0 and the
+    caller keeps the genome-count guess. The neighbor cap matches the run:
+    SeqKit still sees every neighbor, and only the index is smaller.
+    """
+    mappability = cfg.get("mappability") or {}
+    if mappability.get("panel") or not targets:
+        return 0, 0
+    per_species = int(mappability.get("neighbor_index_genomes_per_species") or 0)
+    if per_species > 0 and neighbors:
+        species = neighbor_species(neighbors, identity)
+        indexed_neighbors = pick_neighbor_genmap_panel(neighbors, species, per_species)
+    else:
+        indexed_neighbors = list(neighbors)
+    reference = _forecast_reference(cfg, targets)
+    if len(targets) > 1:
+        indexed = [reference, *indexed_neighbors]
+    else:
+        indexed = [*targets, *indexed_neighbors]
+    index_bytes = sum(path.stat().st_size for path in indexed)
+    target_n = int(mappability.get("target_index_genomes") or 0)
+    target_bytes = 0
+    if target_n > 1 and len(targets) > 1:
+        panel = pick_target_genmap_panel(targets, reference, target_n)
+        target_bytes = sum(path.stat().st_size for path in panel)
+    return index_bytes, target_bytes
 
 
 _STAGE_TIMINGS_NAME = "stage_timings.json"
@@ -1759,7 +1943,7 @@ def historical_stage_seconds(
     """
     uniqueness = panel_key.get("uniqueness") or {}
     panels = (uniqueness.get("targets_sha256"), uniqueness.get("neighbors_sha256"))
-    now = estimate(int((panel_key.get("design") or {}).get("max_candidates") or 40))
+    now = estimate(int((panel_key.get("design") or {}).get("max_candidates") or 100))
     pattern = re.compile(rf"^run_(\d+)_{re.escape(slug)}(_\d+)?$")
     candidates = sorted(
         (int(found[1]), path) for path in (archive_dir.iterdir() if archive_dir.is_dir() else [])
@@ -1775,7 +1959,7 @@ def historical_stage_seconds(
         timings = read_stage_timings(path)
         if not timings:
             continue
-        then = estimate(int((key.get("design") or {}).get("max_candidates") or 40))
+        then = estimate(int((key.get("design") or {}).get("max_candidates") or 100))
         for stage, seconds in timings.items():
             scale = now[stage] / then[stage] if stage in now and then.get(stage) else 1.0
             samples.setdefault(stage, []).append(seconds * scale)
@@ -1826,12 +2010,15 @@ def primer_oligo_records(
 
 
 def label_seqkit_hits(rows: Sequence[dict], strains: dict[str, str]) -> None:
-    """Name the strain of each missed target on passing rows; failing rows list none."""
+    """Name missed target strains on passing rows. Failing rows keep neighbor species."""
     for row in rows:
-        if not row.get("pass"):
-            row["seqkit_hit_species"] = ""
-        elif row.get("seqkit_hit_species"):
-            row["seqkit_hit_species"] = with_missing_strains(row["seqkit_hit_species"], strains)
+        text = str(row.get("seqkit_hit_species") or "")
+        if row.get("pass"):
+            row["seqkit_hit_species"] = with_missing_strains(text, strains) if text else ""
+            continue
+        marker = "neighbors:"
+        index = text.find(marker)
+        row["seqkit_hit_species"] = text[index:].strip() if index >= 0 else ""
 
 
 def pair_blast_off_targets(
@@ -2052,13 +2239,16 @@ def _run_configured_impl(cfg: dict) -> dict:
     score_targets = identity.targets if identity is not None else list(targets)
     score_neighbors = identity.neighbors if identity is not None else list(neighbors)
     if not score_targets:
-        raise PipelineError("identity check left no genomes to score as targets")
+        raise PipelineError(
+            "The identity check removed every target genome.",
+            "Check the species name and the minimum ANI, or turn the identity check off if these files are already the right species.",
+        )
     max_scored_contigs = cfg["filters"].get("max_scored_target_contigs")
     score_targets, fragmented_targets = split_fragmented_targets(score_targets, max_scored_contigs)
     if not score_targets:
         raise PipelineError(
-            f"every target has more than filters.max_scored_target_contigs="
-            f"{max_scored_contigs} contigs; none left for SeqKit to score"
+            f"Every target genome has more than {max_scored_contigs} contigs, so none can be scored.",
+            "Raise filters.max_scored_target_contigs, or replace the draft assemblies with genomes in fewer pieces.",
         )
     panel_key = build_panel_reuse_key(targets, neighbors, cfg, identity)
 
@@ -2088,7 +2278,7 @@ def _run_configured_impl(cfg: dict) -> dict:
         "reports",
     ]
     resources = cfg.get("resources", {})
-    max_candidates = int(resources.get("max_candidates", 40))
+    max_candidates = int(resources.get("max_candidates", 100))
     workers = int(resources.get("workers", 5))
     mode = seqkit_mode(resources)
     planned_reuse = None
@@ -2097,6 +2287,10 @@ def _run_configured_impl(cfg: dict) -> dict:
             (kind for kind in ("upstream", "genmap", "uniqueness") if panel_snapshot.get(f"reuse_{kind}")),
             None,
         )
+    target_bytes = sum(path.stat().st_size for path in targets)
+    neighbor_bytes = sum(path.stat().st_size for path in neighbors)
+    genmap_bytes, target_index_bytes = forecast_genmap_bytes(cfg, targets, neighbors, identity)
+
     def estimate_for(candidates: int) -> dict[str, float]:
         return estimate_stage_seconds(
             n_targets=len(targets),
@@ -2104,6 +2298,12 @@ def _run_configured_impl(cfg: dict) -> dict:
             max_candidates=candidates,
             workers=workers,
             seqkit_mode=mode,
+            target_bytes=target_bytes,
+            neighbor_bytes=neighbor_bytes,
+            genmap_bytes=genmap_bytes,
+            target_index_bytes=target_index_bytes,
+            seqkit_targets=len(score_targets),
+            seqkit_neighbors=len(score_neighbors),
         )
 
     stage_history = historical_stage_seconds(archive_dir, slug, panel_key, estimate_for)
@@ -2128,10 +2328,47 @@ def _run_configured_impl(cfg: dict) -> dict:
         prefix="Pipeline:",
         suffix="Complete",
         stage_weights=stage_weights,
+        stage_names=stages,
         on_quit=mark_quit_incomplete,
         on_event=write_ui_event if ui_events_enabled() else None,
     ) as bar:
     # --- END AGENT-ADDED CODE ---
+        def note_regions(count: int, source: str) -> None:
+            """Point Primer3, SeqKit, and BLAST at the region count M.U.P. just reported."""
+            revised = estimate_stage_seconds(
+                n_targets=len(targets),
+                n_neighbors=len(neighbors),
+                max_candidates=max_candidates,
+                workers=workers,
+                seqkit_mode=mode,
+                target_bytes=target_bytes,
+                neighbor_bytes=neighbor_bytes,
+                genmap_bytes=genmap_bytes,
+                target_index_bytes=target_index_bytes,
+                seqkit_targets=len(score_targets),
+                seqkit_neighbors=len(score_neighbors),
+                region_count=count,
+            )
+            updates = {
+                name: seconds
+                for name, seconds in apply_region_count(
+                    stage_seconds, stage_history, revised,
+                    region_count=count, max_candidates=max_candidates,
+                ).items()
+                if abs(float(seconds) - float(stage_seconds.get(name, 0.0))) > 1.0
+            }
+            if not updates:
+                return
+            stage_seconds.update(updates)
+            bar.revise_stage_seconds(updates)
+            bar.print(
+                f"time left uses {count} {source}: "
+                f"Primer3 ~{format_duration(stage_seconds['Primer3'])}, "
+                f"SeqKit ~{format_duration(stage_seconds['SeqKit'])}. "
+                f"GenMap stays ~{format_duration(stage_seconds['GenMap'])} "
+                "from the indexed sequence"
+            )
+
         bar.print(
             f"panel size: {len(targets)} target"
             f"{'' if len(targets) == 1 else 's'} + {len(neighbors)} neighbor"
@@ -2257,7 +2494,11 @@ def _run_configured_impl(cfg: dict) -> dict:
                         dump_dir=output / "blast_db_check",
                     )
                 except RuntimeError as exc:
-                    raise PipelineError(str(exc)) from exc
+                    raise PipelineError(
+                        str(exc).strip(),
+                        "The BLAST database contains sequences that are also in this panel. "
+                        "Rebuild the database without those genomes, or turn BLAST off.",
+                    ) from exc
             elif not blast_enabled:
                 bar.print("BLAST disabled (blast.enabled=false); skipping DB overlap check")
         finally:
@@ -2273,7 +2514,8 @@ def _run_configured_impl(cfg: dict) -> dict:
         uniqueness_method = str(uniqueness_cfg.get("method") or "kmer").strip().lower()
         if uniqueness_method not in {"kmer", "mup"}:
             raise PipelineError(
-                f"uniqueness.method must be 'kmer' (M.U.P.); got {uniqueness_method!r}"
+                f"The uniqueness method is {uniqueness_method!r}, which this program does not run.",
+                "Set uniqueness.method to kmer.",
             )
         # Full target panel; coordinates walked on coordinate_reference.
         mup_target_paths = list(targets)
@@ -2291,7 +2533,9 @@ def _run_configured_impl(cfg: dict) -> dict:
                 )
             if map_reference is None:
                 raise PipelineError(
-                    f"coordinate_reference {configured_rep!r} not found in target panel"
+                    f"The coordinate reference {rep_name} is not in the target folder.",
+                    "Set Coordinate reference to the file name of one genome in the target folder, "
+                    "or leave it blank to use the longest target.",
                 )
         else:
             map_reference = pick_annotation_reference(mup_target_paths)
@@ -2439,6 +2683,7 @@ def _run_configured_impl(cfg: dict) -> dict:
                 bar.disable_soft_creep()
             bar.advance(status="coordinate recovery")
             bar.print(f"recovered {len(markers)} M.U.P. marker(s)")
+            note_regions(len(markers), "M.U.P. region(s)")
 
             bar.update(status="MUP conservation")
             conservation = ConservationTrack.load(output / CONSERVATION_FILE)
@@ -2574,8 +2819,9 @@ def _run_configured_impl(cfg: dict) -> dict:
                 map_files = list(map_dir.rglob("*.bedgraph")) + list(map_dir.rglob("*.bedGraph"))
                 if len(map_files) < expected_bedgraphs:
                     raise PipelineError(
-                        f"GenMap produced {len(map_files)} bedGraph(s); expected "
-                        f"{expected_bedgraphs}; refusing incomplete cache"
+                        f"GenMap wrote {len(map_files)} mappability file(s); {expected_bedgraphs} were expected.",
+                        "The index is incomplete. Start the run again so GenMap rebuilds it. "
+                        "If it fails again, check that genmap is installed and the index folder is writable.",
                     )
                 _mark_genmap_complete(
                     output,
@@ -2736,7 +2982,11 @@ def _run_configured_impl(cfg: dict) -> dict:
                     marker.notes.append("Excluded by configured marker filters")
 
             if not filtered_markers:
-                raise PipelineError("No M.U.P. regions passed the configured marker filters")
+                raise PipelineError(
+                    f"None of the {len(markers)} unique regions passed the length, GC, and mappability filters.",
+                    "Widen the minimum and maximum length, widen the GC range, or lower the mappability threshold, "
+                    "then start the run again.",
+                )
 
             rank_markers(filtered_markers, cfg["scoring"])
             (output / "markers.json").write_text(
@@ -2746,6 +2996,7 @@ def _run_configured_impl(cfg: dict) -> dict:
             bar.end_subprogress(status="filter and rank")
             bar.advance(status="filter and rank")
             bar.print(f"{len(filtered_markers)}/{len(markers)} marker(s) passed filters")
+            note_regions(len(filtered_markers), "region(s) passing filters")
 
             bar.print("designing primers with Primer3")
             bar.begin_subprogress(status="Primer3")
@@ -2792,8 +3043,10 @@ def _run_configured_impl(cfg: dict) -> dict:
                 scores: dict[str, float] = {}
                 pair_novelty: dict[str, list[str]] = {}
                 if guppy_bundle is not None:
-                    scores = guppy_pair_scores(all_primers, filtered_markers, guppy_bundle)
-                    pair_novelty = guppy_pair_novelty(all_primers, filtered_markers, guppy_bundle)
+                    from .guppy import ideals_from_config
+                    ideals = ideals_from_config(cfg)
+                    scores = guppy_pair_scores(all_primers, filtered_markers, guppy_bundle, ideals)
+                    pair_novelty = guppy_pair_novelty(all_primers, filtered_markers, guppy_bundle, ideals)
                 picked, selected_by = select_regions(
                     all_primers, primer_config.max_candidates,
                     pair_score=(lambda p: scores[p.candidate_id]) if scores else None,
@@ -2814,7 +3067,15 @@ def _run_configured_impl(cfg: dict) -> dict:
                 write_region_selection(output, all_primers, selected_by, scores, novelty)
                 return picked
 
-            primers = run_primer3(filtered_fasta, output, primer_config, select=choose_regions)
+            def primer_progress(done: int, total: int) -> None:
+                bar.set_item_progress(done, total, label="regions")
+                bar.set_subprogress(done, max(1, total), span_start=0.2, span_end=1.0)
+
+            primers = run_primer3(
+                filtered_fasta, output, primer_config,
+                select=choose_regions, on_progress=primer_progress,
+            )
+            bar.clear_item_progress()
             methods = list((selection.get("selected_by") or {}).values())
             if guppy_bundle is not None or explore_regions:
                 parts = [
@@ -2930,8 +3191,8 @@ def _run_configured_impl(cfg: dict) -> dict:
             ]
             if not blast_databases:
                 raise PipelineError(
-                    "BLAST databases are required; set blast.neighbor_db and/or "
-                    "blast.broader_db (or blast.enabled=false)"
+                    "BLAST is turned on, but no database path is set.",
+                    "Set blast.neighbor_db or blast.broader_db to a BLAST database, or turn BLAST off.",
                 )
 
             def primer_blast_progress(done: int, total: int) -> None:
@@ -3026,6 +3287,17 @@ def _run_configured_impl(cfg: dict) -> dict:
                 sorted(filtered_markers, key=lambda item: (-(item.score or 0), item.marker_id)), 1
             )
         }
+        mup_k = int((cfg.get("uniqueness") or {}).get("k", 31))
+        region_sequences: list[str] = []
+        seen_sequences: set[str] = set()
+        for marker in filtered_markers:
+            if marker.sequence not in seen_sequences:
+                seen_sequences.add(marker.sequence)
+                region_sequences.append(marker.sequence)
+        missing_by_sequence = dict(zip(
+            region_sequences,
+            targets_missing_sequences(region_sequences, mup_target_paths, k=mup_k),
+        ))
         for row in rows:
             marker_id = row["template_id"].split("|", 1)[-1]
             marker = marker_by_id.get(marker_id)
@@ -3036,6 +3308,7 @@ def _run_configured_impl(cfg: dict) -> dict:
                 "genome_name": marker.genome_name, "contig": marker.contig,
                 "start_pos": marker.start_pos, "end_pos": marker.end_pos,
                 "mup_length": marker.length_bp,
+                "region_missing_targets": missing_by_sequence.get(marker.sequence, ""),
                 "sequence": marker.sequence, "mappability_mean": marker.kmer_mappability_score,
                 "k": marker.k, "e": marker.e, "composite_score": marker.score,
                 "rank": ranked_ids.get(marker.marker_id), "source_run_id": output.name,
@@ -3094,10 +3367,10 @@ def _run_configured_impl(cfg: dict) -> dict:
         labeled = annotate_locus_column(rows, genes)
         rows.sort(key=report_sort_key)
         if genes is None:
-            bar.print("locus: gene annotation unavailable; locus column left blank")
+            bar.print("locus: gene annotation unavailable; locus and genomity left blank")
         else:
             bar.print(
-                f"locus: {labeled} passing pair(s) labeled from {len(genes)} gene(s)"
+                f"locus: {labeled} pair(s) labeled from {len(genes)} gene(s)"
             )
         bar.enable_soft_creep()
         try:
@@ -3183,7 +3456,12 @@ def main():
         help="Rerun every stage (M.U.P., GenMap, Primer3, SeqKit) instead of reusing "
              "results for unchanged panels (overrides config reuse_unchanged_panels)",
     )
-    a = p.parse_args(); cfg = json.loads(a.config.read_text())
+    a = p.parse_args()
+    try:
+        cfg = json.loads(a.config.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        print(format_run_failure(exc), file=sys.stderr, flush=True)
+        sys.exit(1)
     if a.fresh:
         cfg["reuse_unchanged_panels"] = False
 
@@ -3211,10 +3489,11 @@ def main():
     elif a.blast:
         cfg["blast"]["enabled"] = True
 
-    try: 
+    try:
         validate_config(cfg)
     except ValueError as exc:
-        p.error(str(exc))
+        print(format_run_failure(exc), file=sys.stderr, flush=True)
+        sys.exit(1)
 
     plan = {
         "validated": True,
@@ -3269,7 +3548,12 @@ def main():
                     )
                 except OSError:
                     pass
-            raise
+            if isinstance(exc, (SystemExit, KeyboardInterrupt)):
+                raise
+            if not isinstance(exc, (PipelineError, ValueError, OSError)):
+                traceback.print_exc()
+            print(format_run_failure(exc), file=sys.stderr, flush=True)
+            sys.exit(1)
 
 
 if __name__ == "__main__": main()

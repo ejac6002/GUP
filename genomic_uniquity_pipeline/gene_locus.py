@@ -14,10 +14,18 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-_ACCESSION = re.compile(r"(GC[AF]_\d+\.\d+)")
+_ASSEMBLY = re.compile(r"(GC[AF]_\d+\.\d+)")
+# RefSeq and GenBank nucleotide records, e.g. NC_001886.1 or AF285170.1.
+_NUCLEOTIDE = re.compile(
+    r"((?:NC|NG|NT|NW|NM|NR|XM|XR|NZ)_[A-Z0-9]+\.\d+|[A-Z]{1,2}\d{5,}\.\d+)"
+)
 _DATASETS_GFF = (
     "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/{accession}"
     "/download?include_annotation_type=GENOME_GFF&filename=ncbi_dataset.zip"
+)
+_EFETCH_GFF = (
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+    "?db=nuccore&id={accession}&rettype=gff3&retmode=text"
 )
 _COMPLEMENT = str.maketrans("ACGTRYKMBDHVN", "TGCAYRMKVHDBN")
 _GENE_TYPES = {"gene", "pseudogene"}
@@ -35,8 +43,13 @@ class Gene:
 
 
 def accession_of(reference: Path) -> str | None:
-    match = _ACCESSION.search(reference.name)
-    return match.group(1) if match else None
+    """Assembly accession when the file has one, otherwise a nucleotide accession."""
+    name = reference.name
+    assembly = _ASSEMBLY.search(name)
+    if assembly:
+        return assembly.group(1)
+    nucleotide = _NUCLEOTIDE.search(name)
+    return nucleotide.group(1) if nucleotide else None
 
 
 def _attributes(field: str) -> dict[str, str]:
@@ -171,21 +184,11 @@ def load_gff(path: Path) -> list[Gene]:
     return parse_gff(text)
 
 
-def cache_gff(reference: Path, cache_dir: Path) -> Path | None:
-    """Return a cached GFF for this assembly, downloading it from NCBI when needed."""
-    accession = accession_of(reference)
-    if accession is None:
-        return None
-    folder = cache_dir / "gene_annotations"
-    cached = folder / f"{accession}.gff"
-    if cached.is_file() and cached.stat().st_size > 0:
-        return cached
-    url = _DATASETS_GFF.format(accession=urllib.parse.quote(accession))
+def _gff_from_datasets_zip(payload: bytes) -> bytes | None:
+    """Genomic GFF inside an NCBI Datasets zip, or None when the zip has none."""
     try:
-        with urllib.request.urlopen(url, timeout=180) as response:
-            payload = response.read()
         archive = zipfile.ZipFile(io.BytesIO(payload))
-    except (OSError, zipfile.BadZipFile):
+    except zipfile.BadZipFile:
         return None
     members = [
         name for name in archive.namelist()
@@ -201,6 +204,47 @@ def cache_gff(reference: Path, cache_dir: Path) -> Path | None:
     if member.lower().endswith(".gz"):
         import gzip
         data = gzip.decompress(data)
+    return data or None
+
+
+def _gff_from_eutils(text: str) -> bytes | None:
+    """Nucleotide GFF3 from EFetch. Error pages and empty replies are dropped."""
+    if not text.startswith("##gff-version"):
+        return None
+    return text.encode("utf-8")
+
+
+def _download_gff(accession: str) -> bytes | None:
+    """Datasets genome GFF, then the nucleotide GFF3 for records Datasets does not pack."""
+    quoted = urllib.parse.quote(accession)
+    try:
+        with urllib.request.urlopen(_DATASETS_GFF.format(accession=quoted), timeout=180) as response:
+            payload = response.read()
+    except OSError:
+        payload = b""
+    data = _gff_from_datasets_zip(payload) if payload else None
+    if data:
+        return data
+    try:
+        with urllib.request.urlopen(_EFETCH_GFF.format(accession=quoted), timeout=180) as response:
+            text = response.read().decode("utf-8", errors="replace")
+    except OSError:
+        return None
+    return _gff_from_eutils(text)
+
+
+def cache_gff(reference: Path, cache_dir: Path) -> Path | None:
+    """Return a cached GFF for this reference, downloading it from NCBI when needed."""
+    accession = accession_of(reference)
+    if accession is None:
+        return None
+    folder = cache_dir / "gene_annotations"
+    cached = folder / f"{accession}.gff"
+    if cached.is_file() and cached.stat().st_size > 0:
+        return cached
+    data = _download_gff(accession)
+    if not data:
+        return None
     folder.mkdir(parents=True, exist_ok=True)
     cached.write_bytes(data)
     return cached if cached.stat().st_size else None
@@ -293,18 +337,15 @@ def locus_label(contig: str, start: int, end: int, genes: Sequence[Gene]) -> str
 
 
 def annotate_locus_column(rows: Sequence[dict], genes: Sequence[Gene] | None) -> int:
-    """Fill ``locus`` and ``genomity`` on passing rows. Other rows stay blank.
+    """Fill ``locus`` and ``genomity`` on every row whose amplicon can be placed.
 
-    Genomity is the fraction of the amplicon inside a gene. Returns how many
-    passing rows received a label.
+    Genomity is the fraction of the amplicon inside a gene. A row with no
+    placeable amplicon, or a run with no gene annotation, stays blank.
+    Returns how many rows received a label.
     """
     labeled = 0
     for row in rows:
-        if not row.get("pass") or not genes:
-            row["locus"] = ""
-            row["genomity"] = ""
-            continue
-        span = amplicon_interval(row)
+        span = amplicon_interval(row) if genes else None
         if span is None:
             row["locus"] = ""
             row["genomity"] = ""

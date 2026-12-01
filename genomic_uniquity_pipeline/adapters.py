@@ -719,12 +719,17 @@ _TITLE_PREFIXES = {"UNVERIFIED:", "MAG:", "TPA:", "TPA_asm:", "TPA_inf:", "TPA_e
 
 
 def species_from_title(title: str) -> str | None:
-    """Organism from a FASTA/BLAST title, e.g. ``NZ_X01.1 Leifsonia aquatica strain 1`` -> ``Leifsonia aquatica``.
+    """Organism from a FASTA/BLAST title.
 
-    A leading accession (any first word with a digit) and NCBI prefixes such as
-    ``UNVERIFIED:`` are skipped; unnamed species become ``<Genus> sp.``.
+    ``NZ_X01.1 Leifsonia aquatica strain 1`` becomes ``Leifsonia aquatica``.
+    ``NC_001886.1 Wheat streak mosaic virus, complete genome`` becomes
+    ``Wheat streak mosaic virus``. A leading accession (any first word with a
+    digit) and NCBI prefixes such as ``UNVERIFIED:`` are skipped. A name that
+    contains ``virus`` or ``viroid`` is kept through that word. Unnamed
+    bacterial species become ``<Genus> sp.``.
     """
     words = [word.strip(",;[]") for word in title.split()]
+    words = [word for word in words if word]
     if words and any(char.isdigit() for char in words[0]):
         words = words[1:]
     while words and words[0] in _TITLE_PREFIXES:
@@ -734,6 +739,9 @@ def species_from_title(title: str) -> str | None:
         prefix, words = ["Candidatus"], words[1:]
     if not words or not words[0].isalpha() or not words[0][0].isupper():
         return None
+    for index, word in enumerate(words):
+        if word.lower() in {"virus", "viroid"}:
+            return " ".join([*prefix, *words[: index + 1]])
     genus = words[0]
     epithet = words[1] if len(words) > 1 else ""
     if epithet.isalpha() and epithet.islower() and epithet != "sp":

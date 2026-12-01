@@ -124,7 +124,10 @@ def test_load_guppy_and_score_pairs(tmp_path, primers):
 
 
 def _cfg():
-    return json.loads(open("config/config.json").read())
+    cfg = json.loads(open("config/config.json").read())
+    cfg["targets"] = cfg.get("targets") or ["targets"]
+    cfg["neighbors"] = cfg.get("neighbors") or ["neighbors"]
+    return cfg
 
 
 def test_region_selection_in_cache_key_only_when_used(tmp_path):

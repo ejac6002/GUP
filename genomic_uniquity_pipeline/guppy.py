@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, csv, datetime as dt, json, math, os
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import joblib
@@ -37,6 +37,65 @@ DEFAULT_PENALTY_SHARE = 0.25
 NOVELTY_MARGIN = 0.1
 # Features fixed by Primer3 on the marker; mappability and MUP presence shift with the panels.
 PAIR_FIELDS = [f for f in FEATURE_FIELDS if f not in ("mappability_mean", "mup_conservation_pct")]
+# These are stored in the log as raw numbers and shown to the model as distance from the
+# ideals of the run that produced them. Conservation, mappability, penalty, and has_probe
+# are already on a shared scale.
+CENTERED_FIELDS = {
+    "marker_gc": "gc",
+    "template_gc": "gc",
+    "left_gc": "gc",
+    "right_gc": "gc",
+    "left_tm": "primer_tm",
+    "right_tm": "primer_tm",
+    "internal_tm": "probe_tm",
+    "mup_length": "length",
+    "amplicon_length": "product",
+}
+
+
+@dataclass(frozen=True)
+class DesignIdeals:
+    """Assay targets a run asked Primer3 and the filters to aim for."""
+
+    gc: float = 70.0
+    primer_tm: float = 62.0
+    probe_tm: float = 70.0
+    length: float = 300.0
+    product: float = 150.0
+
+
+# The training log has no per-row ideals. Nearly every row is Clavibacter under these targets.
+TRAINING_IDEALS = DesignIdeals()
+
+
+def ideals_from_config(cfg: dict) -> DesignIdeals:
+    """Ideals from the pipeline config a run is about to score."""
+    scoring = cfg.get("scoring") or {}
+    primer = cfg.get("primer3") or {}
+    gc = (scoring.get("gc") or {}).get("ideal")
+    length = (scoring.get("length") or {}).get("ideal")
+    product = primer.get("product_range") or [100, 200]
+    product_ideal = (
+        (float(product[0]) + float(product[1])) / 2.0 if len(product) == 2 else TRAINING_IDEALS.product
+    )
+    return DesignIdeals(
+        gc=float(TRAINING_IDEALS.gc if gc is None else gc),
+        primer_tm=float(primer.get("opt_tm", TRAINING_IDEALS.primer_tm)),
+        probe_tm=float(primer.get("probe_opt_tm", TRAINING_IDEALS.probe_tm)),
+        length=float(TRAINING_IDEALS.length if length is None else length),
+        product=product_ideal,
+    )
+
+
+def center_features(row: dict, ideals: DesignIdeals) -> dict:
+    """Copy ``row`` with GC, temperature, and length expressed as distance from ``ideals``."""
+    centered = dict(row)
+    for field, anchor in CENTERED_FIELDS.items():
+        value = _float(centered.get(field))
+        if math.isnan(value):
+            continue
+        centered[field] = value - getattr(ideals, anchor)
+    return centered
 
 
 def _float(value) -> float:
@@ -117,7 +176,9 @@ def select_rows(
     return [row for _, row in sorted(latest.values(), key=lambda item: item[0][1])]
 
 
-def feature_matrix(rows: Sequence[dict]) -> np.ndarray:
+def feature_matrix(rows: Sequence[dict], ideals: DesignIdeals | None = None) -> np.ndarray:
+    if ideals is not None:
+        rows = [center_features(row, ideals) for row in rows]
     return np.array([[_float(row.get(f)) for f in FEATURE_FIELDS] for row in rows], dtype=float)
 
 
@@ -270,10 +331,11 @@ def evaluate(
     folds: int = 5,
     penalty_share: float = DEFAULT_PENALTY_SHARE,
     thresholds: tuple[float, float | None] = DEFAULT_THRESHOLDS,
+    ideals: DesignIdeals | None = None,
 ) -> dict:
     """Cross-validated AUC with whole markers held out, next to the Primer3-penalty baseline,
     plus how many passing pairs each ranking would keep under a tighter cut."""
-    X = feature_matrix(rows)
+    X = feature_matrix(rows, ideals)
     y = np.array([int(row["pass"]) for row in rows])
     groups = np.array([marker_key(row.get("template_id")) for row in rows])
     n_groups = len(set(groups.tolist()))
@@ -330,8 +392,21 @@ def feature_ranges(X: np.ndarray) -> dict[str, list[float]]:
     return ranges
 
 
-def novel_features(bundle: dict, feature_row: dict) -> list[str]:
-    """Features of one pair outside what Guppy was trained on (range widened by NOVELTY_MARGIN)."""
+def _bundle_ideals(bundle: dict) -> DesignIdeals | None:
+    raw = bundle.get("ideals")
+    if not isinstance(raw, dict):
+        return None
+    return DesignIdeals(**{field: float(raw[field]) for field in DesignIdeals.__dataclass_fields__ if field in raw})
+
+
+def novel_features(bundle: dict, feature_row: dict, ideals: DesignIdeals | None = None) -> list[str]:
+    """Features of one pair outside what Guppy was trained on (range widened by NOVELTY_MARGIN).
+
+    A relative model compares the distance from this run's ideals, so a virus pair
+    that hits its own GC target is not unfamiliar just because that target is 45%.
+    """
+    if bundle.get("feature_space") == "relative":
+        feature_row = center_features(feature_row, ideals or _bundle_ideals(bundle) or TRAINING_IDEALS)
     unusual: list[str] = []
     for name, (low, high) in (bundle.get("feature_ranges") or {}).items():
         value = _float(feature_row.get(name))
@@ -367,9 +442,10 @@ def train(
     if thresholds is None and model_type == "two_head":
         thresholds = DEFAULT_THRESHOLDS
     rows = select_rows(read_training_rows(training_tsv), fingerprints, target_label, thresholds)
+    ideals = TRAINING_IDEALS
     metrics = (
         evaluate(rows, model_type, penalty_share=penalty_share,
-                 thresholds=thresholds or DEFAULT_THRESHOLDS) if rows
+                 thresholds=thresholds or DEFAULT_THRESHOLDS, ideals=ideals) if rows
         else {"rows": 0, "passing": 0, "markers": 0}
     )
     metrics["recommendation"] = recommendation(metrics)
@@ -381,12 +457,14 @@ def train(
             "with both outcomes. Model not saved."
         )
         return metrics
-    X = feature_matrix(rows)
+    X = feature_matrix(rows, ideals)
     groups = np.array([marker_key(row.get("template_id")) for row in rows])
     model = fit_model(model_type, X, rows, groups, thresholds or DEFAULT_THRESHOLDS)
     bundle = {
         "model": model,
         "model_type": model_type,
+        "feature_space": "relative",
+        "ideals": asdict(ideals),
         "thresholds": list(thresholds) if thresholds else None,
         "features": list(FEATURE_FIELDS),
         "feature_ranges": feature_ranges(X),
@@ -429,10 +507,15 @@ def primer_feature_row(primer, marker=None) -> dict:
     return {f: full[f] for f in FEATURE_FIELDS}
 
 
-def pass_probability(bundle: dict, feature_rows: Sequence[dict]) -> list[float]:
+def pass_probability(
+    bundle: dict, feature_rows: Sequence[dict], ideals: DesignIdeals | None = None,
+) -> list[float]:
     if not feature_rows:
         return []
-    return bundle["model"].predict_proba(feature_matrix(feature_rows))[:, 1].tolist()
+    matrix_ideals = None
+    if bundle.get("feature_space") == "relative":
+        matrix_ideals = ideals or _bundle_ideals(bundle) or TRAINING_IDEALS
+    return bundle["model"].predict_proba(feature_matrix(feature_rows, matrix_ideals))[:, 1].tolist()
 
 
 def design_groups(rows: Iterable[dict]) -> list[dict]:
@@ -486,7 +569,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     t.add_argument("--min-rows", type=int, default=30)
     t.add_argument("--penalty-share", type=float, default=DEFAULT_PENALTY_SHARE,
                    help="Share of slots reserved for Primer3 penalty "
-                        "(guppy.penalty_slots / max_candidates; default 0.25 = 10 of 40)")
+                        "(guppy.penalty_slots / max_candidates; default 0.25 = 25 of 100)")
     args = p.parse_args(argv)
 
     if args.command == "groups":

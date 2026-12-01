@@ -3,6 +3,7 @@ from pathlib import Path
 
 from genomic_uniquity_pipeline.kmer_uniqueness import (
     run_kmer_uniqueness,
+    targets_missing_sequences,
 )
 from genomic_uniquity_pipeline.legacy_pipeline import PipelineError, read_fasta
 from genomic_uniquity_pipeline.pipeline import parse_unique_region_header
@@ -162,3 +163,22 @@ def test_run_kmer_uniqueness_writes_diagnostics_when_presence_too_strict(
     assert stats["diagnostics"]["max_hits"] == 2
     assert stats["suggested_min_target_fraction"] is not None
     assert stats["suggested_min_target_fraction"] <= 0.20
+
+
+def test_targets_missing_sequences_names_genomes_without_the_region(tmp_path: Path) -> None:
+    region = "ACGTACGTACGTACGTACGTACGTACGAAAA"  # 31 bp
+    present = tmp_path / "NC_001886.1.fna"
+    absent = tmp_path / "AF285170.1.fna"
+    present.write_text(
+        ">NC_001886.1 Wheat streak mosaic virus isolate Sidney 81, complete genome\n"
+        + ("T" * 10) + region + ("T" * 10) + "\n",
+        encoding="utf-8",
+    )
+    absent.write_text(
+        ">AF285170.1 Wheat streak mosaic virus isolate El Batan 3, complete genome\n"
+        + ("G" * 51) + "\n",
+        encoding="utf-8",
+    )
+    listed = targets_missing_sequences([region], [present, absent], k=31)
+    assert listed == ["AF285170.1 (El Batan 3)"]
+    assert targets_missing_sequences([region], [present], k=31) == [""]

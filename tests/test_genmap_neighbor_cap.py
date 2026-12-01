@@ -58,7 +58,10 @@ def test_cap_keeps_largest_per_species_in_input_order(tmp_path):
 
 
 def _cfg():
-    return json.loads(open("config/config.json").read())
+    cfg = json.loads(open("config/config.json").read())
+    cfg["targets"] = cfg.get("targets") or ["targets"]
+    cfg["neighbors"] = cfg.get("neighbors") or ["neighbors"]
+    return cfg
 
 
 @pytest.mark.parametrize("bad", [-1, 2.5, True, "20"])

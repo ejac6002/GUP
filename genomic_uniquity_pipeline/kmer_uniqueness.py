@@ -26,6 +26,8 @@ from numpy.lib.stride_tricks import sliding_window_view
 from .legacy_pipeline import (
     FastaRecord,
     PipelineError,
+    assembly_accession,
+    distinguishing_name,
     rank_targets_for_representative,
     read_fasta,
     write_fasta,
@@ -60,7 +62,10 @@ class UniqueRegion:
 def _validate_k(k: int) -> int:
     k = int(k)
     if k < 5 or k > 31:
-        raise PipelineError(f"M.U.P. uniqueness.k must be in 5..31 (got {k})")
+        raise PipelineError(
+            f"The uniqueness k-mer length is {k}, which is outside 5 to 31.",
+            "Set uniqueness.k to a whole number from 5 to 31. 31 is the usual value.",
+        )
     return k
 
 
@@ -217,7 +222,9 @@ def _min_hits_for_fraction(n_targets: int, min_target_fraction: float) -> int:
     threshold = float(min_target_fraction)
     if not 0.0 < threshold <= 1.0:
         raise PipelineError(
-            f"min_target_fraction must be in (0, 1] (got {threshold})"
+            f"The target fraction is {threshold}, which is outside 0 to 1.",
+            "Set uniqueness.min_target_fraction between 0 and 1. "
+            "1.00 means the region must be in every target genome.",
         )
     return max(1, int(math.ceil(threshold * n_targets - 1e-12)))
 
@@ -315,7 +322,10 @@ def discover_unique_regions_on_representative(
     """
     k = _validate_k(k)
     if n_targets <= 0:
-        raise PipelineError("M.U.P. requires at least one target")
+        raise PipelineError(
+            "M.U.P. has no target genomes to scan.",
+            "Put at least one FASTA file in the target folder.",
+        )
     min_len = max(1, int(min_region_length))
     min_hits_needed = _min_hits_for_fraction(n_targets, min_target_fraction)
 
@@ -442,6 +452,50 @@ def _suggest_threshold_from_diagnostics(
     return best
 
 
+def targets_missing_sequences(
+    sequences: Sequence[str],
+    target_paths: Sequence[Path],
+    *,
+    k: int = 31,
+) -> list[str]:
+    """Name the targets in which each sequence is not intact.
+
+    A target is listed when any canonical k-mer of the sequence is absent, so
+    the exact region does not occur there. Each entry is ``accession (isolate or
+    strain)``, without the species name repeated on every genome. An empty string means every target
+    contains every k-mer. Sequences are checked in one pass over each genome.
+    """
+    k = _validate_k(k)
+    region_kmers: list[set[int]] = []
+    union: set[int] = set()
+    for sequence in sequences:
+        kmers = {kmer for _, kmer in _iter_canonical_kmers(sequence, k)}
+        region_kmers.append(kmers)
+        union.update(kmers)
+    missing: list[list[str]] = [[] for _ in sequences]
+    if union:
+        for path in target_paths:
+            seen: set[int] = set()
+            try:
+                records = list(read_fasta(path))
+            except OSError:
+                records = []
+            header = records[0].description if records else ""
+            for record in records:
+                for _, kmer in _iter_canonical_kmers(record.sequence, k):
+                    if kmer in union:
+                        seen.add(kmer)
+            if all(kmers <= seen for kmers in region_kmers if kmers):
+                continue
+            accession = assembly_accession(path.name)
+            name = distinguishing_name(header) if header else ""
+            label = f"{accession} ({name})" if name else accession
+            for index, kmers in enumerate(region_kmers):
+                if not kmers or not kmers <= seen:
+                    missing[index].append(label)
+    return ["; ".join(labels) for labels in missing]
+
+
 def regions_to_fasta_records(regions: Sequence[UniqueRegion]) -> list[FastaRecord]:
     records: list[FastaRecord] = []
     for region in regions:
@@ -542,10 +596,13 @@ def _resolve_representative(
             return matches[0]
         if not matches:
             raise PipelineError(
-                f"coordinate_reference {rep_name!r} not found among targets"
+                f"The coordinate reference {rep_name} is not in the target folder.",
+                "Set Coordinate reference to the file name of one genome in the target folder, "
+                "or leave it blank to use the longest target.",
             )
         raise PipelineError(
-            f"coordinate_reference {rep_name!r} matched multiple targets"
+            f"The coordinate reference {rep_name} matches more than one target file.",
+            "Keep only one file with that name in the target folder.",
         )
     return rank_targets_for_representative(list(targets))[0]
 
@@ -592,9 +649,16 @@ def run_kmer_uniqueness(
     targets = [Path(path) for path in target_paths]
     neighbors = [Path(path) for path in neighbor_paths]
     if not targets:
-        raise PipelineError("M.U.P. requires at least one target FASTA")
+        raise PipelineError(
+            "M.U.P. has no target genomes.",
+            "Put at least one FASTA file (.fa, .fna, or .fasta) directly in the target folder.",
+        )
     if not neighbors:
-        raise PipelineError("M.U.P. requires at least one neighbor FASTA")
+        raise PipelineError(
+            "M.U.P. has no neighbor genomes.",
+            "Put at least one FASTA file (.fa, .fna, or .fasta) directly in the neighbor folder. "
+            "Do not include the target species there.",
+        )
 
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
@@ -660,8 +724,10 @@ def run_kmer_uniqueness(
     status(f"candidate k-mers (rep − neighbors): {len(candidates):,}")
     if not candidates:
         raise PipelineError(
-            "M.U.P. found no candidate k-mers on the representative "
-            "after neighbor subtraction"
+            "Every 31-base word on the coordinate reference also appears in a neighbor genome, "
+            "so nothing unique is left.",
+            "Remove genomes of the target species from the neighbor folder. "
+            "Neighbors should be related species, not more copies of the organism you are designing for.",
         )
 
     # Neighbor-shared k-mers are counted too: Primer3 may place primers in the flanks.
@@ -743,27 +809,26 @@ def run_kmer_uniqueness(
                 f"longest {int(probe['longest_bp'])} bp "
                 f"({int(probe['regions_ge_min_length'])} ≥{min_region_length} bp)"
             )
-        hint = ""
-        if suggested is not None:
-            hint = (
-                f" Try uniqueness.min_target_fraction={suggested:.2f} "
-                f"(highest probed value that still yields ≥{min_region_length} bp)."
-            )
-        elif diagnostics.get("max_hits", 0) < _min_hits_for_fraction(
-            n_targets, float(min_target_fraction)
-        ):
-            hint = (
-                " No candidate k-mer reached the configured presence threshold "
-                f"(max {diagnostics.get('max_hits', 0)}/{n_targets} targets)."
-            )
         detail_line = "; ".join(probe_bits[:4])
-        raise PipelineError(
-            f"M.U.P. found no regions ≥{min_region_length} bp with "
-            f"≥{100 * min_target_fraction:.1f}% target presence and 0 neighbors. "
-            f"max hits {diagnostics.get('max_hits', 0)}/{n_targets}; "
-            f"{detail_line or 'no probe stretches'}.{hint} "
-            f"Wrote {stats_path.name}."
+        problem = (
+            f"M.U.P. found no regions of at least {min_region_length} bp that are in "
+            f"at least {100 * min_target_fraction:.0f}% of the target genomes and in no neighbor. "
+            f"The best presence was {diagnostics.get('max_hits', 0)} of {n_targets} targets"
+            + (f" ({detail_line})" if detail_line else "")
+            + "."
         )
+        if suggested is not None:
+            fix = (
+                f"Set the target fraction to {suggested:.2f} or lower, or lower the minimum region length. "
+                f"The details are in {stats_path.name}."
+            )
+        else:
+            fix = (
+                "Lower the target fraction or the minimum region length. "
+                "If the neighbors include the target species, remove those files. "
+                f"The details are in {stats_path.name}."
+            )
+        raise PipelineError(problem, fix)
 
     records = regions_to_fasta_records(regions)
     write_fasta(records, output)

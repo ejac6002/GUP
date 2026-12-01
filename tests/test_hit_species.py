@@ -23,6 +23,9 @@ from genomic_uniquity_pipeline.pipeline import label_seqkit_hits, pair_blast_off
     ("CP0001.1 Candidatus Liberibacter asiaticus strain psy62", "Candidatus Liberibacter asiaticus"),
     ("NZ_X01.1 [Clavibacter] michiganensis strain 2", "Clavibacter michiganensis"),
     ("NZ_X01.1 Rathayibacter", "Rathayibacter sp."),
+    ("NC_001886.1 Wheat streak mosaic virus, complete genome", "Wheat streak mosaic virus"),
+    ("AB948222.1 Wheat yellow mosaic virus Nagano-B genomic RNA, segment: 1", "Wheat yellow mosaic virus"),
+    ("AF035818.1 Ryegrass mosaic virus strain RGMV-AV, complete genome", "Ryegrass mosaic virus"),
     ("NZ_X01.1 16S ribosomal RNA", None),
     ("", None),
 ])
@@ -123,8 +126,28 @@ def test_only_passing_rows_list_their_misses():
     ]
     label_seqkit_hits(rows, {"GCF_1.1": "Clavibacter michiganensis strain C8"})
     assert [row["seqkit_hit_species"] for row in rows] == [
-        "missing: GCF_1.1 (Clavibacter michiganensis strain C8)", "", "",
+        "missing: GCF_1.1 (Clavibacter michiganensis strain C8)",
+        "neighbors: Leifsonia aquatica (2)",
+        "neighbors: Leifsonia aquatica (1)",
     ]
+
+
+def test_distinguishing_name_keeps_the_isolate_or_strain_only():
+    assert legacy.distinguishing_name(
+        ">AF454454.1 Wheat streak mosaic virus isolate Czech, complete genome"
+    ) == "Czech"
+    assert legacy.distinguishing_name(
+        ">AF285169.1 Wheat streak mosaic virus type strain, complete genome"
+    ) == "type strain"
+    assert legacy.distinguishing_name(
+        ">NZ_X.1 Clavibacter michiganensis strain C8 1, whole genome shotgun sequence"
+    ) == "C8"
+    assert legacy.distinguishing_name(
+        ">MW990173.1 Wheat streak mosaic virus isolate SH02_19, complete genome"
+    ) == "SH02_19"
+    assert legacy.distinguishing_name(
+        ">LN624217.1 Wheat streak mosaic virus polyprotein gene for polyprotein, complete genome, isolate Austria"
+    ) == "Austria"
 
 
 def test_passing_misses_include_the_strain_name():

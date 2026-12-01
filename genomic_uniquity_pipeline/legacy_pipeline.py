@@ -27,6 +27,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import threading
 import zipfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -40,9 +41,86 @@ from .tool_output import append_tool_output, tool_output_enabled
 #DNA letters accepted in fasta files, including "IUPAC ambiguity letters"
 DNA = re.compile(r"^[ACGTRYSWKMBDHVN.-]+$", re.I)
 
-#Errors specific to this pipeline
+#Errors specific to this pipeline. ``fix`` is the plain-language next step.
 class PipelineError(RuntimeError):
-    pass
+    def __init__(self, problem: str, fix: str | None = None):
+        self.problem = problem
+        self.fix = fix
+        text = problem.rstrip()
+        if fix:
+            text = f"{text}\n\nHow to fix it: {fix.strip()}"
+        super().__init__(text)
+
+
+def format_run_failure(exc: BaseException) -> str:
+    """Plain description of a failed run, for the log and the app dialog."""
+    if isinstance(exc, PipelineError):
+        body = str(exc).strip()
+        if "How to fix it:" not in body:
+            body += (
+                "\n\nHow to fix it: Check the genome files and the settings named in the message, "
+                "then start the run again."
+            )
+    elif isinstance(exc, json.JSONDecodeError):
+        body = (
+            f"The config file is not valid JSON (line {exc.lineno}, column {exc.colno}).\n\n"
+            "How to fix it: Open the config and fix the punctuation near that line. "
+            "A missing comma or an extra comma is the usual cause."
+        )
+    elif isinstance(exc, FileNotFoundError):
+        missing = exc.filename or str(exc)
+        body = (
+            f"A required file or program was not found: {missing}\n\n"
+            "How to fix it: If this is a genome file, point Targets and Neighbors at folders "
+            "of FASTA files that exist. If this is a program name, start the app with "
+            "./run_app.sh so the tools are on the PATH."
+        )
+    elif isinstance(exc, ValueError):
+        text = str(exc).strip()
+        body = text if "How to fix it:" in text else (
+            f"{text}\n\nHow to fix it: Change the setting named in the message, "
+            "save the config, and start the run again."
+        )
+    elif isinstance(exc, OSError):
+        body = (
+            f"The run could not read or write a file: {exc}\n\n"
+            "How to fix it: Check that the output folder is writable and that the "
+            "genome files are not open in another program."
+        )
+    else:
+        body = (
+            "Something unexpected went wrong.\n\n"
+            "How to fix it: Send the technical detail below to the person who set up the program.\n\n"
+            f"Technical detail: {type(exc).__name__}: {exc}"
+        )
+    if body.startswith("The run stopped."):
+        return body
+    return "The run stopped.\n\n" + body
+
+
+_TOOL_STEPS = {
+    "primer3_core": ("Primer3", "designing primers"),
+    "genmap": ("GenMap", "scoring mappability"),
+    "seqkit": ("SeqKit", "testing primers against the panel"),
+    "blastn": ("BLAST", "searching the database"),
+    "makeblastdb": ("BLAST", "building the database"),
+    "datasets": ("NCBI Datasets", "downloading genomes"),
+}
+
+
+def explain_tool_failure(cmd: Sequence[str], exc: BaseException) -> PipelineError:
+    """Turn a raw tool failure into a message that says which step broke."""
+    tool = Path(str(cmd[0])).name if cmd else "program"
+    title, step = _TOOL_STEPS.get(tool, (tool, "this step"))
+    detail = str(exc).strip()
+    if len(detail) > 600:
+        detail = detail[:600].rstrip() + "…"
+    return PipelineError(
+        f"{title} failed while {step}.\n\n{detail}",
+        f"Check that {tool} is installed and that the app was started with ./run_app.sh. "
+        "If the detail mentions a missing file, an empty sequence, or a character that is not DNA, "
+        "replace that genome file and start the run again.",
+    )
 
 #a FASTA record used while reading and checking sequences
 @dataclass(frozen=True)
@@ -104,19 +182,33 @@ def read_fasta(path: Path) -> list[FastaRecord]:
                     records.append(FastaRecord(name, description or name, "".join(chunks).upper()))
                 description = line[1:].strip()
                 if not description:
-                    raise PipelineError(f"Empty FASTA header at {path}:{number}")
+                    raise PipelineError(
+                        f"The genome file {path.name} has an empty name on line {number}.",
+                        "Each sequence must start with a header line that begins with > and includes a name.",
+                    )
                 name = description.split()[0]
                 chunks = []
             else:
                 if name is None:
-                    raise PipelineError(f"Sequence before header at {path}:{number}")
+                    raise PipelineError(
+                        f"The genome file {path.name} has sequence before its first header, on line {number}.",
+                        "Put a header line beginning with > before the sequence, then start the run again.",
+                    )
                 if not DNA.fullmatch(line):
-                    raise PipelineError(f"Invalid DNA character at {path}:{number}")
+                    bad = next((ch for ch in line if not DNA.fullmatch(ch)), "?")
+                    raise PipelineError(
+                        f"The genome file {path.name} has a character that is not DNA ({bad!r}) on line {number}.",
+                        "Remove protein sequence, numbers, or other letters. "
+                        "Genome files should contain A, C, G, T, and the usual ambiguity letters only.",
+                    )
                 chunks.append(line.replace("-", "").replace(".",""))
     if name is not None:
         records.append(FastaRecord(name, description or name, "".join(chunks).upper()))
     if not records or any(not r.sequence for r in records):
-        raise PipelineError(f"No usable sequences in {path}")
+        raise PipelineError(
+            f"The genome file {path.name} has no usable DNA sequence.",
+            "Replace it with a FASTA file that has a header and a sequence, or remove it from the folder.",
+        )
     return records
 
 #write FASTA in a consistent format for the outside tools.
@@ -193,6 +285,40 @@ def organism_strain(header: str) -> str:
     return " ".join(kept)
 
 
+def distinguishing_name(header: str) -> str:
+    """Isolate or strain only, so a repeated species name is not stored on every genome.
+
+    ``Wheat streak mosaic virus isolate Czech`` becomes ``Czech``.
+    ``Wheat streak mosaic virus isolate SH02_19`` becomes ``SH02_19``.
+    ``Clavibacter michiganensis strain C8`` becomes ``C8``.
+    A title with neither word keeps the organism text from ``organism_strain``.
+    """
+    stop = {
+        "whole", "genome", "shotgun", "sequence", "chromosome", "complete",
+        "plasmid", "contig", "scaffold", "dna", "circular",
+    }
+    words = [word.strip(",;[]") for word in header.lstrip(">").split()]
+    words = [word for word in words if word]
+    if words and any(char.isdigit() for char in words[0]):
+        words = words[1:]
+    for key in ("isolate", "strain"):
+        if key not in words:
+            continue
+        tail: list[str] = []
+        for token in words[words.index(key) + 1:]:
+            low = token.lower()
+            if low in stop or low.startswith("contig") or low.startswith("scaffold"):
+                break
+            if tail and token.isdigit() and any(char.isdigit() for char in tail[-1]):
+                break
+            tail.append(token)
+        if tail:
+            return " ".join(tail)
+        if key == "strain" and words[: words.index(key)][-1:] == ["type"]:
+            return "type strain"
+    return organism_strain(header)
+
+
 def strain_by_accession(paths: Sequence[Path]) -> dict[str, str]:
     """Assembly accession -> organism and strain from the first FASTA header."""
     labels: dict[str, str] = {}
@@ -247,6 +373,99 @@ def assembly_species(paths: Sequence[Path]) -> dict[str, str]:
         if name:
             species[Path(path).name] = name
     return species
+
+
+_PANEL_TSV_FIELDS = [
+    "role", "file", "accession", "organism", "isolate", "host", "location",
+    "contigs", "length_bp", "gc_percent",
+]
+
+
+def _inventory_panel_tsv(paths: Sequence[Path]) -> Path | None:
+    """A hand-written panel.tsv sitting beside the targets and neighbors folders."""
+    seen: set[Path] = set()
+    for path in paths:
+        folder = Path(path).parent
+        if folder in seen:
+            continue
+        seen.add(folder)
+        if folder.name not in {"targets", "neighbors"}:
+            continue
+        candidate = folder.parent / "panel.tsv"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _panel_tsv_row(path: Path, role: str) -> dict[str, object]:
+    header = ""
+    contigs = 0
+    length = 0
+    gc_bases = 0
+    counted = 0
+    try:
+        with Path(path).open(encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if line.startswith(">"):
+                    contigs += 1
+                    if not header:
+                        header = line[1:].strip()
+                    continue
+                sequence = "".join(line.split()).upper()
+                length += len(sequence)
+                counted += sum(sequence.count(base) for base in "ACGT")
+                gc_bases += sequence.count("G") + sequence.count("C")
+    except OSError:
+        header, contigs, length, counted, gc_bases = "", 0, 0, 0, 0
+    words = header.split()
+    isolate = distinguishing_name(header) if "isolate" in words or "strain" in words else ""
+    organism = species_from_title(header) or ""
+    if isolate == organism:
+        isolate = ""
+    gc_percent = f"{(100.0 * gc_bases / counted):.2f}" if counted else ""
+    return {
+        "role": role,
+        "file": Path(path).name,
+        "accession": assembly_accession(Path(path).name),
+        "organism": organism,
+        "isolate": isolate,
+        "host": "",
+        "location": "",
+        "contigs": contigs,
+        "length_bp": length,
+        "gc_percent": gc_percent,
+    }
+
+
+def write_panel_tsv(
+    target_paths: Sequence[Path],
+    neighbor_paths: Sequence[Path],
+    work: Path,
+) -> Path | None:
+    """Write panel.tsv next to the report.
+
+    A panel.tsv already beside the source folders is copied, so host and location
+    stay as recorded. Otherwise the file is built from the FASTAs in this run.
+    """
+    paths = [Path(path) for path in [*target_paths, *neighbor_paths]]
+    if not paths:
+        return None
+    destination = Path(work) / "panel.tsv"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    source = _inventory_panel_tsv(paths)
+    if source is not None and source.resolve() != destination.resolve():
+        shutil.copyfile(source, destination)
+        return destination
+    if source is not None:
+        return destination
+    rows = [_panel_tsv_row(path, "target") for path in target_paths]
+    rows.extend(_panel_tsv_row(path, "neighbor") for path in neighbor_paths)
+    rows.sort(key=lambda row: (0 if row["role"] == "target" else 1, str(row["file"]).lower()))
+    with destination.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=_PANEL_TSV_FIELDS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return destination
 
 
 def summarize_panel_assemblies(paths: Sequence[Path]) -> list[dict[str, object]]:
@@ -311,7 +530,10 @@ def pick_annotation_reference(
     """
     paths = [Path(path) for path in target_paths]
     if not paths:
-        raise PipelineError("No target assemblies available for annotation reference")
+        raise PipelineError(
+            "No target genomes are available to place the markers on.",
+            "Add at least one FASTA file to the target folder.",
+        )
     if len(paths) == 1:
         return paths[0]
 
@@ -393,8 +615,15 @@ def run_command(cmd: Sequence[str], *, stdout: Path | None = None,
         return execute(list(map(str, cmd)), stdout=stdout,
                        stderr=stderr, timeout=timeout, cwd=cwd,
                        mirror_stdout=mirror_stdout)
+    except FileNotFoundError as exc:
+        tool = Path(str(cmd[0])).name if cmd else "program"
+        raise PipelineError(
+            f"The program {tool} is not installed or not on the PATH.",
+            "Start the app with ./run_app.sh so the tools are available. "
+            f"From a terminal, install {tool} and try again.",
+        ) from exc
     except RuntimeError as exc:
-        raise PipelineError(str(exc)) from exc
+        raise explain_tool_failure(cmd, exc) from exc
 
 #Make sure each contig name is unique
 def validate_unique_headers(assemblies: Sequence[Path]) -> None:
@@ -408,8 +637,12 @@ def validate_unique_headers(assemblies: Sequence[Path]) -> None:
             local.add(record.id)
             owner.setdefault(record.id, path)
     if duplicates:
-        raise PipelineError("Contig IDs must be globally unique; duplicates include: "
-                            + ", ".join(sorted(set(duplicates))[:20]))
+        names = ", ".join(sorted(set(duplicates))[:20])
+        raise PipelineError(
+            f"Two genome files use the same contig name ({names}).",
+            "Rename one of those contigs in its FASTA header so every name is unique "
+            "across the target and neighbor folders, then start the run again.",
+        )
 
 #Copy the panel files into the working folder.
 def stage_panel(paths: Sequence[Path], destination: Path) -> None:
@@ -508,6 +741,15 @@ def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) ->
             fh.write(f"PRIMER_PRODUCT_SIZE_RANGE={args.product_min}-{args.product_max}\n")
             if args.assay == "qpcr":
                 fh.write(f"PRIMER_INTERNAL_MIN_TM={args.probe_min_tm}\nPRIMER_INTERNAL_OPT_TM={args.probe_opt_tm}\nPRIMER_INTERNAL_MAX_TM={args.probe_max_tm}\n")
+                probe_min_size = getattr(args, "probe_min_size", None)
+                probe_opt_size = getattr(args, "probe_opt_size", None)
+                probe_max_size = getattr(args, "probe_max_size", None)
+                if probe_min_size and probe_opt_size and probe_max_size:
+                    fh.write(
+                        f"PRIMER_INTERNAL_MIN_SIZE={int(probe_min_size)}\n"
+                        f"PRIMER_INTERNAL_OPT_SIZE={int(probe_opt_size)}\n"
+                        f"PRIMER_INTERNAL_MAX_SIZE={int(probe_max_size)}\n"
+                    )
             fh.write("PRIMER_EXPLAIN_FLAG=1\n=\n")
 
 #read primer3's values
@@ -561,8 +803,48 @@ def build_primer_sets(primer3_output: Path) -> list[PrimerSet]:
                 right_start=_primer_start(record.get(f"PRIMER_RIGHT_{i}")),
                 ))
     if not result:
-        raise PipelineError("Primer3 returned no primer pairs; inspect primer3 output")
+        raise PipelineError(
+            "Primer3 finished but did not design any primer pairs.",
+            "Widen the primer melting-temperature range or the product size range. "
+            "For qPCR, the probe has its own higher range. If every probe was rejected "
+            "for a low melting temperature, lower that range, or allow a longer probe. "
+            "The details are in primer3/primer3.output in the output folder.",
+        )
     return sorted(result, key = lambda p: (p.penalty, p.candidate_id))
+
+
+def count_primer3_tasks(path: Path) -> int:
+    """How many boulder records Primer3 was asked to design."""
+    if not path.is_file():
+        return 0
+    count = 0
+    with path.open("rb") as handle:
+        for line in handle:
+            if line.startswith(b"SEQUENCE_ID="):
+                count += 1
+    return count
+
+
+def count_primer3_records(path: Path) -> int:
+    """How many boulder records Primer3 has finished. Each ends with a lone '='."""
+    if not path.is_file():
+        return 0
+    count = 0
+    with path.open("rb") as handle:
+        for line in handle:
+            if line in (b"=\n", b"=\r\n"):
+                count += 1
+    return count
+
+
+def _watch_primer3(
+    output_path: Path,
+    total: int,
+    on_progress: Callable[[int, int], None],
+    stop: threading.Event,
+) -> None:
+    while not stop.wait(1.0):
+        on_progress(min(total, count_primer3_records(output_path)), total)
 
 
 #Run primer3 and keep the requested amount of best candidates
@@ -571,14 +853,35 @@ def run_primer3(
     work: Path,
     args: argparse.Namespace,
     select: Callable[[list[PrimerSet]], list[PrimerSet]] | None = None,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> list[PrimerSet]:
     primer_dir = work / "primer3"
     primer_dir.mkdir(parents=True, exist_ok=True)
     input_path, output_path = primer_dir / "primer3.input", primer_dir / "primer3.output"
     primer3_input(unique_fasta, input_path, args)
     if input_path.stat().st_size == 0:
-        raise PipelineError("No unique region was long enough for the requested product")
-    run_command(["primer3_core", input_path], stdout=output_path, stderr=primer_dir / "primer3.log")
+        raise PipelineError(
+            "No unique region was long enough for the requested PCR product.",
+            "Lower the minimum product size, or lower the minimum region length so longer stretches are kept.",
+        )
+    total = count_primer3_tasks(input_path)
+    stop = threading.Event()
+    watcher = None
+    if on_progress is not None and total:
+        on_progress(0, total)
+        watcher = threading.Thread(
+            target=_watch_primer3, name="primer3-progress", daemon=True,
+            args=(output_path, total, on_progress, stop),
+        )
+        watcher.start()
+    try:
+        run_command(["primer3_core", input_path], stdout=output_path, stderr=primer_dir / "primer3.log")
+    finally:
+        stop.set()
+        if watcher is not None:
+            watcher.join(timeout=2)
+    if on_progress is not None and total:
+        on_progress(min(total, count_primer3_records(output_path)), total)
     primers = build_primer_sets(output_path)
     #limit later testing to the best regions to save time and memory
     if select is not None:
@@ -677,12 +980,18 @@ def parse_located_sites(path: Path) -> dict[str, list[LocatedSite]]:
             if number == 1 and fields[0] == "seqID":
                 continue
             if len(fields) < 7:
-                raise PipelineError(f"Malformed seqkit locate row at {path}:{number}")
+                raise PipelineError(
+                    f"SeqKit wrote a result this program could not read ({path.name}, line {number}).",
+                    "Start the run again. If it happens twice, the installed SeqKit may not be the version this program expects.",
+                )
             contig, _, pattern, strand, start, end, matched = fields[:7]
             pattern = pattern.upper()
             matched = matched.upper()
             if len(matched) != len(pattern):
-                raise PipelineError(f"Matched length differs from primer at {path}:{number}")
+                raise PipelineError(
+                    f"SeqKit reported a match whose length is not the primer ({path.name}, line {number}).",
+                    "Start the run again. If it happens twice, reinstall SeqKit from the project environment.",
+                )
             mismatches = sum(a != b for a, b in zip(pattern, matched))
             located.setdefault(pattern, []).append(
                 (contig, strand, int(start), int(end), mismatches)
@@ -900,7 +1209,10 @@ def test_primers(primers: Sequence[PrimerSet], targets: Sequence[Path],
     if mode == "per_assembly":
         return test_primers_per_assembly(primers, targets, neighbors, work, args, on_progress)
     if mode != "per_pair":
-        raise PipelineError(f"Unknown seqkit_mode {mode!r}; expected one of {SEQKIT_MODES}")
+        raise PipelineError(
+            f"Unknown seqkit_mode {mode!r}; expected one of {', '.join(SEQKIT_MODES)}.",
+            "Set resources.seqkit_mode to per_pair or per_assembly.",
+        )
     return test_primers_per_pair(primers, targets, neighbors, work, args, on_progress)
 
 
@@ -1219,39 +1531,59 @@ def _format_test_error_note(test: AmpliconResult) -> str:
     )
 
 
+def _recorded_blast_hits(row: dict) -> int:
+    """BLAST hit count, or 0 when BLAST did not run."""
+    blast_hits = row.get("blast_off_target_hits")
+    if blast_hits in (None, ""):
+        return 0
+    return int(blast_hits)
+
+
 def result_row_class(row: dict) -> str:
-    """CSS class for a results.html row: pass, error (compute-only), or fail."""
+    """CSS class for a results.html row.
+
+    pass, error (compute-only), exclusive (misses targets, no neighbor or BLAST
+    hits), or fail.
+    """
     if row.get("pass"):
         return "pass"
     blast_hits = row.get("blast_off_target_hits")
     max_blast = row.get("max_blast_hits")
     blast_ok = True
-    if blast_hits is not None and max_blast is not None:
+    if blast_hits not in (None, "") and max_blast is not None:
         blast_ok = int(blast_hits) <= int(max_blast)
     min_sensitivity = float(row.get("min_target_sensitivity") or 1.0)
+    off_target = row.get("off_target_count")
+    neighbors_clear = off_target not in (None, "") and int(off_target) == 0
     bio_ok = (
         float(row.get("strict_sensitivity") or 0) >= min_sensitivity - 1e-12
-        and row.get("off_target_count") is not None
-        and int(row.get("off_target_count") or 0) == 0
+        and neighbors_clear
         and blast_ok
     )
     if bio_ok and int(row.get("test_errors") or 0) > 0:
         return "error"
+    if neighbors_clear and _recorded_blast_hits(row) == 0 and int(row.get("test_errors") or 0) == 0:
+        return "exclusive"
     return "fail"
 
 
 def _result_row_sort_key(row: dict) -> int:
-    """Pass (0), compute-error-only (1), then biological fail (2)."""
+    """Pass, then no-neighbor misses, compute errors, then neighbor hits."""
     kind = result_row_class(row)
-    return {"pass": 0, "error": 1, "fail": 2}[kind]
+    return {"pass": 0, "exclusive": 1, "error": 2, "fail": 3}[kind]
 
 
 def _annotation_status(row: dict) -> str:
-    return {"pass": "PASS", "error": "ERROR", "fail": "FAIL"}[result_row_class(row)]
+    return {"pass": "PASS", "error": "ERROR", "exclusive": "EXCLUSIVE", "fail": "FAIL"}[result_row_class(row)]
 
 
-_STATUS_RANK = {"PASS": 1, "ERROR": 2, "FAIL": 3}
-_STATUS_CSS = {"PASS": "map-pass", "ERROR": "map-error", "FAIL": "map-fail"}
+_STATUS_RANK = {"PASS": 1, "ERROR": 2, "EXCLUSIVE": 3, "FAIL": 4}
+_STATUS_CSS = {
+    "PASS": "map-pass",
+    "ERROR": "map-error",
+    "EXCLUSIVE": "map-exclusive",
+    "FAIL": "map-fail",
+}
 
 
 def annotated_map_name(target_label: str) -> str:
@@ -1559,6 +1891,7 @@ def build_annotated_map_html(
     legend = (
         "<p class='map-legend'>"
         "<span class='swatch map-pass'>PASS</span> "
+        "<span class='swatch map-exclusive'>EXCLUSIVE</span> "
         "<span class='swatch map-error'>ERROR</span> "
         "<span class='swatch map-fail'>FAIL</span> "
         "— click a <code>candidate_id</code> in the table to jump here. "
@@ -1661,8 +1994,9 @@ def _results_html_index(
             "(region_n|marker_id)."
         )),
         ("locus", (
-            "Passing pairs only; empty for failing pairs. Where the amplicon sits on the "
-            "annotation reference, from that assembly's NCBI gene annotation. "
+            "Where the amplicon sits on the annotation reference, from that genome's "
+            "NCBI gene annotation. Blank when no annotation was found or the amplicon "
+            "could not be placed. "
             "<b>genic</b> — the whole amplicon is inside one gene. "
             "<b>intergenic</b> — it overlaps no gene. "
             "<b>mixed</b> — it crosses a gene boundary or overlaps more than one gene. "
@@ -1672,10 +2006,11 @@ def _results_html_index(
             "Passing pairs are listed with the highest genomity first."
         )),
         ("genomity", html.escape(
-            "Passing pairs only; empty for failing pairs. Fraction of the amplicon, from "
-            "0 to 1, that lies inside a gene on the annotation reference. 1 is fully genic, "
-            "0 is intergenic, and a mixed amplicon falls between them. Passing pairs are "
-            "ordered by this score, highest first."
+            "Fraction of the amplicon, from 0 to 1, that lies inside a gene on the "
+            "annotation reference. 1 is fully genic, 0 is intergenic, and a mixed "
+            "amplicon falls between them. Blank when no annotation was found or the "
+            "amplicon could not be placed. Passing pairs are ordered by this score, "
+            "highest first."
         )),
         ("left", html.escape("Forward primer sequence (5′→3′).")),
         ("right", html.escape("Reverse primer sequence (5′→3′).")),
@@ -1691,6 +2026,14 @@ def _results_html_index(
         ("mup_length", html.escape(
             "Length in base pairs of the unique marker region found by M.U.P. "
             "(start_pos to end_pos), before the Primer3 template flanks are added."
+        )),
+        ("region_missing_targets", html.escape(
+            "Target genomes in which this M.U.P. region is not intact. A genome is listed "
+            "when any k-mer of the region (usually 31 bases) is absent. Each entry is the "
+            "accession and, in parentheses, the isolate or strain rather than the full "
+            "species name. Blank means every target contains every k-mer of the region. "
+            "This is the region itself, separate from which genomes failed to amplify "
+            "in the SeqKit test."
         )),
         ("amplicon_length", html.escape(
             "Primer3-designed amplicon length in base pairs: forward primer start to reverse "
@@ -1725,10 +2068,11 @@ def _results_html_index(
             "(see <code>blast_off_target_hits</code>).",
         ),
         ("seqkit_hit_species", html.escape(
-            "Passing pairs only; empty for failing pairs. "
-            "Target genomes tested at zero mismatches that did not yield a correct-size "
-            "amplicon (the misses behind strict_sensitivity), listed by accession with the "
-            "organism and strain from that genome's FASTA header. "
+            "Neighbor species that yielded a correct-size amplicon in the SeqKit panel "
+            "test, with how many neighbor genomes of that species hit (top 3). "
+            "A passing pair lists the target genomes that did not amplify instead, "
+            "by accession with the organism and strain from that genome's FASTA header. "
+            "A pair with no neighbor hit and no listed miss is blank. "
             "Untested targets, from an early stop, are not listed; they still lower "
             "strict_sensitivity."
         )),
@@ -1758,9 +2102,8 @@ def _results_html_index(
             "SeqKit off_target_count == 0, "
             "test_errors == 0, and (after SeqKit) blast_off_target_hits <= max_blast_hits "
             "when a BLAST DB is configured. Pairs that fail the SeqKit panel gate skip "
-            "BLAST. Green = Pass; yellow = Fail only from computational test errors; "
-            "red = Fail from sensitivity/specificity/BLAST (or mixed). This is an "
-            "in-silico gate, not wet-lab validation."
+            "BLAST. The row color key above the table names Pass, Exclusive, Error, "
+            "and Fail. This is an in-silico gate, not wet-lab validation."
         )),
         ("notes", html.escape(
             "SeqKit/test computational error detail and/or BLAST-gate notes for this candidate. "
@@ -1778,7 +2121,7 @@ def _results_html_index(
             f"Plain-text companion <code>{html.escape(annotated_fasta)}</code> "
             "keeps the same coordinates for text editors:</p>"
             "<ul>"
-            "<li>Green / yellow / red spans match Pass / Error / Fail.</li>"
+            "<li>Map colors match the row key: Pass, Exclusive, Error, and Fail.</li>"
             "<li>Click a <code>candidate_id</code> in the table to jump to "
             "<code>#marker-…</code> on the map.</li>"
             "<li>In the .txt file: lowercase bases + "
@@ -1802,10 +2145,13 @@ def _results_html_index(
   <h3>Row colors</h3>
   <ul>
     <li><span class="swatch pass">Pass</span> — meets the pass rule above.</li>
+    <li><span class="swatch exclusive">Exclusive</span> — not passing, and in no neighbor.
+        Sensitivity is below the gate, <code>off_target_count</code> is 0, and BLAST found
+        nothing.</li>
     <li><span class="swatch error">Error</span> — targets and neighbors look correct, but one or
         more SeqKit tests errored or timed out (<code>test_errors</code> &gt; 0).</li>
-    <li><span class="swatch fail">Fail</span> — fails sensitivity and/or specificity (may also
-        have test errors).</li>
+    <li><span class="swatch fail">Fail</span> — hits a neighbor or a BLAST subject, or the
+        neighbor screen did not finish (may also have test errors).</li>
   </ul>
   {fasta_note}
   <h3>Value conventions</h3>
@@ -2096,6 +2442,7 @@ def write_reports(
 ) -> None:
     neighbor_summaries = summarize_panel_assemblies(neighbor_paths or ())
     target_summaries = summarize_panel_assemblies(target_paths or ())
+    panel_tsv = write_panel_tsv(target_paths or (), neighbor_paths or (), work)
     map_reference: Path | None = None
     map_reference_name: str | None = None
     if target_paths:
@@ -2126,7 +2473,7 @@ def write_reports(
     if fragmented_targets:
         write_fragmented_tsv(fragmented_targets, work)
     fields = ["candidate_id", "template_id", "locus", "genomity", "left", "right", "internal", "left_tm",
-              "right_tm", "mup_length", "amplicon_length", "penalty",
+              "right_tm", "mup_length", "region_missing_targets", "amplicon_length", "penalty",
               "strict_sensitivity", "tolerant_sensitivity",
               "off_target_count", "seqkit_hit_species",
               "blast_off_target_hits", "blast_hit_species", "specificity", "test_errors",
@@ -2221,8 +2568,10 @@ def write_reports(
         + (" (after the NCBI identity check)" if identity_check is not None else "")
         + " —",
     )
+    panel_note = " Both panels are listed in <code>panel.tsv</code>." if panel_tsv else ""
     target_intro = (
         "SeqKit sensitivity screened primers against this target panel —"
+        + panel_note
     )
     if map_reference_name and n_targets > 1:
         target_intro = (
@@ -2230,6 +2579,7 @@ def write_reports(
             f"The annotated map / plain-text companion uses "
             f"<code>{html.escape(map_reference_name)}</code> as the coordinate "
             "reference (1 of the targets below) —"
+            + panel_note
         )
     target_section = _panel_list_html(
         "Target genomes tested",
@@ -2244,7 +2594,7 @@ def write_reports(
             "<p><b>Annotated target map:</b> color-coded sequence is embedded "
             "<a href='#annotated-map'>below</a>. "
             "Click a <code>candidate_id</code> to jump to that marker "
-            "(green = Pass, yellow = Error, red = Fail)."
+            "(green = Pass, yellow = Exclusive, amber = Error, red = Fail)."
         ]
         if map_reference_name and n_targets > 1:
             parts.append(
@@ -2299,9 +2649,12 @@ def write_reports(
                 th,td{{border:1px solid #bbb;padding:.4rem;vertical-align:top}}
                 th{{background:#eee}}
                 .row-index{{text-align:right;color:#555;white-space:nowrap}}
-                .pass{{background:#e6ffed}}
-                .error{{background:#fff8e1}}
-                .fail{{background:#fff1f0}}
+                .pass{{background:#c8e6c9}}
+                .exclusive{{background:#e4d59a}}
+                .error{{background:#ffe082}}
+                .fail{{background:#ffcdd2}}
+                .row-legend{{margin:.2rem 0 1rem}}
+                .row-legend .swatch{{margin:.1rem .45rem .1rem 0}}
                 code{{background:#eee;padding:.1rem .25rem}}
                 .index{{margin-top:2.5rem;padding-top:1rem;border-top:2px solid #888}}
                 .panel-list{{margin-top:2.5rem;padding-top:1rem;border-top:2px solid #888}}
@@ -2339,6 +2692,7 @@ def write_reports(
                 .index-table th[scope=row]{{width:12rem;white-space:nowrap;background:#f7f7f7;text-align:left}}
                 .swatch{{display:inline-block;padding:.15rem .5rem;border:1px solid #bbb;margin-right:.35rem}}
                 .swatch.pass,.swatch.map-pass{{background:#c8e6c9}}
+                .swatch.exclusive,.swatch.map-exclusive{{background:#e4d59a}}
                 .swatch.error,.swatch.map-error{{background:#ffe082}}
                 .swatch.fail,.swatch.map-fail{{background:#ffcdd2}}
                 a.jump-link{{color:inherit;font-weight:600;text-decoration:underline}}
@@ -2349,6 +2703,7 @@ def write_reports(
                 .map-index{{columns:2;gap:1.5rem}}
                 .map-index a{{font-weight:600;text-decoration:none}}
                 .map-index a.map-pass{{color:#1b5e20}}
+                .map-index a.map-exclusive{{color:#7d6840}}
                 .map-index a.map-error{{color:#e65100}}
                 .map-index a.map-fail{{color:#b71c1c}}
                 .map-contig{{margin:1.25rem 0 2rem}}
@@ -2358,6 +2713,7 @@ def write_reports(
                 .map-line{{white-space:pre}}
                 .map-pos{{color:#888;user-select:none}}
                 .map-pass{{background:#c8e6c9}}
+                .map-exclusive{{background:#e4d59a}}
                 .map-error{{background:#ffe082}}
                 .map-fail{{background:#ffcdd2}}
                 a.map-anchor-target{{scroll-margin-top:4rem;position:relative}}
@@ -2404,7 +2760,12 @@ def write_reports(
                 <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
                 <h1 id="top">Genomic Uniquity Pipeline Diagnostic Primer Report</h1><p>Generated {html.escape(utc_now())}. Research-use-only in-silico screening. Wet-lab validation is required.</p>
                 <p><b>Pass rule:</b> {html.escape(_target_coverage_phrase(min_sensitivity))} yield an expected-size amplicon at the configured tolerant mismatch level, no neighbour does, and no computational test errored.</p>
-                <p><b>Row colors:</b> green = Pass; yellow = biology OK but SeqKit/test errors; red = sensitivity/specificity Fail.</p>
+                <p class='row-legend'><b>Row colors:</b>
+                <span class='swatch pass'>Pass</span> meets the pass rule.
+                <span class='swatch exclusive'>Exclusive</span> sensitivity is below the gate, in no neighbor, and BLAST found nothing.
+                <span class='swatch error'>Error</span> targets and neighbors look correct, but a SeqKit test errored or timed out.
+                <span class='swatch fail'>Fail</span> hits a neighbor or a BLAST subject, or the neighbor screen did not finish.
+                </p>
                 {panel_nav}
                 {fasta_blurb}
                 <table><thead><tr><th class='row-index'>index</th>{''.join(f'<th>{html.escape(k)}</th>' for k in fields)}</tr></thead><tbody>{''.join(table_rows)}</tbody></table>

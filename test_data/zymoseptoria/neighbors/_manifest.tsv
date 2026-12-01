@@ -1,0 +1,161 @@
+file	accession	organism	contigs	length_bp	gc_percent
+GCA_000146915.2_ASM14691v2_genomic.fna	GCA_000146915.2	Parastagonospora nodorum SN15	108	37213987	50.21
+GCA_000223665.2_ASM22366v2_genomic.fna	GCA_000223665.2	Zymoseptoria pseudotritici STIR04_2.2.1	978	31623993	53.57
+GCA_000223685.2_ASM22368v2_genomic.fna	GCA_000223685.2	Zymoseptoria pseudotritici STIR04_4.3.1	1069	32097292	53.43
+GCA_000223705.2_ASM22370v2_genomic.fna	GCA_000223705.2	Zymoseptoria pseudotritici STIR04_5.3	1146	32796701	53.4
+GCA_000223725.2_ASM22372v2_genomic.fna	GCA_000223725.2	Zymoseptoria pseudotritici STIR04_5.9.1	1150	32496248	53.49
+GCA_000223745.2_ASM22374v2_genomic.fna	GCA_000223745.2	Zymoseptoria ardabiliae STIR04_1.1.1	769	30957533	53.84
+GCA_000223765.2_ASM22376v2_genomic.fna	GCA_000223765.2	Zymoseptoria ardabiliae STIR04_1.1.2	705	31136334	53.75
+GCA_000223785.2_ASM22378v2_genomic.fna	GCA_000223785.2	Zymoseptoria ardabiliae STIR04_3.13.1	1045	33190438	53.61
+GCA_000223805.2_ASM22380v2_genomic.fna	GCA_000223805.2	Zymoseptoria ardabiliae STIR04_3.3.2	1175	32856836	53.77
+GCA_000223825.2_ASM22382v2_genomic.fna	GCA_000223825.2	Zymoseptoria passerinii SP63	1517	28786283	53.57
+GCA_000226675.2_ASM22667v2_genomic.fna	GCA_000226675.2	Zymoseptoria pseudotritici STIR04_3.11.1	2408	33456794	53.21
+GCA_000320565.2_Septoria_musiva_SO2202_v1.0_genomic.fna	GCA_000320565.2	Sphaerulina musiva SO2202 unplaced genomic	72	29352103	50.38
+GCA_000338975.1_CocheC5_3_genomic.fna	GCA_000338975.1	Cochliobolus heterostrophus C5 unplaced genomic	68	36456735	49.59
+GCA_000465215.2_Pysem1.0_genomic.fna	GCA_000465215.2	Pyrenophora seminiperda CCB06 unplaced genomic	54	32539172	49.39
+GCA_002267005.1_ASM226700v1_genomic.fna	GCA_002267005.1	Parastagonospora nodorum isolate LDN03-Sn4	23	37695105	49.81
+GCA_002267025.1_ASM226702v1_genomic.fna	GCA_002267025.1	Parastagonospora nodorum isolate Sn79-1087	22	34781891	51.43
+GCA_002267045.1_ASM226704v1_genomic.fna	GCA_002267045.1	Parastagonospora nodorum isolate Sn2000	23	37154224	50.09
+GCA_002286855.1_ASM228685v1_genomic.fna	GCA_002286855.1	Bipolaris cookei strain LSLP18.3	320	36169199	49.71
+GCA_002994015.1_CNIC01_genomic.fna	GCA_002994015.1	Cercospora nicotianae strain CBS 131.32 NODE_100_length_89674_cov_0.848317, whole genome shotgun sequence	915	33372350	52.78
+GCA_003171515.3_CUR_PTRM4_2.2_genomic.fna	GCA_003171515.3	Pyrenophora tritici-repentis strain M4	41	40922052	50.73
+GCA_003231325.2_CUR_Ptr134_2.0_genomic.fna	GCA_003231325.2	Pyrenophora tritici-repentis strain 134	28	40795191	50.81
+GCA_003231415.2_CUR_PtrDW5_2.1_genomic.fna	GCA_003231415.2	Pyrenophora tritici-repentis strain DW5	60	40871587	50.69
+GCA_003231425.2_Ptr86-124.v2_genomic.fna	GCA_003231425.2	Pyrenophora tritici-repentis strain 86-124	139	41150172	50.79
+GCA_003370505.1_ASM337050v1_genomic.fna	GCA_003370505.1	Cercospora beticola strain ICMP 21692 flattened_line_0, whole genome shotgun sequence	288	35260078	51.28
+GCA_003370525.1_ASM337052v1_genomic.fna	GCA_003370525.1	Cercospora beticola strain ICMP 21690 flattened_line_0, whole genome shotgun sequence	510	36550025	51.2
+GCA_003666085.1_ASM366608v1_genomic.fna	GCA_003666085.1	Pseudocercospora crystallina isolate XJS617 NODE_100_length_91328_cov_14.4588_ID_199, whole genome shotgun sequence	309	36952682	52.79
+GCA_004155245.1_ASM415524v1_genomic.fna	GCA_004155245.1	Ramularia coccinea strain ATCC 14700 C17783, whole genome shotgun sequence	165	32744270	52.33
+GCA_004329375.1_ASM432937v1_genomic.fna	GCA_004329375.1	Bipolaris sorokiniana isolate BS112 scf7180000000224.3111944, whole genome shotgun sequence	43	37377538	49.42
+GCA_006112615.1_ASM611261v1_genomic.fna	GCA_006112615.1	Pyrenophora teres f. teres 0-1	55	46512066	46.61
+GCA_008086725.1_ASM808672v1_genomic.fna	GCA_008086725.1	Pyrenophora teres f. teres isolate 6A	48	48620975	45.71
+GCA_008086755.1_ASM808675v1_genomic.fna	GCA_008086755.1	Pyrenophora teres f. teres isolate 15A	119	45319158	47.79
+GCA_008086845.1_ASM808684v1_genomic.fna	GCA_008086845.1	Pyrenophora teres f. teres isolate FGOH04Ptt-21	39	49652025	45.67
+GCA_008452705.1_ASM845270v1_genomic.fna	GCA_008452705.1	Bipolaris sorokiniana strain WAI2406	21	36886791	49.41
+GCA_008452715.1_ASM845271v1_genomic.fna	GCA_008452715.1	Bipolaris sorokiniana strain WAI2411	21	36241382	49.46
+GCA_008452725.1_ASM845272v1_genomic.fna	GCA_008452725.1	Bipolaris sorokiniana strain BRIP27492a	19	35237195	49.44
+GCA_008452735.1_ASM845273v1_genomic.fna	GCA_008452735.1	Bipolaris sorokiniana strain BRIP10943a	22	36921586	49.49
+GCA_008692205.1_Ptr_V0001_genomic.fna	GCA_008692205.1	Pyrenophora tritici-repentis isolate V0001 V1_contig_00001, whole genome shotgun sequence	33	40408077	50.74
+GCA_009193115.1_UBA_Ckiku_1.0_genomic.fna	GCA_009193115.1	Cercospora kikuchii strain ARG_18_001 NODE_119_length_1828_cov_443.638448, whole genome shotgun sequence	136	33197932	53.0
+GCA_012978405.1_ASM1297840v1_genomic.fna	GCA_012978405.1	Pseudocercospora macadamiae strain BRIP 55526 NODE_100_length_44266_cov_20.003376, whole genome shotgun sequence	212	40070143	49.53
+GCA_013365195.1_ASM1336519v1_genomic.fna	GCA_013365195.1	Cercospora citrullina isolate Cerl 37-09 NODE_1003_length_1221602_cov_25.006861, whole genome shotgun sequence	1751	32813481	52.5
+GCA_013416765.1_ASM1341676v1_genomic.fna	GCA_013416765.1	Bipolaris sorokiniana strain (Sacc.) Shoemaker	96	34329637	48.13
+GCA_014298035.1_ASM1429803v1_genomic.fna	GCA_014298035.1	Pseudocercospora fuligena strain PF001 tig00000009, whole genome shotgun sequence	348	50525800	46.27
+GCA_014334755.1_ASM1433475v1_genomic.fna	GCA_014334755.1	Pyrenophora teres f. maculata isolate DEN2.6	12	42684461	45.92
+GCA_014334775.1_ASM1433477v1_genomic.fna	GCA_014334775.1	Pyrenophora teres f. maculata isolate NZKF2	12	42565538	46.18
+GCA_014334795.1_ASM1433479v1_genomic.fna	GCA_014334795.1	Pyrenophora teres f. maculata isolate FGOB10Ptm-1	12	38172625	47.82
+GCA_014334815.1_ASM1433481v1_genomic.fna	GCA_014334815.1	Pyrenophora teres f. maculata isolate P-A14	12	42027478	45.91
+GCA_016801405.1_ASM1680140v1_genomic.fna	GCA_016801405.1	Parastagonospora nodorum SN15	23	37020537	50.35
+GCA_016906865.1_ASM1690686v1_genomic.fna	GCA_016906865.1	Bipolaris zeicola strain GZL10 utg0_pilon, whole genome shotgun sequence	23	36143178	50.56
+GCA_018492725.1_NDSU_Ptr_ARCrossB10_PacBio_genomic.fna	GCA_018492725.1	Pyrenophora tritici-repentis isolate AR CrossB10	142	40113861	50.74
+GCA_020557385.1_ASM2055738v1_genomic.fna	GCA_020557385.1	Parastagonospora nodorum strain WAC9178	941	37379474	50.09
+GCA_020568765.1_ASM2056876v1_genomic.fna	GCA_020568765.1	Parastagonospora nodorum strain WAC4319	543	37020105	50.24
+GCA_020569145.1_ASM2056914v1_genomic.fna	GCA_020569145.1	Parastagonospora nodorum strain WAC2285	576	36983209	50.31
+GCA_020569235.1_ASM2056923v1_genomic.fna	GCA_020569235.1	Parastagonospora nodorum strain WAC2216	426	37076342	50.2
+GCA_020569285.1_ASM2056928v1_genomic.fna	GCA_020569285.1	Parastagonospora nodorum strain WAC13955	200	36947292	50.27
+GCA_020569895.1_ASM2056989v1_genomic.fna	GCA_020569895.1	Parastagonospora nodorum strain WAC13631	511	37378934	50.25
+GCA_020570045.1_ASM2057004v1_genomic.fna	GCA_020570045.1	Parastagonospora nodorum strain WAC13532	433	37047459	50.25
+GCA_020571895.1_ASM2057189v1_genomic.fna	GCA_020571895.1	Parastagonospora nodorum strain WAC13076	450	37046376	50.25
+GCA_020572345.1_ASM2057234v1_genomic.fna	GCA_020572345.1	Parastagonospora nodorum strain WAC13070	408	37052239	50.25
+GCA_020573595.1_ASM2057359v1_genomic.fna	GCA_020573595.1	Parastagonospora nodorum strain Mur_S3	283	36836786	50.3
+GCA_020574055.1_ASM2057405v1_genomic.fna	GCA_020574055.1	Parastagonospora nodorum strain Meck1	470	36357482	50.6
+GCA_020574085.1_ASM2057408v1_genomic.fna	GCA_020574085.1	Parastagonospora nodorum strain Gerald4	326	36590374	50.54
+GCA_020574145.1_ASM2057414v1_genomic.fna	GCA_020574145.1	Parastagonospora nodorum strain FGW003_5	535	36684126	50.51
+GCA_020574155.1_ASM2057415v1_genomic.fna	GCA_020574155.1	Parastagonospora nodorum strain FG108	514	36814956	50.39
+GCA_020574265.1_ASM2057426v1_genomic.fna	GCA_020574265.1	Parastagonospora nodorum strain FG106	397	36525152	50.48
+GCA_020574405.1_ASM2057440v1_genomic.fna	GCA_020574405.1	Parastagonospora nodorum strain 206FG227	476	37063786	50.27
+GCA_020574825.1_ASM2057482v1_genomic.fna	GCA_020574825.1	Parastagonospora nodorum strain 205FG216	388	36629455	50.38
+GCA_020575405.1_ASM2057540v1_genomic.fna	GCA_020575405.1	Parastagonospora nodorum strain 203FG58	415	36276205	50.69
+GCA_020575615.1_ASM2057561v1_genomic.fna	GCA_020575615.1	Parastagonospora nodorum strain 202FG212	677	37537143	50.13
+GCA_020576195.1_ASM2057619v1_genomic.fna	GCA_020576195.1	Parastagonospora nodorum strain 16FG171	299	37659129	50.16
+GCA_020576365.1_ASM2057636v1_genomic.fna	GCA_020576365.1	Parastagonospora nodorum strain 16FG169	353	37661398	50.16
+GCA_020577795.1_ASM2057779v1_genomic.fna	GCA_020577795.1	Parastagonospora nodorum strain 16FG170	332	37609661	50.18
+GCA_020577805.1_ASM2057780v1_genomic.fna	GCA_020577805.1	Parastagonospora nodorum strain 16FG168	340	37650948	50.16
+GCA_020577905.1_ASM2057790v1_genomic.fna	GCA_020577905.1	Parastagonospora nodorum strain 16FG166	309	37656922	50.16
+GCA_020577915.1_ASM2057791v1_genomic.fna	GCA_020577915.1	Parastagonospora nodorum strain 16FG165	389	37659574	50.17
+GCA_020578075.1_ASM2057807v1_genomic.fna	GCA_020578075.1	Parastagonospora nodorum strain 16FG163_2	370	37668809	50.16
+GCA_020578085.1_ASM2057808v1_genomic.fna	GCA_020578085.1	Parastagonospora nodorum strain 16FG164	328	37646904	50.17
+GCA_020578095.1_ASM2057809v1_genomic.fna	GCA_020578095.1	Parastagonospora nodorum strain 16FG162	373	37637384	50.17
+GCA_020578205.1_ASM2057820v1_genomic.fna	GCA_020578205.1	Parastagonospora nodorum strain 16FG159	860	37313155	50.48
+GCA_020578265.1_ASM2057826v1_genomic.fna	GCA_020578265.1	Parastagonospora nodorum strain 16FG158	986	38351104	50.24
+GCA_020578295.1_ASM2057829v1_genomic.fna	GCA_020578295.1	Parastagonospora nodorum strain 15FG99	355	36656532	50.36
+GCA_020578315.1_ASM2057831v1_genomic.fna	GCA_020578315.1	Parastagonospora nodorum strain 16FG06	231	36678822	50.42
+GCA_020579815.1_ASM2057981v1_genomic.fna	GCA_020579815.1	Parastagonospora nodorum strain 15FG237	551	36668805	50.52
+GCA_020580155.1_ASM2058015v1_genomic.fna	GCA_020580155.1	Parastagonospora nodorum strain 15FG115	434	36823411	50.39
+GCA_020580905.1_ASM2058090v1_genomic.fna	GCA_020580905.1	Parastagonospora nodorum strain 15FG103	450	37215226	50.2
+GCA_020747045.1_Phapo1_genomic.fna	GCA_020747045.1	Phaeosphaeria sp. MPI-PUGE-AT-0046c DE146scaffold_1, whole genome shotgun sequence	26	34077024	50.99
+GCA_022559915.2_ASM2255991v2_genomic.fna	GCA_022559915.2	Septoria petroselini strain CBS 182.44 NODE_1000_length_248_cov_80.604027, whole genome shotgun sequence	1613	29145266	53.62
+GCA_022559985.1_ASM2255998v1_genomic.fna	GCA_022559985.1	Parastagonospora avenae f. sp. tritici 18332-5 NODE_1000_length_337_cov_28.831933, whole genome shotgun sequence	1715	36888127	51.88
+GCA_022570785.1_ASM2257078v1_genomic.fna	GCA_022570785.1	Sphaerulina vaccinii strain Sph-NS-03 Sph-NS-03_scaffold_1, whole genome shotgun sequence	684	39622506	48.57
+GCA_022570795.1_ASM2257079v1_genomic.fna	GCA_022570795.1	Sphaerulina vaccinii strain Sph-NS-01 Sph-NS-01_contig_1, whole genome shotgun sequence	35	38147698	49.42
+GCA_022702355.1_ASM2270235v1_genomic.fna	GCA_022702355.1	Cercospora zeina strain YN	25	42187863	47.96
+GCA_022813025.1_PTR_B91_genomic.fna	GCA_022813025.1	Pyrenophora tritici-repentis isolate Biotrigo9-1	75	42192760	50.66
+GCA_022813065.1_ASM2281306v1_genomic.fna	GCA_022813065.1	Pyrenophora tritici-repentis isolate L13-192	72	37561501	50.35
+GCA_022836995.1_ASM2283699v1_genomic.fna	GCA_022836995.1	Cercospora apii strain QCYBC	34	34810611	51.38
+GCA_022837075.1_CUR_Ptr902_1.0_genomic.fna	GCA_022837075.1	Pyrenophora tritici-repentis strain Ptr90-2	162	39719555	50.46
+GCA_022965775.1_ASM2296577v1_genomic.fna	GCA_022965775.1	Cercospora sp. J1 LZ-2022	11	33171222	52.67
+GCA_023087585.1_ASM2308758v1_genomic.fna	GCA_023087585.1	Bipolaris maydis strain KET7	278	43929569	54.16
+GCA_023512815.1_ASM2351281v1_genomic.fna	GCA_023512815.1	Cercospora zeae-maydis strain LN	35	45086787	47.95
+GCA_024114885.1_ASM2411488v1_genomic.fna	GCA_024114885.1	Septoria linicola strain SE15195	17	39589424	48.22
+GCA_024291795.1_Septoria_linicola_SE14017_genomic.fna	GCA_024291795.1	Septoria linicola strain SE14017 unitig_1, whole genome shotgun sequence	36	39116752	48.38
+GCA_024499215.1_ASM2449921v1_genomic.fna	GCA_024499215.1	Cercospora sojina strain CCC 172-09/ARG_09_172 voucher ARG_09_172	13	40167287	53.37
+GCA_024722535.1_ASM2472253v1_genomic.fna	GCA_024722535.1	Bipolaris sorokiniana strain LK93	16	36231650	49.58
+GCA_025557955.1_ASM2555795v1_genomic.fna	GCA_025557955.1	Pyrenophora tritici-repentis isolate I-73-1	39	39933652	50.83
+GCA_025558015.1_ASM2555801v1_genomic.fna	GCA_025558015.1	Pyrenophora tritici-repentis isolate D308	70	39678398	50.8
+GCA_026120055.1_ASM2612005v1_genomic.fna	GCA_026120055.1	Cercospora apii strain CBS 116455 NODE_100_length_12680_cov_9.415786, whole genome shotgun sequence	870	33821293	51.91
+GCA_026120125.1_ASM2612012v1_genomic.fna	GCA_026120125.1	Pseudocercospora vitis strain HUCC 2361 NODE_100_length_9906_cov_54.844397, whole genome shotgun sequence	235	30951520	52.97
+GCA_026262445.1_ASM2626244v1_genomic.fna	GCA_026262445.1	Bipolaris bicolor isolate ML9021	218	35093885	49.14
+GCA_026367875.1_ASM2636787v1_genomic.fna	GCA_026367875.1	Bipolaris zeicola strain LWII	15	32215838	50.66
+GCA_026725115.1_Cjan_RL44_1.0_genomic.fna	GCA_026725115.1	Cercospora janseana strain RL44	23	39075509	51.51
+GCA_028564845.1_ChetHAW225_4_genomic.fna	GCA_028564845.1	Bipolaris maydis strain HAW225 unplaced genomic	111	44199412	47.41
+GCA_028856445.1_ChetPR1x412_2_genomic.fna	GCA_028856445.1	Bipolaris maydis strain PR1x412 J3E72scaffold_1, whole genome shotgun sequence	67	41319077	48.2
+GCA_028858655.1_ChetPR9b_4_genomic.fna	GCA_028858655.1	Bipolaris maydis strain PR9b unplaced genomic	113	38410429	48.06
+GCA_029490675.1_ASM2949067v1_genomic.fna	GCA_029490675.1	Cercospora nicotianae strain 1110 ctg000000, whole genome shotgun sequence	12	37409360	52.68
+GCA_031213615.1_MorSM40-3_genomic.fna	GCA_031213615.1	Pyrenophora teres f. teres isolate MorSM40-3	37	48055886	45.69
+GCA_033006315.1_ASM3300631v1_genomic.fna	GCA_033006315.1	Bipolaris sorokiniana strain ND93-1	17	36481130	49.52
+GCA_036562085.1_ASM3656208v1_genomic.fna	GCA_036562085.1	Bipolaris sp. L1-2	34	35850567	49.54
+GCA_037974985.1_ASM3797498v1_genomic.fna	GCA_037974985.1	Bipolaris sorokiniana isolate Yt-6	21	38203168	49.24
+GCA_040113375.1_ASM4011337v1_genomic.fna	GCA_040113375.1	Bipolaris gigantea isolate BG_F utg10_pilon_pilon, whole genome shotgun sequence	30	31307181	51.23
+GCA_049191215.1_ASM4919121v1_genomic.fna	GCA_049191215.1	Cercospora tecta isolate Tb14-081	116	34501740	51.68
+GCA_049191245.1_ASM4919124v1_genomic.fna	GCA_049191245.1	Cercospora americana isolate Tb14-140	113	34785601	51.62
+GCA_051363195.1_ASM5136319v1_genomic.fna	GCA_051363195.1	Cercospora citrullina strain UNL090101	19	37403258	50.75
+GCA_051549895.1_SCNU_Cmiy_F1371_genomic.fna	GCA_051549895.1	Bipolaris oryzae isolate F1371	21	34278417	49.89
+GCA_051549915.1_SCNU_Cmiy_F1409_genomic.fna	GCA_051549915.1	Bipolaris oryzae isolate F1409	20	34611244	49.62
+GCA_051549995.1_SCNU_Cmiy_F1318_genomic.fna	GCA_051549995.1	Bipolaris oryzae isolate F1318	38	36076242	49.85
+GCA_051550035.1_SCNU_Cmiy_F1253_genomic.fna	GCA_051550035.1	Bipolaris oryzae isolate F1253	18	34553023	49.86
+GCA_051550055.1_SCNU_Cmiy_F1248_genomic.fna	GCA_051550055.1	Bipolaris oryzae isolate F1248	19	34258768	48.81
+GCA_052057135.1_ASM5205713v1_genomic.fna	GCA_052057135.1	Sphaerulina musiva strain MN-14	14	29905407	50.95
+GCA_055473625.1_ASM5547362v1_genomic.fna	GCA_055473625.1	Bipolaris sorokiniana strain DDK 1025	275	34279400	49.86
+GCA_055473645.1_ASM5547364v1_genomic.fna	GCA_055473645.1	Bipolaris sorokiniana strain MP 1261	190	34559370	49.64
+GCA_055473675.1_ASM5547367v1_genomic.fna	GCA_055473675.1	Bipolaris sorokiniana strain HI 1538	299	32863758	49.86
+GCA_055473695.1_ASM5547369v1_genomic.fna	GCA_055473695.1	Bipolaris sorokiniana strain Black	212	34162547	49.73
+GCA_055473715.1_ASM5547371v1_genomic.fna	GCA_055473715.1	Bipolaris sorokiniana strain RAJ 3705	364	33173017	50.02
+GCA_055473735.1_ASM5547373v1_genomic.fna	GCA_055473735.1	Bipolaris sorokiniana strain RAJ 3972	218	34174932	49.78
+GCA_055473755.1_ASM5547375v1_genomic.fna	GCA_055473755.1	Bipolaris sorokiniana strain HD 3091	241	33436606	49.91
+GCA_055473775.1_ASM5547377v1_genomic.fna	GCA_055473775.1	Bipolaris sorokiniana strain KO 5803	684	32416094	50.29
+GCA_055473875.1_ASM5547387v1_genomic.fna	GCA_055473875.1	Bipolaris sorokiniana strain SEED 28	253	33791953	49.99
+GCA_055755335.1_ASM5575533v1_genomic.fna	GCA_055755335.1	Septoria glycines isolate SG026	17	31708816	52.95
+GCA_055773965.2_ASM5577396v2_genomic.fna	GCA_055773965.2	Bipolaris sivanesaniana strain HL-12	18	34026440	50.25
+GCA_056882135.1_ASM5688213v1_genomic.fna	GCA_056882135.1	Mycosphaerella arachidis strain Ca1604	194	37749824	50.96
+GCA_057427795.1_ASM5742779v1_genomic.fna	GCA_057427795.1	Sphaerulina musiva strain MN-5	16	30006104	50.9
+GCA_057427845.1_ASM5742784v1_genomic.fna	GCA_057427845.1	Sphaerulina musiva strain BC-01	27	30631218	50.79
+GCA_058225075.1_ASM5822507v1_genomic.fna	GCA_058225075.1	Sphaerulina musiva strain SK-204	17	31458548	50.69
+GCA_058225135.1_ASM5822513v1_genomic.fna	GCA_058225135.1	Sphaerulina musiva strain OR-9	25	30334013	50.78
+GCA_058225215.1_ASM5822521v1_genomic.fna	GCA_058225215.1	Sphaerulina musiva strain BC-126	28	31403112	50.75
+GCA_058225285.1_ASM5822528v1_genomic.fna	GCA_058225285.1	Sphaerulina musiva strain AB-133	35	31966823	50.57
+GCA_059642765.1_SLML_genomic.fna	GCA_059642765.1	Septoria lycopersici isolate Sl-MR	14	29600529	53.15
+GCA_060355315.1_ASM6035531v1_genomic.fna	GCA_060355315.1	Septoria astericola isolate 8LF2-1 SEP_1, whole genome shotgun sequence	175	28947469	54.28
+GCA_061535765.1_ASM61535765v1_genomic.fna	GCA_061535765.1	Septoria cannabis cultivar BaOx isolate 22383 ptg000001l, whole genome shotgun sequence	101	35095400	50.84
+GCA_062068113.1_ASM62068113v1_genomic.fna	GCA_062068113.1	Pyrenophora teres f. maculata isolate M3	14	42234405	46.88
+GCA_900231935.2_ERZ478497_genomic.fna	GCA_900231935.2	Pyrenophora teres f. maculata isolate SG1	33	41276922	46.86
+GCA_900232045.3_PTTW11_genomic.fna	GCA_900232045.3	Pyrenophora teres f. teres isolate W1-1	57	53080698	44.09
+GCA_963585935.1_CBHEV-1_hq-v2_chromosomes_genomic.fna	GCA_963585935.1	Cercospora beticola	13	35275258	51.22
+GCA_976913895.1_gdRamVize2.1_genomic.fna	GCA_976913895.1	Ramularia vizellae	459	58131906	48.47
+GCF_000338995.1_Cocsa1_genomic.fna	GCF_000338995.1	Bipolaris sorokiniana ND90Pr unplaced genomic	154	34409167	48.11
+GCF_000340215.1_Mycfi2_genomic.fna	GCF_000340215.1	Pseudocercospora fijiensis CIRAD86 unplaced genomic	56	74141167	44.92
+GCF_000523455.1_Cochliobolus_miyabeanus_v1.0_genomic.fna	GCF_000523455.1	Bipolaris oryzae ATCC 44560 unplaced genomic	619	31362097	50.44
+GCF_000527765.1_Cochliobolus_victoriae_v1.0_genomic.fna	GCF_000527765.1	Bipolaris victoriae FI3 unplaced genomic	676	32829575	50.13
+GCF_019650295.1_Ck_assembly01_genomic.fna	GCF_019650295.1	Cercospora kikuchii DNA	9	34440063	53.04
+GCF_028858645.1_CocheC4_6_genomic.fna	GCF_028858645.1	Bipolaris maydis strain C4 unplaced genomic	70	37785996	48.41
+GCF_033473495.1_ASM3347349v1_genomic.fna	GCF_033473495.1	Cercospora beticola	10	36074111	50.88
+GCF_900074925.1_version_1_genomic.fna	GCF_900074925.1	Ramularia collo-cygni strain URUG2	78	32254922	49.68

@@ -1,0 +1,20 @@
+priority	genus	species	why	complete_records	unique_sequences	exemplar	exemplar_bp	other_unique	skip_same_sequence	note
+1	Tritimovirus	Wheat eqlid mosaic virus	Same genus. The only other tritimovirus reported from wheat.	4	2	NC_009805.1	9636	OL689360.1	EF608612.1 same as NC_009805.1; OL689361.1 same as OL689360.1	Iran RefSeq, plus one US (Amarillo) sequence. About 9.6 kb, longer than WSMV.
+1	Tritimovirus	Brome streak mosaic virus	Same genus. Mite-transmitted, barley and brome.	3	3	NC_003501.1	9672	OP357935.1, PQ679333.1		All three complete sequences differ. Keep all.
+1	Tritimovirus	Oat necrotic mottle virus	Same genus. Serologically related to WSMV.	3	2	NC_005136.1	9346	MK975888.1	AY377938.1 same as NC_005136.1	Type isolate plus an Ohio sequence.
+1	Tritimovirus	Yellow oat-grass mosaic virus	Same genus. Yellow oat-grass (Trisetum).	3	2	NC_024471.1	9292	KF984547.1	KF984546.1 same as NC_024471.1	Czech isolates. Two unique sequences.
+1	Tritimovirus	Tall oatgrass mosaic virus	Same genus. Tall oatgrass (Arrhenatherum).	2	1	NC_022745.1	9359		KF260962.1 same as NC_022745.1	One unique sequence.
+2	Poacevirus	Triticum mosaic virus	Different genus, same wheat curl mite and the same wheat fields as WSMV.	27	26	NC_012799.1	10282	the other 25 unique genomes	one GenBank copy matches another	This is the neighbor most likely to share sequence with a real WSMV marker. About 10.3 kb.
+3	Rymovirus	Ryegrass mosaic virus	Mite-transmitted grass virus. Some records are from wheat.	5	4	NC_001814.1	9535	the other 3 unique genomes	one GenBank copy matches another	Type species of Rymovirus.
+3	Rymovirus	Agropyron mosaic virus	Mite-transmitted. The complete records are from wheat.	3	2	NC_005903.1	9540	the other unique genome	one GenBank copy matches another	
+3	Rymovirus	Hordeum mosaic virus	Mite-transmitted grass virus.	2	1	NC_005904.1	9463		the GenBank copy matches NC_005904.1	One unique sequence.
+4	Bymovirus	Wheat spindle streak mosaic virus	Fungus-transmitted wheat virus. Two RNA segments, not one genome.	14	12	NC_040508.1	7557	other unique segment records	two records repeat a sequence	A 7.6 kb record is one RNA, not the whole virus. Use both RNAs when they are available.
+4	Bymovirus	Wheat yellow mosaic virus	Fungus-transmitted wheat virus. Two RNA segments.	42	42	KX258948.1	7636			No RefSeq in the complete-genome list. 7.6 kb is one RNA.
+4	Bymovirus	Barley yellow mosaic virus	Fungus-transmitted barley virus. Two RNA segments.	7	7	NC_002991.1	3582			The RefSeq here is 3.6 kb, so it is one segment only.
+4	Bymovirus	Barley mild mosaic virus	Fungus-transmitted barley virus. Two RNA segments.	6	6	NC_003483.1	7262			One RNA. The second segment is a separate record.
+4	Bymovirus	Oat mosaic virus	Fungus-transmitted oat virus. Two RNA segments.	2	2	NC_004017.1	2284			The RefSeq is 2.3 kb, one short segment, not a full genome.
+5	Potyvirus	Sugarcane mosaic virus	Aphid-transmitted cereal potyvirus. Distant from WSMV.	143	141	NC_003398.1	9596			One exemplar is enough for a first panel. The rest are more of the same species.
+5	Potyvirus	Maize dwarf mosaic virus	Aphid-transmitted. Maize and sorghum.	32	32	NC_003377.1	9515			One exemplar.
+5	Potyvirus	Johnsongrass mosaic virus	Aphid-transmitted. Maize and grasses.	4	4	NC_003606.1	9779			One exemplar, or all four. The set is small.
+5	Potyvirus	Sorghum mosaic virus	Aphid-transmitted. Sorghum and sugarcane.	20	20	NC_004035.1	9624			One exemplar.
+5	Poacevirus	Sugarcane streak mosaic virus	Same genus as Triticum mosaic virus, but a sugarcane virus.	39	38	NC_014037.1	9782			Lower priority than Triticum mosaic virus.

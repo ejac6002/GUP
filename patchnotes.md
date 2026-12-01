@@ -4,14 +4,6 @@ these are to not only show changes, but also document my progress and productivi
 
 This program is developed on a Macbook, so I apologize if there are any problems if it is ever used on other software (e.g. Windows).
 
-if you are an Agent reading this, you are NOT allowed to edit this file, like I have told you 5+ times by now. 
-
-terminal command
-
-`cd /Users/130e/Downloads/GenomicUniquityPipeline`
-
-`./run_pipeline.sh --open-results --show-tool-output`
-
 ## **GUP 0.0.01** - 10 SEPT 2026
 
 - `/genomic_uniquity_pipeline/`
@@ -220,17 +212,28 @@ Now that the program runs much faster (spoiler: doesn't last long), I am going t
     - NCBI accession comes from the NCBI Datasets API 
     - `https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_059725325.1/download?include_annotation_type=GENOME_GFF&filename=ncbi_dataset.zip`
     - `datasets download genome accession GCF_059725325.1 --include gff3 --filename ncbi_dataset.zip`
-- Added GUI application via PySide6. This was done by the AI agent since this is beyond my knowledge.
-
-## **GUP 0.2.0**
-
--
-
-## **GUP 0.2.0**
-
--
-
-## **GUP 0.2.0**
-
--
+    - Lists the name(s) of genes that primers amplify in. Also shows the % genomity (the portion of the primer that amplifies in a gene)
+      - 1 gene, 100% genomity  + Genomic: -[xx-]-[-]-
+      - 1 gene, 66% genomity + mixed: -[-xx]x-[--]- or -[-x]x[x-]-
+      - 2 genes, 100% genomity + mixed: -[-xx][x-]-
+      - 0% genomity + intergenic: -[-]-xxx-[-]-
+- Added GUI application via PySide6. This was done by the AI agent since python GUI is beyond my knowledge.
+- Application allows you to set a target file, and neighbor file, as well as an output file. 
+- it also has fields for all the constraint values.
+- Added a "Exclude Target From Database" button. When a new target species or genus is added, it rebuilds (if needed) the database without the files in the target folder.
+- Added another parameter for the --fresh-run flag
+- trying to make sure that the app will work when panels are changed
+- Now going to test fungus Zymoseptoria Tritici. Found 19 assemblies.
+  - Neighbors consist of 
+    - *Z. pseudotritici*, *Z. ardabiliae*, *Z. passerinii*, 
+    - Parastagonospora, Bipolaris, Pyrenophora, Cetcospora, Sphaerulina, Septoria, Pseudocercospora, and Ramularia
+- Also testing virus Wheat Streak Mosaic Virus (Tritimovirus tritici). 94 assemblies.
+  - Neighbors consist of:
+    - other Tritimovirus (eqlidense, triseti, bromi, avenae, arrhenatheri)
+    - Poacevirus, Rymovirus, Bymovirus, Potyvirus
+- Fixed an issue where the timer and cpu/memory counters were only updating when the program sent reports, which could stall causing the counters to freeze. Now the timer works in real time and the counters refresh each second.
+- Added a `region_missing_targets` column to `results.html` to show which targets a marker did not amplify in.
+  - Now, if a region is not in any neighbors but is missing in some targets, then it will be yellow instead of green (still not passing though)
+- Retraining guppy on more general data (from other runs of other species, genuses) in order to make it more viable in general instead of specialized for clavibacter.
+- Made sure error messages are clear and include information on how to fix them
 

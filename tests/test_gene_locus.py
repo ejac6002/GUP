@@ -1,5 +1,8 @@
 # test_gene_locus.py - genic / intergenic / mixed labels for passing amplicons
 from genomic_uniquity_pipeline.gene_locus import (
+    _gff_from_datasets_zip,
+    _gff_from_eutils,
+    accession_of,
     amplicon_interval,
     annotate_locus_column,
     genomity,
@@ -7,6 +10,7 @@ from genomic_uniquity_pipeline.gene_locus import (
     parse_gff,
     report_sort_key,
 )
+from pathlib import Path
 from genomic_uniquity_pipeline.legacy_pipeline import write_reports
 
 
@@ -93,19 +97,32 @@ def test_locus_label_is_genic_intergenic_or_mixed():
     assert genomity("NZ_1", 150, 169, genes) == 0.55
 
 
-def test_only_passing_rows_are_labeled():
+def test_accession_of_reads_assembly_and_nucleotide_ids():
+    assert accession_of(Path("GCF_000219625.1_MYCGR_v2.0_genomic.fna")) == "GCF_000219625.1"
+    assert accession_of(Path("NC_001886.1.fna")) == "NC_001886.1"
+    assert accession_of(Path("AF285170.1.fna")) == "AF285170.1"
+    assert accession_of(Path("targets.fasta")) is None
+
+
+def test_eutils_gff_is_kept_and_a_zip_without_annotation_is_not():
+    assert _gff_from_eutils("##gff-version 3\nNC_1\tRefSeq\tgene\t1\t9\t.\t+\t.\tID=g\n").startswith(b"##gff")
+    assert _gff_from_eutils("<html>error</html>") is None
+    assert _gff_from_datasets_zip(b"not a zip") is None
+
+
+def test_rows_with_a_placed_amplicon_are_labeled():
     genes = parse_gff(GFF)
     passing = _row()
     failing = _row(candidate_id="P2", **{"pass": False})
     unlabeled = _row(candidate_id="P3", sequence="NNNN")
-    assert annotate_locus_column([passing, failing, unlabeled], genes) == 1
+    assert annotate_locus_column([passing, failing, unlabeled], genes) == 2
     assert passing["locus"] == (
         "mixed\nname: celA\nproduct: cellulase\nlocus_tag: CMM_RS00010"
     )
     assert passing["genomity"] == 0.75
-    assert failing["locus"] == ""
-    assert failing["genomity"] == ""
+    assert failing["genomity"] == 0.75
     assert unlabeled["locus"] == ""
+    assert unlabeled["genomity"] == ""
     blank = _row()
     assert annotate_locus_column([blank], None) == 0
     assert blank["genomity"] == ""
@@ -145,4 +162,4 @@ def test_results_table_has_locus_as_the_third_column(tmp_path):
     html = (tmp_path / "results.html").read_text(encoding="utf-8")
     assert "<th>locus</th>" in html
     assert "<b>genic</b><br>name: celA" in html
-    assert "Passing pairs only" in html
+    assert "Fraction of the amplicon" in html

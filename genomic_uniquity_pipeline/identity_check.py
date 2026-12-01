@@ -395,8 +395,8 @@ def run_identity_check(
         from .legacy_pipeline import PipelineError
 
         raise PipelineError(
-            "identity_check.target_species must be a genus or species name, "
-            "e.g. 'Clavibacter' or 'Clavibacter michiganensis'"
+            "The identity check is on, but no species name is set.",
+            "Enter a genus or species, such as Clavibacter or Zymoseptoria tritici, or turn the identity check off.",
         )
     min_ani = float(settings.get("min_ani", 96.0))
     accessions = [accession_from_path(path) for path in [*targets, *neighbors]]

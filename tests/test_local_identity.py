@@ -190,6 +190,8 @@ def test_reports_list_locally_resolved_genomes(tmp_path, no_stat):
 
 def test_validate_config_checks_local_settings():
     cfg = json.loads(open("config/config.json").read())
+    cfg["targets"] = cfg.get("targets") or ["targets"]
+    cfg["neighbors"] = cfg.get("neighbors") or ["neighbors"]
     validate_config(cfg)
     cfg["identity_check"]["local_check"] = {"enabled": True, "min_ani": 120}
     with pytest.raises(ValueError, match="local_check.min_ani"):

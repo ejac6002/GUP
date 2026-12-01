@@ -1,0 +1,121 @@
+file	accession	organism	genus	isolate	host	location	contigs	length_bp	gc_percent
+AB948222.1.fna	AB948222.1	Wheat yellow mosaic virus	Bymovirus	Nagano-B	Triticum aestivum	Japan: Nagano	1	7635	48.37
+AB948223.1.fna	AB948223.1	Wheat yellow mosaic virus	Bymovirus	Nagano-B	Triticum aestivum	Japan: Nagano	1	3650	48.38
+AF035818.1.fna	AF035818.1	Ryegrass mosaic virus	Rymovirus	RGMV-AV (Australia-Victoria)			1	9542	45.82
+AF536942.1.fna	AF536942.1	Barley mild mosaic virus	Bymovirus		Hordeum vulgare		1	7273	48.27
+AF536943.1.fna	AF536943.1	Barley mild mosaic virus	Bymovirus		Hordeum vulgare		1	3520	50.80
+AF536957.1.fna	AF536957.1	Barley yellow mosaic virus	Bymovirus		Hordeum vulgare		1	3582	47.63
+AF536958.1.fna	AF536958.1	Barley yellow mosaic virus	Bymovirus		Hordeum vulgare		1	7639	45.78
+FJ361764.1.fna	FJ361764.1	Wheat yellow mosaic virus	Bymovirus	Xiaqiao		China	1	7636	48.28
+FJ361765.1.fna	FJ361765.1	Wheat yellow mosaic virus	Bymovirus	Zhouzhi		China	1	7635	48.43
+FJ361766.1.fna	FJ361766.1	Wheat yellow mosaic virus	Bymovirus	Zhumadian		China	1	7635	48.34
+FJ361767.1.fna	FJ361767.1	Wheat yellow mosaic virus	Bymovirus	Xiaqiao		China	1	3650	48.36
+FJ361768.1.fna	FJ361768.1	Wheat yellow mosaic virus	Bymovirus	Zhouzhi		China	1	3650	48.41
+FJ361769.1.fna	FJ361769.1	Wheat yellow mosaic virus	Bymovirus	Zhumadian		China	1	3650	48.41
+FJ669487.1.fna	FJ669487.1	Triticum mosaic virus	Poacevirus		Triticum aestivum	USA: Red Willow County, Nebraska	1	10266	41.52
+KF984547.1.fna	KF984547.1	Yellow oat-grass mosaic virus	Tritimovirus	YOgMV-Ra	Trisetum flavescens	Czech Republic: Radetice	1	9292	44.90
+KR061300.1.fna	KR061300.1	Ryegrass mosaic virus	Rymovirus	Denmark	Lolium perenne	Denmark	1	9522	46.16
+KT289893.1.fna	KT289893.1	Johnsongrass mosaic virus	Potyvirus	Brazilian	Megathyrsus maximus	Brazil	1	9874	41.36
+KT833782.1.fna	KT833782.1	Johnsongrass mosaic virus	Potyvirus	CNPGL	Cenchrus purpureus	Brazil	1	9865	41.44
+KX258947.1.fna	KX258947.1	Wheat yellow mosaic virus	Bymovirus	LYJN	Triticum aestivum	China: Shandong Linyi	1	7636	48.40
+KX258948.1.fna	KX258948.1	Wheat yellow mosaic virus	Bymovirus	TADWK	Triticum aestivum	China: Shandong Tai'an	1	7636	48.19
+KX258949.1.fna	KX258949.1	Wheat yellow mosaic virus	Bymovirus	LYJN	Triticum aestivum	China: Shandong Linyi	1	3651	48.73
+KX258950.1.fna	KX258950.1	Wheat yellow mosaic virus	Bymovirus	TADWK	Triticum aestivum	China: Shandong Tai'an	1	3651	48.10
+KY354395.1.fna	KY354395.1	Wheat yellow mosaic virus	Bymovirus	HN11	Triticum aestivum	China: Zhumadian, Henan	1	3647	48.23
+KY354396.1.fna	KY354396.1	Wheat yellow mosaic virus	Bymovirus	HN5	Triticum aestivum	China: Zhumadian, Henan	1	3663	48.02
+KY354397.1.fna	KY354397.1	Wheat yellow mosaic virus	Bymovirus	HN4	Triticum aestivum	China: Zhumadian, Henan	1	3658	48.03
+KY354398.1.fna	KY354398.1	Wheat yellow mosaic virus	Bymovirus	JS7	Triticum aestivum	China: Jiangsu	1	3659	48.10
+KY354399.1.fna	KY354399.1	Wheat yellow mosaic virus	Bymovirus	SD1	Triticum aestivum	China: Shandong	1	3658	47.98
+KY354400.1.fna	KY354400.1	Wheat yellow mosaic virus	Bymovirus	SD3	Triticum aestivum	China: Shandong	1	3586	48.44
+KY354401.1.fna	KY354401.1	Wheat yellow mosaic virus	Bymovirus	HN12	Triticum aestivum	China: Zhumadian, Henan	1	3641	48.06
+KY354402.1.fna	KY354402.1	Wheat yellow mosaic virus	Bymovirus	JS1	Triticum aestivum	China: Jiangsu	1	3653	48.10
+KY354403.1.fna	KY354403.1	Wheat yellow mosaic virus	Bymovirus	JS5	Triticum aestivum	China: Jiangsu	1	3653	47.91
+KY354404.1.fna	KY354404.1	Wheat yellow mosaic virus	Bymovirus	JS6	Triticum aestivum	China: Jiangsu	1	3650	48.44
+KY354405.1.fna	KY354405.1	Wheat yellow mosaic virus	Bymovirus	JS3	Triticum aestivum	China: Jiangsu	1	3652	48.19
+KY354406.1.fna	KY354406.1	Wheat yellow mosaic virus	Bymovirus	SD5	Triticum aestivum	China: Shandong	1	3652	48.11
+KY354407.1.fna	KY354407.1	Wheat yellow mosaic virus	Bymovirus	SD4	Triticum aestivum	China: Shandong	1	3652	48.17
+KY354408.1.fna	KY354408.1	Wheat yellow mosaic virus	Bymovirus	SD2	Triticum aestivum	China: Shandong	1	3532	48.19
+KY354409.1.fna	KY354409.1	Wheat yellow mosaic virus	Bymovirus	HN10	Triticum aestivum	China: Zhumadian, Henan	1	3532	47.90
+KY354410.1.fna	KY354410.1	Wheat yellow mosaic virus	Bymovirus	HN7	Triticum aestivum	China: Zhumadian, Henan	1	3532	47.93
+KY354411.1.fna	KY354411.1	Wheat yellow mosaic virus	Bymovirus	HN9	Triticum aestivum	China: Zhumadian, Henan	1	3532	47.88
+KY354412.1.fna	KY354412.1	Wheat yellow mosaic virus	Bymovirus	HN1	Triticum aestivum	China: Zhumadian, Henan	1	3519	48.00
+KY354413.1.fna	KY354413.1	Wheat yellow mosaic virus	Bymovirus	HN2	Triticum aestivum	China: Zhumadian, Henan	1	3522	48.14
+KY354414.1.fna	KY354414.1	Wheat yellow mosaic virus	Bymovirus	HN3	Triticum aestivum	China: Zhumadian, Henan	1	3521	48.05
+KY354415.1.fna	KY354415.1	Wheat yellow mosaic virus	Bymovirus	HN8	Triticum aestivum	China: Zhumadian, Henan	1	3522	48.10
+KY354416.1.fna	KY354416.1	Wheat yellow mosaic virus	Bymovirus	HN6	Triticum aestivum	China: Zhumadian, Henan	1	3521	47.94
+KY354417.1.fna	KY354417.1	Wheat yellow mosaic virus	Bymovirus	JS2	Triticum aestivum	China: Jiangsu	1	3522	48.21
+KY354418.1.fna	KY354418.1	Wheat yellow mosaic virus	Bymovirus	JS4	Triticum aestivum	China: Jiangsu	1	3522	48.18
+KY354419.1.fna	KY354419.1	Wheat yellow mosaic virus	Bymovirus	JS8	Triticum aestivum	China: Jiangsu	1	3522	48.24
+KY354420.1.fna	KY354420.1	Wheat yellow mosaic virus	Bymovirus	JS9	Triticum aestivum	China: Jiangsu	1	3522	48.07
+LC484284.1.fna	LC484284.1	Wheat yellow mosaic virus	Bymovirus	Nagano-C	Triticum aestivum	Japan: Nagano	1	7635	48.54
+LC484285.1.fna	LC484285.1	Wheat yellow mosaic virus	Bymovirus	Nagano-C	Triticum aestivum	Japan: Nagano	1	3650	48.38
+LC813287.1.fna	LC813287.1	Wheat yellow mosaic virus	Bymovirus	23D	Triticum aestivum	Japan: Hokkaido, Sorachi, Naganuma	1	7635	47.99
+LC813288.1.fna	LC813288.1	Wheat yellow mosaic virus	Bymovirus	23D	Triticum aestivum	Japan: Hokkaido, Sorachi, Naganuma	1	3651	48.45
+MF919134.1.fna	MF919134.1	Barley mild mosaic virus	Bymovirus	YG	Hordeum vulgare	South Korea	1	7269	48.23
+MF919135.1.fna	MF919135.1	Barley mild mosaic virus	Bymovirus	YG	Hordeum vulgare	South Korea	1	3523	50.53
+MF919136.1.fna	MF919136.1	Barley yellow mosaic virus	Bymovirus	YG	Hordeum vulgare	South Korea	1	7640	45.67
+MF919137.1.fna	MF919137.1	Barley yellow mosaic virus	Bymovirus	YG	Hordeum vulgare	South Korea	1	3583	47.33
+MH645041.1.fna	MH645041.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV_Center		France	1	7567	46.17
+MH645043.1.fna	MH645043.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV_Center_2		France	1	4292	46.76
+MH645044.1.fna	MH645044.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV_Center_5		France	1	4072	47.11
+MK975888.1.fna	MK975888.1	Oat necrotic mottle virus	Tritimovirus	ONMV-OH1		USA: Ohio	1	9266	45.69
+MN046367.1.fna	MN046367.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV-OH1	Triticum aestivum	USA: Ohio	1	7551	46.21
+MN046368.1.fna	MN046368.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV-OH2	Triticum aestivum	USA: Ohio	1	7563	45.68
+MN046369.1.fna	MN046369.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV-OH1	Triticum aestivum	USA: Ohio	1	3804	47.37
+MN107377.1.fna	MN107377.1	Barley yellow mosaic virus	Bymovirus	HYT-37	Hordeum vulgare	France	1	7563	45.82
+MT005828.1.fna	MT005828.1	Ryegrass mosaic virus	Rymovirus	Ohio	Triticum aestivum	USA: Ohio	1	9570	45.70
+MW990193.1.fna	MW990193.1	Triticum mosaic virus	Poacevirus	RA02_19	Triticum aestivum	USA: Rawlins Co, KS	1	10179	41.75
+MW990194.1.fna	MW990194.1	Triticum mosaic virus	Poacevirus	DC19	Triticum aestivum	USA: Decatur Co, KS	1	10265	41.46
+MW990195.1.fna	MW990195.1	Triticum mosaic virus	Poacevirus	SH02_19	Triticum aestivum	USA: Sherman Co, KS	1	10265	41.51
+MW990196.1.fna	MW990196.1	Triticum mosaic virus	Poacevirus	NT19	Triticum aestivum	USA: Norton Co, KS	1	10265	41.54
+MW990197.1.fna	MW990197.1	Triticum mosaic virus	Poacevirus	KE20	Triticum aestivum	USA: Kearney Co, KS	1	10253	41.65
+MW990198.1.fna	MW990198.1	Triticum mosaic virus	Poacevirus	SM19	Triticum aestivum	USA: Smith Co, KS	1	10231	41.67
+MW990199.1.fna	MW990199.1	Triticum mosaic virus	Poacevirus	EL19	Triticum aestivum	USA: Ellis Co, KS	1	10175	41.72
+MW990200.1.fna	MW990200.1	Triticum mosaic virus	Poacevirus	NS02_19	Triticum aestivum	USA: Ness Co, KS	1	10260	41.54
+MW990201.1.fna	MW990201.1	Triticum mosaic virus	Poacevirus	RH20	Triticum aestivum	USA: Rush Co, KS	1	10208	41.66
+NC_001814.1.fna	NC_001814.1	Ryegrass mosaic virus	Rymovirus				1	9535	46.26
+NC_002990.1.fna	NC_002990.1	Barley yellow mosaic virus	Bymovirus	Yancheng	Hordeum vulgare	China	1	7637	45.78
+NC_002991.1.fna	NC_002991.1	Barley yellow mosaic virus	Bymovirus	Yancheng	Hordeum vulgare	China	1	3582	47.35
+NC_003377.1.fna	NC_003377.1	Maize dwarf mosaic virus	Potyvirus	Bulgaria			1	9515	40.57
+NC_003398.1.fna	NC_003398.1	Sugarcane mosaic virus	Potyvirus		Zea mays	China:Zhejiang	1	9596	41.81
+NC_003482.1.fna	NC_003482.1	Barley mild mosaic virus	Bymovirus	common	Hordeum vulgare		1	3524	50.40
+NC_003483.1.fna	NC_003483.1	Barley mild mosaic virus	Bymovirus	common	Hordeum vulgare		1	7262	48.30
+NC_003501.1.fna	NC_003501.1	Brome streak mosaic virus	Tritimovirus				1	9672	46.60
+NC_003606.1.fna	NC_003606.1	Johnsongrass mosaic virus	Potyvirus				1	9779	42.12
+NC_004016.1.fna	NC_004016.1	Oat mosaic virus	Bymovirus	Cranbrook:laboratory isolate	Avena sativa	United Kingdom:Kent	1	7550	46.48
+NC_004017.1.fna	NC_004017.1	Oat mosaic virus	Bymovirus	Cranbrook:laboratory isolate	Avena sativa	United Kingdom:Kent	1	2284	48.12
+NC_004035.1.fna	NC_004035.1	Sorghum mosaic virus	Potyvirus	Xiaoshan	Saccharum officinarum	China:Zhejiang	1	9624	39.30
+NC_005136.1.fna	NC_005136.1	Oat necrotic mottle virus	Tritimovirus	Type-NE			1	9346	45.82
+NC_005903.1.fna	NC_005903.1	Agropyron mosaic virus	Rymovirus	ND402		USA	1	9540	44.06
+NC_005904.1.fna	NC_005904.1	Hordeum mosaic virus	Rymovirus	ATCC PV81		USA	1	9463	44.29
+NC_009805.1.fna	NC_009805.1	Wheat eqlid mosaic virus	Tritimovirus			Iran	1	9636	43.83
+NC_012799.1.fna	NC_012799.1	Triticum mosaic virus	Poacevirus	U06-123	Triticum aestivum	USA: Kansas	1	10282	41.48
+NC_014037.1.fna	NC_014037.1	Sugarcane streak mosaic virus	Poacevirus	PAK	Saccharum sp.	Pakistan	1	9782	43.25
+NC_022745.1.fna	NC_022745.1	Tall oatgrass mosaic virus	Tritimovirus	Benesov	Arrhenatherum elatius	Czech Republic	1	9359	44.04
+NC_024471.1.fna	NC_024471.1	Yellow oat-grass mosaic virus	Tritimovirus	YOgMV-Sb	Trisetum flavescens	Czech Republic	1	9292	45.50
+NC_040507.1.fna	NC_040507.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV_South		France	1	4062	47.37
+NC_040508.1.fna	NC_040508.1	Wheat spindle streak mosaic virus	Bymovirus	WSSMV_South		France	1	7557	46.33
+OL689360.1.fna	OL689360.1	Wheat eqlid mosaic virus	Tritimovirus	Amarillo46a	Triticum	USA	1	9665	40.64
+OP357935.1.fna	OP357935.1	Brome streak mosaic virus	Tritimovirus	DSMZ PV-0431	Hordeum vulgare		1	9669	46.64
+OP357940.1.fna	OP357940.1	Wheat spindle streak mosaic virus	Bymovirus	DSMZ PV-0541	Triticum aestivum	Germany	1	7555	46.10
+OP357941.1.fna	OP357941.1	Wheat spindle streak mosaic virus	Bymovirus	DSMZ PV-0541	Triticum aestivum	Germany	1	3726	46.78
+OQ060497.1.fna	OQ060497.1	Johnsongrass mosaic virus	Potyvirus	Jesus Maria	Zea mays	Argentina	1	9780	42.16
+OQ945144.1.fna	OQ945144.1	Wheat spindle streak mosaic virus	Bymovirus	CAD22-W1	Triticum turgidum subsp. durum	Italy	1	7689	46.43
+OQ945145.1.fna	OQ945145.1	Wheat spindle streak mosaic virus	Bymovirus	CAD22-W1	Triticum turgidum subsp. durum	Italy	1	3949	46.49
+OR607767.1.fna	OR607767.1	Agropyron mosaic virus	Rymovirus	DSMZ PV-0934	Triticum aestivum	Germany	1	9540	43.92
+OR900923.1.fna	OR900923.1	Triticum mosaic virus	Poacevirus	21WH1	Triticum aestivum	USA: Wichita county, KS	1	10271	41.49
+OR900924.1.fna	OR900924.1	Triticum mosaic virus	Poacevirus	21WH2	Triticum aestivum	USA: Wichita county, KS	1	10280	41.48
+OR900925.1.fna	OR900925.1	Triticum mosaic virus	Poacevirus	21WH3	Triticum aestivum	USA: Wichita county, KS	1	10280	41.44
+OR900926.1.fna	OR900926.1	Triticum mosaic virus	Poacevirus	21WH4	Triticum aestivum	USA: Wichita county, KS	1	10274	41.37
+OR900927.1.fna	OR900927.1	Triticum mosaic virus	Poacevirus	21WH6	Triticum aestivum	USA: Wichita county, KS	1	10282	41.43
+OR900928.1.fna	OR900928.1	Triticum mosaic virus	Poacevirus	20GL2	Triticum aestivum	USA: Greeley county, KS	1	10276	41.49
+OR900929.1.fna	OR900929.1	Triticum mosaic virus	Poacevirus	19HM1	Triticum aestivum	USA: Hamilton county, KS	1	10274	41.51
+OR900930.1.fna	OR900930.1	Triticum mosaic virus	Poacevirus	19SW	Triticum aestivum	USA: Seward county, KS	1	10275	41.46
+OR900931.1.fna	OR900931.1	Triticum mosaic virus	Poacevirus	19MT	Triticum aestivum	USA: Morton county, KS	1	10266	41.49
+OR900932.1.fna	OR900932.1	Triticum mosaic virus	Poacevirus	19GT	Triticum aestivum	USA: Grant county, KS	1	10278	41.43
+OR900933.1.fna	OR900933.1	Triticum mosaic virus	Poacevirus	21LE3	Triticum aestivum	USA: Lane county, KS	1	10279	41.45
+PQ679333.1.fna	PQ679333.1	Brome streak mosaic virus	Tritimovirus	DSMZ PV-1051	Hordeum vulgare	Germany: Aschersleben	1	9671	46.68
+PV525504.1.fna	PV525504.1	Triticum mosaic virus	Poacevirus	TX-H3458	Triticum aestivum	USA: Texas	1	10279	41.53
+PV525506.1.fna	PV525506.1	Triticum mosaic virus	Poacevirus	TX-H3459	Triticum aestivum	USA: Texas	1	10256	41.50
+PV525507.1.fna	PV525507.1	Triticum mosaic virus	Poacevirus	TX-H3460	Triticum aestivum	USA: Texas	1	10282	41.42
+PX443601.1.fna	PX443601.1	Triticum mosaic virus	Poacevirus	NE24	Triticum aestivum	USA: Gurley, Cheyenne, NE	1	10234	41.43

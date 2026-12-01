@@ -95,11 +95,17 @@ def _download_nuccore_fastas(accessions: list[str], panel_dir: Path) -> tuple[li
         with urllib.request.urlopen(url, timeout=300) as response:
             text = response.read().decode("utf-8", errors="replace")
     except Exception as exc:
-        raise PipelineError(f"Unable to efetch nuccore FASTAs: {exc}") from exc
+        raise PipelineError(
+            f"NCBI did not return the requested sequences: {exc}",
+            "Check the accession numbers and your network connection, or use local FASTA files instead.",
+        ) from exc
 
     records = _split_fasta_records(text)
     if not records:
-        raise PipelineError("NCBI efetch returned no nucleotide FASTA records")
+        raise PipelineError(
+            "NCBI returned no sequence for those accessions.",
+            "Check the accession numbers, or download the FASTA files yourself and point the panel at that folder.",
+        )
 
     by_id = {record_id: body for record_id, body in records}
     fasta_paths: list[Path] = []
@@ -119,10 +125,14 @@ def _download_nuccore_fastas(accessions: list[str], panel_dir: Path) -> tuple[li
 
     if missing:
         raise PipelineError(
-            f"NCBI efetch missing FASTA for accessions: {', '.join(missing)}"
+            f"NCBI did not return a genome for: {', '.join(missing)}.",
+            "Check those accession numbers, or remove them and use FASTA files instead.",
         )
     if len(fasta_paths) != len(accessions):
-        raise PipelineError("NCBI efetch returned a different number of FASTA records than requested")
+        raise PipelineError(
+            "NCBI returned a different number of sequences than requested.",
+            "Check the accession list for duplicates or retired accessions, then try again.",
+        )
     return fasta_paths, url
 
 
@@ -137,7 +147,10 @@ def download_accessions(accessions: list[str], cache_dir: Path, panel_name: str)
     cleaned = [accession.strip() for accession in accessions if accession.strip()]
 
     if not cleaned:
-        raise PipelineError(f"NCBI {panel_name} accession list is empty")
+        raise PipelineError(
+            f"The {panel_name} accession list is empty.",
+            "Add accession numbers, or switch that panel to a folder of FASTA files.",
+        )
 
     panel_dir = cache_dir / panel_name
     manifest_path = panel_dir / "ncbi_manifest.json"

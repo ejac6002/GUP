@@ -3,10 +3,20 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 _BLAST_SUFFIXES = {".nal", ".nin", ".nsq", ".nhr", ".ndb", ".not", ".ntf", ".njs"}
+_FASTA_SUFFIXES = {".fa", ".fna", ".fasta"}
+REQUIRED_TOOLS = ("genmap", "primer3_core", "seqkit", "blastn")
+_TOOL_NAMES = {
+    "genmap": "GenMap",
+    "primer3_core": "Primer3",
+    "seqkit": "SeqKit",
+    "blastn": "BLAST",
+}
 
 
 def repo_root() -> Path:
@@ -15,6 +25,123 @@ def repo_root() -> Path:
 
 def default_config_path() -> Path:
     return repo_root() / "config" / "config.json"
+
+
+def default_config() -> dict:
+    """Starter settings. The app fills in the genome folders and species."""
+    return {
+        "targets": [],
+        "neighbors": [],
+        "output_prefix": "output/run",
+        "archive_dir": "output/archive",
+        "open_results_in_browser": False,
+        "marker_type": "species_specific",
+        "assay": "qpcr",
+        "mappability": {
+            "k": 25,
+            "e": 2,
+            "index": "output/genmap_index",
+            "panel": [],
+            "target_index_genomes": 20,
+            "neighbor_index_genomes_per_species": 0,
+        },
+        "filters": {
+            "min_length": 80,
+            "max_length": 1000,
+            "gc_range": [55, 80],
+            "mappability_threshold": 0.6,
+            "max_blast_hits": 0,
+            "min_target_sensitivity": 1.0,
+            "max_scored_target_contigs": 0,
+        },
+        "primer3": {
+            "min_tm": 60,
+            "opt_tm": 62,
+            "max_tm": 65,
+            "probe_min_tm": 68,
+            "probe_opt_tm": 70,
+            "probe_max_tm": 72,
+            "product_range": [100, 200],
+            "num_return": 4,
+            "template_flank": 150,
+            "min_site_conservation": 0.85,
+        },
+        "blast": {
+            "enabled": False,
+            "exclude_target": False,
+            "neighbor_db": "",
+            "broader_db": "",
+            "task": "blastn-short",
+            "include_probe": True,
+            "evalue": 0.001,
+            "min_identity": 80,
+            "min_query_coverage": 0.7,
+        },
+        "scoring": {
+            "length": {"min": 80, "ideal": 300, "max": 1000},
+            "gc": {"min": 55, "ideal": 65, "max": 80},
+            "weights": {
+                "length": 1.0,
+                "gc": 1.0,
+                "mappability": 2.0,
+                "target_presence": 3.0,
+                "blast": 3.0,
+                "neighbor_absence": 4.0,
+            },
+        },
+        "resources": {
+            "threads": 8,
+            "workers": 8,
+            "blast_workers": 8,
+            "blast_priority_workers": 2,
+            "blast_priority_cpu_pause_percent": 95,
+            "blast_cpu_pause_percent": 85,
+            "timeout_seconds": 600,
+            "max_candidates": 100,
+            "target_mismatches": 2,
+            "neighbor_mismatches": 3,
+            "seqkit_mode": "per_assembly",
+            "stop_failed_pairs": True,
+        },
+        "uniqueness": {
+            "k": 31,
+            "min_target_fraction": 0.75,
+            "min_region_length": 100,
+            "max_gap": 0,
+            "method": "kmer",
+        },
+        "identity_check": {
+            "enabled": False,
+            "target_species": "",
+            "min_ani": 96.0,
+            "local_check": {
+                "enabled": False,
+                "min_ani": 95.0,
+                "min_align_fraction": 50.0,
+                "refs_per_species": 10,
+            },
+        },
+        "training_log": {"enabled": False, "path": ""},
+        "guppy": {
+            "enabled": False,
+            "model": "models/guppy.joblib",
+            "explore_regions": 0,
+            "explore_seed": None,
+            "penalty_slots": 0,
+            "novel_slots": 0,
+        },
+        "reuse_unchanged_panels": True,
+        "show_tool_output": False,
+    }
+
+
+def ensure_default_config(path: Path | None = None) -> Path:
+    """Write the starter config when the file is not there yet."""
+    path = Path(path or default_config_path())
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        save_config(path, default_config())
+    return path
 
 
 def load_config(path: Path) -> dict:
@@ -41,6 +168,65 @@ def first_folder(value) -> str:
     if isinstance(value, list) and value:
         return str(value[0])
     return ""
+
+
+def panel_kind(value) -> str:
+    """``accessions`` when the panel is an NCBI list, otherwise ``folder``."""
+    if isinstance(value, dict) and isinstance(value.get("accessions"), list):
+        return "accessions"
+    return "folder"
+
+
+def accessions_text(value) -> str:
+    if not isinstance(value, dict):
+        return ""
+    items = value.get("accessions")
+    if not isinstance(items, list):
+        return ""
+    return "\n".join(str(item).strip() for item in items if str(item).strip())
+
+
+def parse_accessions(text: str) -> list[str]:
+    """One accession per line. Blank lines are skipped. Order is kept."""
+    found: list[str] = []
+    for line in text.splitlines():
+        token = line.strip()
+        if token and token not in found:
+            found.append(token)
+    return found
+
+
+def fasta_count(folder: str) -> int | None:
+    """FASTA files directly in ``folder``, or None when that folder is not there."""
+    text = folder.strip()
+    if not text:
+        return None
+    path = Path(text).expanduser()
+    if not path.is_dir():
+        return None
+    return sum(1 for item in path.iterdir() if item.is_file() and item.suffix.lower() in _FASTA_SUFFIXES)
+
+
+def panel_summary(kind: str, folder: str, accessions: str) -> str:
+    """One line under a panel field: file count, or how many accessions will download."""
+    if kind == "accessions":
+        count = len(parse_accessions(accessions))
+        if count == 0:
+            return "No accessions yet. Put one accession on each line. They download when the run starts."
+        noun = "accession" if count == 1 else "accessions"
+        return (
+            f"{count} {noun}. They download when the run starts, "
+            "into the ncbi_cache folder next to the output."
+        )
+    if not folder.strip():
+        return "Choose a folder of FASTA files, or switch to NCBI accessions."
+    count = fasta_count(folder)
+    if count is None:
+        return "That folder is not on this computer."
+    if count == 0:
+        return "That folder has no FASTA files. Use .fa, .fna, or .fasta. .gz files are not read."
+    noun = "FASTA file" if count == 1 else "FASTA files"
+    return f"{count} {noun}."
 
 
 def _section(cfg: dict, key: str) -> dict:
@@ -109,15 +295,54 @@ def _put_panel(cfg: dict, key: str, folder: str) -> None:
     cfg[key] = [folder]
 
 
+def _put_panel_choice(cfg: dict, key: str, kind: str, folder: str, accessions: str) -> None:
+    """Write a folder list or an NCBI accession list. An unchanged folder keeps extra folders."""
+    if kind == "accessions":
+        value = {"accessions": parse_accessions(accessions)}
+        if cfg.get(key) != value:
+            cfg[key] = value
+        return
+    folder = folder.strip()
+    current = cfg.get(key)
+    if folder and isinstance(current, list) and current and str(current[0]) == folder:
+        return
+    cfg[key] = [folder] if folder else []
+
+
+def _align_band(band: dict, low: float, high: float) -> None:
+    """Copy a filter range into a scoring band. An ideal outside the range becomes the midpoint."""
+    ideal = band.get("ideal")
+    if isinstance(ideal, bool) or not isinstance(ideal, (int, float)):
+        ideal_value = (float(low) + float(high)) / 2
+    else:
+        ideal_value = float(ideal)
+    if ideal_value < float(low) or ideal_value > float(high):
+        ideal_value = (float(low) + float(high)) / 2
+    whole = float(low).is_integer() and float(high).is_integer() and float(ideal_value).is_integer()
+    _put(band, "min", _stored_number(low, whole=whole))
+    _put(band, "max", _stored_number(high, whole=whole))
+    _put(band, "ideal", _stored_number(ideal_value, whole=whole))
+
+
 @dataclass
 class RunForm:
     targets: str = ""
+    targets_kind: str = "folder"
+    targets_accessions: str = ""
     neighbors: str = ""
+    neighbors_kind: str = "folder"
+    neighbors_accessions: str = ""
     output_prefix: str = ""
     archive_label: str = ""
     marker_type: str = "species_specific"
     assay: str = "qpcr"
     target_species: str = ""
+    identity_enabled: bool = False
+    local_identity: bool = False
+    min_ani: float = 96.0
+    coordinate_reference: str = ""
+    genmap_index: str = ""
+    max_scored_contigs: int = 0
     min_length: int = 80
     max_length: int = 1000
     gc_min: float = 55
@@ -131,7 +356,13 @@ class RunForm:
     product_min: int = 100
     product_max: int = 200
     num_return: int = 4
-    blast_enabled: bool = True
+    probe_min_tm: float = 68
+    probe_opt_tm: float = 70
+    probe_max_tm: float = 72
+    neighbor_per_species: int = 0
+    target_index_genomes: int = 20
+    blast_enabled: bool = False
+    exclude_target: bool = False
     broader_db: str = ""
     evalue: float = 0.001
     min_identity: float = 80
@@ -139,6 +370,19 @@ class RunForm:
     k: int = 31
     min_target_fraction: float = 0.75
     min_region_length: int = 100
+    max_candidates: int = 100
+    guppy_enabled: bool = False
+    guppy_model: str = ""
+    explore_regions: int = 0
+    penalty_slots: int = 0
+    novel_slots: int = 0
+    explore_seed: str = ""
+    training_enabled: bool = False
+    training_path: str = ""
+    fresh: bool = False
+    dry_run: bool = False
+    open_results: bool = False
+    show_tool_output: bool = False
 
     @classmethod
     def from_config(cls, cfg: dict) -> RunForm:
@@ -147,16 +391,32 @@ class RunForm:
         blast = cfg.get("blast") if isinstance(cfg.get("blast"), dict) else {}
         uniqueness = cfg.get("uniqueness") if isinstance(cfg.get("uniqueness"), dict) else {}
         identity = cfg.get("identity_check") if isinstance(cfg.get("identity_check"), dict) else {}
+        local = identity.get("local_check") if isinstance(identity.get("local_check"), dict) else {}
+        mappability = cfg.get("mappability") if isinstance(cfg.get("mappability"), dict) else {}
+        resources = cfg.get("resources") if isinstance(cfg.get("resources"), dict) else {}
+        guppy = cfg.get("guppy") if isinstance(cfg.get("guppy"), dict) else {}
+        training = cfg.get("training_log") if isinstance(cfg.get("training_log"), dict) else {}
+        seed = guppy.get("explore_seed")
         gc_min, gc_max = _pair(filters.get("gc_range"), (55.0, 80.0))
         product_min, product_max = _pair(primer3.get("product_range"), (100.0, 200.0))
         return cls(
             targets=first_folder(cfg.get("targets")),
+            targets_kind=panel_kind(cfg.get("targets")),
+            targets_accessions=accessions_text(cfg.get("targets")),
             neighbors=first_folder(cfg.get("neighbors")),
+            neighbors_kind=panel_kind(cfg.get("neighbors")),
+            neighbors_accessions=accessions_text(cfg.get("neighbors")),
             output_prefix=str(cfg.get("output_prefix") or ""),
             archive_label=str(cfg.get("archive_label") or ""),
             marker_type=str(cfg.get("marker_type") or "species_specific"),
             assay=str(cfg.get("assay") or "qpcr"),
             target_species=str(identity.get("target_species") or ""),
+            identity_enabled=bool(identity.get("enabled", False)),
+            local_identity=bool(local.get("enabled", False)),
+            min_ani=_number(identity.get("min_ani"), 96.0),
+            coordinate_reference=str(cfg.get("coordinate_reference") or ""),
+            genmap_index=str(mappability.get("index") or ""),
+            max_scored_contigs=_whole(filters.get("max_scored_target_contigs"), 0),
             min_length=_whole(filters.get("min_length"), 80),
             max_length=_whole(filters.get("max_length"), 1000),
             gc_min=gc_min,
@@ -170,7 +430,13 @@ class RunForm:
             product_min=int(product_min),
             product_max=int(product_max),
             num_return=_whole(primer3.get("num_return"), 4),
-            blast_enabled=bool(blast.get("enabled", True)),
+            probe_min_tm=_number(primer3.get("probe_min_tm"), 68),
+            probe_opt_tm=_number(primer3.get("probe_opt_tm"), 70),
+            probe_max_tm=_number(primer3.get("probe_max_tm"), 72),
+            neighbor_per_species=_whole(mappability.get("neighbor_index_genomes_per_species"), 0),
+            target_index_genomes=_whole(mappability.get("target_index_genomes"), 20),
+            blast_enabled=bool(blast.get("enabled", False)),
+            exclude_target=bool(blast.get("exclude_target", False)),
             broader_db=str(blast.get("broader_db") or ""),
             evalue=_number(blast.get("evalue"), 0.001),
             min_identity=_number(blast.get("min_identity"), 80),
@@ -178,14 +444,27 @@ class RunForm:
             k=_whole(uniqueness.get("k"), 31),
             min_target_fraction=_number(uniqueness.get("min_target_fraction"), 0.75),
             min_region_length=_whole(uniqueness.get("min_region_length"), 100),
+            max_candidates=_whole(resources.get("max_candidates"), 100),
+            guppy_enabled=bool(guppy.get("enabled", False)),
+            guppy_model=str(guppy.get("model") or "models/guppy.joblib"),
+            explore_regions=_whole(guppy.get("explore_regions"), 0),
+            penalty_slots=_whole(guppy.get("penalty_slots"), 0),
+            novel_slots=_whole(guppy.get("novel_slots"), 0),
+            explore_seed="" if seed is None else str(int(seed)),
+            training_enabled=bool(training.get("enabled", False)),
+            training_path=str(training.get("path") or ""),
+            fresh=not bool(cfg.get("reuse_unchanged_panels", True)),
+            dry_run=bool(cfg.get("dry_run", False)),
+            open_results=bool(cfg.get("open_results_in_browser", False)),
+            show_tool_output=bool(cfg.get("show_tool_output", False)),
         )
 
 
 def apply_run_form(cfg: dict, form: RunForm) -> dict:
     """Return a new config with the form fields written in. Other keys stay."""
     out = copy.deepcopy(cfg)
-    _put_panel(out, "targets", form.targets)
-    _put_panel(out, "neighbors", form.neighbors)
+    _put_panel_choice(out, "targets", form.targets_kind, form.targets, form.targets_accessions)
+    _put_panel_choice(out, "neighbors", form.neighbors_kind, form.neighbors, form.neighbors_accessions)
     _put(out, "output_prefix", form.output_prefix.strip())
     label = form.archive_label.strip()
     if label:
@@ -197,6 +476,16 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
 
     identity = _section(out, "identity_check")
     _put(identity, "target_species", form.target_species.strip())
+    _put(identity, "enabled", bool(form.identity_enabled))
+    _put(identity, "min_ani", float(form.min_ani))
+    local = _section(identity, "local_check")
+    _put(local, "enabled", bool(form.local_identity))
+
+    reference = form.coordinate_reference.strip()
+    if reference:
+        _put(out, "coordinate_reference", reference)
+    else:
+        out.pop("coordinate_reference", None)
 
     filters = _section(out, "filters")
     _put(filters, "min_length", int(form.min_length))
@@ -205,6 +494,18 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _put(filters, "mappability_threshold", float(form.mappability_threshold))
     _put(filters, "max_blast_hits", int(form.max_blast_hits))
     _put(filters, "min_target_sensitivity", float(form.min_target_sensitivity))
+    _put(filters, "max_scored_target_contigs", int(form.max_scored_contigs))
+    scoring = _section(out, "scoring")
+    _align_band(_section(scoring, "length"), form.min_length, form.max_length)
+    _align_band(_section(scoring, "gc"), form.gc_min, form.gc_max)
+
+    mappability = _section(out, "mappability")
+    index = form.genmap_index.strip()
+    if not index:
+        raise ValueError("Set a GenMap index folder.\n\nHow to fix it: Choose a folder for the GenMap index. Use a new folder for a new organism.")
+    _put(mappability, "index", index)
+    _put(mappability, "neighbor_index_genomes_per_species", int(form.neighbor_per_species))
+    _put(mappability, "target_index_genomes", int(form.target_index_genomes))
 
     primer3 = _section(out, "primer3")
     _put(primer3, "min_tm", float(form.min_tm))
@@ -212,9 +513,13 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _put(primer3, "max_tm", float(form.max_tm))
     _put_pair(primer3, "product_range", form.product_min, form.product_max, whole=True)
     _put(primer3, "num_return", int(form.num_return))
+    _put(primer3, "probe_min_tm", float(form.probe_min_tm))
+    _put(primer3, "probe_opt_tm", float(form.probe_opt_tm))
+    _put(primer3, "probe_max_tm", float(form.probe_max_tm))
 
     blast = _section(out, "blast")
     _put(blast, "enabled", bool(form.blast_enabled))
+    _put(blast, "exclude_target", bool(form.exclude_target))
     _put(blast, "broader_db", form.broader_db.strip())
     _put(blast, "evalue", float(form.evalue))
     _put(blast, "min_identity", float(form.min_identity))
@@ -224,4 +529,167 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _put(uniqueness, "k", int(form.k))
     _put(uniqueness, "min_target_fraction", float(form.min_target_fraction))
     _put(uniqueness, "min_region_length", int(form.min_region_length))
+
+    resources = _section(out, "resources")
+    _put(resources, "max_candidates", int(form.max_candidates))
+
+    guppy = _section(out, "guppy")
+    _put(guppy, "enabled", bool(form.guppy_enabled))
+    _put(guppy, "model", form.guppy_model.strip())
+    _put(guppy, "explore_regions", int(form.explore_regions))
+    _put(guppy, "penalty_slots", int(form.penalty_slots))
+    _put(guppy, "novel_slots", int(form.novel_slots))
+    _put_optional_whole(guppy, "explore_seed", form.explore_seed)
+
+    training = _section(out, "training_log")
+    _put(training, "enabled", bool(form.training_enabled))
+    _put(training, "path", form.training_path.strip())
+
+    _put_default(out, "reuse_unchanged_panels", not form.fresh, True)
+    _put_default(out, "dry_run", bool(form.dry_run), False)
+    _put(out, "open_results_in_browser", bool(form.open_results))
+    _put_default(out, "show_tool_output", bool(form.show_tool_output), False)
     return out
+
+
+def _put_optional_whole(mapping: dict, key: str, text: str) -> None:
+    """Blank leaves a missing seed missing, and keeps an existing null as null."""
+    text = text.strip()
+    if not text:
+        if key not in mapping or mapping.get(key) is None:
+            return
+        mapping[key] = None
+        return
+    _put(mapping, key, int(text))
+
+
+def guppy_train_args(form: RunForm, config_path: Path) -> list[str]:
+    """Arguments for ``python -m genomic_uniquity_pipeline.guppy train``."""
+    training = form.training_path.strip()
+    model = form.guppy_model.strip()
+    if not training:
+        raise ValueError("Set the training data file before training Guppy")
+    if not model:
+        raise ValueError("Set the Guppy model file before training Guppy")
+    share = (form.penalty_slots / form.max_candidates) if form.max_candidates else 0.0
+    return [
+        "-m",
+        "genomic_uniquity_pipeline.guppy",
+        "train",
+        str(Path(training).expanduser()),
+        "--out",
+        str(Path(model).expanduser()),
+        "--config",
+        str(config_path),
+        "--penalty-share",
+        f"{share:.6g}",
+    ]
+
+
+def _put_default(mapping: dict, key: str, value, default) -> None:
+    """Leave a missing key missing when the form still has its default."""
+    if key not in mapping and value == default:
+        return
+    _put(mapping, key, value)
+
+
+def _with_fix(text: str, fix: str) -> str:
+    body = text.strip()
+    if "How to fix it:" in body:
+        return body
+    return body + "\n\nHow to fix it: " + fix
+
+
+def _folder_problem(value, label: str) -> str:
+    """A plain message when a folder panel is missing or has no FASTA files."""
+    if isinstance(value, dict) or not isinstance(value, list):
+        return ""
+    for item in value:
+        path = Path(str(item)).expanduser()
+        if path.is_file() and path.suffix.lower() in _FASTA_SUFFIXES:
+            continue
+        if not path.exists():
+            return (
+                f"The {label} folder is not on this computer: {path}\n\n"
+                "How to fix it: Choose a folder of FASTA files, or switch that panel to NCBI accessions."
+            )
+        if not path.is_dir():
+            return (
+                f"The {label} path is not a folder of FASTA files: {path}\n\n"
+                "How to fix it: Choose a folder whose genome files end in .fa, .fna, or .fasta. "
+                ".gz files are not read."
+            )
+        names = [item.name for item in path.iterdir() if item.is_file()]
+        fasta = [name for name in names if Path(name).suffix.lower() in _FASTA_SUFFIXES]
+        if fasta:
+            continue
+        return (
+            f"The {label} folder has no FASTA files.\n\n"
+            "How to fix it: Put genome files ending in .fa, .fna, or .fasta directly in that folder, "
+            "not in a subfolder. .gz files are not read."
+        )
+    return ""
+
+
+def _reference_problem(cfg: dict) -> str:
+    name = str(cfg.get("coordinate_reference") or "").strip()
+    if not name:
+        return ""
+    targets = cfg.get("targets")
+    if not isinstance(targets, list) or not targets:
+        return ""
+    folder = Path(str(targets[0])).expanduser()
+    if not folder.is_dir():
+        return ""
+    if (folder / Path(name).name).is_file():
+        return ""
+    return (
+        f"The coordinate reference {Path(name).name} is not in the target folder.\n\n"
+        "How to fix it: Choose a FASTA file from the target folder, or leave the field blank "
+        "to use the longest target."
+    )
+
+
+def preflight_message(cfg: dict, *, missing_tools: Sequence[str] | None = None) -> str:
+    """Why this config should not start, or an empty string when it can.
+
+    ``missing_tools`` skips the PATH lookup. Pass an empty list in tests.
+    """
+    from genomic_uniquity_pipeline.pipeline import validate_config
+
+    try:
+        validate_config(cfg)
+    except ValueError as exc:
+        return _with_fix(
+            str(exc),
+            "Fix the setting named above, then start the run again.",
+        )
+    for key, label in (("targets", "target"), ("neighbors", "neighbor")):
+        problem = _folder_problem(cfg.get(key), label)
+        if problem:
+            return problem
+    problem = _reference_problem(cfg)
+    if problem:
+        return problem
+    if missing_tools is None:
+        missing_tools = [name for name in REQUIRED_TOOLS if shutil.which(name) is None]
+    if missing_tools:
+        shown = ", ".join(_TOOL_NAMES.get(name, name) for name in missing_tools)
+        return (
+            f"These tools are not available: {shown}.\n\n"
+            "How to fix it: Start the app with ./run_app.sh so GenMap, Primer3, SeqKit, and BLAST "
+            "are on PATH. If they are still missing, run ./install.sh."
+        )
+    return ""
+
+
+def run_flag_args(form: RunForm) -> list[str]:
+    """Command-line flags the window passes for the checkboxes under the form."""
+    flags: list[str] = []
+    if form.fresh:
+        flags.append("--fresh")
+    if form.dry_run:
+        flags.append("--dry-run")
+    flags.append("--open-results" if form.open_results else "--no-open-results")
+    flags.append("--show-tool-output" if form.show_tool_output else "--no-show-tool-output")
+    return flags

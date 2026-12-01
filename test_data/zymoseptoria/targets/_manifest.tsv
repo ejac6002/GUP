@@ -1,0 +1,20 @@
+file	accession	organism	contigs	length_bp	gc_percent
+GCA_002937415.1_ASM293741v1_genomic.fna	GCA_002937415.1	Zymoseptoria tritici STIR04_A26b strain Zt10	22	39328958	51.74
+GCA_002937425.1_ASM293742v1_genomic.fna	GCA_002937425.1	Zymoseptoria tritici strain Zt05	62	41953157	51.98
+GCA_017766145.1_ASM1776614v1_genomic.fna	GCA_017766145.1	Zymoseptoria tritici isolate M4_30	20	39431500	52.19
+GCA_017766285.1_ASM1776628v1_genomic.fna	GCA_017766285.1	Zymoseptoria tritici isolate M4_64	19	38917129	52.18
+GCA_017766425.1_ASM1776642v1_genomic.fna	GCA_017766425.1	Zymoseptoria tritici isolate M4_9	19	38570193	52.29
+GCA_017766525.1_ASM1776652v1_genomic.fna	GCA_017766525.1	Zymoseptoria tritici isolate M2_11	20	38860664	52.24
+GCA_017766645.1_ASM1776664v1_genomic.fna	GCA_017766645.1	Zymoseptoria tritici isolate M3_45	19	39154874	52.17
+GCA_017766725.1_ASM1776672v1_genomic.fna	GCA_017766725.1	Zymoseptoria tritici isolate M2_1	20	38956779	52.23
+GCA_017766785.1_ASM1776678v1_genomic.fna	GCA_017766785.1	Zymoseptoria tritici isolate M3_19	20	39481025	52.25
+GCA_017766805.1_ASM1776680v1_genomic.fna	GCA_017766805.1	Zymoseptoria tritici isolate M1_A66.2	20	39333411	52.26
+GCA_017766825.1_ASM1776682v1_genomic.fna	GCA_017766825.1	Zymoseptoria tritici isolate M1_A2.2	20	39869093	52.17
+GCA_019443865.1_ASM1944386v1_genomic.fna	GCA_019443865.1	Zymoseptoria tritici strain WAI321	20	40010131	52.11
+GCA_019443885.1_ASM1944388v1_genomic.fna	GCA_019443885.1	Zymoseptoria tritici strain WAI323	19	39954799	52.11
+GCA_019443905.1_ASM1944390v1_genomic.fna	GCA_019443905.1	Zymoseptoria tritici strain WAI332	19	40649361	52.28
+GCA_900091695.1_Zt_ST99CH_3D7_genomic.fna	GCA_900091695.1	Zymoseptoria tritici ST99CH_3D7	17	37861420	52.22
+GCA_900099495.1_ZT1A5_complete_assembly_genomic.fna	GCA_900099495.1	Zymoseptoria tritici ST99CH_1A5	21	39698711	52.2
+GCA_900184105.1_ST99CH_3D1_genomic.fna	GCA_900184105.1	Zymoseptoria tritici ST99CH_3D1	21	40657500	52.01
+GCA_900184115.1_ST99CH_1E4_genomic.fna	GCA_900184115.1	Zymoseptoria tritici ST99CH_1E4	20	38628401	52.26
+GCF_000219625.1_MYCGR_v2.0_genomic.fna	GCF_000219625.1	Zymoseptoria tritici IPO323	21	39686251	52.13

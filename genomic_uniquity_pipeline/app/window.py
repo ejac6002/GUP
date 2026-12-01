@@ -5,10 +5,11 @@ import html
 import os
 import shutil
 import sys
+import time
 from pathlib import Path
 
-from PySide6.QtCore import QProcess, QProcessEnvironment, Qt, QUrl
-from PySide6.QtGui import QDesktopServices, QFont
+from PySide6.QtCore import QProcess, QProcessEnvironment, Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices, QFont, QPalette
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -32,19 +33,32 @@ from PySide6.QtWidgets import (
 )
 
 from genomic_uniquity_pipeline.app.config_form import (
+    REQUIRED_TOOLS,
     RunForm,
     apply_run_form,
     blast_db_prefix,
     default_config_path,
+    ensure_default_config,
     first_folder,
+    guppy_train_args,
     load_config,
+    panel_summary,
+    preflight_message,
     repo_root,
+    run_flag_args,
     save_config,
 )
-from genomic_uniquity_pipeline.app.progress import parse_progress_line
+from genomic_uniquity_pipeline.app.progress import (
+    failure_dialog_text, format_duration, parse_progress_line, run_stats,
+)
+from genomic_uniquity_pipeline.blast_exclusion import (
+    current_stamp,
+    exclusion_pair,
+    stamp_matches,
+)
 from genomic_uniquity_pipeline.pipeline import validate_config
 
-_MISSING_TOOLS = ("genmap", "primer3_core", "seqkit", "blastn")
+_MISSING_TOOLS = REQUIRED_TOOLS
 _TIP_MS = 30_000
 
 # Hover text for each form field. Plain sentences; the window turns them into a tooltip.
@@ -55,6 +69,8 @@ FIELD_HELP = {
         "Files must sit directly in the folder and end in .fa, .fasta, or .fna. "
         "Subfolders and other files, including .gz and _manifest.tsv, are ignored. "
         "A file may hold several contigs. The first title line should name the organism.\n\n"
+        "Or choose NCBI accessions and put one accession on each line, such as "
+        "GCF_000219625.1 or NC_001886.1. Those genomes download when the run starts.\n\n"
         "Gene names in the report come from one of these assemblies: the coordinate "
         "reference when it is set, otherwise the longest assembly."
     ),
@@ -62,7 +78,9 @@ FIELD_HELP = {
         "Folder of off-target genome assemblies, one FASTA per file. "
         "Markers and primers must be absent from these genomes.\n\n"
         "Same file rules as Targets: .fa, .fasta, or .fna directly in the folder. "
-        "Subfolders, .gz, and _manifest.tsv are ignored."
+        "Subfolders, .gz, and _manifest.tsv are ignored.\n\n"
+        "Or choose NCBI accessions and put one accession on each line. "
+        "Those genomes download when the run starts."
     ),
     "output": (
         "Folder for this run. The report is results.html, with results.tsv and "
@@ -87,10 +105,55 @@ FIELD_HELP = {
         "Any other assay name designs primers only."
     ),
     "target_species": (
-        "Genus or species the identity check treats as the target, such as "
-        "Clavibacter michiganensis. A genome whose match falls below the ANI "
-        "cutoff can be reclassified or excluded.\n\n"
+        "Genus or species this run is for, such as Fusarium oxysporum or "
+        "Tomato brown rugose fruit virus.\n\n"
+        "While the NCBI identity check is on, a genome that does not match this "
+        "name can be reclassified or left out of scoring. Exclude-target also "
+        "drops database sequences whose titles contain this name.\n\n"
         "Required while the identity check is enabled."
+    ),
+    "identity_enabled": (
+        "Ask NCBI whether each genome is the target species. NCBI runs this "
+        "ANI taxonomy check on bacterial and archaeal assemblies, and on budding "
+        "yeasts (Saccharomycotina). It does not run the check on other fungi or "
+        "on viruses, and the request has no kingdom option.\n\n"
+        "A genome it does classify is kept only when it matches the target species. "
+        "Leave this off for a fungus outside that yeast group, and for a virus.\n\n"
+        "Unchecked, every genome is scored in the folder you put it in."
+    ),
+    "local_identity": (
+        "Run a second ANI check, with skani, on genomes NCBI could not place. "
+        "It only has references when NCBI already confirmed some of the panel. "
+        "Uncheck it when the NCBI check is off."
+    ),
+    "min_ani": (
+        "Lowest average nucleotide identity, in percent, that still counts as "
+        "the target species. 96 is the usual bacterial boundary. NCBI's yeast "
+        "check uses 95. Used only while the NCBI check is on."
+    ),
+    "coordinate_reference": (
+        "File name of one assembly in the target folder. Marker coordinates, "
+        "the annotated map, and gene names come from this genome.\n\n"
+        "Leave blank to use the longest target. A name left over from another "
+        "organism, if that file is not in the target folder, stops the run."
+    ),
+    "genmap_index": (
+        "Folder where GenMap writes the index for this panel. Use a new folder "
+        "for a new organism. Building the index deletes whatever is already there."
+    ),
+    "neighbor_index_cap": (
+        "How many neighbor genomes of each species go into the GenMap index. "
+        "0 indexes every neighbor. Indexing every neighbor is what makes GenMap large and slow."
+    ),
+    "target_index_cap": (
+        "How many target genomes go into the extra GenMap index used to score targets. "
+        "The coordinate reference is always included."
+    ),
+    "max_scored_contigs": (
+        "Most contigs a target assembly may have and still be included in the "
+        "pass/fail test. Draft genomes with more contigs are skipped, because a "
+        "contig break can split a primer.\n\n"
+        "0 scores every target. If every target is over this limit, the run stops."
     ),
     "min_length": (
         "Shortest unique region to keep, in base pairs. This is the marker "
@@ -100,7 +163,11 @@ FIELD_HELP = {
         "Longest unique region to keep, in base pairs. Longer regions are "
         "dropped before Primer3. Must be at least the minimum length."
     ),
-    "gc_min": "Lowest GC percent allowed in a unique region. Lower regions are dropped.",
+    "gc_min": (
+        "Lowest GC percent allowed in a unique region. Lower regions are dropped. "
+        "55 suits a high-GC bacterium. Many fungi and viruses need a lower minimum, "
+        "or the run keeps no regions."
+    ),
     "gc_max": "Highest GC percent allowed in a unique region.",
     "mappability": (
         "Minimum GenMap mappability, from 0 to 1. A unique region is kept only "
@@ -115,12 +182,15 @@ FIELD_HELP = {
         "Fraction of scored target assemblies that must give the right-size "
         "amplicon, from 0 to 1. 1 requires every scored target."
     ),
-    "min_tm": (
-        "Lowest primer melting temperature Primer3 may use, in °C. "
-        "The probe uses a higher range that stays in the config file."
-    ),
+    "min_tm": "Lowest primer melting temperature Primer3 may use, in °C.",
     "opt_tm": "Preferred primer melting temperature, in °C.",
     "max_tm": "Highest primer melting temperature Primer3 may use, in °C.",
+    "probe_min_tm": (
+        "Lowest probe melting temperature Primer3 may use, in °C. "
+        "The probe should melt hotter than the primers so it binds first."
+    ),
+    "probe_opt_tm": "Preferred probe melting temperature, in °C.",
+    "probe_max_tm": "Highest probe melting temperature Primer3 may use, in °C.",
     "product_min": (
         "Shortest PCR product Primer3 may design, in base pairs. This is the "
         "amplicon, from the forward primer through the reverse primer, not the marker."
@@ -131,11 +201,25 @@ FIELD_HELP = {
     ),
     "num_return": (
         "How many primer pairs Primer3 may return for each unique region. "
-        "The run still stops at the candidate limit in the config."
+        "Number of results still caps how many of those regions are tested."
+    ),
+    "max_candidates": (
+        "How many unique regions are designed, tested, and written to the report. "
+        "Each region can still have several primer pairs.\n\n"
+        "A larger number tests more regions and takes longer. Guppy's novel slots "
+        "and explore regions are added on top of this number."
     ),
     "blast_enabled": (
         "Search each SeqKit-passing pair against the BLAST database with "
         "blastn-short. Uncheck to skip that screen. The neighbor panel test still runs."
+    ),
+    "exclude_target": (
+        "Before the run, rebuild the BLAST database so it leaves out the target "
+        "and neighbor files, and every sequence whose title names the target species. "
+        "A genus name drops the whole genus. The database field has to be "
+        "plant_pathogen_excl_panel, with plant_pathogen_full beside it.\n\n"
+        "A target that is already excluded is left as it is. Uncheck to search "
+        "the database unchanged."
     ),
     "broader_db": (
         "BLAST nucleotide database for the broader off-target screen. Choose the "
@@ -151,6 +235,23 @@ FIELD_HELP = {
         "Fraction of the primer or probe, from 0 to 1, that a BLAST alignment "
         "must cover before the hit counts. 0.7 means 70% of the oligo."
     ),
+    "fresh": (
+        "Pass --fresh. Rerun M.U.P., GenMap, Primer3, and SeqKit from scratch "
+        "instead of reusing results from an unchanged target and neighbor panel."
+    ),
+    "dry_run": (
+        "Pass --dry-run. Check the config and print the stage plan, then stop "
+        "before any stage runs."
+    ),
+    "open_results": (
+        "Pass --open-results. Open results.html in the browser when the run "
+        "finishes. Unchecked passes --no-open-results."
+    ),
+    "show_tool_output": (
+        "Pass --show-tool-output. Open a Terminal window that follows the live "
+        "log from M.U.P., GenMap, Primer3, BLAST, and SeqKit. Unchecked passes "
+        "--no-show-tool-output."
+    ),
     "k": (
         "k-mer length M.U.P. uses. A k-mer can seed a marker only when it is "
         "present in enough targets and absent from every neighbor."
@@ -162,6 +263,44 @@ FIELD_HELP = {
     "min_region_length": (
         "Shortest run of unique k-mers M.U.P. will report, in base pairs. "
         "The marker length filters are applied after this."
+    ),
+    "guppy_enabled": (
+        "Use the saved Guppy model to choose which regions are tested. "
+        "Uncheck to rank by Primer3 penalty only."
+    ),
+    "guppy_model": (
+        "File where Train Guppy saves the model, and where a run loads it from. "
+        "Usually a .joblib file."
+    ),
+    "explore_regions": (
+        "Extra regions picked at random and tested even when Guppy ranks them low. "
+        "These are added on top of Number of results, so the model can be checked "
+        "against regions it did not choose."
+    ),
+    "penalty_slots": (
+        "How many of the Number of results slots are reserved for Primer3's own "
+        "penalty ranking instead of Guppy. Those regions are still tested when "
+        "Guppy would have left them out."
+    ),
+    "novel_slots": (
+        "Extra regions whose features sit outside the range Guppy was trained on. "
+        "These are added on top of Number of results."
+    ),
+    "explore_seed": (
+        "Whole number that picks the same random explore regions every run. "
+        "Leave blank to pick a new set each run."
+    ),
+    "training_enabled": (
+        "After a run, append each tested pair to the training data file so a "
+        "later Train Guppy can learn from it."
+    ),
+    "training_path": (
+        "TSV of tested primer pairs. Train Guppy reads this file and writes a new model."
+    ),
+    "train_guppy": (
+        "Train Guppy on the training data file and save the model. "
+        "A row counts as passing when it meets this form's minimum sensitivity "
+        "and maximum BLAST hits. Stop the pipeline before training."
     ),
 }
 
@@ -176,9 +315,17 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Genomic Uniquity Pipeline")
         self.resize(1180, 780)
         self._raw: dict | None = None
-        self._config_path = default_config_path()
+        self._config_path = ensure_default_config()
         self._stdout_buf = ""
         self._stderr_buf = ""
+        self._pending_log: list[str] = []
+        self._log_scheduled = False
+        self._elapsed_base = 0.0
+        self._elapsed_at: float | None = None
+        self._remaining_base: float | None = None
+        self._remaining_at: float | None = None
+        self._phase = "idle"
+        self._stop_requested = False
 
         self._proc = QProcess(self)
         self._proc.setProcessChannelMode(QProcess.ProcessChannelMode.SeparateChannels)
@@ -187,6 +334,10 @@ class MainWindow(QMainWindow):
         self._proc.readyReadStandardError.connect(self._read_stderr)
         self._proc.finished.connect(self._on_finished)
         self._proc.errorOccurred.connect(self._on_error)
+        self._clock = QTimer(self)
+        self._clock.setInterval(500)
+        self._clock.timeout.connect(self._tick_clock)
+        self._clock.start()
 
         self._build()
         self._load_path(self._config_path, quiet=True)
@@ -218,21 +369,57 @@ class MainWindow(QMainWindow):
         panels = QFormLayout()
         self.targets = QLineEdit()
         self.neighbors = QLineEdit()
+        self.targets_kind = self._fixed_choice("Folder", "NCBI accessions")
+        self.neighbors_kind = self._fixed_choice("Folder", "NCBI accessions")
+        self.targets_accessions = self._accession_box()
+        self.neighbors_accessions = self._accession_box()
+        self.targets_note = QLabel()
+        self.neighbors_note = QLabel()
         self.output_prefix = QLineEdit()
         self.archive_label = QLineEdit()
-        self._add_field(panels, "Targets (Inclusive)", self._folder_row(self.targets), "targets")
-        self._add_field(panels, "Neighbors (Exclusive)", self._folder_row(self.neighbors), "neighbors")
+        self.coordinate_reference = QLineEdit()
+        self.coordinate_reference.setPlaceholderText("blank uses the longest target")
+        self.genmap_index = QLineEdit()
+        self.neighbor_per_species = self._int_box(0, 100_000)
+        self.target_index_genomes = self._int_box(0, 100_000)
+        self._add_field(
+            panels, "Targets (Inclusive)",
+            self._panel_block(self.targets_kind, self.targets, self.targets_accessions, self.targets_note),
+            "targets",
+        )
+        self._add_field(
+            panels, "Neighbors (Exclusive)",
+            self._panel_block(
+                self.neighbors_kind, self.neighbors, self.neighbors_accessions, self.neighbors_note,
+            ),
+            "neighbors",
+        )
+        self._add_field(
+            panels, "Coordinate reference", self._file_row(self.coordinate_reference, self._browse_reference),
+            "coordinate_reference",
+        )
         self._add_field(panels, "Output", self._folder_row(self.output_prefix), "output")
         self._add_field(panels, "Run name", self.archive_label, "archive_label")
+        self._add_field(panels, "GenMap index", self._folder_row(self.genmap_index), "genmap_index")
+        self._add_field(
+            panels, "Neighbor genomes per species", self.neighbor_per_species, "neighbor_index_cap",
+        )
+        self._add_field(panels, "Target genomes in the index", self.target_index_genomes, "target_index_cap")
         layout.addWidget(self._group("Panels", panels))
 
         assay = QFormLayout()
         self.marker_type = self._choice("species_specific", "genus_specific")
         self.assay = self._choice("qpcr")
         self.target_species = QLineEdit()
+        self.identity_enabled = QCheckBox("Check genomes with NCBI ANI")
+        self.local_identity = QCheckBox("Recheck uncertain genomes locally")
+        self.min_ani = self._float_box(0.1, 100, 0.5, 1)
         self._add_field(assay, "Marker type", self.marker_type, "marker_type")
         self._add_field(assay, "Assay", self.assay, "assay")
         self._add_field(assay, "Target species", self.target_species, "target_species")
+        self._add_field(assay, "", self.identity_enabled, "identity_enabled")
+        self._add_field(assay, "", self.local_identity, "local_identity")
+        self._add_field(assay, "Min ANI", self.min_ani, "min_ani")
         layout.addWidget(self._group("Assay", assay))
 
         uniqueness = QFormLayout()
@@ -259,18 +446,28 @@ class MainWindow(QMainWindow):
         self._add_field(filters, "Mappability", self.mappability_threshold, "mappability")
         self._add_field(filters, "Max BLAST hits", self.max_blast_hits, "max_blast_hits")
         self._add_field(filters, "Min sensitivity", self.min_target_sensitivity, "min_target_sensitivity")
+        self.max_scored_contigs = self._int_box(0, 1_000_000)
+        self._add_field(filters, "Max target contigs", self.max_scored_contigs, "max_scored_contigs")
+        self.max_candidates = self._int_box(1, 100_000)
+        self._add_field(filters, "Number of results", self.max_candidates, "max_candidates")
         layout.addWidget(self._group("Filters", filters))
 
         primer3 = QFormLayout()
         self.min_tm = self._float_box(0, 100, 0.5, 1)
         self.opt_tm = self._float_box(0, 100, 0.5, 1)
         self.max_tm = self._float_box(0, 100, 0.5, 1)
+        self.probe_min_tm = self._float_box(0, 100, 0.5, 1)
+        self.probe_opt_tm = self._float_box(0, 100, 0.5, 1)
+        self.probe_max_tm = self._float_box(0, 100, 0.5, 1)
         self.product_min = self._int_box(1, 10_000)
         self.product_max = self._int_box(1, 10_000)
         self.num_return = self._int_box(1, 100)
         self._add_field(primer3, "Min Tm", self.min_tm, "min_tm")
         self._add_field(primer3, "Opt Tm", self.opt_tm, "opt_tm")
         self._add_field(primer3, "Max Tm", self.max_tm, "max_tm")
+        self._add_field(primer3, "Probe min Tm", self.probe_min_tm, "probe_min_tm")
+        self._add_field(primer3, "Probe opt Tm", self.probe_opt_tm, "probe_opt_tm")
+        self._add_field(primer3, "Probe max Tm", self.probe_max_tm, "probe_max_tm")
         self._add_field(primer3, "Product min", self.product_min, "product_min")
         self._add_field(primer3, "Product max", self.product_max, "product_max")
         self._add_field(primer3, "Pairs per region", self.num_return, "num_return")
@@ -278,16 +475,51 @@ class MainWindow(QMainWindow):
 
         blast = QFormLayout()
         self.blast_enabled = QCheckBox("Screen primers against the BLAST database")
+        self.exclude_target = QCheckBox("Exclude this target from the database")
         self.broader_db = QLineEdit()
         self.evalue = QLineEdit()
         self.min_identity = self._float_box(0, 100, 1, 1)
         self.min_query_coverage = self._float_box(0, 1, 0.05, 2)
         self._add_field(blast, "", self.blast_enabled, "blast_enabled")
         self._add_field(blast, "Database", self._blast_row(), "broader_db")
+        self._add_field(blast, "", self.exclude_target, "exclude_target")
         self._add_field(blast, "E-value", self.evalue, "evalue")
         self._add_field(blast, "Min identity", self.min_identity, "min_identity")
         self._add_field(blast, "Min coverage", self.min_query_coverage, "min_query_coverage")
         layout.addWidget(self._group("BLAST", blast))
+
+        guppy = QFormLayout()
+        self.guppy_enabled = QCheckBox("Rank regions with Guppy")
+        self.guppy_model = QLineEdit()
+        self.explore_regions = self._int_box(0, 100_000)
+        self.penalty_slots = self._int_box(0, 100_000)
+        self.novel_slots = self._int_box(0, 100_000)
+        self.explore_seed = QLineEdit()
+        self.explore_seed.setPlaceholderText("blank")
+        self.training_enabled = QCheckBox("Add this run to the training data")
+        self.training_path = QLineEdit()
+        self._add_field(guppy, "", self.guppy_enabled, "guppy_enabled")
+        self._add_field(guppy, "Model", self._file_row(self.guppy_model, self._browse_model), "guppy_model")
+        self._add_field(guppy, "Explore regions", self.explore_regions, "explore_regions")
+        self._add_field(guppy, "Penalty slots", self.penalty_slots, "penalty_slots")
+        self._add_field(guppy, "Novel slots", self.novel_slots, "novel_slots")
+        self._add_field(guppy, "Explore seed", self.explore_seed, "explore_seed")
+        self._add_field(guppy, "", self.training_enabled, "training_enabled")
+        self._add_field(
+            guppy, "Training data", self._file_row(self.training_path, self._browse_training), "training_path"
+        )
+        layout.addWidget(self._group("Guppy", guppy))
+
+        flags = QFormLayout()
+        self.fresh_run = QCheckBox("Fresh run (--fresh)")
+        self.dry_run = QCheckBox("Dry run (--dry-run)")
+        self.open_results = QCheckBox("Open results (--open-results)")
+        self.show_tool_output = QCheckBox("Show tool output (--show-tool-output)")
+        self._add_field(flags, "", self.fresh_run, "fresh")
+        self._add_field(flags, "", self.dry_run, "dry_run")
+        self._add_field(flags, "", self.open_results, "open_results")
+        self._add_field(flags, "", self.show_tool_output, "show_tool_output")
+        layout.addWidget(self._group("Flags", flags))
         layout.addStretch(1)
 
         scroll = QScrollArea()
@@ -301,25 +533,32 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(host)
         layout.setContentsMargins(8, 12, 12, 12)
 
-        buttons = QHBoxLayout()
         self._load = QPushButton("Load")
         self._save = QPushButton("Save")
         self._save_as = QPushButton("Save as")
         self._start = QPushButton("Start")
+        self._train = QPushButton("Train Guppy")
         self._stop = QPushButton("Stop")
         self._open = QPushButton("Open results")
         self._start.setDefault(True)
-        for button, slot in (
-            (self._load, self._choose_config),
-            (self._save, self._save_current),
-            (self._save_as, self._save_as_config),
-            (self._start, self._start_run),
-            (self._stop, self._stop_run),
-            (self._open, self._open_results),
+        train_tip = _hover(FIELD_HELP["train_guppy"])
+        self._train.setToolTip(train_tip)
+        self._train.setToolTipDuration(_TIP_MS)
+        files = QHBoxLayout()
+        actions = QHBoxLayout()
+        for button, slot, row in (
+            (self._load, self._choose_config, files),
+            (self._save, self._save_current, files),
+            (self._save_as, self._save_as_config, files),
+            (self._start, self._start_run, actions),
+            (self._train, self._train_guppy, actions),
+            (self._stop, self._stop_run, actions),
+            (self._open, self._open_results, actions),
         ):
             button.clicked.connect(slot)
-            buttons.addWidget(button)
-        layout.addLayout(buttons)
+            row.addWidget(button)
+        layout.addLayout(files)
+        layout.addLayout(actions)
 
         self._path_label = QLabel()
         self._path_label.setWordWrap(True)
@@ -328,6 +567,28 @@ class MainWindow(QMainWindow):
 
         self._stage = QLabel("Idle")
         layout.addWidget(self._stage)
+        stats = QHBoxLayout()
+        stats.setSpacing(12)
+        self._time_box, self._time = self._stat_readout(
+            "Time", "How long this run has been going.", "000:00:00",
+        )
+        self._left_box, self._left = self._stat_readout(
+            "Left",
+            "Rough time left. It starts from the size of the target and neighbor files, "
+            "follows M.U.P. as genomes finish, then sets Primer3 and SeqKit from the "
+            "region count. GenMap follows the sequence it indexes. Once a stage is "
+            "actually moving, this follows that stage's own pace.",
+            "000:00:00",
+        )
+        self._cpu_box, self._cpu = self._stat_readout(
+            "CPU", "Share of this computer the pipeline is using.", "100%",
+        )
+        self._memory_box, self._memory = self._stat_readout(
+            "Memory", "Memory the pipeline is using.", "000,000 MB",
+        )
+        for box in (self._time_box, self._left_box, self._cpu_box, self._memory_box):
+            stats.addWidget(box, 1)
+        layout.addLayout(stats)
         self._step = QProgressBar()
         self._step.setRange(0, 1000)
         self._step.setFormat("%p%")
@@ -343,6 +604,7 @@ class MainWindow(QMainWindow):
 
         self._log = QPlainTextEdit()
         self._log.setReadOnly(True)
+        self._log.setMaximumBlockCount(2000)
         self._log.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
         font = QFont("Menlo")
         font.setStyleHint(QFont.StyleHint.Monospace)
@@ -350,6 +612,73 @@ class MainWindow(QMainWindow):
         self._log.setFont(font)
         layout.addWidget(self._log, 1)
         return host
+
+    def _stat_readout(self, title: str, tip: str, widest: str) -> tuple[QWidget, QLabel]:
+        box = QWidget()
+        box.setObjectName("stat-box")
+        fill = self.palette().color(QPalette.ColorRole.Window).lighter(106).name()
+        box.setStyleSheet(
+            f"QWidget#stat-box {{ background: {fill}; border: none; border-radius: 6px; }}"
+            "QWidget#stat-box QLabel { background: transparent; }"
+        )
+        box.setToolTip(tip)
+        column = QVBoxLayout(box)
+        column.setContentsMargins(14, 8, 14, 10)
+        column.setSpacing(2)
+        caption = QLabel(title)
+        caption.setStyleSheet("color: #5c5c5c; font-size: 12px; background: transparent;")
+        value = QLabel("—")
+        value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        font = QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        value.setFont(font)
+        value.setMinimumWidth(value.fontMetrics().horizontalAdvance(widest) + 8)
+        column.addWidget(caption)
+        column.addWidget(value)
+        return box, value
+
+    def _show_stats(self, clock: str, cpu: str, memory: str, left: str = "—") -> None:
+        self._time.setText(clock)
+        self._left.setText(left)
+        self._cpu.setText(cpu)
+        self._memory.setText(memory)
+
+    def _tick_clock(self) -> None:
+        """Keep the time and time-left readouts moving between progress lines."""
+        if self._elapsed_at is None or not self._python_running():
+            return
+        now = time.monotonic()
+        elapsed = self._elapsed_base + (now - self._elapsed_at)
+        text = format_duration(elapsed)
+        if self._time.text() != text:
+            self._time.setText(text)
+        if self._remaining_base is None or self._remaining_at is None:
+            return
+        left = self._remaining_base - (now - self._remaining_at)
+        left_text = format_duration(left)
+        if self._left.text() != left_text:
+            self._left.setText(left_text)
+
+    def _clear_log(self) -> None:
+        self._pending_log.clear()
+        self._log.clear()
+
+    def _queue_log(self, lines: list[str]) -> None:
+        self._pending_log.extend(lines)
+        if self._pending_log and not self._log_scheduled:
+            self._log_scheduled = True
+            QTimer.singleShot(0, self._drain_log)
+
+    def _drain_log(self) -> None:
+        batch = self._pending_log[:50]
+        del self._pending_log[:50]
+        for line in batch:
+            self._log.appendPlainText(line)
+        if self._pending_log:
+            QTimer.singleShot(0, self._drain_log)
+        else:
+            self._log_scheduled = False
 
     def _add_field(self, form: QFormLayout, title: str, widget: QWidget, key: str) -> None:
         tip = _hover(FIELD_HELP[key])
@@ -359,7 +688,7 @@ class MainWindow(QMainWindow):
     def _apply_tip(self, widget: QWidget, tip: str) -> None:
         fields = [widget, *widget.findChildren(QWidget)]
         for item in fields:
-            if isinstance(item, (QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QCheckBox)):
+            if isinstance(item, (QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QCheckBox, QPlainTextEdit)):
                 item.setToolTip(tip)
                 item.setToolTipDuration(_TIP_MS)
 
@@ -404,6 +733,50 @@ class MainWindow(QMainWindow):
         layout.addWidget(browse)
         return row
 
+    def _file_row(self, edit: QLineEdit, browse) -> QWidget:
+        row = QWidget()
+        layout = QHBoxLayout(row)
+        layout.setContentsMargins(0, 0, 0, 0)
+        button = QPushButton("Browse")
+        button.clicked.connect(browse)
+        layout.addWidget(edit, 1)
+        layout.addWidget(button)
+        return row
+
+    def _browse_reference(self) -> None:
+        start = self.targets.text().strip()
+        directory = start if start and Path(start).is_dir() else str(repo_root())
+        chosen, _selected = QFileDialog.getOpenFileName(
+            self,
+            "Coordinate reference",
+            directory,
+            "FASTA (*.fa *.fasta *.fna);;All files (*)",
+        )
+        if chosen:
+            self.coordinate_reference.setText(Path(chosen).name)
+
+    def _browse_model(self) -> None:
+        start = self.guppy_model.text().strip() or str(repo_root() / "models" / "guppy.joblib")
+        dialog = QFileDialog(self, "Guppy model", start, "Guppy model (*.joblib);;All files (*)")
+        dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
+        dialog.setOption(QFileDialog.Option.DontConfirmOverwrite, True)
+        if dialog.exec():
+            chosen = dialog.selectedFiles()
+            if chosen:
+                self.guppy_model.setText(chosen[0])
+
+    def _browse_training(self) -> None:
+        start = self.training_path.text().strip()
+        directory = str(Path(start).parent) if start else str(repo_root())
+        chosen, _selected = QFileDialog.getOpenFileName(
+            self,
+            "Training data",
+            start or directory,
+            "Training data (*.tsv);;All files (*)",
+        )
+        if chosen:
+            self.training_path.setText(chosen)
+
     def _blast_row(self) -> QWidget:
         row = QWidget()
         layout = QHBoxLayout(row)
@@ -419,6 +792,59 @@ class MainWindow(QMainWindow):
         box.setEditable(True)
         box.addItems(options)
         return box
+
+    def _fixed_choice(self, *options: str) -> QComboBox:
+        box = QComboBox()
+        box.addItems(options)
+        return box
+
+    def _accession_box(self) -> QPlainTextEdit:
+        box = QPlainTextEdit()
+        box.setPlaceholderText("GCF_000219625.1")
+        box.setFixedHeight(72)
+        box.setTabChangesFocus(True)
+        return box
+
+    def _panel_block(
+        self,
+        kind: QComboBox,
+        folder: QLineEdit,
+        accessions: QPlainTextEdit,
+        note: QLabel,
+    ) -> QWidget:
+        host = QWidget()
+        layout = QVBoxLayout(host)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+        folder_row = self._folder_row(folder)
+        note.setWordWrap(True)
+        note.setStyleSheet("color: #5c5c5c;")
+        layout.addWidget(kind)
+        layout.addWidget(folder_row)
+        layout.addWidget(accessions)
+        layout.addWidget(note)
+
+        def sync() -> None:
+            use_accessions = kind.currentText() == "NCBI accessions"
+            folder_row.setVisible(not use_accessions)
+            accessions.setVisible(use_accessions)
+            self._refresh_panel_note(kind, folder, accessions, note)
+
+        kind.currentTextChanged.connect(lambda _text: sync())
+        folder.textChanged.connect(lambda _text: sync())
+        accessions.textChanged.connect(sync)
+        sync()
+        return host
+
+    def _refresh_panel_note(
+        self,
+        kind: QComboBox,
+        folder: QLineEdit,
+        accessions: QPlainTextEdit,
+        note: QLabel,
+    ) -> None:
+        source = "accessions" if kind.currentText() == "NCBI accessions" else "folder"
+        note.setText(panel_summary(source, folder.text(), accessions.toPlainText()))
 
     def _int_box(self, low: int, high: int) -> QSpinBox:
         box = QSpinBox()
@@ -478,13 +904,24 @@ class MainWindow(QMainWindow):
         self._note_panels(cfg)
 
     def _fill(self, form: RunForm) -> None:
+        self._set_panel_kind(self.targets_kind, form.targets_kind)
         self.targets.setText(form.targets)
+        self.targets_accessions.setPlainText(form.targets_accessions)
+        self._set_panel_kind(self.neighbors_kind, form.neighbors_kind)
         self.neighbors.setText(form.neighbors)
+        self.neighbors_accessions.setPlainText(form.neighbors_accessions)
         self.output_prefix.setText(form.output_prefix)
         self.archive_label.setText(form.archive_label)
         self._set_choice(self.marker_type, form.marker_type)
         self._set_choice(self.assay, form.assay)
         self.target_species.setText(form.target_species)
+        self.identity_enabled.setChecked(form.identity_enabled)
+        self.local_identity.setChecked(form.local_identity)
+        self.min_ani.setValue(form.min_ani)
+        self.coordinate_reference.setText(form.coordinate_reference)
+        self.genmap_index.setText(form.genmap_index)
+        self.neighbor_per_species.setValue(form.neighbor_per_species)
+        self.target_index_genomes.setValue(form.target_index_genomes)
         self.min_length.setValue(form.min_length)
         self.max_length.setValue(form.max_length)
         self.gc_min.setValue(form.gc_min)
@@ -492,13 +929,18 @@ class MainWindow(QMainWindow):
         self.mappability_threshold.setValue(form.mappability_threshold)
         self.max_blast_hits.setValue(form.max_blast_hits)
         self.min_target_sensitivity.setValue(form.min_target_sensitivity)
+        self.max_scored_contigs.setValue(form.max_scored_contigs)
         self.min_tm.setValue(form.min_tm)
         self.opt_tm.setValue(form.opt_tm)
         self.max_tm.setValue(form.max_tm)
         self.product_min.setValue(form.product_min)
         self.product_max.setValue(form.product_max)
         self.num_return.setValue(form.num_return)
+        self.probe_min_tm.setValue(form.probe_min_tm)
+        self.probe_opt_tm.setValue(form.probe_opt_tm)
+        self.probe_max_tm.setValue(form.probe_max_tm)
         self.blast_enabled.setChecked(form.blast_enabled)
+        self.exclude_target.setChecked(form.exclude_target)
         self.broader_db.setText(form.broader_db)
         self.evalue.setText(f"{form.evalue:.6g}")
         self.min_identity.setValue(form.min_identity)
@@ -506,6 +948,25 @@ class MainWindow(QMainWindow):
         self.k.setValue(form.k)
         self.min_target_fraction.setValue(form.min_target_fraction)
         self.min_region_length.setValue(form.min_region_length)
+        self.max_candidates.setValue(form.max_candidates)
+        self.guppy_enabled.setChecked(form.guppy_enabled)
+        self.guppy_model.setText(form.guppy_model)
+        self.explore_regions.setValue(form.explore_regions)
+        self.penalty_slots.setValue(form.penalty_slots)
+        self.novel_slots.setValue(form.novel_slots)
+        self.explore_seed.setText(form.explore_seed)
+        self.training_enabled.setChecked(form.training_enabled)
+        self.training_path.setText(form.training_path)
+        self.fresh_run.setChecked(form.fresh)
+        self.dry_run.setChecked(form.dry_run)
+        self.open_results.setChecked(form.open_results)
+        self.show_tool_output.setChecked(form.show_tool_output)
+
+    def _panel_kind(self, box: QComboBox) -> str:
+        return "accessions" if box.currentText() == "NCBI accessions" else "folder"
+
+    def _set_panel_kind(self, box: QComboBox, kind: str) -> None:
+        self._set_choice(box, "NCBI accessions" if kind == "accessions" else "Folder")
 
     def _set_choice(self, box: QComboBox, value: str) -> None:
         index = box.findText(value)
@@ -519,14 +980,31 @@ class MainWindow(QMainWindow):
             evalue = float(self.evalue.text().strip())
         except ValueError as exc:
             raise ValueError("BLAST e-value must be a number") from exc
+        seed = self.explore_seed.text().strip()
+        if seed:
+            try:
+                int(seed)
+            except ValueError as exc:
+                raise ValueError("Explore seed must be a whole number, or blank") from exc
         return RunForm(
             targets=self.targets.text(),
+            targets_kind=self._panel_kind(self.targets_kind),
+            targets_accessions=self.targets_accessions.toPlainText(),
             neighbors=self.neighbors.text(),
+            neighbors_kind=self._panel_kind(self.neighbors_kind),
+            neighbors_accessions=self.neighbors_accessions.toPlainText(),
             output_prefix=self.output_prefix.text(),
             archive_label=self.archive_label.text(),
             marker_type=self.marker_type.currentText().strip(),
             assay=self.assay.currentText().strip(),
             target_species=self.target_species.text(),
+            identity_enabled=self.identity_enabled.isChecked(),
+            local_identity=self.local_identity.isChecked(),
+            min_ani=self.min_ani.value(),
+            coordinate_reference=self.coordinate_reference.text(),
+            genmap_index=self.genmap_index.text(),
+            neighbor_per_species=self.neighbor_per_species.value(),
+            target_index_genomes=self.target_index_genomes.value(),
             min_length=self.min_length.value(),
             max_length=self.max_length.value(),
             gc_min=self.gc_min.value(),
@@ -534,13 +1012,18 @@ class MainWindow(QMainWindow):
             mappability_threshold=self.mappability_threshold.value(),
             max_blast_hits=self.max_blast_hits.value(),
             min_target_sensitivity=self.min_target_sensitivity.value(),
+            max_scored_contigs=self.max_scored_contigs.value(),
             min_tm=self.min_tm.value(),
             opt_tm=self.opt_tm.value(),
             max_tm=self.max_tm.value(),
             product_min=self.product_min.value(),
             product_max=self.product_max.value(),
             num_return=self.num_return.value(),
+            probe_min_tm=self.probe_min_tm.value(),
+            probe_opt_tm=self.probe_opt_tm.value(),
+            probe_max_tm=self.probe_max_tm.value(),
             blast_enabled=self.blast_enabled.isChecked(),
+            exclude_target=self.exclude_target.isChecked(),
             broader_db=self.broader_db.text(),
             evalue=evalue,
             min_identity=self.min_identity.value(),
@@ -548,6 +1031,19 @@ class MainWindow(QMainWindow):
             k=self.k.value(),
             min_target_fraction=self.min_target_fraction.value(),
             min_region_length=self.min_region_length.value(),
+            max_candidates=self.max_candidates.value(),
+            guppy_enabled=self.guppy_enabled.isChecked(),
+            guppy_model=self.guppy_model.text(),
+            explore_regions=self.explore_regions.value(),
+            penalty_slots=self.penalty_slots.value(),
+            novel_slots=self.novel_slots.value(),
+            explore_seed=seed,
+            training_enabled=self.training_enabled.isChecked(),
+            training_path=self.training_path.text(),
+            fresh=self.fresh_run.isChecked(),
+            dry_run=self.dry_run.isChecked(),
+            open_results=self.open_results.isChecked(),
+            show_tool_output=self.show_tool_output.isChecked(),
         )
 
     def _current_config(self) -> dict:
@@ -588,21 +1084,93 @@ class MainWindow(QMainWindow):
             path = path.with_suffix(".json")
         self._save_to(path)
 
+    def _panel_dirs(self, key: str) -> list[Path]:
+        value = (self._raw or {}).get(key)
+        if not isinstance(value, list):
+            return []
+        return [Path(str(item)).expanduser() for item in value if str(item).strip()]
+
     def _start_run(self) -> None:
         if self._proc.state() != QProcess.ProcessState.NotRunning:
             return
+        try:
+            if self._raw is None:
+                raise ValueError(
+                    "No config is loaded.\n\n"
+                    "How to fix it: Use Load to open a config file, then start the run."
+                )
+            cfg = apply_run_form(self._raw, self._read_form())
+        except ValueError as exc:
+            QMessageBox.warning(self, "Cannot start", str(exc))
+            return
+        message = preflight_message(cfg)
+        if message:
+            QMessageBox.warning(self, "Cannot start", message)
+            return
         if not self._save_to(self._config_path):
             return
+        self._stop_requested = False
+        self._elapsed_at = None
+        self._remaining_base = None
+        self._remaining_at = None
+        self._clear_log()
+        self._step.setValue(0)
+        self._pipeline.setValue(0)
+        self._show_stats("—", "—", "—")
+        if self._should_exclude_target():
+            return
+        self._start_pipeline()
+
+    def _should_exclude_target(self) -> bool:
+        """Start a BLAST rebuild when the checkbox asks for one. True means the pipeline waits."""
+        if not self.blast_enabled.isChecked() or not self.exclude_target.isChecked():
+            return False
+        pair = exclusion_pair(self.broader_db.text().strip())
+        if pair is None:
+            QMessageBox.warning(
+                self,
+                "Cannot exclude this target",
+                "The database has to be plant_pathogen_excl_panel, with "
+                "plant_pathogen_full beside it. Uncheck "
+                "“Exclude this target from the database” to search it unchanged.",
+            )
+            return True
+        source, alias = pair
+        taxon = self.target_species.text().strip()
+        stamp = current_stamp(source, alias, taxon, self._panel_dirs("targets"), self._panel_dirs("neighbors"))
+        if stamp_matches(alias, stamp):
+            self._log.appendPlainText("BLAST database already excludes this target")
+            return False
+        self._set_running(True)
+        self._stage.setText("Excluding target from BLAST")
+        self._log.appendPlainText(
+            f"rebuilding the BLAST database to exclude {taxon or 'the selected panels'}"
+        )
+        env = QProcessEnvironment.systemEnvironment()
+        env.insert("SRC_DB", str(source))
+        env.insert("OUT_DB", str(alias))
+        env.insert("TARGET_DIRS", "\n".join(str(path) for path in stamp["targets"]))
+        env.insert("NEIGHBOR_DIRS", "\n".join(str(path) for path in stamp["neighbors"]))
+        env.insert("EXCLUDE_TAXON", taxon)
+        env.insert("WRITE_README", "0")
+        self._proc.setProcessEnvironment(env)
+        self._stdout_buf = ""
+        self._stderr_buf = ""
+        self._phase = "rebuild"
+        script = repo_root() / "DEPENDENCIES" / "rebuild_blast_excl_panel.sh"
+        self._proc.start("/bin/bash", [str(script)])
+        return True
+
+    def _start_pipeline(self) -> None:
         env = QProcessEnvironment.systemEnvironment()
         env.insert("GUP_UI_EVENTS", "1")
         limit = os.environ.get("CPU_LIMIT_PERCENT", "95")
         self._proc.setProcessEnvironment(env)
         self._stdout_buf = ""
         self._stderr_buf = ""
-        self._step.setValue(0)
-        self._pipeline.setValue(0)
         self._stage.setText("Starting")
         self._set_running(True)
+        self._phase = "pipeline"
         self._log.appendPlainText(f"starting {self._config_path}")
         self._proc.start(
             self._python(),
@@ -617,8 +1185,7 @@ class MainWindow(QMainWindow):
                 "genomic_uniquity_pipeline.pipeline",
                 "--config",
                 str(self._config_path),
-                "--no-open-results",
-                "--no-show-tool-output",
+                *run_flag_args(self._read_form()),
             ],
         )
 
@@ -626,11 +1193,52 @@ class MainWindow(QMainWindow):
         # Same interpreter that opened the window, so the run sees this repo and its packages.
         return os.environ.get("GUP_PYTHON") or sys.executable
 
+    def _train_guppy(self) -> None:
+        if self._proc.state() != QProcess.ProcessState.NotRunning:
+            return
+        try:
+            form = self._read_form()
+            args = guppy_train_args(form, self._config_path)
+        except ValueError as exc:
+            QMessageBox.warning(self, "Could not train Guppy", str(exc))
+            return
+        training = Path(form.training_path.strip()).expanduser()
+        if not training.is_file():
+            QMessageBox.warning(
+                self,
+                "Could not train Guppy",
+                f"Training data was not found:\n{training}",
+            )
+            return
+        if not self._save_to(self._config_path):
+            return
+        self._stop_requested = False
+        self._elapsed_at = None
+        self._remaining_base = None
+        self._remaining_at = None
+        self._left.setText("—")
+        self._clear_log()
+        self._set_running(True)
+        self._stage.setText("Training Guppy")
+        self._log.appendPlainText(f"training Guppy on {training}")
+        self._proc.setProcessEnvironment(QProcessEnvironment.systemEnvironment())
+        self._stdout_buf = ""
+        self._stderr_buf = ""
+        self._phase = "train"
+        self._proc.start(self._python(), args)
+
     def _stop_run(self) -> None:
         if self._proc.state() == QProcess.ProcessState.NotRunning:
             return
+        self._stop_requested = True
         self._stage.setText("Stopping")
-        self._log.appendPlainText("stopping the pipeline")
+        if self._phase == "rebuild":
+            message = "stopping the BLAST rebuild"
+        elif self._phase == "train":
+            message = "stopping Guppy training"
+        else:
+            message = "stopping the pipeline"
+        self._log.appendPlainText(message)
         self._proc.terminate()
 
     def _open_results(self) -> None:
@@ -650,23 +1258,28 @@ class MainWindow(QMainWindow):
         self._stdout_buf += chunk
         lines = self._stdout_buf.split("\n")
         self._stdout_buf = lines.pop()
-        for line in lines:
-            if line.strip():
-                self._log.appendPlainText(line)
+        self._queue_log([line for line in lines if line.strip()])
 
     def _read_stderr(self) -> None:
         chunk = bytes(self._proc.readAllStandardError()).decode("utf-8", "replace")
         self._stderr_buf += chunk
         lines = self._stderr_buf.split("\n")
         self._stderr_buf = lines.pop()
+        notes: list[str] = []
         for line in lines:
-            self._take_stderr_line(line)
+            event = parse_progress_line(line)
+            if event is None:
+                if line.strip():
+                    notes.append(line)
+            else:
+                self._apply_event(event)
+        self._queue_log(notes)
 
     def _take_stderr_line(self, line: str) -> None:
         event = parse_progress_line(line)
         if event is None:
             if line.strip():
-                self._log.appendPlainText(line)
+                self._queue_log([line])
             return
         self._apply_event(event)
 
@@ -691,13 +1304,52 @@ class MainWindow(QMainWindow):
             item_label = str(event.get("item_label") or "").strip()
             prefix = f"{item_label} " if item_label else ""
             label = f"{stage}  {prefix}{done}/{item_total}"
-        elapsed = event.get("elapsed")
-        if isinstance(elapsed, (int, float)):
-            label = f"{label}  {elapsed:g}s"
         self._stage.setText(label)
+        clock, cpu, memory = run_stats(event)
+        if isinstance(event.get("elapsed"), (int, float)):
+            self._elapsed_base = max(0.0, float(event["elapsed"]))
+            self._elapsed_at = time.monotonic()
+        remaining = event.get("remaining")
+        if isinstance(remaining, (int, float)):
+            self._remaining_base = max(0.0, float(remaining))
+            self._remaining_at = time.monotonic()
+            left = format_duration(self._remaining_base)
+        else:
+            self._remaining_base = None
+            self._remaining_at = None
+            left = "—"
+        self._show_stats(clock, cpu, memory, left)
 
     def _on_finished(self, code: int, _status) -> None:
         self._flush_buffers()
+        if self._phase == "rebuild":
+            self._phase = "idle"
+            if code == 0 and not self._stop_requested:
+                self._log.appendPlainText("BLAST database now excludes this target")
+                self._start_pipeline()
+                return
+            self._set_running(False)
+            if self._stop_requested or code in (15, 130, 143):
+                self._stage.setText("Stopped")
+                self._log.appendPlainText("BLAST exclusion stopped")
+            else:
+                self._stage.setText("BLAST exclusion failed")
+                self._log.appendPlainText(f"BLAST exclusion exited with code {code}")
+            return
+        if self._phase == "train":
+            self._phase = "idle"
+            self._set_running(False)
+            if code == 0:
+                self._stage.setText("Guppy trained")
+                self._log.appendPlainText("Guppy training finished")
+            elif self._stop_requested or code in (15, 130, 143):
+                self._stage.setText("Stopped")
+                self._log.appendPlainText("Guppy training stopped")
+            else:
+                self._stage.setText("Guppy training failed")
+                self._log.appendPlainText(f"Guppy training exited with code {code}")
+            return
+        self._phase = "idle"
         self._set_running(False)
         if code == 0:
             self._stage.setText("Finished")
@@ -711,22 +1363,47 @@ class MainWindow(QMainWindow):
             self._stage.setText("Stopped")
             self._log.appendPlainText("run stopped")
         else:
+            self._show_failure(code)
+
+    def _show_failure(self, code: int) -> None:
+        """Show the plain stop message. The log already has the same text."""
+        message = failure_dialog_text(self._log.toPlainText())
+        self._stage.setText("The run stopped")
+        if not message:
             self._stage.setText(f"Exited ({code})")
             self._log.appendPlainText(f"pipeline exited with code {code}")
+            message = (
+                "The run stopped, and it did not say why.\n\n"
+                "How to fix it: Look at the log for the last lines, "
+                "and check that the target and neighbor folders contain FASTA files."
+            )
+        QMessageBox.warning(self, "The run stopped", message)
 
     def _on_error(self, error) -> None:
         if error == QProcess.ProcessError.FailedToStart:
+            if self._phase == "rebuild":
+                detail = "could not start the BLAST exclusion"
+            elif self._phase == "train":
+                detail = "could not start Guppy training"
+            else:
+                detail = "could not start the pipeline"
+            self._phase = "idle"
             self._set_running(False)
             self._stage.setText("Could not start")
-            self._log.appendPlainText(self._proc.errorString() or "could not start the pipeline")
+            self._log.appendPlainText(self._proc.errorString() or detail)
 
     def _flush_buffers(self) -> None:
         if self._stdout_buf.strip():
-            self._log.appendPlainText(self._stdout_buf)
+            self._queue_log([self._stdout_buf])
         self._stdout_buf = ""
         if self._stderr_buf.strip():
             self._take_stderr_line(self._stderr_buf)
         self._stderr_buf = ""
+        pending = self._pending_log
+        self._pending_log = []
+        self._log_scheduled = False
+        for line in pending:
+            self._log.appendPlainText(line)
 
     def _set_running(self, running: bool) -> None:
         self._form_host.setEnabled(not running)
@@ -734,6 +1411,7 @@ class MainWindow(QMainWindow):
         self._save.setEnabled(not running)
         self._save_as.setEnabled(not running)
         self._start.setEnabled(not running)
+        self._train.setEnabled(not running)
         self._stop.setEnabled(running)
 
     def _note_missing_tools(self) -> None:
@@ -747,12 +1425,7 @@ class MainWindow(QMainWindow):
     def _note_panels(self, cfg: dict) -> None:
         for key in ("targets", "neighbors"):
             value = cfg.get(key)
-            if isinstance(value, dict) and value.get("accessions"):
-                self._log.appendPlainText(
-                    f"{key} is an NCBI accession list ({len(value['accessions'])}). "
-                    "Pick a folder to use FASTA files instead."
-                )
-            elif isinstance(value, list) and len(value) > 1 and first_folder(value):
+            if isinstance(value, list) and len(value) > 1 and first_folder(value):
                 self._log.appendPlainText(
                     f"{key} has {len(value)} folders. The form edits the first. "
                     "Leave it unchanged to keep the rest."

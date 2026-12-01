@@ -1,5 +1,6 @@
 """Offscreen smoke test: the window loads config and moves its progress bars."""
 import os
+import time
 
 import pytest
 
@@ -34,13 +35,54 @@ def test_window_loads_config_and_applies_progress(qapp):
         ]
         assert titles.index("M.U.P.") < titles.index("Filters")
         assert titles.index("M.U.P.") < titles.index("Primer3")
+        assert titles.index("Guppy") < titles.index("Flags")
+        assert titles[-1] == "Flags"
+        assert window.fresh_run.text().startswith("Fresh run")
+        assert window.fresh_run.isChecked() is not bool(
+            window._raw.get("reuse_unchanged_panels", True)
+        )
+        assert window.max_candidates.value() == window._raw["resources"]["max_candidates"]
+        assert "unique regions" in window.max_candidates.toolTip()
+        assert window._train.text() == "Train Guppy"
+        assert "training data" in window._train.toolTip()
+        assert window.guppy_enabled.isChecked() is bool(window._raw["guppy"]["enabled"])
+        assert window.training_path.text() == window._raw["training_log"]["path"]
+        assert "--fresh" in window.fresh_run.toolTip()
         assert window.k.value() == 31
-        assert "Clavibacter" in window.target_species.text()
-        assert window.blast_enabled.isChecked()
+        assert window.target_species.text() == window._raw["identity_check"]["target_species"]
+        assert window.identity_enabled.isChecked() is bool(window._raw["identity_check"]["enabled"])
+        assert window.local_identity.isChecked() is bool(
+            window._raw["identity_check"]["local_check"]["enabled"]
+        )
+        assert window.coordinate_reference.text() == (window._raw.get("coordinate_reference") or "")
+        assert window.genmap_index.text() == window._raw["mappability"]["index"]
+        assert window.targets_kind.currentText() == "Folder"
+        assert window.targets_note.text()
+        assert window.probe_min_tm.value() == window._raw["primer3"]["probe_min_tm"]
+        assert window.neighbor_per_species.value() == (
+            window._raw["mappability"]["neighbor_index_genomes_per_species"]
+        )
+        assert "slow" in window.neighbor_per_species.toolTip()
+        assert window.max_scored_contigs.value() == window._raw["filters"]["max_scored_target_contigs"]
+        assert "Saccharomycotina" in window.identity_enabled.toolTip()
+        assert "virus" in window.identity_enabled.toolTip()
+        assert "longest target" in window.coordinate_reference.toolTip()
+        assert window.blast_enabled.isChecked() is bool(window._raw["blast"]["enabled"])
+        assert window.exclude_target.isChecked() is bool(window._raw["blast"]["exclude_target"])
+        assert "plant_pathogen_excl_panel" in window.exclude_target.toolTip()
         form = window._read_form()
         updated = apply_run_form(window._raw, form)
-        validate_config(updated)
+        ready = dict(updated)
+        ready["targets"] = updated.get("targets") or ["targets"]
+        ready["neighbors"] = updated.get("neighbors") or ["neighbors"]
+        validate_config(ready)
         assert updated["guppy"] == window._raw["guppy"]
+        assert updated["resources"]["max_candidates"] == window._raw["resources"]["max_candidates"]
+        assert updated["training_log"] == window._raw["training_log"]
+        assert updated["identity_check"] == window._raw["identity_check"]
+        assert updated["mappability"] == window._raw["mappability"]
+        assert updated.get("coordinate_reference", "") == (window._raw.get("coordinate_reference") or "")
+        assert updated["filters"]["max_scored_target_contigs"] == window._raw["filters"]["max_scored_target_contigs"]
         assert updated["uniqueness"]["k"] == window._raw["uniqueness"]["k"]
         assert updated["uniqueness"]["min_target_fraction"] == window._raw["uniqueness"]["min_target_fraction"]
         window._apply_event(
@@ -60,5 +102,30 @@ def test_window_loads_config_and_applies_progress(qapp):
         assert window._pipeline.format() == "1/11"
         assert "MUP" in window._stage.text()
         assert "3/10" in window._stage.text()
+        assert "00:12" not in window._stage.text()
+        window._apply_event(
+            {
+                "stage": "GenMap",
+                "stage_index": 2,
+                "stage_total": 11,
+                "step_frac": 0.2,
+                "elapsed": 65,
+                "cpu": 40,
+                "mem_mb": 180,
+                "remaining": 125,
+            }
+        )
+        assert window._time.text() == "01:05"
+        assert window._left.text() == "02:05"
+        assert window._cpu.text() == "40%"
+        assert window._memory.text() == "180 MB"
+        assert window._log.maximumBlockCount() == 2000
+        window._python_running = lambda: True
+        now = time.monotonic()
+        window._elapsed_at = now - 5.4
+        window._remaining_at = now - 4.4
+        window._tick_clock()
+        assert window._time.text() == "01:10"
+        assert window._left.text() == "02:00"
     finally:
         window.close()

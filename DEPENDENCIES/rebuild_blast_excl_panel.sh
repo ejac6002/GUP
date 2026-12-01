@@ -12,18 +12,24 @@
 #   DEPENDENCIES/rebuild_blast_excl_panel.sh
 #   EXCLUDE_TAXON="" DEPENDENCIES/rebuild_blast_excl_panel.sh   # panel accessions only
 #
+# The app passes TARGET_DIRS, NEIGHBOR_DIRS, SRC_DB, OUT_DB, and EXCLUDE_TAXON
+# so the exclusion follows the folders and target species on the form.
+# WRITE_README=0 skips rewriting the database README.
+#
 # Then set config blast.broader_db to:
 #   test_data/blast_database/plant_pathogen_excl_panel
 set -euo pipefail
 
 export PATH="${HOME}/micromamba/envs/genomic-uniquity-tools/bin:${PATH}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 BLAST="$ROOT/test_data/blast_database"
-SRC_DB="$BLAST/plant_pathogen_full"
-OUT_DB="$BLAST/plant_pathogen_excl_panel"
-TARGET="$ROOT/test_data/target_genome"
-NEIGH="$ROOT/test_data/neighbor_genomes"
-WORK="$BLAST/excl_panel"
+SRC_DB="${SRC_DB:-$BLAST/plant_pathogen_full}"
+OUT_DB="${OUT_DB:-$BLAST/plant_pathogen_excl_panel}"
+TARGET_DIRS="${TARGET_DIRS:-${TARGET_DIR:-$ROOT/test_data/target_genome}}"
+NEIGHBOR_DIRS="${NEIGHBOR_DIRS:-${NEIGHBOR_DIR:-$ROOT/test_data/neighbor_genomes}}"
+WRITE_README="${WRITE_README:-1}"
+WORK="$(dirname "$OUT_DB")/excl_panel"
 KEEP="$WORK/keep_accessions.txt"
 KEEP_BSL="$WORK/keep_accessions.bsl"
 EXCLUDE="$WORK/panel_exclude_accessions.txt"
@@ -57,64 +63,14 @@ blastdbcmd -db "$SRC_DB" -entry all -outfmt $'%a\t%t' -out "$RAW_TITLES"
 echo "raw accessions: $(wc -l < "$RAW_TITLES" | tr -d ' ')"
 
 echo "Building keep list (exclude target + neighbor panel accessions; taxon: ${EXCLUDE_TAXON:-none})..."
-"$ROOT/.venv/bin/python" - <<'PY' "$ROOT" "$RAW_TITLES" "$KEEP" "$EXCLUDE" "$TARGET" "$NEIGH" "$TAXON_EXCLUDE" "$EXCLUDE_TAXON"
-from pathlib import Path
-import re
-import sys
-
-root, titles_path, keep_path, excl_path, target_dir, neigh_dir, taxon_path = map(Path, sys.argv[1:8])
-taxon = sys.argv[8].strip()
-ACC = re.compile(r"([A-Z]{1,2}_[A-Z0-9]+\.\d+)")
-
-
-def panel_accessions(folder: Path) -> set[str]:
-    ids: set[str] = set()
-    if not folder.is_dir():
-        return ids
-    for path in folder.iterdir():
-        if path.suffix.lower() not in {".fa", ".fna", ".fasta"}:
-            continue
-        with path.open(encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                if not line.startswith(">"):
-                    continue
-                m = ACC.search(line)
-                if m:
-                    ids.add(m.group(1))
-                else:
-                    tok = line[1:].split()[0].split("|")[0]
-                    if tok:
-                        ids.add(tok)
-    return ids
-
-
-panel = panel_accessions(target_dir) | panel_accessions(neigh_dir)
-taxon_re = re.compile(rf"\b{re.escape(taxon)}\b", re.IGNORECASE) if taxon else None
-db_accs: list[str] = []
-taxon_hits: dict[str, str] = {}
-with titles_path.open(encoding="utf-8", errors="replace") as fh:
-    for line in fh:
-        acc, _, title = line.rstrip("\n").partition("\t")
-        if not acc:
-            continue
-        db_accs.append(acc)
-        if taxon_re is not None and taxon_re.search(title):
-            taxon_hits[acc] = title
-overlap = sorted(set(db_accs) & panel)
-drop = panel | set(taxon_hits)
-keep = [a for a in db_accs if a not in drop]
-excl_path.write_text("\n".join(overlap) + ("\n" if overlap else ""), encoding="utf-8")
-taxon_path.write_text(
-    "accession\ttitle\n" + "".join(f"{a}\t{t}\n" for a, t in sorted(taxon_hits.items())),
-    encoding="utf-8",
-)
-keep_path.write_text("\n".join(keep) + "\n", encoding="utf-8")
-print(
-    f"panel={len(panel)} db={len(db_accs)} panel_overlap={len(overlap)} "
-    f"taxon_matches={len(taxon_hits)} taxon_not_in_panel={len(set(taxon_hits) - panel)} "
-    f"keep={len(keep)}"
-)
-PY
+"$ROOT/.venv/bin/python" -m genomic_uniquity_pipeline.blast_exclusion keep \
+  --titles "$RAW_TITLES" \
+  --keep "$KEEP" \
+  --exclude "$EXCLUDE" \
+  --taxon-hits "$TAXON_EXCLUDE" \
+  --taxon "$EXCLUDE_TAXON" \
+  --targets "$TARGET_DIRS" \
+  --neighbors "$NEIGHBOR_DIRS"
 
 echo "Creating alias $OUT_DB ..."
 rm -f "${OUT_DB}.nal" "${OUT_DB}.nin" "${OUT_DB}.nhr" "${OUT_DB}.nsq" "$KEEP_BSL" 2>/dev/null || true
@@ -156,6 +112,14 @@ if [[ -n "$EXCLUDE_TAXON" ]]; then
   fi
 fi
 
+"$ROOT/.venv/bin/python" -m genomic_uniquity_pipeline.blast_exclusion stamp \
+  --output-db "$OUT_DB" \
+  --source-db "$SRC_DB" \
+  --taxon "$EXCLUDE_TAXON" \
+  --targets "$TARGET_DIRS" \
+  --neighbors "$NEIGHBOR_DIRS"
+
+if [[ "$WRITE_README" != "0" ]]; then
 cat > "$BLAST/README.md" <<'EOF'
 # Bacterial plant-pathogen BLAST database
 
@@ -177,6 +141,7 @@ Rebuild the exclusion alias after adding or removing target/neighbor FASTAs:
 
     DEPENDENCIES/rebuild_blast_excl_panel.sh
 EOF
+fi
 
 echo "=== done $(date) ==="
 echo "Set blast.broader_db -> $OUT_DB"

@@ -1,0 +1,130 @@
+{
+  "targets": [
+    "test_data/wsmv/targets"
+  ],
+  "neighbors": [
+    "test_data/wsmv/neighbors"
+  ],
+  "output_prefix": "output/wsmv",
+  "archive_dir": "output/archive",
+  "archive_label": "wsmv",
+  "open_results_in_browser": false,
+  "marker_type": "species_specific",
+  "assay": "qpcr",
+  "mappability": {
+    "k": 25,
+    "e": 2,
+    "index": "output/genmap_index_wsmv",
+    "panel": [],
+    "target_index_genomes": 20,
+    "neighbor_index_genomes_per_species": 0
+  },
+  "filters": {
+    "min_length": 70,
+    "max_length": 1000,
+    "gc_range": [
+      30,
+      55
+    ],
+    "mappability_threshold": 0.45,
+    "max_blast_hits": 0,
+    "min_target_sensitivity": 1.0,
+    "max_scored_target_contigs": 0
+  },
+  "primer3": {
+    "min_tm": 60,
+    "opt_tm": 62,
+    "max_tm": 65,
+    "probe_min_tm": 63,
+    "probe_opt_tm": 66,
+    "probe_max_tm": 69,
+    "product_range": [
+      100,
+      200
+    ],
+    "num_return": 4,
+    "template_flank": 150,
+    "min_site_conservation": 0.6,
+    "probe_min_size": 20,
+    "probe_opt_size": 28,
+    "probe_max_size": 36
+  },
+  "blast": {
+    "enabled": false,
+    "exclude_target": false,
+    "neighbor_db": "",
+    "broader_db": "",
+    "task": "blastn-short",
+    "include_probe": true,
+    "evalue": 0.001,
+    "min_identity": 80,
+    "min_query_coverage": 0.7
+  },
+  "scoring": {
+    "length": {
+      "min": 70,
+      "ideal": 150,
+      "max": 1000
+    },
+    "gc": {
+      "min": 30,
+      "ideal": 45,
+      "max": 55
+    },
+    "weights": {
+      "length": 1.0,
+      "gc": 1.0,
+      "mappability": 2.0,
+      "target_presence": 3.0,
+      "blast": 3.0,
+      "neighbor_absence": 4.0
+    }
+  },
+  "resources": {
+    "threads": 8,
+    "workers": 8,
+    "blast_workers": 8,
+    "blast_priority_workers": 2,
+    "blast_priority_cpu_pause_percent": 95,
+    "blast_cpu_pause_percent": 85,
+    "timeout_seconds": 600,
+    "max_candidates": 100,
+    "target_mismatches": 2,
+    "neighbor_mismatches": 3,
+    "seqkit_mode": "per_assembly",
+    "stop_failed_pairs": true
+  },
+  "uniqueness": {
+    "k": 31,
+    "min_target_fraction": 0.5,
+    "min_region_length": 70,
+    "max_gap": 0,
+    "method": "kmer"
+  },
+  "identity_check": {
+    "enabled": false,
+    "target_species": "Wheat streak mosaic virus",
+    "min_ani": 96.0,
+    "local_check": {
+      "enabled": false,
+      "min_ani": 95.0,
+      "min_align_fraction": 50.0,
+      "refs_per_species": 10
+    }
+  },
+  "coordinate_reference": "NC_001886.1.fna",
+  "training_log": {
+    "enabled": false,
+    "path": ""
+  },
+  "guppy": {
+    "enabled": false,
+    "model": "models/guppy.joblib",
+    "explore_regions": 0,
+    "explore_seed": null,
+    "penalty_slots": 0,
+    "novel_slots": 0
+  },
+  "reuse_unchanged_panels": true,
+  "show_tool_output": false
+}

@@ -34,6 +34,21 @@ def training_tsv(tmp_path):
     return path
 
 
+def test_a_virus_at_its_own_gc_target_is_not_an_unfamiliar_region():
+    bacterial = guppy.center_features({"marker_gc": 70, "left_tm": 62, "mup_length": 300}, guppy.TRAINING_IDEALS)
+    virus_ideals = guppy.DesignIdeals(gc=45, primer_tm=62, probe_tm=66, length=200, product=150)
+    virus = guppy.center_features({"marker_gc": 45, "left_tm": 62, "mup_length": 200}, virus_ideals)
+    assert bacterial["marker_gc"] == virus["marker_gc"] == 0
+    assert bacterial["mup_length"] == virus["mup_length"] == 0
+    bundle = {
+        "feature_space": "relative",
+        "ideals": {"gc": 70, "primer_tm": 62, "probe_tm": 70, "length": 300, "product": 150},
+        "feature_ranges": {"marker_gc": [-15.0, 10.0], "mup_length": [-220.0, 679.0]},
+    }
+    assert guppy.novel_features(bundle, {"marker_gc": 45, "mup_length": 200}, virus_ideals) == []
+    assert guppy.novel_features(bundle, {"marker_gc": 45, "mup_length": 200}) == ["marker_gc"]
+
+
 def test_train_learns_signal_and_beats_random_penalty(training_tsv, tmp_path):
     out = tmp_path / "model.joblib"
     metrics = guppy.train(training_tsv, out)

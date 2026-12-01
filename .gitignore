@@ -7,6 +7,9 @@ __pycache__/
 # Run outputs (~434 GB)
 output/
 
+# Built install zip
+dist/
+
 # Genomes and BLAST volumes (~27 GB); rebuilt from test_data/panel_records and blast_database/build_records
 test_data/target_genome/
 test_data/neighbor_genomes/
@@ -14,3 +17,7 @@ test_data/blast_database/volumes/
 test_data/blast_database/excl_panel/
 *.fna
 *.fna.gz
+
+# Genome archives. The install zip is written under dist/ and is ignored there too.
+test_data/**/_download/
+*.zip

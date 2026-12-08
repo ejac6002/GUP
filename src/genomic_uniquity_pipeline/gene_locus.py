@@ -29,6 +29,9 @@ _EFETCH_GFF = (
 )
 _COMPLEMENT = str.maketrans("ACGTRYKMBDHVN", "TGCAYRMKVHDBN")
 _GENE_TYPES = {"gene", "pseudogene"}
+# Shared Primer3 templates are not a M.U.P. region, so the row has no marker
+# coordinates. The template id carries the 1-based inclusive genome span.
+_SHARED_SPAN = re.compile(r"shared\|(?P<contig>.+):(?P<start>\d+)\.\.(?P<end>\d+)$")
 
 
 @dataclass(frozen=True)
@@ -250,28 +253,15 @@ def cache_gff(reference: Path, cache_dir: Path) -> Path | None:
     return cached if cached.stat().st_size else None
 
 
-def amplicon_interval(row: dict) -> tuple[str, int, int] | None:
-    """1-based inclusive genome span of a pair's amplicon on the annotation reference.
-
-    Primer3's right-primer coordinate is the 5' base, so the product runs from
-    ``left_start`` through ``right_start`` on the template.
-    """
-    contig = str(row.get("contig") or "").strip()
-    marker = str(row.get("sequence") or "").upper()
-    template = str(row.get("template_sequence") or "").upper()
-    start_pos = row.get("start_pos")
-    if not contig or not marker or not template or start_pos in (None, ""):
-        return None
-    offset = template.find(marker)
-    if offset < 0:
-        return None
-    template_left = int(start_pos) - 1 - offset
+def _template_primer_bounds(row: dict) -> tuple[int, int] | None:
+    """0-based inclusive primer bounds on the Primer3 template."""
     left_start = row.get("left_start")
     right_start = row.get("right_start")
     if left_start in (None, "") or right_start in (None, ""):
+        template = str(row.get("template_sequence") or "").upper()
         left = str(row.get("left") or "").upper()
         right = str(row.get("right") or "").upper()
-        if not left or not right:
+        if not template or not left or not right:
             return None
         left_start = template.find(left)
         right_site = right.translate(_COMPLEMENT)[::-1]
@@ -283,6 +273,46 @@ def amplicon_interval(row: dict) -> tuple[str, int, int] | None:
     right_start = int(right_start)
     if right_start < left_start:
         return None
+    return left_start, right_start
+
+
+def _shared_amplicon(row: dict) -> tuple[str, int, int] | None:
+    """Place a forced shared pair from ``shared|contig:start..end`` in its template id."""
+    match = _SHARED_SPAN.search(str(row.get("template_id") or "").strip())
+    if match is None:
+        return None
+    bounds = _template_primer_bounds(row)
+    if bounds is None:
+        return None
+    left_start, right_start = bounds
+    template_start = int(match.group("start"))
+    template_end = int(match.group("end"))
+    length = template_end - template_start + 1
+    if length <= 0 or left_start < 0 or right_start >= length:
+        return None
+    return match.group("contig"), template_start + left_start, template_start + right_start
+
+
+def amplicon_interval(row: dict) -> tuple[str, int, int] | None:
+    """1-based inclusive genome span of a pair's amplicon on the annotation reference.
+
+    Primer3's right-primer coordinate is the 5' base, so the product runs from
+    ``left_start`` through ``right_start`` on the template.
+    """
+    contig = str(row.get("contig") or "").strip()
+    marker = str(row.get("sequence") or "").upper()
+    template = str(row.get("template_sequence") or "").upper()
+    start_pos = row.get("start_pos")
+    if not contig or not marker or not template or start_pos in (None, ""):
+        return _shared_amplicon(row)
+    offset = template.find(marker)
+    if offset < 0:
+        return None
+    template_left = int(start_pos) - 1 - offset
+    bounds = _template_primer_bounds(row)
+    if bounds is None:
+        return None
+    left_start, right_start = bounds
     return contig, template_left + left_start + 1, template_left + right_start + 1
 
 

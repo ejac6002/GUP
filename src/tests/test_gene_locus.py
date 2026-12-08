@@ -78,6 +78,22 @@ def test_amplicon_interval_maps_template_coordinates_onto_the_reference():
     assert amplicon_interval(_row()) == ("NZ_1", 98, 105)
 
 
+def test_a_shared_template_is_placed_from_its_id():
+    whole = {
+        "template_id": "region_68|shared|NC_004750.1:2921..3111",
+        "left_start": 0,
+        "right_start": 190,
+    }
+    assert amplicon_interval(whole) == ("NC_004750.1", 2921, 3111)
+    partial = {
+        "template_id": "region_1|shared|c1:100..200",
+        "template_sequence": "N" * 20 + "ACGT" + "N" * 77,
+        "left": "ACGT",
+        "right": "ACGT",
+    }
+    assert amplicon_interval(partial) == ("c1", 120, 123)
+
+
 def test_locus_label_is_genic_intergenic_or_mixed():
     genes = parse_gff(GFF)
     assert locus_label("NZ_1", 110, 130, genes) == (

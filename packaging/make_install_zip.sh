@@ -31,7 +31,9 @@ rsync -a \
   --exclude 'test_data/bydv' \
   --exclude 'test_data/wsmv' \
   --exclude 'test_data/zymoseptoria' \
+  --exclude 'test_data/tmv' \
   --exclude '_download' \
+  --exclude 'BYDV_PAV_individual_FASTA 2' \
   "$ROOT/" "$STAGE/"
 
 PY="$ROOT/.venv/bin/python"
@@ -42,7 +44,7 @@ PYTHONDONTWRITEBYTECODE=1 "$PY" - "$STAGE" <<'PY'
 import sys
 from pathlib import Path
 
-sys.path.insert(0, sys.argv[1])
+sys.path.insert(0, str(Path(sys.argv[1]) / "src"))
 from genomic_uniquity_pipeline.app.config_form import default_config, save_config
 
 save_config(Path(sys.argv[1]) / "config" / "config.json", default_config())

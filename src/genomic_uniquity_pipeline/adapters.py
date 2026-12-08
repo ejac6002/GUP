@@ -1,7 +1,11 @@
 #adapters.py- External tool adapters using argument arrays
 import bisect
+import codecs
 import hashlib
+import os
 import re
+import select
+import signal
 import subprocess, shlex
 import csv
 import threading
@@ -136,6 +140,22 @@ def execute(argv: list[str], stdout: Path | None = None, stderr: Path | None = N
     return result
 
 
+def _release_tool_children(process: subprocess.Popen) -> None:
+    """Stop helpers the tool forked that still hold its output pipe.
+
+    GenMap checks for a new version by forking ``wget`` to
+    seqan-update.informatik.uni-tuebingen.de. That shell inherits the pipe and
+    can sit there for many minutes after ``genmap`` itself has exited, which
+    makes a read-until-EOF wait look like GenMap is still running.
+    """
+    if process.pid is None:
+        return
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError, OSError):
+        return
+
+
 def execute_streaming(
     argv: list[str],
     log: Callable[[str], None] | None = None,
@@ -145,6 +165,8 @@ def execute_streaming(
     """Run a command and stream merged stdout/stderr lines to log (or print).
 
     Handles GenMap-style carriage-return progress updates (\\r) as separate lines.
+    Returns when the command exits. A grandchild that inherited the pipe does
+    not keep the run waiting.
     """
     log_command_banner(argv)
     primary = log if log is not None else (lambda line: print(line, flush=True))
@@ -160,26 +182,53 @@ def execute_streaming(
         text=True,
         cwd=str(cwd) if cwd else None,
         bufsize=0,
+        start_new_session=True,
     )
     assert process.stdout is not None
     buffer = ""
+    # Read the pipe ourselves. select() on a text stream can miss bytes that
+    # are already sitting in the pipe, which drops GenMap's progress lines.
+    pipe = process.stdout.fileno()
+    os.set_blocking(pipe, False)
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+
+    def take(chunk: str) -> None:
+        nonlocal buffer
+        if chunk == "\r":
+            cleaned = buffer.replace("\x1b[K", "").strip("\n").strip()
+            if cleaned:
+                sink(cleaned)
+            buffer = ""
+        elif chunk == "\n":
+            cleaned = buffer.replace("\x1b[K", "").strip()
+            if cleaned:
+                sink(cleaned)
+            buffer = ""
+        else:
+            buffer += chunk
+
+    def pull() -> bool:
+        """Read whatever is already buffered. False means the pipe reached EOF."""
+        while True:
+            try:
+                data = os.read(pipe, 65536)
+            except BlockingIOError:
+                return True
+            if data == b"":
+                return False
+            for chunk in decoder.decode(data):
+                take(chunk)
+
     try:
         while True:
-            chunk = process.stdout.read(1)
-            if chunk == "":
+            ready, _, _ = select.select([pipe], [], [], 0.2)
+            if ready and not pull():
                 break
-            if chunk == "\r":
-                cleaned = buffer.replace("\x1b[K", "").strip("\n").strip()
-                if cleaned:
-                    sink(cleaned)
-                buffer = ""
-            elif chunk == "\n":
-                cleaned = buffer.replace("\x1b[K", "").strip()
-                if cleaned:
-                    sink(cleaned)
-                buffer = ""
-            else:
-                buffer += chunk
+            if process.poll() is not None:
+                pull()
+                break
+        for chunk in decoder.decode(b"", final=True):
+            take(chunk)
         leftover = buffer.replace("\x1b[K", "").strip()
         if leftover:
             sink(leftover)
@@ -188,6 +237,9 @@ def execute_streaming(
         process.kill()
         process.wait(timeout=5)
         raise
+    finally:
+        _release_tool_children(process)
+        process.stdout.close()
     if code:
         raise RuntimeError(f"Failed: {shlex.join(argv)}")
 

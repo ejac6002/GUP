@@ -125,6 +125,9 @@ int main(void) {
     if (chdir(project) != 0) {
         fail("could not open the project folder");
     }
+    char source[PATH_MAX];
+    snprintf(source, sizeof source, "%s/src", project);
+    prepend_env("PYTHONPATH", source);
 
     char library[PATH_MAX];
     find_libpython(python, library, sizeof library);

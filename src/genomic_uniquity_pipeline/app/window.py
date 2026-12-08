@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSpinBox,
     QSplitter,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
@@ -137,6 +138,12 @@ FIELD_HELP = {
         "Leave blank to use the longest target. A name left over from another "
         "organism, if that file is not in the target folder, stops the run."
     ),
+    "genmap_enabled": (
+        "Build a GenMap index and score how uniquely each region maps. "
+        "Uncheck to skip GenMap. Regions are then kept on length and GC alone, "
+        "and the mappability cutoff is not applied. M.U.P. still removes "
+        "sequence that appears in a neighbor."
+    ),
     "genmap_index": (
         "Folder where GenMap writes the index for this panel. Use a new folder "
         "for a new organism. Building the index deletes whatever is already there."
@@ -148,6 +155,14 @@ FIELD_HELP = {
     "target_index_cap": (
         "How many target genomes go into the extra GenMap index used to score targets. "
         "The coordinate reference is always included."
+    ),
+    "genmap_k": (
+        "Word length GenMap uses when it scores how uniquely a region maps. "
+        "This is separate from the M.U.P. k."
+    ),
+    "genmap_e": (
+        "Mismatches GenMap allows while mapping. A higher number treats more "
+        "similar places as the same site."
     ),
     "max_scored_contigs": (
         "Most contigs a target assembly may have and still be included in the "
@@ -171,7 +186,8 @@ FIELD_HELP = {
     "gc_max": "Highest GC percent allowed in a unique region.",
     "mappability": (
         "Minimum GenMap mappability, from 0 to 1. A unique region is kept only "
-        "when its score is at least this high. 1 means the sequence maps to one place."
+        "when its score is at least this high. 1 means the sequence maps to one place. "
+        "Ignored while GenMap is off."
     ),
     "max_blast_hits": (
         "Most blastn-short hits a pair may have in the broader database and still "
@@ -262,7 +278,41 @@ FIELD_HELP = {
     ),
     "min_region_length": (
         "Shortest run of unique k-mers M.U.P. will report, in base pairs. "
-        "The marker length filters are applied after this."
+        "The marker length filters are applied after this. A region cannot be shorter than k."
+    ),
+    "max_gap": (
+        "How many rejected k-mer starts may sit between two accepted starts and "
+        "still stay in one region. 0 keeps only consecutive k-mers. A rejected "
+        "start that occurs in a neighbor always splits the region."
+    ),
+    "template_flank": (
+        "Bases added on each side of the unique region before Primer3 designs primers. "
+        "The probe stays inside the unique region. Primers may sit in this flank. "
+        "0 designs on the unique region alone."
+    ),
+    "min_site_conservation": (
+        "Lowest share of targets a base may have and still be used in a primer or "
+        "probe, from 0 to 1. A base below this, or covered by a k-mer that occurs "
+        "in a neighbor, is kept free of oligos."
+    ),
+    "primer_min_size": "Shortest primer Primer3 may design, in bases.",
+    "primer_opt_size": "Preferred primer length, in bases.",
+    "primer_max_size": "Longest primer Primer3 may design, in bases.",
+    "probe_min_size": "Shortest probe Primer3 may design, in bases.",
+    "probe_opt_size": "Preferred probe length, in bases.",
+    "probe_max_size": "Longest probe Primer3 may design, in bases.",
+    "target_mismatches": (
+        "Mismatches allowed when SeqKit reports tolerant sensitivity. "
+        "This number is reported and does not decide a pass. A pass still requires an exact amplicon."
+    ),
+    "neighbor_mismatches": (
+        "Mismatches allowed when SeqKit looks for the amplicon in a neighbor. "
+        "A hit at this level fails the pair."
+    ),
+    "include_probe": (
+        "Search the probe in the BLAST database along with the two primers. "
+        "A hit to the probe alone, with neither primer matching that sequence, "
+        "is recorded and does not fail the pair."
     ),
     "guppy_enabled": (
         "Use the saved Guppy model to choose which regions are tested. "
@@ -379,6 +429,7 @@ class MainWindow(QMainWindow):
         self.archive_label = QLineEdit()
         self.coordinate_reference = QLineEdit()
         self.coordinate_reference.setPlaceholderText("blank uses the longest target")
+        self.genmap_enabled = QCheckBox("Run GenMap")
         self.genmap_index = QLineEdit()
         self.neighbor_per_species = self._int_box(0, 100_000)
         self.target_index_genomes = self._int_box(0, 100_000)
@@ -400,11 +451,20 @@ class MainWindow(QMainWindow):
         )
         self._add_field(panels, "Output", self._folder_row(self.output_prefix), "output")
         self._add_field(panels, "Run name", self.archive_label, "archive_label")
-        self._add_field(panels, "GenMap index", self._folder_row(self.genmap_index), "genmap_index")
+        self._add_field(panels, "", self.genmap_enabled, "genmap_enabled")
+        panels_advanced = QFormLayout()
+        self.genmap_k = self._int_box(1, 128)
+        self.genmap_e = self._int_box(0, 10)
+        self._add_field(panels_advanced, "GenMap index", self._folder_row(self.genmap_index), "genmap_index")
+        self._add_field(panels_advanced, "GenMap k", self.genmap_k, "genmap_k")
+        self._add_field(panels_advanced, "GenMap errors", self.genmap_e, "genmap_e")
         self._add_field(
-            panels, "Neighbor genomes per species", self.neighbor_per_species, "neighbor_index_cap",
+            panels_advanced, "Neighbor genomes per species", self.neighbor_per_species, "neighbor_index_cap",
         )
-        self._add_field(panels, "Target genomes in the index", self.target_index_genomes, "target_index_cap")
+        self._add_field(
+            panels_advanced, "Target genomes in the index", self.target_index_genomes, "target_index_cap",
+        )
+        panels.addRow(self._collapse("Advanced", panels_advanced))
         layout.addWidget(self._group("Panels", panels))
 
         assay = QFormLayout()
@@ -417,9 +477,11 @@ class MainWindow(QMainWindow):
         self._add_field(assay, "Marker type", self.marker_type, "marker_type")
         self._add_field(assay, "Assay", self.assay, "assay")
         self._add_field(assay, "Target species", self.target_species, "target_species")
-        self._add_field(assay, "", self.identity_enabled, "identity_enabled")
-        self._add_field(assay, "", self.local_identity, "local_identity")
-        self._add_field(assay, "Min ANI", self.min_ani, "min_ani")
+        assay_advanced = QFormLayout()
+        self._add_field(assay_advanced, "", self.identity_enabled, "identity_enabled")
+        self._add_field(assay_advanced, "", self.local_identity, "local_identity")
+        self._add_field(assay_advanced, "Min ANI", self.min_ani, "min_ani")
+        assay.addRow(self._collapse("Advanced", assay_advanced))
         layout.addWidget(self._group("Assay", assay))
 
         uniqueness = QFormLayout()
@@ -429,6 +491,10 @@ class MainWindow(QMainWindow):
         self._add_field(uniqueness, "k", self.k, "k")
         self._add_field(uniqueness, "Min target fraction", self.min_target_fraction, "min_target_fraction")
         self._add_field(uniqueness, "Min region length", self.min_region_length, "min_region_length")
+        mup_advanced = QFormLayout()
+        self.max_gap = self._int_box(0, 100_000)
+        self._add_field(mup_advanced, "Max gap", self.max_gap, "max_gap")
+        uniqueness.addRow(self._collapse("Advanced", mup_advanced))
         layout.addWidget(self._group("M.U.P.", uniqueness))
 
         filters = QFormLayout()
@@ -443,13 +509,19 @@ class MainWindow(QMainWindow):
         self._add_field(filters, "Max length", self.max_length, "max_length")
         self._add_field(filters, "GC min", self.gc_min, "gc_min")
         self._add_field(filters, "GC max", self.gc_max, "gc_max")
-        self._add_field(filters, "Mappability", self.mappability_threshold, "mappability")
-        self._add_field(filters, "Max BLAST hits", self.max_blast_hits, "max_blast_hits")
         self._add_field(filters, "Min sensitivity", self.min_target_sensitivity, "min_target_sensitivity")
-        self.max_scored_contigs = self._int_box(0, 1_000_000)
-        self._add_field(filters, "Max target contigs", self.max_scored_contigs, "max_scored_contigs")
         self.max_candidates = self._int_box(1, 100_000)
         self._add_field(filters, "Number of results", self.max_candidates, "max_candidates")
+        filters_advanced = QFormLayout()
+        self._add_field(filters_advanced, "Mappability", self.mappability_threshold, "mappability")
+        self._add_field(filters_advanced, "Max BLAST hits", self.max_blast_hits, "max_blast_hits")
+        self.max_scored_contigs = self._int_box(0, 1_000_000)
+        self._add_field(filters_advanced, "Max target contigs", self.max_scored_contigs, "max_scored_contigs")
+        self.target_mismatches = self._int_box(0, 20)
+        self.neighbor_mismatches = self._int_box(0, 20)
+        self._add_field(filters_advanced, "Target mismatches", self.target_mismatches, "target_mismatches")
+        self._add_field(filters_advanced, "Neighbor mismatches", self.neighbor_mismatches, "neighbor_mismatches")
+        filters.addRow(self._collapse("Advanced", filters_advanced))
         layout.addWidget(self._group("Filters", filters))
 
         primer3 = QFormLayout()
@@ -470,7 +542,25 @@ class MainWindow(QMainWindow):
         self._add_field(primer3, "Probe max Tm", self.probe_max_tm, "probe_max_tm")
         self._add_field(primer3, "Product min", self.product_min, "product_min")
         self._add_field(primer3, "Product max", self.product_max, "product_max")
-        self._add_field(primer3, "Pairs per region", self.num_return, "num_return")
+        primer_advanced = QFormLayout()
+        self._add_field(primer_advanced, "Pairs per region", self.num_return, "num_return")
+        self.template_flank = self._int_box(0, 10_000)
+        self.min_site_conservation = self._float_box(0, 1, 0.05, 2)
+        self.primer_min_size = self._int_box(1, 100)
+        self.primer_opt_size = self._int_box(1, 100)
+        self.primer_max_size = self._int_box(1, 100)
+        self.probe_min_size = self._int_box(1, 100)
+        self.probe_opt_size = self._int_box(1, 100)
+        self.probe_max_size = self._int_box(1, 100)
+        self._add_field(primer_advanced, "Flank", self.template_flank, "template_flank")
+        self._add_field(primer_advanced, "Min site conservation", self.min_site_conservation, "min_site_conservation")
+        self._add_field(primer_advanced, "Primer min", self.primer_min_size, "primer_min_size")
+        self._add_field(primer_advanced, "Primer opt", self.primer_opt_size, "primer_opt_size")
+        self._add_field(primer_advanced, "Primer max", self.primer_max_size, "primer_max_size")
+        self._add_field(primer_advanced, "Probe min", self.probe_min_size, "probe_min_size")
+        self._add_field(primer_advanced, "Probe opt", self.probe_opt_size, "probe_opt_size")
+        self._add_field(primer_advanced, "Probe max", self.probe_max_size, "probe_max_size")
+        primer3.addRow(self._collapse("Advanced", primer_advanced))
         layout.addWidget(self._group("Primer3", primer3))
 
         blast = QFormLayout()
@@ -483,9 +573,13 @@ class MainWindow(QMainWindow):
         self._add_field(blast, "", self.blast_enabled, "blast_enabled")
         self._add_field(blast, "Database", self._blast_row(), "broader_db")
         self._add_field(blast, "", self.exclude_target, "exclude_target")
-        self._add_field(blast, "E-value", self.evalue, "evalue")
-        self._add_field(blast, "Min identity", self.min_identity, "min_identity")
-        self._add_field(blast, "Min coverage", self.min_query_coverage, "min_query_coverage")
+        blast_advanced = QFormLayout()
+        self.include_probe = QCheckBox("Include the probe in the BLAST search")
+        self._add_field(blast_advanced, "", self.include_probe, "include_probe")
+        self._add_field(blast_advanced, "E-value", self.evalue, "evalue")
+        self._add_field(blast_advanced, "Min identity", self.min_identity, "min_identity")
+        self._add_field(blast_advanced, "Min coverage", self.min_query_coverage, "min_query_coverage")
+        blast.addRow(self._collapse("Advanced", blast_advanced))
         layout.addWidget(self._group("BLAST", blast))
 
         guppy = QFormLayout()
@@ -500,14 +594,17 @@ class MainWindow(QMainWindow):
         self.training_path = QLineEdit()
         self._add_field(guppy, "", self.guppy_enabled, "guppy_enabled")
         self._add_field(guppy, "Model", self._file_row(self.guppy_model, self._browse_model), "guppy_model")
-        self._add_field(guppy, "Explore regions", self.explore_regions, "explore_regions")
-        self._add_field(guppy, "Penalty slots", self.penalty_slots, "penalty_slots")
-        self._add_field(guppy, "Novel slots", self.novel_slots, "novel_slots")
-        self._add_field(guppy, "Explore seed", self.explore_seed, "explore_seed")
-        self._add_field(guppy, "", self.training_enabled, "training_enabled")
+        guppy_advanced = QFormLayout()
+        self._add_field(guppy_advanced, "Explore regions", self.explore_regions, "explore_regions")
+        self._add_field(guppy_advanced, "Penalty slots", self.penalty_slots, "penalty_slots")
+        self._add_field(guppy_advanced, "Novel slots", self.novel_slots, "novel_slots")
+        self._add_field(guppy_advanced, "Explore seed", self.explore_seed, "explore_seed")
+        self._add_field(guppy_advanced, "", self.training_enabled, "training_enabled")
         self._add_field(
-            guppy, "Training data", self._file_row(self.training_path, self._browse_training), "training_path"
+            guppy_advanced, "Training data",
+            self._file_row(self.training_path, self._browse_training), "training_path",
         )
+        guppy.addRow(self._collapse("Advanced", guppy_advanced))
         layout.addWidget(self._group("Guppy", guppy))
 
         flags = QFormLayout()
@@ -516,9 +613,11 @@ class MainWindow(QMainWindow):
         self.open_results = QCheckBox("Open results (--open-results)")
         self.show_tool_output = QCheckBox("Show tool output (--show-tool-output)")
         self._add_field(flags, "", self.fresh_run, "fresh")
-        self._add_field(flags, "", self.dry_run, "dry_run")
         self._add_field(flags, "", self.open_results, "open_results")
-        self._add_field(flags, "", self.show_tool_output, "show_tool_output")
+        flags_advanced = QFormLayout()
+        self._add_field(flags_advanced, "", self.dry_run, "dry_run")
+        self._add_field(flags_advanced, "", self.show_tool_output, "show_tool_output")
+        flags.addRow(self._collapse("Advanced", flags_advanced))
         layout.addWidget(self._group("Flags", flags))
         layout.addStretch(1)
 
@@ -723,6 +822,36 @@ class MainWindow(QMainWindow):
         box.setLayout(form)
         return box
 
+    def _collapse(self, title: str, form: QFormLayout) -> QWidget:
+        """A section that starts closed. Opening it shows the fields in ``form``."""
+        host = QWidget()
+        column = QVBoxLayout(host)
+        column.setContentsMargins(0, 8, 0, 0)
+        column.setSpacing(4)
+        toggle = QToolButton()
+        toggle.setObjectName("advanced-toggle")
+        toggle.setText(title)
+        toggle.setCheckable(True)
+        toggle.setChecked(False)
+        toggle.setArrowType(Qt.ArrowType.RightArrow)
+        toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        toggle.setCursor(Qt.CursorShape.PointingHandCursor)
+        toggle.setStyleSheet("QToolButton { border: none; font-weight: 600; padding: 2px 0; }")
+        toggle.setToolTip("More settings for this section. Closed until you open it.")
+        toggle.setToolTipDuration(_TIP_MS)
+        body = QWidget()
+        body.setLayout(form)
+        body.setVisible(False)
+
+        def show_body(opened: bool) -> None:
+            toggle.setArrowType(Qt.ArrowType.DownArrow if opened else Qt.ArrowType.RightArrow)
+            body.setVisible(opened)
+
+        toggle.toggled.connect(show_body)
+        column.addWidget(toggle)
+        column.addWidget(body)
+        return host
+
     def _folder_row(self, edit: QLineEdit) -> QWidget:
         row = QWidget()
         layout = QHBoxLayout(row)
@@ -756,7 +885,7 @@ class MainWindow(QMainWindow):
             self.coordinate_reference.setText(Path(chosen).name)
 
     def _browse_model(self) -> None:
-        start = self.guppy_model.text().strip() or str(repo_root() / "models" / "guppy.joblib")
+        start = self.guppy_model.text().strip() or str(repo_root() / "src" / "models" / "guppy.joblib")
         dialog = QFileDialog(self, "Guppy model", start, "Guppy model (*.joblib);;All files (*)")
         dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
         dialog.setOption(QFileDialog.Option.DontConfirmOverwrite, True)
@@ -919,7 +1048,10 @@ class MainWindow(QMainWindow):
         self.local_identity.setChecked(form.local_identity)
         self.min_ani.setValue(form.min_ani)
         self.coordinate_reference.setText(form.coordinate_reference)
+        self.genmap_enabled.setChecked(form.genmap_enabled)
         self.genmap_index.setText(form.genmap_index)
+        self.genmap_k.setValue(form.genmap_k)
+        self.genmap_e.setValue(form.genmap_e)
         self.neighbor_per_species.setValue(form.neighbor_per_species)
         self.target_index_genomes.setValue(form.target_index_genomes)
         self.min_length.setValue(form.min_length)
@@ -936,6 +1068,14 @@ class MainWindow(QMainWindow):
         self.product_min.setValue(form.product_min)
         self.product_max.setValue(form.product_max)
         self.num_return.setValue(form.num_return)
+        self.template_flank.setValue(form.template_flank)
+        self.min_site_conservation.setValue(form.min_site_conservation)
+        self.primer_min_size.setValue(form.primer_min_size)
+        self.primer_opt_size.setValue(form.primer_opt_size)
+        self.primer_max_size.setValue(form.primer_max_size)
+        self.probe_min_size.setValue(form.probe_min_size)
+        self.probe_opt_size.setValue(form.probe_opt_size)
+        self.probe_max_size.setValue(form.probe_max_size)
         self.probe_min_tm.setValue(form.probe_min_tm)
         self.probe_opt_tm.setValue(form.probe_opt_tm)
         self.probe_max_tm.setValue(form.probe_max_tm)
@@ -945,10 +1085,14 @@ class MainWindow(QMainWindow):
         self.evalue.setText(f"{form.evalue:.6g}")
         self.min_identity.setValue(form.min_identity)
         self.min_query_coverage.setValue(form.min_query_coverage)
+        self.include_probe.setChecked(form.include_probe)
         self.k.setValue(form.k)
         self.min_target_fraction.setValue(form.min_target_fraction)
         self.min_region_length.setValue(form.min_region_length)
+        self.max_gap.setValue(form.max_gap)
         self.max_candidates.setValue(form.max_candidates)
+        self.target_mismatches.setValue(form.target_mismatches)
+        self.neighbor_mismatches.setValue(form.neighbor_mismatches)
         self.guppy_enabled.setChecked(form.guppy_enabled)
         self.guppy_model.setText(form.guppy_model)
         self.explore_regions.setValue(form.explore_regions)
@@ -1002,9 +1146,12 @@ class MainWindow(QMainWindow):
             local_identity=self.local_identity.isChecked(),
             min_ani=self.min_ani.value(),
             coordinate_reference=self.coordinate_reference.text(),
+            genmap_enabled=self.genmap_enabled.isChecked(),
             genmap_index=self.genmap_index.text(),
             neighbor_per_species=self.neighbor_per_species.value(),
             target_index_genomes=self.target_index_genomes.value(),
+            genmap_k=self.genmap_k.value(),
+            genmap_e=self.genmap_e.value(),
             min_length=self.min_length.value(),
             max_length=self.max_length.value(),
             gc_min=self.gc_min.value(),
@@ -1019,6 +1166,14 @@ class MainWindow(QMainWindow):
             product_min=self.product_min.value(),
             product_max=self.product_max.value(),
             num_return=self.num_return.value(),
+            template_flank=self.template_flank.value(),
+            min_site_conservation=self.min_site_conservation.value(),
+            primer_min_size=self.primer_min_size.value(),
+            primer_opt_size=self.primer_opt_size.value(),
+            primer_max_size=self.primer_max_size.value(),
+            probe_min_size=self.probe_min_size.value(),
+            probe_opt_size=self.probe_opt_size.value(),
+            probe_max_size=self.probe_max_size.value(),
             probe_min_tm=self.probe_min_tm.value(),
             probe_opt_tm=self.probe_opt_tm.value(),
             probe_max_tm=self.probe_max_tm.value(),
@@ -1028,10 +1183,14 @@ class MainWindow(QMainWindow):
             evalue=evalue,
             min_identity=self.min_identity.value(),
             min_query_coverage=self.min_query_coverage.value(),
+            include_probe=self.include_probe.isChecked(),
             k=self.k.value(),
             min_target_fraction=self.min_target_fraction.value(),
             min_region_length=self.min_region_length.value(),
+            max_gap=self.max_gap.value(),
             max_candidates=self.max_candidates.value(),
+            target_mismatches=self.target_mismatches.value(),
+            neighbor_mismatches=self.neighbor_mismatches.value(),
             guppy_enabled=self.guppy_enabled.isChecked(),
             guppy_model=self.guppy_model.text(),
             explore_regions=self.explore_regions.value(),
@@ -1415,7 +1574,10 @@ class MainWindow(QMainWindow):
         self._stop.setEnabled(running)
 
     def _note_missing_tools(self) -> None:
-        missing = [name for name in _MISSING_TOOLS if shutil.which(name) is None]
+        required = _MISSING_TOOLS
+        if not self.genmap_enabled.isChecked():
+            required = tuple(name for name in required if name != "genmap")
+        missing = [name for name in required if shutil.which(name) is None]
         if missing:
             self._log.appendPlainText(
                 "missing tools on PATH: " + ", ".join(missing)

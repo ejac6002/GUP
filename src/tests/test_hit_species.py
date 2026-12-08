@@ -108,6 +108,7 @@ def test_evaluate_lists_species_of_neighbor_hits(tmp_path):
     assert row["seqkit_hit_species"] == (
         "missing: GCF_000000001.1 | neighbors: Leifsonia aquatica (2); Curtobacterium flaccumfaciens (1)"
     )
+    assert row["region_missing_targets"] == "GCF_000000001.1"
 
     [row] = legacy.evaluate(
         [primer], tests, targets, neighbors, args,
@@ -120,11 +121,16 @@ def test_evaluate_lists_species_of_neighbor_hits(tmp_path):
 
 def test_only_passing_rows_list_their_misses():
     rows = [
-        {"pass": True, "seqkit_hit_species": "missing: GCF_1.1"},
-        {"pass": False, "seqkit_hit_species": "missing: GCF_1.1 | neighbors: Leifsonia aquatica (2)"},
-        {"pass": False, "seqkit_hit_species": "neighbors: Leifsonia aquatica (1)"},
+        {"pass": True, "seqkit_hit_species": "missing: GCF_1.1", "region_missing_targets": "GCF_1.1"},
+        {"pass": False, "seqkit_hit_species": "missing: GCF_1.1 | neighbors: Leifsonia aquatica (2)", "region_missing_targets": "GCF_1.1"},
+        {"pass": False, "seqkit_hit_species": "neighbors: Leifsonia aquatica (1)", "region_missing_targets": ""},
     ]
     label_seqkit_hits(rows, {"GCF_1.1": "Clavibacter michiganensis strain C8"})
+    assert [row["region_missing_targets"] for row in rows] == [
+        "GCF_1.1 (Clavibacter michiganensis strain C8)",
+        "GCF_1.1 (Clavibacter michiganensis strain C8)",
+        "",
+    ]
     assert [row["seqkit_hit_species"] for row in rows] == [
         "missing: GCF_1.1 (Clavibacter michiganensis strain C8)",
         "neighbors: Leifsonia aquatica (2)",

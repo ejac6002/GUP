@@ -207,7 +207,10 @@ def open_tool_output_terminal(log_path: Path) -> str | None:
     # Keep the venv launcher path — Path.resolve() follows symlinks to the bare
     # uv/cpython binary and drops site-packages (ModuleNotFoundError).
     python = str(Path(sys.executable))
-    project_root = Path(__file__).resolve().parent.parent
+    from .app.config_form import repo_root
+
+    project_root = repo_root()
+    package_parent = Path(__file__).resolve().parent.parent
     parent_pid = os.getpid()
 
     def _sh_escape(value: str) -> str:
@@ -215,12 +218,13 @@ def open_tool_output_terminal(log_path: Path) -> str | None:
 
     python_q = _sh_escape(python)
     root_q = _sh_escape(str(project_root))
+    source_q = _sh_escape(str(package_parent))
     log_q = _sh_escape(str(log_path))
     title_escaped = _sh_escape(_TOOL_OUTPUT_WINDOW_TITLE)
     watch_cmd = (
         f'clear; printf \'\\033]0;{title_escaped}\\007\'; '
         f'cd "{root_q}" && '
-        f'PYTHONPATH="{root_q}${{PYTHONPATH:+:$PYTHONPATH}}" '
+        f'PYTHONPATH="{source_q}${{PYTHONPATH:+:$PYTHONPATH}}" '
         f'"{python_q}" -m genomic_uniquity_pipeline.tool_output '
         f'--watch "{log_q}" --parent-pid {parent_pid}'
     )

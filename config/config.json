@@ -1,13 +1,13 @@
 {
   "targets": [
-    "test_data/bydv/targets"
+    "test_data/bydv/targets_pav10b"
   ],
   "neighbors": [
     "test_data/bydv/neighbors"
   ],
-  "output_prefix": "output/bydv",
+  "output_prefix": "output/bydv23",
   "archive_dir": "output/archive",
-  "archive_label": "bydv",
+  "archive_label": "bydv23",
   "open_results_in_browser": false,
   "marker_type": "species_specific",
   "assay": "qpcr",
@@ -17,37 +17,41 @@
     "index": "output/genmap_index_bydv",
     "panel": [],
     "target_index_genomes": 20,
-    "neighbor_index_genomes_per_species": 0
+    "neighbor_index_genomes_per_species": 0,
+    "enabled": false
   },
   "filters": {
-    "min_length": 50,
+    "min_length": 30,
     "max_length": 1000,
     "gc_range": [
-      40,
-      59
+      30,
+      65
     ],
-    "mappability_threshold": 0.1,
+    "mappability_threshold": 0.2,
     "max_blast_hits": 0,
-    "min_target_sensitivity": 1.0,
+    "min_target_sensitivity": 0.99,
     "max_scored_target_contigs": 0
   },
   "primer3": {
-    "min_tm": 60,
-    "opt_tm": 62,
-    "max_tm": 65,
-    "probe_min_tm": 63,
-    "probe_opt_tm": 66,
-    "probe_max_tm": 69,
+    "min_tm": 50.0,
+    "opt_tm": 60,
+    "max_tm": 65.0,
+    "min_size": 18,
+    "opt_size": 20,
+    "max_size": 30,
+    "probe_min_tm": 60.0,
+    "probe_opt_tm": 68,
+    "probe_max_tm": 75.0,
+    "probe_min_size": 18,
+    "probe_opt_size": 24,
+    "probe_max_size": 30,
     "product_range": [
-      100,
-      200
+      60,
+      250
     ],
     "num_return": 4,
-    "template_flank": 150,
-    "min_site_conservation": 0.6,
-    "probe_min_size": 20,
-    "probe_opt_size": 28,
-    "probe_max_size": 36
+    "template_flank": 250,
+    "min_site_conservation": 0.25
   },
   "blast": {
     "enabled": false,
@@ -62,14 +66,14 @@
   },
   "scoring": {
     "length": {
-      "min": 50,
-      "ideal": 150,
+      "min": 30,
+      "ideal": 80,
       "max": 1000
     },
     "gc": {
-      "min": 40,
-      "ideal": 49,
-      "max": 59
+      "min": 30,
+      "ideal": 47,
+      "max": 65
     },
     "weights": {
       "length": 1.0,
@@ -88,16 +92,16 @@
     "blast_priority_cpu_pause_percent": 95,
     "blast_cpu_pause_percent": 85,
     "timeout_seconds": 600,
-    "max_candidates": 100,
+    "max_candidates": 150,
     "target_mismatches": 2,
-    "neighbor_mismatches": 3,
+    "neighbor_mismatches": 2,
     "seqkit_mode": "per_assembly",
     "stop_failed_pairs": true
   },
   "uniqueness": {
-    "k": 31,
-    "min_target_fraction": 0.5,
-    "min_region_length": 50,
+    "k": 30,
+    "min_target_fraction": 0.25,
+    "min_region_length": 30,
     "max_gap": 0,
     "method": "kmer"
   },
@@ -112,14 +116,14 @@
       "refs_per_species": 10
     }
   },
-  "coordinate_reference": "NC_004750.1.fna",
+  "coordinate_reference": "NC_004750.1.fasta",
   "training_log": {
     "enabled": false,
     "path": ""
   },
   "guppy": {
     "enabled": false,
-    "model": "models/guppy.joblib",
+    "model": "src/models/guppy.joblib",
     "explore_regions": 0,
     "explore_seed": null,
     "penalty_slots": 0,

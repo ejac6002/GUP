@@ -70,6 +70,7 @@ else
 fi
 
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 exec "$PY" -m genomic_uniquity_pipeline.cpu_limit --limit "$CPU_LIMIT_PERCENT" -- \
   "$PY" -m genomic_uniquity_pipeline.pipeline --config "$CONFIG" ${EXTRA[@]+"${EXTRA[@]}"}
 # --- END AGENT-ADDED CODE ---

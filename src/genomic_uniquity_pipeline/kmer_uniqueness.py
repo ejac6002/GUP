@@ -16,7 +16,7 @@ import math
 from array import array
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Sequence
 
@@ -249,6 +249,22 @@ def _accepted_starts_on_sequence(
     return accepted
 
 
+def _neighbor_kmer_starts(sequence: str, neighbor_kmers: set[int], k: int) -> set[int]:
+    """0-based starts whose k-mer occurs in at least one neighbor."""
+    if not neighbor_kmers:
+        return set()
+    return {
+        start
+        for start, packed in _iter_canonical_kmers(sequence, k)
+        if packed in neighbor_kmers
+    }
+
+
+def _gap_contains_neighbor(prev: int, start: int, neighbor_starts: set[int]) -> bool:
+    """True when a skipped k-mer start between two accepted starts is in a neighbor."""
+    return any(pos in neighbor_starts for pos in range(prev + 1, start))
+
+
 def _merge_accepted_stretches(
     sequence: str,
     accepted: Sequence[tuple[int, int]],
@@ -258,10 +274,17 @@ def _merge_accepted_stretches(
     n_targets: int,
     min_len: int,
     max_gap: int = 0,
+    neighbor_starts: set[int] | None = None,
 ) -> list[UniqueRegion]:
-    """Merge accepted k-mer starts into regions; allow gaps of ≤ max_gap bases."""
+    """Merge accepted k-mer starts into regions; allow gaps of ≤ max_gap bases.
+
+    A gap that contains a neighbor k-mer is a hard split. The unique stretch
+    on each side is kept on its own, so neighbor sequence in between cannot
+    pull the island into a longer region that later filters throw out.
+    """
     if not accepted:
         return []
+    blocked = neighbor_starts or set()
     regions: list[UniqueRegion] = []
     run_start = accepted[0][0]
     prev = run_start
@@ -291,7 +314,8 @@ def _merge_accepted_stretches(
 
     for start, hits in accepted[1:]:
         # Consecutive starts differ by 1; a skipped base widens the start gap by 1.
-        if start - prev <= 1 + gap:
+        # Neighbor k-mers in that skip end the region even when the skip is short.
+        if start - prev <= 1 + gap and not _gap_contains_neighbor(prev, start, blocked):
             prev = start
             hit_list.append(hits)
             continue
@@ -317,8 +341,9 @@ def discover_unique_regions_on_representative(
     """Walk the representative and merge stretches meeting the uniqueness gate.
 
     ``max_gap`` allows up to that many skipped bases between accepted k-mer
-    starts (0 = strict consecutive). Gap bases are still included in the
-    extracted sequence so downstream filters can reject weak islands.
+    starts (0 = strict consecutive). A skip that includes a neighbor k-mer
+    starts a new region, so the unique island is not glued to sequence that
+    matches a neighbor. Other skips are still included in the region.
     """
     k = _validate_k(k)
     if n_targets <= 0:
@@ -349,6 +374,7 @@ def discover_unique_regions_on_representative(
                 n_targets=n_targets,
                 min_len=min_len,
                 max_gap=max_gap,
+                neighbor_starts=_neighbor_kmer_starts(sequence, neighbor_kmers, k),
             )
         )
     return regions
@@ -504,6 +530,33 @@ def regions_to_fasta_records(regions: Sequence[UniqueRegion]) -> list[FastaRecor
     return records
 
 
+def _neighbor_covered_bases(
+    sequence: str,
+    neighbor_kmers: set[int],
+    k: int,
+    target_counts: dict[int, int] | None = None,
+    n_targets: int | None = None,
+) -> np.ndarray:
+    """1 where a base should be kept free of oligos because a neighbor carries that word.
+
+    A neighbor word paints every base it covers. A word that is in every target
+    and in no neighbor paints those bases back: the neighbor word hangs into the
+    next oligo, and that oligo is still present in every target.
+    """
+    covered = np.zeros(len(sequence), dtype=np.uint8)
+    protect = np.zeros(len(sequence), dtype=np.uint8)
+    if not neighbor_kmers and not target_counts:
+        return covered
+    full = int(n_targets or 0)
+    for start, packed in _iter_canonical_kmers(sequence, k):
+        if neighbor_kmers and packed in neighbor_kmers:
+            covered[start:start + k] = 1
+        elif full and target_counts is not None and target_counts.get(packed, 0) >= full:
+            protect[start:start + k] = 1
+    covered[protect.astype(bool)] = 0
+    return covered
+
+
 def write_conservation_track(
     representative: Path,
     target_counts: dict[int, int],
@@ -511,16 +564,29 @@ def write_conservation_track(
     *,
     k: int,
     n_targets: int,
+    neighbor_kmers: set[int] | None = None,
 ) -> Path:
-    """Save, per representative contig, how many targets contain the k-mer starting at each base."""
+    """Save, per representative contig, how many targets contain the k-mer starting at each base.
+
+    When ``neighbor_kmers`` is given, also save which bases are covered by a
+    word that occurs in a neighbor, so Primer3 can keep primers off that sequence.
+    A base covered by a word present in every target is left clear: a neighbor
+    word that only hangs into that oligo does not remove it.
+    """
     names: list[str] = []
     arrays: dict[str, np.ndarray] = {}
+    blocked = neighbor_kmers or set()
     for index, record in enumerate(read_fasta(representative)):
-        hits = np.zeros(len(record.sequence), dtype=np.uint16)
-        for start, packed in _iter_canonical_kmers(record.sequence.upper(), k):
+        sequence = record.sequence.upper()
+        hits = np.zeros(len(sequence), dtype=np.uint16)
+        for start, packed in _iter_canonical_kmers(sequence, k):
             hits[start] = target_counts.get(packed, 0)
         names.append(record.id.split()[0])
         arrays[f"c{index}"] = hits
+        if neighbor_kmers is not None:
+            arrays[f"n{index}"] = _neighbor_covered_bases(
+                sequence, blocked, k, target_counts=target_counts, n_targets=n_targets,
+            )
     np.savez_compressed(
         path, contigs=np.array(names), n_targets=n_targets, k=k, **arrays,
     )
@@ -538,13 +604,67 @@ class ConservationTrack:
     kmer_hits: dict[str, np.ndarray]
     n_targets: int
     k: int
+    neighbor_bases: dict[str, np.ndarray] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path) -> "ConservationTrack":
         with np.load(path) as data:
             names = [str(name) for name in data["contigs"]]
             hits = {name: data[f"c{index}"] for index, name in enumerate(names)}
-            return cls(hits, int(data["n_targets"]), int(data["k"]))
+            neighbor = {
+                name: data[f"n{index}"]
+                for index, name in enumerate(names)
+                if f"n{index}" in data.files
+            }
+            return cls(hits, int(data["n_targets"]), int(data["k"]), neighbor)
+
+    def neighbor_spans(self, contig: str, left: int, right: int) -> list[tuple[int, int]]:
+        """``(offset, length)`` runs in 0-based ``[left, right)`` covered by a neighbor k-mer."""
+        covered = self.neighbor_bases.get(contig)
+        if covered is None or left < 0 or right > len(covered) or right <= left:
+            return []
+        spans: list[tuple[int, int]] = []
+        run_start = None
+        for offset, flagged in enumerate(covered[left:right].tolist()):
+            if flagged and run_start is None:
+                run_start = offset
+            elif not flagged and run_start is not None:
+                spans.append((run_start, offset - run_start))
+                run_start = None
+        if run_start is not None:
+            spans.append((run_start, len(covered[left:right]) - run_start))
+        return spans
+
+    def shared_runs(self, contig: str, min_length: int) -> list[tuple[int, int]]:
+        """0-based ``[start, end)`` runs covered only by words present in every target.
+
+        A base counts when some k-mer covering it is in every target and the
+        neighbor mask is clear across that k-mer. Without a neighbor mask there
+        is no way to tell those words from a word that is also in a neighbor.
+        """
+        hits = self.kmer_hits.get(contig)
+        blocked = self.neighbor_bases.get(contig)
+        if hits is None or blocked is None or not self.n_targets or self.k < 1:
+            return []
+        covered = np.zeros(len(hits), dtype=np.uint8)
+        full = int(self.n_targets)
+        k = int(self.k)
+        for start in range(len(hits) - k + 1):
+            if int(hits[start]) != full or int(blocked[start:start + k].sum()) != 0:
+                continue
+            covered[start:start + k] = 1
+        runs: list[tuple[int, int]] = []
+        run_start = None
+        for index, flagged in enumerate(covered.tolist()):
+            if flagged and run_start is None:
+                run_start = index
+            elif not flagged and run_start is not None:
+                if index - run_start >= min_length:
+                    runs.append((run_start, index))
+                run_start = None
+        if run_start is not None and len(covered) - run_start >= min_length:
+            runs.append((run_start, len(covered)))
+        return runs
 
     def base_fractions(self, contig: str, start: int, end: int) -> np.ndarray | None:
         """Share of targets for each base in 0-based ``[start, end)``: best k-mer covering it."""
@@ -730,7 +850,9 @@ def run_kmer_uniqueness(
             "Neighbors should be related species, not more copies of the organism you are designing for.",
         )
 
-    # Neighbor-shared k-mers are counted too: Primer3 may place primers in the flanks.
+    # Neighbor-shared k-mers are counted too. Bases that belong only to those
+    # words are saved on the conservation track so Primer3 will not place an
+    # oligo on them. A word present in every target stays available.
     status(
         f"counting all representative k-mers across {n_targets} target(s) "
         f"(workers={max(1, int(workers))})"
@@ -751,7 +873,8 @@ def run_kmer_uniqueness(
     emit_progress(n_neighbors + 1 + n_targets)
 
     write_conservation_track(
-        rep_path, target_counts, work / CONSERVATION_FILE, k=k, n_targets=n_targets,
+        rep_path, target_counts, work / CONSERVATION_FILE,
+        k=k, n_targets=n_targets, neighbor_kmers=neighbor_kmers,
     )
     status(f"per-base target conservation → {CONSERVATION_FILE}")
 

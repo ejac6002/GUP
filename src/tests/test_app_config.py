@@ -29,8 +29,11 @@ def test_unchanged_form_keeps_hidden_settings():
     cfg = load_config(default_config_path())
     updated = apply_run_form(cfg, RunForm.from_config(cfg))
     validate_config(_runnable(updated))
-    for key in ("guppy", "scoring", "resources", "training_log", "mappability"):
+    for key in ("guppy", "scoring", "resources", "training_log"):
         assert updated[key] == cfg[key]
+    expected_map = dict(cfg["mappability"])
+    expected_map["enabled"] = bool(cfg["mappability"].get("enabled", True))
+    assert updated["mappability"] == expected_map
     assert updated.get("coordinate_reference", "") == (cfg.get("coordinate_reference") or "")
     assert updated["uniqueness"] == cfg["uniqueness"]
     assert updated["filters"] == cfg["filters"]
@@ -49,6 +52,7 @@ def test_edits_touch_only_the_requested_fields():
     form.targets = "/tmp/targets"
     updated = apply_run_form(cfg, form)
     assert updated["uniqueness"]["min_target_fraction"] == 0.5
+    assert updated["uniqueness"]["max_gap"] == cfg["uniqueness"]["max_gap"]
     assert updated["uniqueness"]["k"] == cfg["uniqueness"]["k"]
     assert updated["uniqueness"]["method"] == "kmer"
     assert updated["blast"]["enabled"] is False
@@ -109,6 +113,7 @@ def test_new_organism_settings_from_the_form_are_enough_to_run():
     assert updated["scoring"]["gc"]["ideal"] == cfg["scoring"]["gc"]["ideal"]
     assert updated["primer3"]["probe_min_tm"] == cfg["primer3"]["probe_min_tm"]
 
+    form.genmap_enabled = True
     form.genmap_index = "  "
     try:
         apply_run_form(cfg, form)
@@ -116,6 +121,11 @@ def test_new_organism_settings_from_the_form_are_enough_to_run():
         assert "GenMap index" in str(exc)
     else:
         raise AssertionError("a blank GenMap index should be rejected")
+
+    form.genmap_enabled = False
+    updated = apply_run_form(cfg, form)
+    assert updated["mappability"]["enabled"] is False
+    validate_config(_runnable(updated))
 
 
 def test_extra_panel_folders_stay_until_the_first_changes():
@@ -255,13 +265,29 @@ def test_probe_tm_and_genmap_caps_round_trip():
     form.probe_min_tm = 64
     form.neighbor_per_species = 1
     form.target_index_genomes = 5
+    form.max_gap = 4
+    form.template_flank = 80
+    form.min_site_conservation = 0.4
+    form.genmap_k = 21
+    form.target_mismatches = 1
+    form.neighbor_mismatches = 3
+    form.include_probe = False
     updated = apply_run_form(cfg, form)
     assert updated["primer3"]["probe_min_tm"] == 64
     assert updated["primer3"]["probe_opt_tm"] == cfg["primer3"]["probe_opt_tm"]
     assert updated["mappability"]["neighbor_index_genomes_per_species"] == 1
     assert updated["mappability"]["target_index_genomes"] == 5
-    assert updated["mappability"]["k"] == cfg["mappability"]["k"]
+    assert updated["mappability"]["k"] == 21
     assert updated["mappability"]["e"] == cfg["mappability"]["e"]
+    assert updated["uniqueness"]["max_gap"] == 4
+    assert updated["primer3"]["template_flank"] == 80
+    assert updated["primer3"]["min_site_conservation"] == 0.4
+    assert updated["primer3"]["min_size"] == cfg["primer3"]["min_size"]
+    assert updated["resources"]["target_mismatches"] == 1
+    assert updated["resources"]["neighbor_mismatches"] == 3
+    assert updated["resources"]["workers"] == cfg["resources"]["workers"]
+    assert updated["blast"]["include_probe"] is False
+    assert updated["blast"]["task"] == cfg["blast"]["task"]
 
 
 def test_scoring_gc_follows_the_filters():

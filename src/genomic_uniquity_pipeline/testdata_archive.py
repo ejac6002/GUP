@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .app.config_form import repo_root
 from .pipeline import (
     _IGNORE_OUTPUT_NAMES,
     archive_destination_name,
@@ -38,7 +39,7 @@ from .pipeline import (
 
 _RUN_DIR_PATTERN = re.compile(r"^run_(\d+)_(.+)$")
 _DATETIME_DIR_PATTERN = re.compile(r"^(\d{8})_(\d{6})_(.+)$")
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = repo_root()
 _DEFAULT_TESTDATA = _REPO_ROOT / "TestDataArchive"
 _GENMAP_COPY_NAME = "genmap_index"
 _GENMAP_PROVENANCE_NAME = "genmap_index_provenance.txt"

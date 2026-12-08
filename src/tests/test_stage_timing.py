@@ -125,6 +125,30 @@ def test_panel_bytes_and_region_count_resize_the_long_stages(tmp_path):
     assert target_bytes == reference.stat().st_size + other.stat().st_size
 
 
+def test_a_virus_panel_with_blast_off_is_measured_in_seconds():
+    quiet = estimate_stage_seconds(
+        n_targets=39, n_neighbors=67, max_candidates=100, workers=8,
+        seqkit_mode="per_assembly",
+        target_bytes=227_000, neighbor_bytes=390_000,
+        genmap_bytes=400_000, target_index_bytes=120_000,
+        blast=False, region_count=15,
+    )
+    assert sum(quiet.values()) < 45
+    assert quiet["BLAST"] == 0.5
+    assert quiet["MUP"] < 5
+    assert quiet["GenMap"] < 10
+    assert quiet["Primer3"] == 0.6 * 15
+    off = estimate_stage_seconds(
+        n_targets=39, n_neighbors=67, max_candidates=100, workers=8,
+        seqkit_mode="per_assembly",
+        target_bytes=227_000, neighbor_bytes=390_000,
+        genmap_bytes=400_000, target_index_bytes=120_000,
+        blast=False, genmap=False, region_count=15,
+    )
+    assert off["GenMap"] == 0.5
+    assert off["k-mer evidence"] == 0.5
+
+
 def test_reused_stages_shrink_to_a_sliver():
     estimate = {"MUP": 300.0, "GenMap": 600.0, "SeqKit": 3600.0, "BLAST": 400.0}
     history = {"SeqKit": 4000.0}

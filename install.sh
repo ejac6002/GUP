@@ -6,12 +6,11 @@
 #   ./install.sh --desktop --open
 #   ./install.sh --gui
 #
-# Set REPO_URL before sharing a one-file download. It stays empty here because
-# this copy already contains the program. A double-click of the Install app
-# runs this script with --gui.
+# A double-click of the Install app runs this script with --gui. REPO_URL is
+# used only when this file is run by itself, outside a project folder.
 set -euo pipefail
 
-REPO_URL="https://github.com/red5warthunder-cpu/GUP.git"
+REPO_URL="https://github.com/ejac6002/GUP.git"
 
 GUI=0
 DESKTOP=""
@@ -81,6 +80,7 @@ if [[ ! -f "$ROOT/run_app.sh" ]]; then
 fi
 
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 
 gui_yes() {
   local answer
@@ -137,6 +137,8 @@ if ! "$ROOT/.venv/bin/pip" install -r "$ROOT/requirements.txt"; then
 
 How to fix it: Check the network connection, then run ./install.sh again."
 fi
+SITE="$("$ROOT/.venv/bin/python" -c 'import site; print(site.getsitepackages()[0])')"
+printf '%s\n' "$ROOT/src" > "$SITE/gup_src.pth"
 
 export MAMBA_ROOT_PREFIX="${HOME}/micromamba"
 export PATH="${HOME}/.local/bin:${PATH}"

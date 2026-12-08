@@ -46,7 +46,7 @@ Or:
 
 ```bash
 export PATH="$HOME/micromamba/envs/genomic-uniquity-tools/bin:$PATH"
-.venv/bin/python -m genomic_uniquity_pipeline.pipeline --config config/config.json
+PYTHONPATH=src .venv/bin/python -m genomic_uniquity_pipeline.pipeline --config config/config.json
 ```
 
 Results: open `output/.../results.html` in a browser.

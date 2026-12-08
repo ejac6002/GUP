@@ -25,4 +25,5 @@ else
 fi
 
 cd "$ROOT"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 exec "$PY" -m genomic_uniquity_pipeline.app

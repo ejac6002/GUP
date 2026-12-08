@@ -14,6 +14,11 @@ def score_marker(marker: Marker, cfg: dict) -> Marker:
     gc_pct = marker.gc_content * 100 if marker.gc_content <= 1 else marker.gc_content
     gc_score = triangular(gc_pct, cfg["gc"]["min"], cfg["gc"]["ideal"], cfg["gc"]["max"])
     map_score = max(0.0, min(1.0, marker.kmer_mappability_score or 0.0))
+    # A disabled GenMap stage has no measurement. Leave that weight out so every
+    # region is not ranked as if it failed mappability.
+    skip_mappability = (
+        marker.kmer_mappability_score is None and "genmap_disabled" in marker.notes
+    )
     target_score = max(0.0, min(1.0, marker.presence_fraction_targets or 0.0))
     blast_score = (1.0 / (1.0 + marker.blast_off_target_hits)
                    if marker.blast_off_target_hits is not None else 1.0)
@@ -26,6 +31,9 @@ def score_marker(marker: Marker, cfg: dict) -> Marker:
                   "blast": blast_score,
                   "neighbor_absence": neighbor_score
                   }
+    if skip_mappability:
+        components.pop("mappability")
+        w = {name: weight for name, weight in w.items() if name != "mappability"}
     denom = sum(w.values()) or 1.0
     marker.score = 100.0 * sum(w[name] * components[name] for name in components) / denom
     marker.score_components = components

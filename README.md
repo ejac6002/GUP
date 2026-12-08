@@ -1,20 +1,48 @@
 **G.U.P.**
 **Genomic Uniquity Pipeline**
 
-Panel-agnostic in-silico pipeline for discovering, scoring, and evaluating genome-specific marker regions and diagnostic primer candidates. Current test configs use bacterial panels (e.g. *Clavibacter*); the same workflow applies to viral or other nucleotide panels.
-
-The main runnable path (`./run_pipeline.sh` → `pipeline.py`) coordinates **M.U.P.** (Marker Uniquity Probability), **GenMap**, **Primer3**, **SeqKit**, and **blastn** off-target checks.
+In-silico pipeline that finds sequence present in a target panel and absent from a neighbor panel, then designs and tests diagnostic primers on that sequence. The same stages run for bacteria, fungi, and viruses. `./run_pipeline.sh` and the desktop app (`./run_app.sh`) both run this sequence from `config/config.json`.
 
 Config and panels under this repo are for development/testing unless you deliberately point them at study data. Wet-lab validation is still required for any assay claims.
 
 Evan Jacob  
 [evan.jacob@okstate.edu](mailto:evan.jacob@okstate.edu)
 
+## -- The process --
+
+A run reads the config, resolves the target and neighbor FASTAs, and then walks the stages below. Only `.fa`, `.fna`, and `.fasta` files directly inside each panel folder are read. `coordinate_reference` must be the file name of one genome in the target folder; a blank value uses the longest target. Coordinates, the annotated map, and gene names all come from that genome.
+
+**Before the stages.** If `identity_check.enabled` is on, NCBI's assembly ANI report can move a genome from the target folder to the neighbor scoring set, or the other way, or leave it out of scoring. M.U.P. still scans the folders as you placed them. The identity check applies to bacterial, archaeal, and budding-yeast assemblies whose file names contain `GCA_` or `GCF_`. Virus nucleotide records are left in the folder you put them in. A target with more contigs than `filters.max_scored_target_contigs` is still used by M.U.P. and is left out of the SeqKit hit counts. `0` scores every target. A previous non-empty output folder is moved to `archive_dir` as `run_NNN_<archive_label>/` before the new run writes anything.
+
+1. **Stage the panels.** Each panel FASTA is copied into `output_prefix/targets` and `output_prefix/neighbors`. Headers must be unique across both panels. When BLAST is on, the run stops if a configured BLAST database already contains a sequence from either panel.
+
+2. **M.U.P. (Marker Uniquity Probability).** Walks the coordinate reference one k-mer at a time (`uniqueness.k`). A k-mer is accepted when its canonical form (the forward word and its reverse complement collapse to one key) is present in at least `uniqueness.min_target_fraction` of the targets and in none of the neighbors. Accepted k-mers that sit next to each other become one region. `uniqueness.max_gap` is how many rejected k-mer starts may fall between two accepted starts and still stay in the same region. A rejected start that occurs in a neighbor ends the region, so neighbor sequence is not pulled into the marker. A region shorter than `uniqueness.min_region_length` is dropped. One accepted k-mer is exactly `k` bases long, so a region cannot be shorter than `k`. This stage writes `unique_regions.fasta`.
+
+3. **Recover coordinates.** Reads those regions back onto the coordinate reference and records the contig, start, and end of each one.
+
+4. **Record conservation.** For each base, stores the share of targets that carry the best k-mer covering that base, and which bases are covered by a k-mer that also occurs in a neighbor. Primer3 uses both of those records in step 8.
+
+5. **GenMap.** Skipped when `mappability.enabled` is false. M.U.P. has already removed neighbor sequence; this stage only scores how cleanly each region maps. GenMap indexes the coordinate reference plus the neighbors. `mappability.neighbor_index_genomes_per_species` can keep only a few neighbors per species in that index. It then maps the reference and writes a mean mappability score on each region (`mappability.k`, `mappability.e`). When `mappability.target_index_genomes` is greater than 1, a second index of the largest target genomes lowers that score where the region is repeated inside the species. The region keeps the lower of the two scores.
+
+6. **k-mer evidence.** Also skipped when GenMap is off. Splits each region into the GenMap k-mers and records each one's mappability. That table is the evidence behind the region score.
+
+7. **Filter and rank.** Keeps a region whose length is between `filters.min_length` and `filters.max_length` and whose GC is inside `filters.gc_range`. When GenMap ran, the mean mappability must also be at least `filters.mappability_threshold`. The keepers are ranked with the weights in `scoring`. `markers.json` lists every region M.U.P. found, including the ones this step dropped. If every region is dropped, the run stops and names the filters that emptied the list.
+
+8. **Primer3.** Builds one template per remaining region. For a `qpcr` assay the template is the unique region plus `primer3.template_flank` bases on each side, and the probe has to sit inside the unique region. The primers may sit in the flanks. No oligo may cover a base that is in fewer than `primer3.min_site_conservation` of the targets, or a base whose covering k-mer occurs in a neighbor. The product size is the amplicon from the start of the forward primer through the end of the reverse primer (`primer3.product_range`). Primer3 returns up to `primer3.num_return` pairs per region. Up to `resources.max_candidates` regions go forward. With Guppy off, those slots are the regions with the lowest Primer3 penalty. With Guppy on, the slot split is described under **Guppy** below. A pair built on words present in every target is added even when its penalty is worse than the regions already chosen. This stage writes `filtered_regions.fasta` and `region_selection.tsv`.
+
+9. **SeqKit.** Locates each chosen pair in every scored target and every neighbor. An exact hit is both primers, zero mismatches, and a product inside the size range. `strict_sensitivity` is the fraction of scored targets with that exact hit. `tolerant_sensitivity` allows `resources.target_mismatches` and is reported only; it does not decide a pass. A pair clears this stage when `strict_sensitivity` is at least `filters.min_target_sensitivity`, no neighbor produces an amplicon at `resources.neighbor_mismatches`, and no test reported an error. SeqKit samples a mismatch ladder of `0`, the midpoint, and the maximum, rather than every integer in between. The results table keeps the best pair for each region. This stage writes `presence_matrix.tsv`. `off_target_count` is the neighbor amplicon count from this stage. `seqkit_hit_species` names the species behind those neighbor hits.
+
+10. **BLAST.** Runs only for pairs that cleared SeqKit. `blastn-short` searches the primers (and the probe, when `blast.include_probe` is true) against `blast.neighbor_db` and `blast.broader_db`. A pair fails when the hit count is above `filters.max_blast_hits`. When `blast.enabled` is false, this stage is skipped and `blast_off_target_hits` is left empty. `blast_hit_species` names the species behind the hits that were counted.
+
+11. **Reports.** For each pair that passed, looks up the coordinate reference's NCBI GFF when the file name contains `GCF_` or `GCA_`, and sets `locus` to genic, intergenic, or mixed. `genomity` is the fraction of the amplicon that overlaps a gene. Pairs that did not pass leave both blank. Writes `results.html`, `results.json`, `results.tsv`, the annotated target map, and `stage_timings.json`. In the HTML table a green row cleared every gate that was turned on, a yellow row failed because a SeqKit test errored, and a red row missed the sensitivity, neighbor, or BLAST gate.
+
+When `reuse_unchanged_panels` is true and the target and neighbor FASTA content is unchanged, a later run can skip M.U.P. through SeqKit and resume at BLAST. Changing primer, filter, or scoring settings still reuses M.U.P. and GenMap, then designs and tests again. `--fresh` turns that reuse off.
+
 ## -- Architecture --
 
-Core package: `genomic_uniquity_pipeline/`
+Core package: `src/genomic_uniquity_pipeline/`
 
-1. `pipeline.py` — config-driven main workflow (M.U.P. → GenMap → filters → optional Guppy region pick → Primer3 → optional identity check → SeqKit panel tests → blastn-short on primers vs DB → gene labels → reports).
+1. `pipeline.py` — runs the stages in **The process**, in that order.
 2. `legacy_pipeline.py` — shared Primer3 / SeqKit / evaluation / report helpers used by `pipeline.py` (no standalone CLI).
 3. `kmer_uniqueness.py` — **M.U.P.** (Marker Uniquity Probability): canonical k-mers present in ≥`min_target_fraction` of targets and absent from neighbors.
 4. `adapters.py` — wrappers for GenMap, blastn, and the GenMap interval index used for fast mappability lookups.
@@ -35,22 +63,7 @@ Configuration: `config/config.json`. See **Configuration** below.
 - **Automatic (on a new pipeline run):** a non-empty prior `output_prefix` directory is moved to `archive_dir` as `run_NNN_(target name)/` (e.g. `run_001_cmichiganensis`). Optional `archive_label` sets the slug.
 - **Manual study archive:** `./archive_results.sh` moves current + staged archives into `TestDataArchive/` as `YYYYMMDD_HHMMSS_(target name)/`, and copies the configured GenMap index into that run as `genmap_index/` (live index is left in place).
 
-**Typical per-run outputs** under `output_prefix`: `results.html` (how-it-works flowchart, target/neighbor panel lists, results table + column index + color-coded annotated target map; click a `candidate_id` to jump to its marker), `results.json`, `results.tsv` (includes `mup_conservation_pct` and `mup_region_conservation_pct`, plus `seqkit_hit_species` / `blast_hit_species`: the top 3 species behind SeqKit neighbor hits and BLAST hits; passing rows also get `locus` and `genomity` when a GFF is available), `markers.json`, `presence_matrix.tsv`, `annotated_<target>.txt` (plain-text companion map), `region_selection.tsv` (how each tested region was chosen: Guppy, Primer3 penalty, novel, or random explore), plus intermediate M.U.P./GenMap/Primer3/BLAST/SeqKit artifacts.
-
-**Primer pass (green)** requires:
-
-1. `strict_sensitivity` at or above `filters.min_target_sensitivity` (exact primer match, 0 mismatches; 1.0 in the checked-in config),
-2. zero SeqKit neighbor hits at the neighbor mismatch level,
-3. no SeqKit test errors,
-4. then `blastn-short` oligo hits against the configured BLAST DB(s) ≤ `filters.max_blast_hits` (pairs that fail the SeqKit panel gate skip BLAST). Set `"blast": {"enabled": false}` or pass `--no-blast` to skip DB BLAST entirely (SeqKit panel gate still applies; `blast_off_target_hits` is left null).
-
-SeqKit samples a sparse mismatch ladder (`0`, midpoint, and max) per assembly rather than every integer in `0..max`, which keeps the pass gate intact while cutting amplicon jobs roughly in half for the default 3/4 mismatch settings.
-
-Rows that only fail from SeqKit/test errors are yellow; sensitivity/specificity/BLAST fails are red (details are in the HTML index). `off_target_count` is SeqKit-vs-neighbors; `blast_off_target_hits` is broad-DB oligo BLAST.
-
-Identical target/neighbor FASTA content can reuse M.U.P. + GenMap + Primer3 + SeqKit from the previous run and resume at BLAST (`reuse_unchanged_panels`, default true). Changing primer3/filter/scoring settings still reuses M.U.P./GenMap but re-runs design and SeqKit.
-
-**M.U.P. (Marker Uniquity Probability):** unique-region discovery. Regions are stretches of canonical k-mers present in at least `uniqueness.min_target_fraction` of targets (code default 0.95; the checked-in config uses 0.75) and absent from all neighbors, walked on `coordinate_reference`. The SeqKit inclusivity gate is exact-match coverage against `filters.min_target_sensitivity`.
+**Typical per-run outputs** under `output_prefix`: `results.html` (how-it-works flowchart, target/neighbor panel lists, results table + column index + color-coded annotated target map; click a `candidate_id` to jump to its marker), `results.json`, `results.tsv` (includes `mup_conservation_pct` and `mup_region_conservation_pct`; passing rows also get `locus` and `genomity` when a GFF is available), `markers.json`, `presence_matrix.tsv`, `annotated_<target>.txt` (plain-text companion map), `region_selection.tsv`, plus the intermediate files from each stage.
 
 ## -- Dependencies --
 
@@ -155,7 +168,7 @@ If a run was archived before GenMap copies were added:
 ./run_app.sh
 ```
 
-This opens the PySide6 window (`python -m genomic_uniquity_pipeline.app`). It loads and saves the same JSON config the CLI uses. The form sets panels, assay and target name, M.U.P. and filter limits, Primer3 temperatures and product size, BLAST, the identity check, Guppy, and the CLI flags above.
+This opens the PySide6 window (`python -m genomic_uniquity_pipeline.app`). It loads and saves the same JSON config the CLI uses. The form sets panels, assay and target name, M.U.P. and filter limits, Primer3 temperatures and product size, BLAST, and the CLI flags. Each section has an **Advanced** block, closed until you open it, for the identity check, GenMap index, max gap, oligo lengths, flank, site conservation, mismatch allowances, Guppy slots, and the BLAST cutoffs. Scoring weights, worker counts, and the archive folder stay in the JSON file.
 
 **Start** runs the pipeline under the same CPU cap as `./run_pipeline.sh`. **Stop** ends that run. **Open results** opens `results.html` from the output folder. **Train Guppy** fits a model from the training TSV using this form's minimum sensitivity and maximum BLAST hits, and writes the model file. Stop the pipeline before training.
 
@@ -195,8 +208,8 @@ The choice for each region is written to `region_selection.tsv` (`guppy`, `penal
 `training_log.enabled` appends each tested pair to `training_log.path` after the run. Train from that TSV in the desktop app, or from the command line:
 
 ```bash
-.venv/bin/python -m genomic_uniquity_pipeline.guppy groups path/to/training.tsv
-.venv/bin/python -m genomic_uniquity_pipeline.guppy train path/to/training.tsv \
+PYTHONPATH=src .venv/bin/python -m genomic_uniquity_pipeline.guppy groups path/to/training.tsv
+PYTHONPATH=src .venv/bin/python -m genomic_uniquity_pipeline.guppy train path/to/training.tsv \
   --out path/to/guppy.joblib \
   --config config/config.json
 ```
@@ -206,7 +219,7 @@ The choice for each region is written to `region_selection.tsv` (`guppy`, `penal
 To log runs that finished before the training log was on:
 
 ```bash
-.venv/bin/python -m genomic_uniquity_pipeline.training_log backfill output/some_run \
+PYTHONPATH=src .venv/bin/python -m genomic_uniquity_pipeline.training_log backfill output/some_run \
   --out path/to/training.tsv
 ```
 
@@ -243,6 +256,6 @@ Checking **Exclude this target from the database** in the desktop app rebuilds `
 .venv/bin/python -m pytest
 ```
 
-`pytest.ini` collects `tests/`. The suites mock the external tools. The live skani check in `tests/test_local_identity.py` runs only when `skani` and the panel FASTAs it names are on this machine. The window tests import PySide6 and skip when it is not installed.
+`pytest.ini` collects `src/tests/`. The suites mock the external tools. The live skani check in `src/tests/test_local_identity.py` runs only when `skani` and the panel FASTAs it names are on this machine. The window tests import PySide6 and skip when it is not installed.
 
 

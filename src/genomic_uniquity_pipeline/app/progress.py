@@ -105,6 +105,8 @@ def parse_progress_line(line: str) -> dict | None:
         return None
     if not isinstance(event, dict):
         return None
+    if isinstance(event.get("panel_folders"), dict):
+        return event
     if "step_frac" not in event or "stage_index" not in event or "stage_total" not in event:
         return None
     return event

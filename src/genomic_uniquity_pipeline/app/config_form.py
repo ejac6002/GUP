@@ -36,6 +36,11 @@ def default_config_path() -> Path:
     return repo_root() / "config" / "config.json"
 
 
+def starter_config_path() -> Path:
+    """Starter settings, kept separate from the config the app is editing."""
+    return repo_root() / "config" / "default.json"
+
+
 def default_config() -> dict:
     """Starter settings. The app fills in the genome folders and species."""
     return {
@@ -75,6 +80,12 @@ def default_config() -> dict:
             "num_return": 4,
             "template_flank": 150,
             "min_site_conservation": 0.85,
+            "min_size": 18,
+            "opt_size": 20,
+            "max_size": 25,
+            "probe_min_size": 18,
+            "probe_opt_size": 24,
+            "probe_max_size": 30,
         },
         "blast": {
             "enabled": False,
@@ -146,8 +157,20 @@ def default_config() -> dict:
 
 
 def ensure_default_config(path: Path | None = None) -> Path:
-    """Write the starter config when the file is not there yet."""
+    """Write the working config when that file is not there yet."""
     path = Path(path or default_config_path())
+    if not path.is_file():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        save_config(path, default_config())
+    return path
+
+
+def ensure_starter_config(path: Path | None = None) -> Path:
+    """Write config/default.json when that file is not there yet.
+
+    An existing file is left alone, so a later Reset uses whatever is saved there.
+    """
+    path = Path(path or starter_config_path())
     if not path.is_file():
         path.parent.mkdir(parents=True, exist_ok=True)
         save_config(path, default_config())
@@ -217,16 +240,17 @@ def fasta_count(folder: str) -> int | None:
     return sum(1 for item in path.iterdir() if item.is_file() and item.suffix.lower() in _FASTA_SUFFIXES)
 
 
-def panel_summary(kind: str, folder: str, accessions: str) -> str:
+def panel_summary(kind: str, folder: str, accessions: str, download_folder: str = "") -> str:
     """One line under a panel field: file count, or how many accessions will download."""
     if kind == "accessions":
         count = len(parse_accessions(accessions))
         if count == 0:
             return "No accessions yet. Put one accession on each line. They download when the run starts."
         noun = "accession" if count == 1 else "accessions"
+        place = download_folder.strip() or "a folder named after this run"
         return (
-            f"{count} {noun}. They download when the run starts, "
-            "into the ncbi_cache folder next to the output."
+            f"{count} {noun}. They download when the run starts into "
+            f"{place}, and that folder then becomes this panel."
         )
     if not folder.strip():
         return "Choose a folder of FASTA files, or switch to NCBI accessions."

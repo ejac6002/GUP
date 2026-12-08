@@ -8,6 +8,7 @@ from genomic_uniquity_pipeline.app.config_form import (
     default_config,
     default_config_path,
     ensure_default_config,
+    ensure_starter_config,
     guppy_train_args,
     load_config,
     preflight_message,
@@ -213,6 +214,15 @@ def test_run_flags_follow_the_checkboxes():
         "--open-results",
         "--show-tool-output",
     ]
+
+
+def test_a_missing_starter_file_is_written_once(tmp_path):
+    path = tmp_path / "default.json"
+    assert ensure_starter_config(path) == path
+    assert load_config(path) == default_config()
+    save_config(path, {"targets": ["kept"]})
+    ensure_starter_config(path)
+    assert load_config(path)["targets"] == ["kept"]
 
 
 def test_a_missing_config_file_is_written_from_the_defaults(tmp_path):

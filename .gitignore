@@ -19,6 +19,7 @@ test_data/zymoseptoria/
 test_data/tmv/
 test_data/panel_records/
 test_data/blast_database/
+test_data/ncbi/
 *.fna
 *.fna.gz
 

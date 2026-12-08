@@ -60,7 +60,7 @@ from .loading_bar import StickyLoadingBar, ui_events_enabled, write_ui_event
 # --- END AGENT-ADDED CODE ---
 
 from .models import Marker, Primer
-from .ncbi import download_accessions
+from .ncbi import download_accessions, run_download_name
 from .scoring import rank_markers
 from .training_log import (
     RUN_ID_FILE as TRAINING_RUN_ID_FILE,
@@ -1550,6 +1550,53 @@ def fasta_inputs(values: list[str]) -> list[Path]:
     return list(dict.fromkeys(paths))
 
 
+def ncbi_download_dir(cfg: dict) -> Path:
+    """Folder that holds genomes downloaded from an accession list.
+
+    An explicit ``ncbi_cache`` path is the parent. Otherwise the files go in
+    ``test_data/ncbi/<run name>`` under the current working directory, which
+    the app sets to the project folder. Targets and neighbors are subfolders.
+    """
+    name = run_download_name(
+        str(cfg.get("archive_label") or ""),
+        str(cfg.get("output_prefix") or ""),
+    )
+    override = cfg.get("ncbi_cache")
+    parent = Path(str(override)).expanduser() if override else Path.cwd() / "test_data" / "ncbi"
+    return (parent / name).resolve()
+
+
+def remember_downloaded_panels(cfg: dict, config_path: Path | None, cache_dir: Path) -> dict[str, str]:
+    """Point accession panels at the folder the genomes were saved in.
+
+    The open config file is updated the same way, so the next run reads that
+    folder instead of downloading from the accession list again.
+    """
+    adopted: dict[str, str] = {}
+    root = Path.cwd().resolve()
+    for key in ("targets", "neighbors"):
+        value = cfg.get(key)
+        if not (isinstance(value, dict) and value.get("accessions")):
+            continue
+        folder = (cache_dir / key).resolve()
+        if not folder.is_dir():
+            continue
+        try:
+            shown = folder.relative_to(root).as_posix()
+        except ValueError:
+            shown = str(folder)
+        cfg[key] = [shown]
+        adopted[key] = shown
+    if not adopted or config_path is None or not config_path.is_file():
+        return adopted
+    on_disk = json.loads(config_path.read_text(encoding="utf-8"))
+    if isinstance(on_disk, dict):
+        for key, shown in adopted.items():
+            on_disk[key] = [shown]
+        config_path.write_text(json.dumps(on_disk, indent=2) + "\n", encoding="utf-8")
+    return adopted
+
+
 def panel_inputs(value, cache_dir: Path, panel_name: str) -> list[Path]:
     """Resolve a target/neighbor panel to local FASTA paths.
 
@@ -2456,7 +2503,7 @@ def blast_primer_oligos(
     return pair_counts
 
 
-def run_configured(cfg: dict) -> dict:
+def run_configured(cfg: dict, config_path: Path | None = None) -> dict:
     output = Path(cfg["output_prefix"]).expanduser().resolve()
 
     def _on_term(signum, frame):
@@ -2467,13 +2514,13 @@ def run_configured(cfg: dict) -> dict:
 
     previous = signal.signal(signal.SIGTERM, _on_term)
     try:
-        return _run_configured_impl(cfg)
+        return _run_configured_impl(cfg, config_path)
     finally:
         signal.signal(signal.SIGTERM, previous)
         disable_tool_output_log()
 
 
-def _run_configured_impl(cfg: dict) -> dict:
+def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
     output = Path(cfg["output_prefix"]).expanduser().resolve()
     archive_dir = Path(
         cfg.get("archive_dir") or (output.parent / "archive")
@@ -2482,12 +2529,21 @@ def _run_configured_impl(cfg: dict) -> dict:
 
     # Resolve panels before archiving so identical FASTA content can reuse
     # M.U.P. → GenMap → Primer3 → SeqKit and resume at BLAST.
-    cache_dir = Path(
-        cfg.get("ncbi_cache") or (output.parent / "ncbi_cache")
-    ).expanduser().resolve()
+    cache_dir = ncbi_download_dir(cfg)
     cache_dir.mkdir(parents=True, exist_ok=True)
     targets = panel_inputs(cfg["targets"], cache_dir, "targets")
     neighbors = panel_inputs(cfg["neighbors"], cache_dir, "neighbors")
+    adopted = remember_downloaded_panels(cfg, config_path, cache_dir)
+    if adopted and ui_events_enabled():
+        write_ui_event({
+            "panel_folders": adopted,
+            "step_frac": 0,
+            "stage_index": 0,
+            "stage_total": 1,
+            "stage": "Download",
+        })
+    for key, shown in adopted.items():
+        logging.info("NCBI %s genomes are in %s. That folder is now the panel.", key, shown)
     identity = run_identity_check(targets, neighbors, cfg, cache_dir)
     # SeqKit scoring panels: NCBI ANI species when the identity check is on.
     score_targets = identity.targets if identity is not None else list(targets)
@@ -3867,7 +3923,7 @@ def main():
 
     if not a.dry_run:
         try:
-            print(json.dumps(run_configured(cfg), indent = 2))
+            print(json.dumps(run_configured(cfg, a.config), indent = 2))
         except BaseException as exc:
             output = Path(cfg["output_prefix"]).expanduser().resolve()
             if output.is_dir() and not isinstance(exc, SystemExit):

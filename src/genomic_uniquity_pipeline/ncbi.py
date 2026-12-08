@@ -25,6 +25,17 @@ _DATASETS_GENOME = (
 _EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 
+def run_download_name(label: str, output_prefix: str) -> str:
+    """Folder name for genomes downloaded for one run.
+
+    Uses the run name when it is filled in, and otherwise the output
+    folder's name, so two runs do not share one pile of FASTA files.
+    """
+    raw = label.strip() or Path(output_prefix.strip() or "output/run").name
+    cleaned = re.sub(r"[^A-Za-z0-9._-]+", "_", raw).strip("._-")
+    return (cleaned or "run")[:64]
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
 
@@ -54,13 +65,48 @@ def _write_manifest(
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
+def _saved_fasta_name(member: str) -> str:
+    """Name a downloaded FASTA after its accession so the file is easy to find."""
+    path = Path(member)
+    for part in reversed(path.parts[:-1]):
+        if part.startswith(("GCF_", "GCA_", "NC_", "NZ_")):
+            if path.stem.lower() in {"genomic", "genome"}:
+                return f"{part}{path.suffix.lower() or '.fna'}"
+            return f"{part}_{path.name}"
+    return path.name
+
+
+def _unique_name(name: str, used: set[str]) -> str:
+    if name not in used:
+        used.add(name)
+        return name
+    stem = Path(name).stem
+    suffix = Path(name).suffix
+    number = 2
+    while True:
+        candidate = f"{stem}_{number}{suffix}"
+        if candidate not in used:
+            used.add(candidate)
+            return candidate
+        number += 1
+
+
+def _keep_only(panel_dir: Path, fasta_paths: list[Path]) -> None:
+    """Leave only this download's FASTAs in the folder."""
+    kept = {path.resolve() for path in fasta_paths}
+    for item in panel_dir.iterdir():
+        if item.is_file() and item.suffix.lower() in {".fa", ".fna", ".fasta"} and item.resolve() not in kept:
+            item.unlink()
+
+
 def _extract_datasets_fastas(archive: zipfile.ZipFile, panel_dir: Path) -> list[Path]:
     # Datasets returns a ZIP; keep only nucleotide FASTA members for panel staging.
     fasta_paths: list[Path] = []
-    for number, member in enumerate(sorted(archive.namelist()), 1):
+    used: set[str] = set()
+    for member in sorted(archive.namelist()):
         if not member.lower().endswith((".fna", ".fasta", ".fa")):
             continue
-        output = panel_dir / f"{number:04d}_{Path(member).name}"
+        output = panel_dir / _unique_name(_saved_fasta_name(member), used)
         output.write_bytes(archive.read(member))
         fasta_paths.append(output)
     return fasta_paths
@@ -110,7 +156,8 @@ def _download_nuccore_fastas(accessions: list[str], panel_dir: Path) -> tuple[li
     by_id = {record_id: body for record_id, body in records}
     fasta_paths: list[Path] = []
     missing: list[str] = []
-    for number, accession in enumerate(accessions, 1):
+    used: set[str] = set()
+    for accession in accessions:
         body = by_id.get(accession)
         if body is None:
             # Sometimes version suffixes differ; match by prefix.
@@ -119,7 +166,7 @@ def _download_nuccore_fastas(accessions: list[str], panel_dir: Path) -> tuple[li
         if body is None:
             missing.append(accession)
             continue
-        output = panel_dir / f"{number:04d}_{accession}.fna"
+        output = panel_dir / _unique_name(f"{accession}.fna", used)
         output.write_text(body, encoding="utf-8")
         fasta_paths.append(output)
 
@@ -168,6 +215,7 @@ def download_accessions(accessions: list[str], cache_dir: Path, panel_name: str)
             cached = [Path(path) for path in manifest.get("fasta_files", [])]
 
             if cached and all(path.exists() for path in cached):
+                _keep_only(panel_dir, cached)
                 return [str(path) for path in cached]
 
     panel_dir.mkdir(parents=True, exist_ok=True)
@@ -191,6 +239,7 @@ def download_accessions(accessions: list[str], cache_dir: Path, panel_name: str)
         fasta_paths, used_url = _download_nuccore_fastas(cleaned, panel_dir)
         source = "NCBI Entrez efetch nuccore FASTA (not a BLAST database)"
 
+    _keep_only(panel_dir, fasta_paths)
     _write_manifest(
         manifest_path,
         source=source,

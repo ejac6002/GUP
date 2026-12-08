@@ -1,4 +1,5 @@
 """Offscreen smoke test: the window loads config and moves its progress bars."""
+import json
 import os
 import time
 
@@ -9,7 +10,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication, QGroupBox, QLabel, QToolButton  # noqa: E402
 
-from genomic_uniquity_pipeline.app.config_form import apply_run_form  # noqa: E402
+from genomic_uniquity_pipeline.app.config_form import (  # noqa: E402
+    apply_run_form,
+    default_config,
+)
 from genomic_uniquity_pipeline.app.window import MainWindow  # noqa: E402
 from genomic_uniquity_pipeline.pipeline import validate_config  # noqa: E402
 
@@ -141,5 +145,40 @@ def test_window_loads_config_and_applies_progress(qapp):
         window._tick_clock()
         assert window._time.text() == "01:10"
         assert window._left.text() == "02:00"
+    finally:
+        window.close()
+
+
+def test_reset_writes_the_starter_over_the_open_config(qapp, tmp_path):
+    del qapp
+    window = MainWindow()
+    try:
+        assert window._reset.text() == "Reset to default"
+        live = tmp_path / "config.json"
+        live.write_text('{"targets": ["keep-me"], "uniqueness": {"k": 11}}\n')
+        window._config_path = live
+        window.k.setValue(11)
+        window._apply_starter()
+        written = json.loads(live.read_text())
+        assert written["targets"] == []
+        assert written["uniqueness"]["k"] == default_config()["uniqueness"]["k"]
+        assert window.k.value() == default_config()["uniqueness"]["k"]
+        assert window.targets.text() == ""
+        assert "reset" in window._log.toPlainText()
+    finally:
+        window.close()
+
+
+def test_a_download_event_switches_the_panel_to_the_folder(qapp):
+    del qapp
+    window = MainWindow()
+    try:
+        window._raw = {"targets": {"accessions": ["NC_1"]}, "neighbors": ["neighbors"]}
+        window._adopt_downloaded_panels({"targets": "test_data/ncbi/targets"})
+        assert window.targets_kind.currentText() == "Folder"
+        assert window.targets.text() == "test_data/ncbi/targets"
+        assert window._raw["targets"] == ["test_data/ncbi/targets"]
+        assert window._raw["neighbors"] == ["neighbors"]
+        assert "test_data/ncbi/targets" in window._log.toPlainText()
     finally:
         window.close()

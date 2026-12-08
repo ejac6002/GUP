@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from genomic_uniquity_pipeline.ncbi import run_download_name
 from genomic_uniquity_pipeline.app.config_form import (
     REQUIRED_TOOLS,
     RunForm,
@@ -40,6 +41,7 @@ from genomic_uniquity_pipeline.app.config_form import (
     blast_db_prefix,
     default_config_path,
     ensure_default_config,
+    ensure_starter_config,
     first_folder,
     guppy_train_args,
     load_config,
@@ -366,6 +368,7 @@ class MainWindow(QMainWindow):
         self.resize(1180, 780)
         self._raw: dict | None = None
         self._config_path = ensure_default_config()
+        ensure_starter_config()
         self._stdout_buf = ""
         self._stderr_buf = ""
         self._pending_log: list[str] = []
@@ -435,13 +438,16 @@ class MainWindow(QMainWindow):
         self.target_index_genomes = self._int_box(0, 100_000)
         self._add_field(
             panels, "Targets (Inclusive)",
-            self._panel_block(self.targets_kind, self.targets, self.targets_accessions, self.targets_note),
+            self._panel_block(
+                self.targets_kind, self.targets, self.targets_accessions, self.targets_note, "targets",
+            ),
             "targets",
         )
         self._add_field(
             panels, "Neighbors (Exclusive)",
             self._panel_block(
                 self.neighbors_kind, self.neighbors, self.neighbors_accessions, self.neighbors_note,
+                "neighbors",
             ),
             "neighbors",
         )
@@ -635,6 +641,14 @@ class MainWindow(QMainWindow):
         self._load = QPushButton("Load")
         self._save = QPushButton("Save")
         self._save_as = QPushButton("Save as")
+        self._reset = QPushButton("Reset to default")
+        reset_tip = _hover(
+            "Replace the settings in this window with config/default.json. "
+            "That file is written once from the starter settings and is not changed by this button. "
+            "The open config file is overwritten. Target and neighbor panels go back to empty."
+        )
+        self._reset.setToolTip(reset_tip)
+        self._reset.setToolTipDuration(_TIP_MS)
         self._start = QPushButton("Start")
         self._train = QPushButton("Train Guppy")
         self._stop = QPushButton("Stop")
@@ -649,6 +663,7 @@ class MainWindow(QMainWindow):
             (self._load, self._choose_config, files),
             (self._save, self._save_current, files),
             (self._save_as, self._save_as_config, files),
+            (self._reset, self._reset_to_default, files),
             (self._start, self._start_run, actions),
             (self._train, self._train_guppy, actions),
             (self._stop, self._stop_run, actions),
@@ -940,6 +955,7 @@ class MainWindow(QMainWindow):
         folder: QLineEdit,
         accessions: QPlainTextEdit,
         note: QLabel,
+        panel_name: str,
     ) -> QWidget:
         host = QWidget()
         layout = QVBoxLayout(host)
@@ -957,11 +973,13 @@ class MainWindow(QMainWindow):
             use_accessions = kind.currentText() == "NCBI accessions"
             folder_row.setVisible(not use_accessions)
             accessions.setVisible(use_accessions)
-            self._refresh_panel_note(kind, folder, accessions, note)
+            self._refresh_panel_note(kind, folder, accessions, note, panel_name)
 
         kind.currentTextChanged.connect(lambda _text: sync())
         folder.textChanged.connect(lambda _text: sync())
         accessions.textChanged.connect(sync)
+        self.archive_label.textChanged.connect(lambda _text: sync())
+        self.output_prefix.textChanged.connect(lambda _text: sync())
         sync()
         return host
 
@@ -971,9 +989,12 @@ class MainWindow(QMainWindow):
         folder: QLineEdit,
         accessions: QPlainTextEdit,
         note: QLabel,
+        panel_name: str,
     ) -> None:
         source = "accessions" if kind.currentText() == "NCBI accessions" else "folder"
-        note.setText(panel_summary(source, folder.text(), accessions.toPlainText()))
+        name = run_download_name(self.archive_label.text(), self.output_prefix.text())
+        download = f"test_data/ncbi/{name}/{panel_name}"
+        note.setText(panel_summary(source, folder.text(), accessions.toPlainText(), download))
 
     def _int_box(self, low: int, high: int) -> QSpinBox:
         box = QSpinBox()
@@ -1243,6 +1264,43 @@ class MainWindow(QMainWindow):
             path = path.with_suffix(".json")
         self._save_to(path)
 
+    def _reset_to_default(self) -> None:
+        answer = QMessageBox.question(
+            self,
+            "Reset to default",
+            "Replace the settings in this window with the starter config?\n\n"
+            "Target and neighbor panels go back to empty, and the other fields "
+            "return to the values in config/default.json. The open config file is overwritten.",
+            QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
+            QMessageBox.StandardButton.Cancel,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self._apply_starter()
+
+    def _apply_starter(self) -> None:
+        path = ensure_starter_config()
+        try:
+            cfg = load_config(path)
+            form = RunForm.from_config(cfg)
+        except (OSError, ValueError, UnicodeError) as exc:
+            QMessageBox.warning(self, "Could not reset", str(exc))
+            return
+        self._raw = cfg
+        self._fill(form)
+        if self._config_path is not None and self._config_path.resolve() != path.resolve():
+            try:
+                save_config(self._config_path, cfg)
+            except OSError as exc:
+                QMessageBox.warning(self, "Could not reset", str(exc))
+                return
+            self._log.appendPlainText(f"reset {self._config_path} from {path}")
+        else:
+            self._config_path = path
+            self._path_label.setText(str(path))
+            self._log.appendPlainText(f"loaded starter {path}")
+        self._note_panels(cfg)
+
     def _panel_dirs(self, key: str) -> list[Path]:
         value = (self._raw or {}).get(key)
         if not isinstance(value, list):
@@ -1431,7 +1489,7 @@ class MainWindow(QMainWindow):
                 if line.strip():
                     notes.append(line)
             else:
-                self._apply_event(event)
+                self._take_progress_event(event)
         self._queue_log(notes)
 
     def _take_stderr_line(self, line: str) -> None:
@@ -1440,7 +1498,32 @@ class MainWindow(QMainWindow):
             if line.strip():
                 self._queue_log([line])
             return
-        self._apply_event(event)
+        self._take_progress_event(event)
+
+    def _take_progress_event(self, event: dict) -> None:
+        folders = event.get("panel_folders")
+        if isinstance(folders, dict):
+            self._adopt_downloaded_panels(folders)
+        if "step_frac" in event:
+            self._apply_event(event)
+
+    def _adopt_downloaded_panels(self, folders: dict) -> None:
+        """Switch an accession panel to the folder its genomes were saved in."""
+        if self._raw is None:
+            self._raw = {}
+        fields = (
+            ("targets", self.targets_kind, self.targets),
+            ("neighbors", self.neighbors_kind, self.neighbors),
+        )
+        for key, kind, path_box in fields:
+            shown = folders.get(key)
+            if not isinstance(shown, str) or not shown.strip():
+                continue
+            self._raw[key] = [shown]
+            self._set_panel_kind(kind, "folder")
+            path_box.setText(shown)
+            self._log.appendPlainText(f"{key} are now the FASTA files in {shown}")
+        self._note_panels(self._raw)
 
     def _apply_event(self, event: dict) -> None:
         try:

@@ -20,7 +20,16 @@ _TOOL_NAMES = {
 
 
 def repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
+    """Project folder: the one that holds README.md and config/."""
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / "README.md").is_file() and (parent / "config").is_dir():
+            return parent
+    raise RuntimeError(
+        "Could not find the project folder from the program files.\n\n"
+        "How to fix it: Keep README.md and the config folder next to each other, "
+        "and start the app from that project."
+    )
 
 
 def default_config_path() -> Path:
@@ -38,6 +47,7 @@ def default_config() -> dict:
         "marker_type": "species_specific",
         "assay": "qpcr",
         "mappability": {
+            "enabled": True,
             "k": 25,
             "e": 2,
             "index": "output/genmap_index",
@@ -124,7 +134,7 @@ def default_config() -> dict:
         "training_log": {"enabled": False, "path": ""},
         "guppy": {
             "enabled": False,
-            "model": "models/guppy.joblib",
+            "model": "src/models/guppy.joblib",
             "explore_regions": 0,
             "explore_seed": None,
             "penalty_slots": 0,
@@ -341,6 +351,7 @@ class RunForm:
     local_identity: bool = False
     min_ani: float = 96.0
     coordinate_reference: str = ""
+    genmap_enabled: bool = True
     genmap_index: str = ""
     max_scored_contigs: int = 0
     min_length: int = 80
@@ -356,21 +367,35 @@ class RunForm:
     product_min: int = 100
     product_max: int = 200
     num_return: int = 4
+    template_flank: int = 150
+    min_site_conservation: float = 0.85
+    primer_min_size: int = 18
+    primer_opt_size: int = 20
+    primer_max_size: int = 25
+    probe_min_size: int = 18
+    probe_opt_size: int = 24
+    probe_max_size: int = 30
     probe_min_tm: float = 68
     probe_opt_tm: float = 70
     probe_max_tm: float = 72
     neighbor_per_species: int = 0
     target_index_genomes: int = 20
+    genmap_k: int = 25
+    genmap_e: int = 2
     blast_enabled: bool = False
     exclude_target: bool = False
     broader_db: str = ""
     evalue: float = 0.001
     min_identity: float = 80
     min_query_coverage: float = 0.7
+    include_probe: bool = True
     k: int = 31
     min_target_fraction: float = 0.75
     min_region_length: int = 100
+    max_gap: int = 0
     max_candidates: int = 100
+    target_mismatches: int = 2
+    neighbor_mismatches: int = 3
     guppy_enabled: bool = False
     guppy_model: str = ""
     explore_regions: int = 0
@@ -415,6 +440,7 @@ class RunForm:
             local_identity=bool(local.get("enabled", False)),
             min_ani=_number(identity.get("min_ani"), 96.0),
             coordinate_reference=str(cfg.get("coordinate_reference") or ""),
+            genmap_enabled=bool(mappability.get("enabled", True)),
             genmap_index=str(mappability.get("index") or ""),
             max_scored_contigs=_whole(filters.get("max_scored_target_contigs"), 0),
             min_length=_whole(filters.get("min_length"), 80),
@@ -430,23 +456,37 @@ class RunForm:
             product_min=int(product_min),
             product_max=int(product_max),
             num_return=_whole(primer3.get("num_return"), 4),
+            template_flank=_whole(primer3.get("template_flank"), 150),
+            min_site_conservation=_number(primer3.get("min_site_conservation"), 0.85),
+            primer_min_size=_whole(primer3.get("min_size"), 18),
+            primer_opt_size=_whole(primer3.get("opt_size"), 20),
+            primer_max_size=_whole(primer3.get("max_size"), 25),
+            probe_min_size=_whole(primer3.get("probe_min_size"), 18),
+            probe_opt_size=_whole(primer3.get("probe_opt_size"), 24),
+            probe_max_size=_whole(primer3.get("probe_max_size"), 30),
             probe_min_tm=_number(primer3.get("probe_min_tm"), 68),
             probe_opt_tm=_number(primer3.get("probe_opt_tm"), 70),
             probe_max_tm=_number(primer3.get("probe_max_tm"), 72),
             neighbor_per_species=_whole(mappability.get("neighbor_index_genomes_per_species"), 0),
             target_index_genomes=_whole(mappability.get("target_index_genomes"), 20),
+            genmap_k=_whole(mappability.get("k"), 25),
+            genmap_e=_whole(mappability.get("e"), 2),
             blast_enabled=bool(blast.get("enabled", False)),
             exclude_target=bool(blast.get("exclude_target", False)),
             broader_db=str(blast.get("broader_db") or ""),
             evalue=_number(blast.get("evalue"), 0.001),
             min_identity=_number(blast.get("min_identity"), 80),
             min_query_coverage=_number(blast.get("min_query_coverage"), 0.7),
+            include_probe=bool(blast.get("include_probe", True)),
             k=_whole(uniqueness.get("k"), 31),
             min_target_fraction=_number(uniqueness.get("min_target_fraction"), 0.75),
             min_region_length=_whole(uniqueness.get("min_region_length"), 100),
+            max_gap=_whole(uniqueness.get("max_gap"), 0),
             max_candidates=_whole(resources.get("max_candidates"), 100),
+            target_mismatches=_whole(resources.get("target_mismatches"), 2),
+            neighbor_mismatches=_whole(resources.get("neighbor_mismatches"), 3),
             guppy_enabled=bool(guppy.get("enabled", False)),
-            guppy_model=str(guppy.get("model") or "models/guppy.joblib"),
+            guppy_model=str(guppy.get("model") or "src/models/guppy.joblib"),
             explore_regions=_whole(guppy.get("explore_regions"), 0),
             penalty_slots=_whole(guppy.get("penalty_slots"), 0),
             novel_slots=_whole(guppy.get("novel_slots"), 0),
@@ -500,12 +540,16 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _align_band(_section(scoring, "gc"), form.gc_min, form.gc_max)
 
     mappability = _section(out, "mappability")
+    _put(mappability, "enabled", bool(form.genmap_enabled))
     index = form.genmap_index.strip()
-    if not index:
-        raise ValueError("Set a GenMap index folder.\n\nHow to fix it: Choose a folder for the GenMap index. Use a new folder for a new organism.")
-    _put(mappability, "index", index)
+    if form.genmap_enabled and not index:
+        raise ValueError("Set a GenMap index folder.\n\nHow to fix it: Choose a folder for the GenMap index. Use a new folder for a new organism. Or turn GenMap off.")
+    if index:
+        _put(mappability, "index", index)
     _put(mappability, "neighbor_index_genomes_per_species", int(form.neighbor_per_species))
     _put(mappability, "target_index_genomes", int(form.target_index_genomes))
+    _put(mappability, "k", int(form.genmap_k))
+    _put(mappability, "e", int(form.genmap_e))
 
     primer3 = _section(out, "primer3")
     _put(primer3, "min_tm", float(form.min_tm))
@@ -513,6 +557,14 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _put(primer3, "max_tm", float(form.max_tm))
     _put_pair(primer3, "product_range", form.product_min, form.product_max, whole=True)
     _put(primer3, "num_return", int(form.num_return))
+    _put(primer3, "template_flank", int(form.template_flank))
+    _put(primer3, "min_site_conservation", float(form.min_site_conservation))
+    _put(primer3, "min_size", int(form.primer_min_size))
+    _put(primer3, "opt_size", int(form.primer_opt_size))
+    _put(primer3, "max_size", int(form.primer_max_size))
+    _put(primer3, "probe_min_size", int(form.probe_min_size))
+    _put(primer3, "probe_opt_size", int(form.probe_opt_size))
+    _put(primer3, "probe_max_size", int(form.probe_max_size))
     _put(primer3, "probe_min_tm", float(form.probe_min_tm))
     _put(primer3, "probe_opt_tm", float(form.probe_opt_tm))
     _put(primer3, "probe_max_tm", float(form.probe_max_tm))
@@ -524,14 +576,18 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _put(blast, "evalue", float(form.evalue))
     _put(blast, "min_identity", float(form.min_identity))
     _put(blast, "min_query_coverage", float(form.min_query_coverage))
+    _put(blast, "include_probe", bool(form.include_probe))
 
     uniqueness = _section(out, "uniqueness")
     _put(uniqueness, "k", int(form.k))
     _put(uniqueness, "min_target_fraction", float(form.min_target_fraction))
     _put(uniqueness, "min_region_length", int(form.min_region_length))
+    _put(uniqueness, "max_gap", int(form.max_gap))
 
     resources = _section(out, "resources")
     _put(resources, "max_candidates", int(form.max_candidates))
+    _put(resources, "target_mismatches", int(form.target_mismatches))
+    _put(resources, "neighbor_mismatches", int(form.neighbor_mismatches))
 
     guppy = _section(out, "guppy")
     _put(guppy, "enabled", bool(form.guppy_enabled))
@@ -672,7 +728,10 @@ def preflight_message(cfg: dict, *, missing_tools: Sequence[str] | None = None) 
     if problem:
         return problem
     if missing_tools is None:
-        missing_tools = [name for name in REQUIRED_TOOLS if shutil.which(name) is None]
+        required = REQUIRED_TOOLS
+        if not bool((cfg.get("mappability") or {}).get("enabled", True)):
+            required = tuple(name for name in required if name != "genmap")
+        missing_tools = [name for name in required if shutil.which(name) is None]
     if missing_tools:
         shown = ", ".join(_TOOL_NAMES.get(name, name) for name in missing_tools)
         return (

@@ -4,11 +4,11 @@
 # with config/<genus>.json. A failed run is logged and the queue moves on.
 #
 # Usage (from anywhere):
-#   ./queue_genus_runs.sh Agromyces Frigoribacterium
-#   nohup ./queue_genus_runs.sh Agromyces Frigoribacterium >/dev/null 2>&1 &
+#   src/queue_genus_runs.sh Agromyces Frigoribacterium
+#   nohup src/queue_genus_runs.sh Agromyces Frigoribacterium >/dev/null 2>&1 &
 set -uo pipefail
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$ROOT/output/queued_runs.log"
 mkdir -p "$ROOT/output"
 log() { echo "[$(date)] $*" | tee -a "$LOG"; }

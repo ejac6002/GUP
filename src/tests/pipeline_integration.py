@@ -128,3 +128,14 @@ def test_configured_workflow_connects_stages(monkeypatch, tmp_path):
     assert calls == ["MUP", "GenMap index", "GenMap map", "BLAST", "reports"]
     assert (output / "markers.json").exists()
     assert (output / "presence_matrix.tsv").read_text(encoding="utf-8").count("P00001") == 3
+
+    calls.clear()
+    skipped = tmp_path / "run-genmap-off"
+    config["output_prefix"] = str(skipped)
+    config["mappability"] = {**config["mappability"], "enabled": False}
+    config["filters"]["mappability_threshold"] = 0.99
+    skipped_result = pipeline.run_configured(config)
+    assert skipped_result["markers"] == 1
+    assert "GenMap index" not in calls
+    assert "GenMap map" not in calls
+    assert calls == ["MUP", "BLAST", "reports"]

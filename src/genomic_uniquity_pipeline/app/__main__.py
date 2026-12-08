@@ -13,10 +13,10 @@ def main() -> int:
             "Install it with: pip install PySide6\n"
         )
         return 1
-    from pathlib import Path
 
     from PySide6.QtGui import QIcon
 
+    from .config_form import repo_root
     from .window import MainWindow
 
     app = QApplication(sys.argv)
@@ -27,7 +27,7 @@ def main() -> int:
     # app is open. Other platforms have no bundle icon, so they still need one.
     if sys.platform != "darwin":
         icon = (
-            Path(__file__).resolve().parents[2]
+            repo_root()
             / "Genomic Uniquity Pipeline.app"
             / "Contents"
             / "Resources"

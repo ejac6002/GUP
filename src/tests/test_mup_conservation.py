@@ -6,6 +6,8 @@ import numpy as np
 from genomic_uniquity_pipeline.kmer_uniqueness import (
     ConservationTrack,
     _collect_path_kmers,
+    _iter_canonical_kmers,
+    _neighbor_covered_bases,
     count_targets_for_candidates,
     write_conservation_track,
 )
@@ -105,6 +107,59 @@ def test_low_conservation_bases_are_kept_free_of_every_oligo(tmp_path):
     text = out.read_text()
     assert "SEQUENCE_EXCLUDED_REGION=14,6\n" in text
     assert "SEQUENCE_INTERNAL_EXCLUDED_REGION=0,5 25,5 14,6\n" in text
+
+
+def test_shared_runs_keep_a_word_in_every_target_and_drop_a_neighbor_word():
+    hits = np.zeros(40, dtype=np.uint16)
+    blocked = np.zeros(40, dtype=np.uint8)
+    hits[0:4] = 4
+    hits[20:24] = 4
+    blocked[20:35] = 1
+    track = ConservationTrack({"c": hits}, 4, 15, {"c": blocked})
+    assert track.shared_runs("c", 18) == [(0, 18)]
+    assert ConservationTrack({"c": hits}, 4, 15).shared_runs("c", 18) == []
+
+
+def test_a_word_in_every_target_is_not_erased_by_an_overlapping_neighbor_word():
+    sequence = ("G" * 10) + "ACGTACGTACGTACG"
+    k = 15
+    packed = {start: kmer for start, kmer in _iter_canonical_kmers(sequence, k)}
+    covered = _neighbor_covered_bases(
+        sequence, {packed[0]}, k, target_counts={packed[10]: 4}, n_targets=4,
+    )
+    assert covered[0] == 1
+    assert int(covered[10:].sum()) == 0
+
+
+def test_neighbor_sequence_is_kept_free_of_every_oligo(tmp_path):
+    sequence = "ACGTACGTAC" * 3
+    reference = tmp_path / "ref.fasta"
+    reference.write_text(f">c\n{sequence}\n")
+    covered = np.zeros(len(sequence), dtype=np.uint8)
+    covered[0:5] = 1
+    track = ConservationTrack(
+        {"c": np.array([4] * len(sequence), dtype=np.uint16)},
+        4,
+        5,
+        {"c": covered},
+    )
+    marker = Marker("M1", "g", "c", 6, 25, sequence[5:25], 20, 0.5)
+    templates = primer3_templates([marker], reference, 5, conservation=track, min_conservation=0.0)
+    assert templates[0].description == "M1 core=5,20 lowcons=0:5"
+
+    unique = tmp_path / "templates.fasta"
+    unique.write_text(f">{templates[0].description}\n{templates[0].sequence}\n")
+    args = SimpleNamespace(
+        assay="qpcr", product_min=10, product_max=30, primers_per_region=2,
+        primer_min_tm=58, primer_opt_tm=60, primer_max_tm=62, primer_min_gc=20, primer_max_gc=80,
+        primer_min_size=18, primer_opt_size=20, primer_max_size=25,
+        probe_min_tm=63, probe_opt_tm=65, probe_max_tm=67,
+    )
+    out = tmp_path / "primer3.input"
+    primer3_input(unique, out, args)
+    text = out.read_text()
+    assert "SEQUENCE_EXCLUDED_REGION=0,5\n" in text
+    assert "SEQUENCE_INTERNAL_EXCLUDED_REGION=0,5 25,5 0,5\n" in text
 
 
 def test_pair_conservation_sums_each_oligos_shortfall():

@@ -3,7 +3,7 @@
 #and writes machine-readable results and reports.
 
 from __future__ import annotations
-import argparse, csv, hashlib, json, logging, os, random, re, shutil, signal, sys, tempfile, time, traceback, webbrowser
+import argparse, csv, hashlib, json, logging, os, random, re, shutil, signal, subprocess, sys, tempfile, time, traceback, webbrowser
 from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
@@ -30,7 +30,6 @@ from .gene_locus import annotate_locus_column, cache_gff, load_gff, report_sort_
 from .identity_check import PanelIdentity, run_identity_check
 from .kmer_uniqueness import (
     CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack, run_kmer_uniqueness,
-    targets_missing_sequences,
 )
 from .legacy_pipeline import (
     AmpliconResult,
@@ -45,6 +44,7 @@ from .legacy_pipeline import (
     strain_by_accession,
     with_missing_strains,
     pick_annotation_reference,
+    group_by_region,
     read_fasta, 
     run_primer3, 
     select_regions,
@@ -176,7 +176,7 @@ def build_panel_reuse_key(
     coordinate_reference = str(cfg.get("coordinate_reference") or "")
     uniqueness_key = {
         "schema": 2,
-        "version": 4,
+        "version": 7,
         "targets_sha256": panel_content_fingerprint(targets),
         "neighbors_sha256": panel_content_fingerprint(neighbors),
         "coordinate_reference": coordinate_reference,
@@ -199,6 +199,9 @@ def build_panel_reuse_key(
     neighbor_cap = int(mappability.get("neighbor_index_genomes_per_species") or 0)
     if neighbor_cap > 0:
         genmap_key["neighbor_index_genomes_per_species"] = neighbor_cap
+    # Omitted when GenMap runs, so a finished panel cache still matches.
+    if not bool(mappability.get("enabled", True)):
+        genmap_key["enabled"] = False
     # Primer3 + SeqKit (+ filter/rank that feeds them) also depend on these.
     design_key = {
         **genmap_key,
@@ -368,6 +371,21 @@ def write_genmap_reference_selection(reference: Path, destination: Path) -> Path
     return destination
 
 
+def _coalesce_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Merge overlapping or touching ``(offset, length)`` runs."""
+    ordered = sorted((offset, length) for offset, length in spans if length > 0)
+    if not ordered:
+        return []
+    merged: list[list[int]] = [[ordered[0][0], ordered[0][1]]]
+    for offset, length in ordered[1:]:
+        end = merged[-1][0] + merged[-1][1]
+        if offset <= end:
+            merged[-1][1] = max(end, offset + length) - merged[-1][0]
+        else:
+            merged.append([offset, length])
+    return [(offset, length) for offset, length in merged]
+
+
 def low_conservation_spans(
     track: ConservationTrack, contig: str, left: int, right: int, min_fraction: float,
 ) -> list[tuple[int, int]]:
@@ -449,7 +467,8 @@ def primer3_templates(
 
     The header carries ``core=<offset>,<length>`` (0-based) so Primer3 can keep the
     probe inside the unique region, and ``lowcons=<offset>:<length>,…`` for bases
-    found in fewer than ``min_conservation`` of targets, which no oligo may cover.
+    no oligo may cover: bases found in fewer than ``min_conservation`` of targets,
+    and bases covered by a k-mer that occurs in a neighbor.
     A marker whose sequence is not found at its coordinates on the reference
     falls back to the bare region.
     """
@@ -466,12 +485,217 @@ def primer3_templates(
             right = min(len(contig), end + flank)
             header = f"{marker.marker_id} core={start - 1 - left},{end - start + 1}"
             sequence = contig[left:right]
-        if conservation is not None and min_conservation > 0:
-            spans = low_conservation_spans(conservation, marker.contig, left, right, min_conservation)
+        if conservation is not None:
+            spans: list[tuple[int, int]] = []
+            if min_conservation > 0:
+                spans.extend(low_conservation_spans(
+                    conservation, marker.contig, left, right, min_conservation,
+                ))
+            spans.extend(conservation.neighbor_spans(marker.contig, left, right))
+            spans = _coalesce_spans(spans)
             if spans:
                 header += " lowcons=" + ",".join(f"{offset}:{length}" for offset, length in spans)
         records.append(FastaRecord(marker.marker_id, header, sequence))
     return records
+
+
+# Primer3's own defaults. oligotm/ntthal must use these or a window Primer3
+# would reject for hairpin looks acceptable, and the other way around.
+_PRIMER3_SALT = ("-mv", "50", "-dv", "1.5", "-n", "0.6", "-d", "50")
+_PRIMER3_MAX_HAIRPIN = 47.0
+
+
+def _tool(name: str) -> str | None:
+    found = shutil.which(name)
+    if found:
+        return found
+    primer3 = shutil.which("primer3_core")
+    if primer3:
+        sibling = Path(primer3).with_name(name)
+        if sibling.is_file():
+            return str(sibling)
+    return None
+
+
+def _primer3_thermo(oligo: str) -> tuple[float, float] | None:
+    """Melting temperature and hairpin temperature, on Primer3's salt."""
+    oligotm, ntthal = _tool("oligotm"), _tool("ntthal")
+    if not oligotm or not ntthal:
+        return None
+    melting = subprocess.check_output(
+        [oligotm, "-tp", "1", "-sc", "1", *_PRIMER3_SALT, oligo], text=True,
+    )
+    hairpin = subprocess.check_output(
+        [ntthal, "-a", "HAIRPIN", *_PRIMER3_SALT, "-r", "-s1", oligo], text=True,
+    )
+    return float(melting.strip()), float(hairpin.strip().splitlines()[-1])
+
+
+def _reverse_complement(sequence: str) -> str:
+    return sequence.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+
+
+def _gc_percent(sequence: str) -> float:
+    if not sequence:
+        return 0.0
+    return 100.0 * (sequence.count("G") + sequence.count("C")) / len(sequence)
+
+
+def _primer_windows(
+    sequence: str,
+    start: int,
+    end: int,
+    *,
+    side: str,
+    min_size: int,
+    max_size: int,
+    opt_size: int,
+    min_tm: float,
+    opt_tm: float,
+    max_tm: float,
+    min_gc: float,
+    max_gc: float,
+    thermo: Callable[[str], tuple[float, float] | None],
+) -> list[tuple[tuple[float, int, int], int, int]] | None:
+    """Windows on ``[start, end)`` that Primer3 can use, best melting temperature first.
+
+    ``None`` means the melting-temperature tools are not available.
+    """
+    windows: list[tuple[tuple[float, int, int], int, int]] = []
+    longest = min(max_size, end - start)
+    for length in range(min_size, longest + 1):
+        for offset in range(start, end - length + 1):
+            chunk = sequence[offset:offset + length]
+            if any(base not in "ACGT" for base in chunk):
+                continue
+            if not min_gc <= _gc_percent(chunk) <= max_gc:
+                continue
+            oligo = chunk if side == "left" else _reverse_complement(chunk)
+            scored = thermo(oligo)
+            if scored is None:
+                return None
+            melting, hairpin = scored
+            if melting < min_tm or melting > max_tm or hairpin > _PRIMER3_MAX_HAIRPIN:
+                continue
+            rank = (abs(melting - opt_tm), abs(length - opt_size), offset)
+            windows.append((rank, offset, offset + length))
+    windows.sort()
+    return windows
+
+
+def shared_primer_templates(
+    conservation: ConservationTrack | None,
+    reference: Path,
+    *,
+    product_min: int,
+    product_max: int,
+    primer_min_size: int,
+    primer_opt_size: int,
+    primer_max_size: int,
+    primer_min_tm: float,
+    primer_opt_tm: float,
+    primer_max_tm: float,
+    primer_min_gc: float,
+    primer_max_gc: float,
+    probe_min_size: int,
+    thermo: Callable[[str], tuple[float, float] | None] | None = None,
+) -> list[FastaRecord]:
+    """One template per pair of oligos present in every target and in no neighbor.
+
+    The two oligos are separate M.U.P. regions, so a flank around either one does
+    not contain the other. Primer3 is told to start on those oligos, and the probe
+    is allowed only in the sequence between them.
+    """
+    if conservation is None or primer_min_size < 1 or probe_min_size < 1:
+        return []
+    score = thermo or _primer3_thermo
+    contigs = {
+        record.id.split()[0]: record.sequence.upper() for record in read_fasta(reference)
+    }
+    records: list[FastaRecord] = []
+    for contig, sequence in contigs.items():
+        runs = conservation.shared_runs(contig, primer_min_size)
+        for left_index, left_run in enumerate(runs):
+            for right_run in runs[left_index + 1:]:
+                if right_run[0] - left_run[1] < probe_min_size:
+                    continue
+                if right_run[1] - left_run[0] < product_min:
+                    continue
+                if right_run[0] + primer_min_size - (left_run[1] - primer_min_size) > product_max:
+                    continue
+                left_windows = _primer_windows(
+                    sequence, *left_run, side="left",
+                    min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
+                    min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
+                    min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=score,
+                )
+                if left_windows is None:
+                    return []
+                right_windows = _primer_windows(
+                    sequence, *right_run, side="right",
+                    min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
+                    min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
+                    min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=score,
+                )
+                if right_windows is None:
+                    return []
+                chosen = _best_shared_pair(
+                    left_windows, right_windows, product_min, product_max, probe_min_size,
+                )
+                if chosen is None:
+                    continue
+                record = _shared_template_record(contig, sequence, chosen)
+                if record is not None:
+                    records.append(record)
+    return records
+
+
+def _best_shared_pair(
+    left_windows: list[tuple[tuple[float, int, int], int, int]],
+    right_windows: list[tuple[tuple[float, int, int], int, int]],
+    product_min: int,
+    product_max: int,
+    probe_min_size: int,
+) -> tuple[int, int, int, int] | None:
+    best: tuple[tuple[float, int, int], int, int, int, int] | None = None
+    for left_rank, left_start, left_end in left_windows:
+        for right_rank, right_start, right_end in right_windows:
+            if right_start - left_end < probe_min_size:
+                continue
+            product = right_end - left_start
+            if product < product_min or product > product_max:
+                continue
+            rank = (
+                left_rank[0] + right_rank[0],
+                left_rank[1] + right_rank[1],
+                left_start,
+            )
+            if best is None or rank < best[0]:
+                best = (rank, left_start, left_end, right_start, right_end)
+    if best is None:
+        return None
+    return best[1], best[2], best[3], best[4]
+
+
+def _shared_template_record(
+    contig: str,
+    sequence: str,
+    bounds: tuple[int, int, int, int],
+) -> FastaRecord | None:
+    left_start, left_end, right_start, right_end = bounds
+    template = sequence[left_start:right_end]
+    left_len = left_end - left_start
+    right_len = right_end - right_start
+    gap = right_start - left_end
+    # The probe has to sit in the gap, and that gap is not in every target.
+    # Masking it for low conservation or for a neighbor word that only overlaps
+    # it leaves Primer3 with no probe, so the pair is never designed. SeqKit still
+    # rejects the pair if either primer occurs in a neighbor.
+    name = f"shared|{contig}:{left_start + 1}..{right_end}"
+    # RIGHT_START is the rightmost base; RIGHT_END is the leftmost base of that primer.
+    force = f"0,{left_len - 1},{len(template) - 1},{len(template) - right_len}"
+    header = f"{name} core={left_len},{gap} force={force}"
+    return FastaRecord(name, header, template)
 
 
 _TARGET_GENMAP_DIR = "mappability_targets"
@@ -544,7 +768,7 @@ _GENMAP_FILE = re.compile(r"File\s+(\d+)\s*/\s*(\d+)")
 def genmap_index_seconds_for_size(size: int) -> float:
     """Typical ``genmap index`` wall time for this many FASTA bytes."""
     slowdown = 2.0 if size >= GENMAP_INT32_BYTES else 1.0
-    return max(5.0, size / 1e9 * GENMAP_INDEX_SECONDS_PER_GB * slowdown)
+    return max(0.5, size / 1e9 * GENMAP_INDEX_SECONDS_PER_GB * slowdown)
 
 
 def genmap_index_seconds(fastas: Iterable[Path]) -> float:
@@ -568,7 +792,7 @@ def genmap_stage_seconds(index_bytes: int, *, target_index_bytes: int = 0) -> fl
         target_seconds = genmap_index_seconds_for_size(target_index_bytes)
         target_share = GENMAP_PHASE_WEIGHTS["target_index"] + GENMAP_PHASE_WEIGHTS["target_map"]
         stage += target_seconds * target_share / GENMAP_PHASE_WEIGHTS["target_index"]
-    return max(20.0, stage)
+    return max(0.5, stage)
 
 
 class GenMapProgress:
@@ -1097,7 +1321,11 @@ def validate_config(cfg: dict) -> None:
         
     mappability = cfg["mappability"]
 
-    if not isinstance(mappability, dict) or not all(key in mappability for key in ("k", "e", "index")):
+    if not isinstance(mappability, dict):
+        raise ValueError("mappability must be a config object (set enabled=false to skip GenMap)")
+    if bool(mappability.get("enabled", True)) and not all(
+        key in mappability for key in ("k", "e", "index")
+    ):
         raise ValueError("mappability must contain k, e, and index")
 
     per_species = mappability.get("neighbor_index_genomes_per_species", 0)
@@ -1758,14 +1986,18 @@ def estimate_stage_seconds(
     seqkit_targets: int | None = None,
     seqkit_neighbors: int | None = None,
     region_count: int | None = None,
+    blast: bool = True,
+    genmap: bool = True,
 ) -> dict[str, float]:
     """Wall-time guesses per stage, used to size the bar when no earlier run was timed.
 
     Constants come from clavibacter runs (508 targets + 590 neighbors, workers=8,
     max_candidates=1,500, assemblies of about 3.4 Mb). Passing FASTA byte counts
-    scales M.U.P., GenMap, and SeqKit off that size. ``region_count`` is how many
-    regions M.U.P. found: Primer3 designs every one of them, while SeqKit and
-    BLAST only see up to ``max_candidates``. Earlier runs' measured times replace
+    scales M.U.P., GenMap, and SeqKit off that size, so a few hundred kilobytes
+    of virus genome is not given a bacterial minimum. ``region_count`` is how
+    many regions M.U.P. found: Primer3 designs every one of them, while SeqKit,
+    BLAST, and the report only see up to ``max_candidates``. ``blast`` false and
+    ``genmap`` false are skipped stages. Earlier runs' measured times replace
     these when available.
     """
     n_targets = max(1, int(n_targets))
@@ -1794,24 +2026,30 @@ def estimate_stage_seconds(
             score_targets, score_neighbors, n_primers=kept, mode=seqkit_mode,
         )
         seqkit_seconds = jobs * _SEQKIT_SECONDS_PER_JOB[seqkit_mode] * scale / workers
-    if genmap_bytes > 0:
+    if not genmap:
+        genmap_seconds = 0.5
+        evidence_seconds = 0.5
+    elif genmap_bytes > 0:
         genmap_seconds = genmap_stage_seconds(
             int(genmap_bytes), target_index_bytes=max(0, int(target_index_bytes)),
         )
+        evidence_seconds = 1.0
     else:
         genmap_seconds = max(20.0, 1.0 * (1 + n_neighbors))
+        evidence_seconds = 1.0
+    blast_seconds = max(0.5, 0.05 * pairs) if blast else 0.5
     return {
-        "stage panels": max(5.0, 0.04 * assemblies * scale),
-        "MUP": max(30.0, mup_seconds),
+        "stage panels": max(0.5, 0.04 * assemblies * scale),
+        "MUP": max(0.5, mup_seconds),
         "coordinate recovery": 1.0,
         "MUP conservation": 1.0,
         "GenMap": genmap_seconds,
-        "k-mer evidence": 1.0,
+        "k-mer evidence": evidence_seconds,
         "filter and rank": 0.5,
-        "Primer3": max(10.0, _PRIMER3_SECONDS_PER_REGION * designed),
-        "SeqKit": max(20.0, seqkit_seconds),
-        "BLAST": max(60.0, 0.05 * pairs),
-        "reports": max(2.0, 0.15 * max_candidates),
+        "Primer3": max(0.5, _PRIMER3_SECONDS_PER_REGION * designed),
+        "SeqKit": max(0.5, seqkit_seconds),
+        "BLAST": blast_seconds,
+        "reports": max(0.5, 0.1 * kept),
     }
 
 
@@ -1825,10 +2063,11 @@ def apply_region_count(
 ) -> dict[str, float]:
     """Stage times to swap in once M.U.P.'s region count is known.
 
-    Primer3 follows that count. SeqKit and BLAST follow it only up to the pair
-    cap, because they never test more regions than ``max_candidates``. A finished
-    run on these same panels keeps its measured Primer3 time; the other two
-    shrink when this run has fewer regions than the cap they were timed at.
+    Primer3 follows that count. SeqKit, BLAST, and the report follow it only up
+    to the pair cap, because they never handle more regions than
+    ``max_candidates``. A finished run on these same panels keeps its measured
+    Primer3 time; the others shrink when this run has fewer regions than the
+    cap they were timed at.
     """
     del planned
     cap = max(1, int(max_candidates))
@@ -1836,6 +2075,10 @@ def apply_region_count(
     updates: dict[str, float] = {}
     if "Primer3" not in history:
         updates["Primer3"] = revised["Primer3"]
+    if "reports" not in history:
+        updates["reports"] = revised["reports"]
+    elif shrink < 1.0:
+        updates["reports"] = max(0.5, float(history["reports"]) * shrink)
     for name in ("SeqKit", "BLAST"):
         if name not in history:
             updates[name] = revised[name]
@@ -2012,6 +2255,17 @@ def primer_oligo_records(
 def label_seqkit_hits(rows: Sequence[dict], strains: dict[str, str]) -> None:
     """Name missed target strains on passing rows. Failing rows keep neighbor species."""
     for row in rows:
+        missing = [
+            accession.strip()
+            for accession in str(row.get("region_missing_targets") or "").split(";")
+            if accession.strip()
+        ]
+        labeled: list[str] = []
+        for accession in missing:
+            bare = accession.split(" (", 1)[0]
+            strain = strains.get(bare)
+            labeled.append(f"{bare} ({strain})" if strain else bare)
+        row["region_missing_targets"] = "; ".join(labeled)
         text = str(row.get("seqkit_hit_species") or "")
         if row.get("pass"):
             row["seqkit_hit_species"] = with_missing_strains(text, strains) if text else ""
@@ -2291,6 +2545,9 @@ def _run_configured_impl(cfg: dict) -> dict:
     neighbor_bytes = sum(path.stat().st_size for path in neighbors)
     genmap_bytes, target_index_bytes = forecast_genmap_bytes(cfg, targets, neighbors, identity)
 
+    blast_on = bool((cfg.get("blast") or {}).get("enabled", True))
+    genmap_on = bool((cfg.get("mappability") or {}).get("enabled", True))
+
     def estimate_for(candidates: int) -> dict[str, float]:
         return estimate_stage_seconds(
             n_targets=len(targets),
@@ -2304,6 +2561,8 @@ def _run_configured_impl(cfg: dict) -> dict:
             target_index_bytes=target_index_bytes,
             seqkit_targets=len(score_targets),
             seqkit_neighbors=len(score_neighbors),
+            blast=blast_on,
+            genmap=genmap_on,
         )
 
     stage_history = historical_stage_seconds(archive_dir, slug, panel_key, estimate_for)
@@ -2348,6 +2607,8 @@ def _run_configured_impl(cfg: dict) -> dict:
                 seqkit_targets=len(score_targets),
                 seqkit_neighbors=len(score_neighbors),
                 region_count=count,
+                blast=blast_on,
+                genmap=genmap_on,
             )
             updates = {
                 name: seconds
@@ -2361,12 +2622,19 @@ def _run_configured_impl(cfg: dict) -> dict:
                 return
             stage_seconds.update(updates)
             bar.revise_stage_seconds(updates)
+            genmap_note = (
+                "GenMap is off"
+                if not genmap_on
+                else (
+                    f"GenMap stays ~{format_duration(stage_seconds['GenMap'])} "
+                    "from the indexed sequence"
+                )
+            )
             bar.print(
                 f"time left uses {count} {source}: "
                 f"Primer3 ~{format_duration(stage_seconds['Primer3'])}, "
                 f"SeqKit ~{format_duration(stage_seconds['SeqKit'])}. "
-                f"GenMap stays ~{format_duration(stage_seconds['GenMap'])} "
-                "from the indexed sequence"
+                f"{genmap_note}"
             )
 
         bar.print(
@@ -2408,24 +2676,34 @@ def _run_configured_impl(cfg: dict) -> dict:
                 f"~{seqkit_jobs_mid:,} expected jobs "
                 f"(≤{seqkit_jobs_full:,} if every pair reaches neighbors) @ workers={workers}"
             )
-        bar.print(
-            f"weighted runtime hint: ~{eta_minutes:.0f} min "
-            + (
-                f"(stage times from the last finished {slug} runs) "
-                if stage_history else "(estimated; no finished run to time from yet) "
+        if genmap_on:
+            bar.print(
+                f"weighted runtime hint: ~{eta_minutes:.0f} min "
+                + (
+                    f"(stage times from the last finished {slug} runs) "
+                    if stage_history else "(estimated; no finished run to time from yet) "
+                )
+                + f"(GenMap uses 1 reference target + neighbors"
+                + (
+                    f" (up to {int(cfg['mappability'].get('neighbor_index_genomes_per_species') or 0)}"
+                    " per species)"
+                    if int(cfg["mappability"].get("neighbor_index_genomes_per_species") or 0) > 0 else ""
+                )
+                + (
+                    f", plus a {int(cfg['mappability'].get('target_index_genomes') or 0)}-target index"
+                    if int(cfg["mappability"].get("target_index_genomes") or 0) > 1 else ""
+                )
+                + ")"
             )
-            + f"(GenMap uses 1 reference target + neighbors"
-            + (
-                f" (up to {int(cfg['mappability'].get('neighbor_index_genomes_per_species') or 0)}"
-                " per species)"
-                if int(cfg["mappability"].get("neighbor_index_genomes_per_species") or 0) > 0 else ""
+        else:
+            bar.print(
+                f"weighted runtime hint: ~{eta_minutes:.0f} min "
+                + (
+                    f"(stage times from the last finished {slug} runs) "
+                    if stage_history else "(estimated; no finished run to time from yet) "
+                )
+                + "(GenMap off)"
             )
-            + (
-                f", plus a {int(cfg['mappability'].get('target_index_genomes') or 0)}-target index"
-                if int(cfg["mappability"].get("target_index_genomes") or 0) > 1 else ""
-            )
-            + ")"
-        )
         if archived is not None:
             # --- BEGIN AGENT-ADDED CODE ---
             bar.print(f"archived previous run -> {archived}")
@@ -2690,268 +2968,281 @@ def _run_configured_impl(cfg: dict) -> dict:
             annotate_marker_conservation(markers, conservation, on_status=bar.print)
             bar.advance(status="MUP conservation")
 
-            bar.print("computing GenMap mappability")
-            bar.begin_subprogress(status="GenMap")
-            mappability_cfg = cfg["mappability"]
-            index = Path(mappability_cfg["index"]).expanduser()
-            map_input_dir = output / "mappability_panel"
-            map_sources = mappability_cfg.get("panel", [])
-
-            if map_sources:
-                map_paths = []
-                for number, source in enumerate(map_sources, 1):
-                    map_paths.extend(panel_inputs(source, cache_dir, f"mappability_{number}"))
-            else:
-                map_neighbors = list(neighbors)
-                per_species = int(mappability_cfg.get("neighbor_index_genomes_per_species") or 0)
-                if per_species > 0:
-                    # Same-species strains share near-matches, so a few per species keep the
-                    # index under GenMap's 2 GB fast mode; SeqKit still checks every neighbor.
-                    species = neighbor_species(neighbors, identity)
-                    map_neighbors = pick_neighbor_genmap_panel(neighbors, species, per_species)
-                    bar.print(
-                        f"GenMap neighbor cap: {len(map_neighbors)} of {len(neighbors)} neighbor(s) "
-                        f"(up to {per_species} per species across "
-                        f"{len(set(species.values()))} species group(s))"
-                    )
-                if len(targets) > 1:
-                    # Multi-target: index the annotation reference + neighbors only.
-                    map_paths = [map_reference, *map_neighbors]
-                    bar.print(
-                        f"GenMap panel: annotation reference + {len(map_neighbors)} neighbor(s) "
-                        f"(skipped {len(targets) - 1} additional target assembly(ies))"
-                    )
-                else:
-                    map_paths = [*targets, *map_neighbors]
-
-            validate_unique_headers(map_paths)
-            if not (reused_genmap and map_input_dir.is_dir()):
-                if map_input_dir.exists():
-                    shutil.rmtree(map_input_dir)
-                stage_panel(map_paths, map_input_dir)
-
-            # Markers are scored only on the annotation reference, so ask GenMap
-            # for that genome's track alone (neighbors stay in the index and still
-            # count toward mappability). Custom panels without the reference keep
-            # the full per-genome output.
-            selection_reference = (
-                map_reference.name
-                if map_reference is not None
-                and any(path.name == map_reference.name for path in map_paths)
-                else None
-            )
-            expected_bedgraphs = 1 if selection_reference else len(map_paths)
-
-            target_index_genomes = int(mappability_cfg.get("target_index_genomes") or 0)
-            use_target_index = bool(
-                target_index_genomes > 1
-                and not map_sources
-                and len(targets) > 1
-                and map_reference is not None
-                and selection_reference
-            )
-            genmap_progress = GenMapProgress(bar, target_index=use_target_index)
-            genmap_progress.finish("stage")
-
-            map_dir = output / "mappability"
-            if reused_genmap:
-                map_files = list(map_dir.rglob("*.bedgraph")) + list(map_dir.rglob("*.bedGraph"))
-                complete = (
-                    _genmap_cache_complete(output, expected=expected_bedgraphs)
-                    and _genmap_complete_marker(output).is_file()
-                )
-                cached_selection = _read_genmap_complete_marker(output).get("selection_reference")
-                if cached_selection and cached_selection != selection_reference:
-                    complete = False
-                if not map_files or not complete:
-                    reused_genmap = False
-                    bar.print(
-                        f"incomplete GenMap cache "
-                        f"({len(map_files)} bedGraph(s) for {expected_bedgraphs} expected); "
-                        "rebuilding"
-                    )
-                else:
-                    bar.print("skipped GenMap map (identical target/neighbor FASTA content)")
-                    genmap_progress.finish("map", status="GenMap (cached)")
-
-            if not reused_genmap:
-                # Index is panel-specific; rebuild whenever GenMap is not reused so a
-                # multi-target reference panel never inherits a stale single-target index.
-                if index.exists():
-                    if index.is_dir():
-                        shutil.rmtree(index)
-                    else:
-                        index.unlink()
-                index.parent.mkdir(parents=True, exist_ok=True)
-                index_seconds = genmap_index_seconds(map_paths)
+            if not genmap_on:
                 bar.print(
-                    f"building GenMap index (verbose; typically ~{index_seconds / 60:.0f} min "
-                    "for this panel size, with no progress output of its own)"
+                    "GenMap disabled (mappability.enabled=false); "
+                    "mappability is not scored and does not filter regions"
                 )
-                genmap_log = genmap_progress.genmap_log(
-                    "index", "map", index_seconds, per_file=not selection_reference,
-                )
-                genmap_index(map_input_dir, index, log=genmap_log)
-
-                if map_dir.exists():
-                    shutil.rmtree(map_dir)
-                map_dir.mkdir(parents=True, exist_ok=True)
-                selection_bed = None
-                if selection_reference:
-                    selection_bed = write_genmap_reference_selection(
-                        map_input_dir / selection_reference,
-                        output / "genmap_selection.bed",
-                    )
-                    bar.print(
-                        f"running GenMap map on {selection_reference} only "
-                        f"(index includes all {len(map_paths)} panel genome(s))"
-                    )
-                else:
-                    bar.print("running GenMap map (verbose)")
-                genmap_mappability(
-                    index, map_dir,
-                    mappability_cfg["k"],
-                    mappability_cfg["e"],
-                    cfg.get("resources", {}).get("threads", 1),
-                    log=genmap_log,
-                    selection=selection_bed,
-                )
-                map_files = list(map_dir.rglob("*.bedgraph")) + list(map_dir.rglob("*.bedGraph"))
-                if len(map_files) < expected_bedgraphs:
-                    raise PipelineError(
-                        f"GenMap wrote {len(map_files)} mappability file(s); {expected_bedgraphs} were expected.",
-                        "The index is incomplete. Start the run again so GenMap rebuilds it. "
-                        "If it fails again, check that genmap is installed and the index folder is writable.",
-                    )
-                _mark_genmap_complete(
-                    output,
-                    n_bedgraphs=expected_bedgraphs,
-                    n_inputs=len(map_paths),
-                    selection_reference=selection_reference,
-                )
-
-            write_panel_fingerprint(
-                output,
-                panel_key,
-                reused_uniqueness=reused_uniqueness,
-                reused_genmap=True,
-                reused_upstream=False,
-            )
-
-            scoring_files = select_genmap_bedgraphs_for_scoring(
-                map_files,
-                reference=map_reference,
-                marker_contigs=[
-                    marker.contig for marker in markers if marker.contig
-                ],
-            )
-            if len(scoring_files) < len(map_files):
-                bar.print(
-                    f"scoring bedGraphs: {len(scoring_files)} of {len(map_files)} "
-                    f"(annotation reference / marker contigs; skipped "
-                    f"{len(map_files) - len(scoring_files)} neighbor output(s))"
-                )
-            bar.print(
-                f"loading GenMap bedGraph ({len(scoring_files)} file(s), "
-                f"workers={workers})"
-            )
-
-            def bedgraph_progress(done: int, total: int, path: Path) -> None:
-                genmap_progress.within("load", done, total, status="GenMap bedGraph")
-                if done == 1 or done == total or done % 10 == 0:
-                    bar.print(f"bedGraph {done}/{total}: {path.name}")
-
-            intervals = load_genmap_bedgraphs(
-                scoring_files,
-                workers=workers,
-                on_progress=bedgraph_progress,
-            )
-            bar.print(f"loaded {len(intervals)} GenMap interval(s)")
-
-            if use_target_index:
-                # Second index of targets only: catches markers repeated within the
-                # species. A single-copy marker occurs once per indexed genome, so
-                # scale by the panel size; the marker keeps the lower of both scores.
-                target_panel = pick_target_genmap_panel(
-                    targets, map_reference, target_index_genomes,
-                )
-                target_index = index.with_name(index.name + "_targets")
-                bar.print(
-                    f"GenMap target index: {len(target_panel)} target(s) "
-                    f"(reference + {len(target_panel) - 1} largest); "
-                    f"score = {len(target_panel)} / occurrences, capped at 1"
-                )
-                target_intervals, reused_target_genmap = target_genmap_intervals(
-                    output, target_panel, map_reference, target_index,
-                    k=mappability_cfg["k"],
-                    e=mappability_cfg["e"],
-                    threads=cfg.get("resources", {}).get("threads", 1),
-                    reuse=reused_genmap,
-                    log=genmap_progress.genmap_log(
-                        "target_index", "target_map", genmap_index_seconds(target_panel),
-                        per_file=False,
-                    ),
-                )
-                genmap_progress.finish("target_map")
-                if reused_target_genmap:
-                    bar.print("skipped GenMap target-index map (identical target panel)")
-                intervals = combine_genmap_min(
-                    intervals, target_intervals, secondary_scale=len(target_panel),
-                )
-                bar.print(
-                    f"combined GenMap tracks: {len(intervals)} interval(s) "
-                    "(per-base minimum of neighbor and target-panel scores)"
-                )
-            # Build once for marker scoring + k-mer evidence (same answers, much faster).
-            genmap_index_data = build_genmap_interval_index(intervals)
-
-            threshold = cfg["filters"].get("mappability_threshold", 0.0)
-            total_markers = max(1, len(markers))
-            bar.print(f"scoring mappability for {len(markers)} marker(s)")
-            for marker_number, marker in enumerate(markers, 1):
-                if marker_number == 1 or marker_number == len(markers) or marker_number % 25 == 0:
-                    bar.set_subprogress(
-                        marker_number,
-                        total_markers,
-                        span_start=0.90,
-                        span_end=1.0,
-                    )
-                off_primary = any(
-                    "coords_on_core_representative" in note for note in marker.notes
-                )
-                if off_primary:
-                    # GenMap index is primary-only; leave score unset so the filter
-                    # does not invent a perfect mappability pass.
+                for marker in markers:
                     marker.kmer_mappability_score = None
-                    marker.notes.append("mappability_unavailable_off_primary")
+                    if "genmap_disabled" not in marker.notes:
+                        marker.notes.append("genmap_disabled")
+                kmer_rows = []
+                bar.advance(status="GenMap")
+                bar.advance(status="k-mer evidence")
+            else:
+                bar.print("computing GenMap mappability")
+                bar.begin_subprogress(status="GenMap")
+                mappability_cfg = cfg["mappability"]
+                index = Path(mappability_cfg["index"]).expanduser()
+                map_input_dir = output / "mappability_panel"
+                map_sources = mappability_cfg.get("panel", [])
+
+                if map_sources:
+                    map_paths = []
+                    for number, source in enumerate(map_sources, 1):
+                        map_paths.extend(panel_inputs(source, cache_dir, f"mappability_{number}"))
                 else:
-                    scores = aggregate_genmap_scores(
-                        genmap_index_data, marker.contig,
-                        marker.start_pos or 1,
-                        marker.end_pos or marker.length_bp,
-                        threshold,
+                    map_neighbors = list(neighbors)
+                    per_species = int(mappability_cfg.get("neighbor_index_genomes_per_species") or 0)
+                    if per_species > 0:
+                        # Same-species strains share near-matches, so a few per species keep the
+                        # index under GenMap's 2 GB fast mode; SeqKit still checks every neighbor.
+                        species = neighbor_species(neighbors, identity)
+                        map_neighbors = pick_neighbor_genmap_panel(neighbors, species, per_species)
+                        bar.print(
+                            f"GenMap neighbor cap: {len(map_neighbors)} of {len(neighbors)} neighbor(s) "
+                            f"(up to {per_species} per species across "
+                            f"{len(set(species.values()))} species group(s))"
+                        )
+                    if len(targets) > 1:
+                        # Multi-target: index the annotation reference + neighbors only.
+                        map_paths = [map_reference, *map_neighbors]
+                        bar.print(
+                            f"GenMap panel: annotation reference + {len(map_neighbors)} neighbor(s) "
+                            f"(skipped {len(targets) - 1} additional target assembly(ies))"
+                        )
+                    else:
+                        map_paths = [*targets, *map_neighbors]
+
+                validate_unique_headers(map_paths)
+                if not (reused_genmap and map_input_dir.is_dir()):
+                    if map_input_dir.exists():
+                        shutil.rmtree(map_input_dir)
+                    stage_panel(map_paths, map_input_dir)
+
+                # Markers are scored only on the annotation reference, so ask GenMap
+                # for that genome's track alone (neighbors stay in the index and still
+                # count toward mappability). Custom panels without the reference keep
+                # the full per-genome output.
+                selection_reference = (
+                    map_reference.name
+                    if map_reference is not None
+                    and any(path.name == map_reference.name for path in map_paths)
+                    else None
+                )
+                expected_bedgraphs = 1 if selection_reference else len(map_paths)
+
+                target_index_genomes = int(mappability_cfg.get("target_index_genomes") or 0)
+                use_target_index = bool(
+                    target_index_genomes > 1
+                    and not map_sources
+                    and len(targets) > 1
+                    and map_reference is not None
+                    and selection_reference
+                )
+                genmap_progress = GenMapProgress(bar, target_index=use_target_index)
+                genmap_progress.finish("stage")
+
+                map_dir = output / "mappability"
+                if reused_genmap:
+                    map_files = list(map_dir.rglob("*.bedgraph")) + list(map_dir.rglob("*.bedGraph"))
+                    complete = (
+                        _genmap_cache_complete(output, expected=expected_bedgraphs)
+                        and _genmap_complete_marker(output).is_file()
                     )
-                    marker.kmer_mappability_score = scores["mean"]
-                marker.k, marker.e = mappability_cfg["k"], mappability_cfg["e"]
+                    cached_selection = _read_genmap_complete_marker(output).get("selection_reference")
+                    if cached_selection and cached_selection != selection_reference:
+                        complete = False
+                    if not map_files or not complete:
+                        reused_genmap = False
+                        bar.print(
+                            f"incomplete GenMap cache "
+                            f"({len(map_files)} bedGraph(s) for {expected_bedgraphs} expected); "
+                            "rebuilding"
+                        )
+                    else:
+                        bar.print("skipped GenMap map (identical target/neighbor FASTA content)")
+                        genmap_progress.finish("map", status="GenMap (cached)")
 
-            bar.end_subprogress(status="GenMap")
-            bar.advance(status="GenMap")
-            k = mappability_cfg["k"]
-            total_kmers = sum(max(0, len(marker.sequence) - k + 1) for marker in markers)
-            bar.print(
-                f"building k-mer mappability evidence for {total_kmers:,} k-mers"
-            )
-            bar.begin_subprogress(status="k-mer evidence")
+                if not reused_genmap:
+                    # Index is panel-specific; rebuild whenever GenMap is not reused so a
+                    # multi-target reference panel never inherits a stale single-target index.
+                    if index.exists():
+                        if index.is_dir():
+                            shutil.rmtree(index)
+                        else:
+                            index.unlink()
+                    index.parent.mkdir(parents=True, exist_ok=True)
+                    index_seconds = genmap_index_seconds(map_paths)
+                    bar.print(
+                        f"building GenMap index (verbose; typically ~{index_seconds / 60:.0f} min "
+                        "for this panel size, with no progress output of its own)"
+                    )
+                    genmap_log = genmap_progress.genmap_log(
+                        "index", "map", index_seconds, per_file=not selection_reference,
+                    )
+                    genmap_index(map_input_dir, index, log=genmap_log)
 
-            def kmer_progress(done: int, total: int) -> None:
-                bar.set_subprogress(done, max(1, total))
+                    if map_dir.exists():
+                        shutil.rmtree(map_dir)
+                    map_dir.mkdir(parents=True, exist_ok=True)
+                    selection_bed = None
+                    if selection_reference:
+                        selection_bed = write_genmap_reference_selection(
+                            map_input_dir / selection_reference,
+                            output / "genmap_selection.bed",
+                        )
+                        bar.print(
+                            f"running GenMap map on {selection_reference} only "
+                            f"(index includes all {len(map_paths)} panel genome(s))"
+                        )
+                    else:
+                        bar.print("running GenMap map (verbose)")
+                    genmap_mappability(
+                        index, map_dir,
+                        mappability_cfg["k"],
+                        mappability_cfg["e"],
+                        cfg.get("resources", {}).get("threads", 1),
+                        log=genmap_log,
+                        selection=selection_bed,
+                    )
+                    map_files = list(map_dir.rglob("*.bedgraph")) + list(map_dir.rglob("*.bedGraph"))
+                    if len(map_files) < expected_bedgraphs:
+                        raise PipelineError(
+                            f"GenMap wrote {len(map_files)} mappability file(s); {expected_bedgraphs} were expected.",
+                            "The index is incomplete. Start the run again so GenMap rebuilds it. "
+                            "If it fails again, check that genmap is installed and the index folder is writable.",
+                        )
+                    _mark_genmap_complete(
+                        output,
+                        n_bedgraphs=expected_bedgraphs,
+                        n_inputs=len(map_paths),
+                        selection_reference=selection_reference,
+                    )
 
-            kmer_rows = kmer_evidence(
-                markers, genmap_index_data, k, mappability_cfg["e"], threshold,
-                on_progress=kmer_progress,
-            )
-            bar.end_subprogress(status="k-mer evidence")
-            bar.advance(status="k-mer evidence")
+                write_panel_fingerprint(
+                    output,
+                    panel_key,
+                    reused_uniqueness=reused_uniqueness,
+                    reused_genmap=True,
+                    reused_upstream=False,
+                )
+
+                scoring_files = select_genmap_bedgraphs_for_scoring(
+                    map_files,
+                    reference=map_reference,
+                    marker_contigs=[
+                        marker.contig for marker in markers if marker.contig
+                    ],
+                )
+                if len(scoring_files) < len(map_files):
+                    bar.print(
+                        f"scoring bedGraphs: {len(scoring_files)} of {len(map_files)} "
+                        f"(annotation reference / marker contigs; skipped "
+                        f"{len(map_files) - len(scoring_files)} neighbor output(s))"
+                    )
+                bar.print(
+                    f"loading GenMap bedGraph ({len(scoring_files)} file(s), "
+                    f"workers={workers})"
+                )
+
+                def bedgraph_progress(done: int, total: int, path: Path) -> None:
+                    genmap_progress.within("load", done, total, status="GenMap bedGraph")
+                    if done == 1 or done == total or done % 10 == 0:
+                        bar.print(f"bedGraph {done}/{total}: {path.name}")
+
+                intervals = load_genmap_bedgraphs(
+                    scoring_files,
+                    workers=workers,
+                    on_progress=bedgraph_progress,
+                )
+                bar.print(f"loaded {len(intervals)} GenMap interval(s)")
+
+                if use_target_index:
+                    # Second index of targets only: catches markers repeated within the
+                    # species. A single-copy marker occurs once per indexed genome, so
+                    # scale by the panel size; the marker keeps the lower of both scores.
+                    target_panel = pick_target_genmap_panel(
+                        targets, map_reference, target_index_genomes,
+                    )
+                    target_index = index.with_name(index.name + "_targets")
+                    bar.print(
+                        f"GenMap target index: {len(target_panel)} target(s) "
+                        f"(reference + {len(target_panel) - 1} largest); "
+                        f"score = {len(target_panel)} / occurrences, capped at 1"
+                    )
+                    target_intervals, reused_target_genmap = target_genmap_intervals(
+                        output, target_panel, map_reference, target_index,
+                        k=mappability_cfg["k"],
+                        e=mappability_cfg["e"],
+                        threads=cfg.get("resources", {}).get("threads", 1),
+                        reuse=reused_genmap,
+                        log=genmap_progress.genmap_log(
+                            "target_index", "target_map", genmap_index_seconds(target_panel),
+                            per_file=False,
+                        ),
+                    )
+                    genmap_progress.finish("target_map")
+                    if reused_target_genmap:
+                        bar.print("skipped GenMap target-index map (identical target panel)")
+                    intervals = combine_genmap_min(
+                        intervals, target_intervals, secondary_scale=len(target_panel),
+                    )
+                    bar.print(
+                        f"combined GenMap tracks: {len(intervals)} interval(s) "
+                        "(per-base minimum of neighbor and target-panel scores)"
+                    )
+                # Build once for marker scoring + k-mer evidence (same answers, much faster).
+                genmap_index_data = build_genmap_interval_index(intervals)
+
+                threshold = cfg["filters"].get("mappability_threshold", 0.0)
+                total_markers = max(1, len(markers))
+                bar.print(f"scoring mappability for {len(markers)} marker(s)")
+                for marker_number, marker in enumerate(markers, 1):
+                    if marker_number == 1 or marker_number == len(markers) or marker_number % 25 == 0:
+                        bar.set_subprogress(
+                            marker_number,
+                            total_markers,
+                            span_start=0.90,
+                            span_end=1.0,
+                        )
+                    off_primary = any(
+                        "coords_on_core_representative" in note for note in marker.notes
+                    )
+                    if off_primary:
+                        # GenMap index is primary-only; leave score unset so the filter
+                        # does not invent a perfect mappability pass.
+                        marker.kmer_mappability_score = None
+                        marker.notes.append("mappability_unavailable_off_primary")
+                    else:
+                        scores = aggregate_genmap_scores(
+                            genmap_index_data, marker.contig,
+                            marker.start_pos or 1,
+                            marker.end_pos or marker.length_bp,
+                            threshold,
+                        )
+                        marker.kmer_mappability_score = scores["mean"]
+                    marker.k, marker.e = mappability_cfg["k"], mappability_cfg["e"]
+
+                bar.end_subprogress(status="GenMap")
+                bar.advance(status="GenMap")
+                k = mappability_cfg["k"]
+                total_kmers = sum(max(0, len(marker.sequence) - k + 1) for marker in markers)
+                bar.print(
+                    f"building k-mer mappability evidence for {total_kmers:,} k-mers"
+                )
+                bar.begin_subprogress(status="k-mer evidence")
+
+                def kmer_progress(done: int, total: int) -> None:
+                    bar.set_subprogress(done, max(1, total))
+
+                kmer_rows = kmer_evidence(
+                    markers, genmap_index_data, k, mappability_cfg["e"], threshold,
+                    on_progress=kmer_progress,
+                )
+                bar.end_subprogress(status="k-mer evidence")
+                bar.advance(status="k-mer evidence")
             # --- BEGIN AGENT-ADDED CODE (progress updates; continues through return) ---
             bar.print("filtering and ranking markers")
             bar.begin_subprogress(status="filter and rank")
@@ -2966,7 +3257,7 @@ def _run_configured_impl(cfg: dict) -> dict:
                     filters["min_length"] <= marker.length_bp <= filters["max_length"]
                     and gc_min <= gc_value <= gc_max
                 )
-                if "mappability_threshold" in filters:
+                if genmap_on and "mappability_threshold" in filters:
                     score = marker.kmer_mappability_score
                     if score is None:
                         # Keep marker only when GenMap score is intentionally unavailable.
@@ -2982,10 +3273,15 @@ def _run_configured_impl(cfg: dict) -> dict:
                     marker.notes.append("Excluded by configured marker filters")
 
             if not filtered_markers:
+                if genmap_on:
+                    raise PipelineError(
+                        f"None of the {len(markers)} unique regions passed the length, GC, and mappability filters.",
+                        "Widen the minimum and maximum length, widen the GC range, or lower the mappability threshold, "
+                        "then start the run again.",
+                    )
                 raise PipelineError(
-                    f"None of the {len(markers)} unique regions passed the length, GC, and mappability filters.",
-                    "Widen the minimum and maximum length, widen the GC range, or lower the mappability threshold, "
-                    "then start the run again.",
+                    f"None of the {len(markers)} unique regions passed the length and GC filters.",
+                    "Widen the minimum and maximum length or the GC range, then start the run again.",
                 )
 
             rank_markers(filtered_markers, cfg["scoring"])
@@ -3010,6 +3306,25 @@ def _run_configured_impl(cfg: dict) -> dict:
                 conservation=conservation,
                 min_conservation=primer_config.min_site_conservation,
             )
+            shared = shared_primer_templates(
+                conservation, map_reference,
+                product_min=int(primer_config.product_min),
+                product_max=int(primer_config.product_max),
+                primer_min_size=int(primer_config.primer_min_size),
+                primer_opt_size=int(primer_config.primer_opt_size),
+                primer_max_size=int(primer_config.primer_max_size),
+                primer_min_tm=float(primer_config.primer_min_tm),
+                primer_opt_tm=float(primer_config.primer_opt_tm),
+                primer_max_tm=float(primer_config.primer_max_tm),
+                primer_min_gc=float(primer_config.primer_min_gc),
+                primer_max_gc=float(primer_config.primer_max_gc),
+                probe_min_size=int(primer_config.probe_min_size or 18),
+            )
+            if shared:
+                templates.extend(shared)
+                bar.print(
+                    f"Primer3 templates: {len(shared)} pair(s) on words present in every target"
+                )
             write_fasta(templates, filtered_fasta)
             if flank > 0:
                 flanked = sum("core=" in record.description for record in templates)
@@ -3017,11 +3332,12 @@ def _run_configured_impl(cfg: dict) -> dict:
                     f"Primer3 templates: {flanked}/{len(templates)} region(s) widened by "
                     f"{flank} bp per side; probe kept inside the unique region"
                 )
-            if primer_config.min_site_conservation > 0:
-                masked = sum("lowcons=" in record.description for record in templates)
+            masked = sum("lowcons=" in record.description for record in templates)
+            if masked:
                 bar.print(
-                    f"Primer3 templates: {masked}/{len(templates)} with bases in under "
-                    f"{primer_config.min_site_conservation:.0%} of targets kept free of oligos"
+                    f"Primer3 templates: {masked}/{len(templates)} with bases kept free of oligos "
+                    f"(in under {primer_config.min_site_conservation:.0%} of targets, "
+                    "or covered by a word that occurs in a neighbor)"
                 )
             bar.set_subprogress(20, 100)
             guppy_cfg = cfg.get("guppy") or {}
@@ -3055,6 +3371,12 @@ def _run_configured_impl(cfg: dict) -> dict:
                     novel_slots=novel_slots,
                     explore=explore_regions, rng=random.Random(explore_seed),
                 )
+                # A word present in every target can have a worse Primer3 penalty
+                # than a shorter, less shared oligo. Keep it so SeqKit still tests it.
+                for template, group in group_by_region(all_primers).items():
+                    if "|shared|" in template and template not in selected_by:
+                        selected_by[template] = "penalty"
+                        picked.extend(group)
                 novelty = region_novelty(all_primers, pair_novelty)
                 selection.update({
                     "selected_by": selected_by,
@@ -3287,17 +3609,6 @@ def _run_configured_impl(cfg: dict) -> dict:
                 sorted(filtered_markers, key=lambda item: (-(item.score or 0), item.marker_id)), 1
             )
         }
-        mup_k = int((cfg.get("uniqueness") or {}).get("k", 31))
-        region_sequences: list[str] = []
-        seen_sequences: set[str] = set()
-        for marker in filtered_markers:
-            if marker.sequence not in seen_sequences:
-                seen_sequences.add(marker.sequence)
-                region_sequences.append(marker.sequence)
-        missing_by_sequence = dict(zip(
-            region_sequences,
-            targets_missing_sequences(region_sequences, mup_target_paths, k=mup_k),
-        ))
         for row in rows:
             marker_id = row["template_id"].split("|", 1)[-1]
             marker = marker_by_id.get(marker_id)
@@ -3308,7 +3619,6 @@ def _run_configured_impl(cfg: dict) -> dict:
                 "genome_name": marker.genome_name, "contig": marker.contig,
                 "start_pos": marker.start_pos, "end_pos": marker.end_pos,
                 "mup_length": marker.length_bp,
-                "region_missing_targets": missing_by_sequence.get(marker.sequence, ""),
                 "sequence": marker.sequence, "mappability_mean": marker.kmer_mappability_score,
                 "k": marker.k, "e": marker.e, "composite_score": marker.score,
                 "rank": ranked_ids.get(marker.marker_id), "source_run_id": output.name,
@@ -3451,6 +3761,16 @@ def main():
         help="Force BLAST DB oligo screening on even if config blast.enabled is false",
     )
     p.add_argument(
+        "--no-genmap",
+        action="store_true",
+        help="Skip GenMap mappability (overrides config mappability.enabled)",
+    )
+    p.add_argument(
+        "--genmap",
+        action="store_true",
+        help="Force GenMap on even if config mappability.enabled is false",
+    )
+    p.add_argument(
         "--fresh",
         action="store_true",
         help="Rerun every stage (M.U.P., GenMap, Primer3, SeqKit) instead of reusing "
@@ -3489,6 +3809,16 @@ def main():
     elif a.blast:
         cfg["blast"]["enabled"] = True
 
+    if a.genmap and a.no_genmap:
+        p.error("use only one of --genmap or --no-genmap")
+    cfg.setdefault("mappability", {})
+    if not isinstance(cfg["mappability"], dict):
+        p.error("config mappability must be an object")
+    if a.no_genmap:
+        cfg["mappability"]["enabled"] = False
+    elif a.genmap:
+        cfg["mappability"]["enabled"] = True
+
     try:
         validate_config(cfg)
     except ValueError as exc:
@@ -3502,14 +3832,15 @@ def main():
         "open_results_in_browser": bool(cfg.get("open_results_in_browser")),
         "show_tool_output": bool(cfg.get("show_tool_output")),
         "blast_enabled": bool(cfg.get("blast", {}).get("enabled", True)),
+        "genmap_enabled": bool(cfg.get("mappability", {}).get("enabled", True)),
         # --- END AGENT-ADDED CODE ---
         "stages": [
             "stage_panels",
             "MUP",
             "coordinate_recovery",
             "MUP_conservation",
-            "GenMap",
-            "kmer_evidence",
+            "GenMap" if bool(cfg.get("mappability", {}).get("enabled", True)) else "GenMap_skipped",
+            "kmer_evidence" if bool(cfg.get("mappability", {}).get("enabled", True)) else "kmer_evidence_skipped",
             "filter_and_rank",
             "Primer3",
             "SeqKit",

@@ -688,6 +688,7 @@ def rank_targets_for_representative(paths: Sequence[Path]) -> list[Path]:
 
 _CORE = re.compile(r"\bcore=(\d+),(\d+)\b")
 _LOWCONS = re.compile(r"\blowcons=([\d:,]+)")
+_FORCE = re.compile(r"\bforce=(\d+),(\d+),(\d+),(\d+)\b")
 
 
 def internal_excluded_regions(core_start: int, core_length: int, template_length: int) -> str:
@@ -719,6 +720,14 @@ def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) ->
                 continue
             fh.write(f"SEQUENCE_ID=region_{n}|{rec.id}\n")
             fh.write(f"SEQUENCE_TEMPLATE={sequence}\n")
+            forced = _FORCE.search(rec.description)
+            if forced:
+                # Left/right starts are the 5' bases. For the right primer that is
+                # the rightmost base of its binding site on this template.
+                fh.write(f"SEQUENCE_FORCE_LEFT_START={forced[1]}\n")
+                fh.write(f"SEQUENCE_FORCE_LEFT_END={forced[2]}\n")
+                fh.write(f"SEQUENCE_FORCE_RIGHT_START={forced[3]}\n")
+                fh.write(f"SEQUENCE_FORCE_RIGHT_END={forced[4]}\n")
             low = low_conservation_regions(rec.description)
             if low:
                 fh.write(f"SEQUENCE_EXCLUDED_REGION={low}\n")
@@ -1477,6 +1486,7 @@ def evaluate(
             "min_target_sensitivity": min_sensitivity,
             "off_target_count": off_target_count,
             "seqkit_hit_species": format_seqkit_hits(strict_missing, hit_species),
+            "region_missing_targets": "; ".join(strict_missing),
             "specificity": specificity,
             "test_errors": errored,
             "pass": passed,
@@ -2028,12 +2038,9 @@ def _results_html_index(
             "(start_pos to end_pos), before the Primer3 template flanks are added."
         )),
         ("region_missing_targets", html.escape(
-            "Target genomes in which this M.U.P. region is not intact. A genome is listed "
-            "when any k-mer of the region (usually 31 bases) is absent. Each entry is the "
-            "accession and, in parentheses, the isolate or strain rather than the full "
-            "species name. Blank means every target contains every k-mer of the region. "
-            "This is the region itself, separate from which genomes failed to amplify "
-            "in the SeqKit test."
+            "Target genomes where SeqKit found no correct-size amplicon with both primers "
+            "matching exactly. Each entry is the accession and, in parentheses, the organism "
+            "and strain from that genome's FASTA header. Blank means every tested target amplified."
         )),
         ("amplicon_length", html.escape(
             "Primer3-designed amplicon length in base pairs: forward primer start to reverse "

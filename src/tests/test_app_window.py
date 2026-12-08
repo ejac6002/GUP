@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("PySide6")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication, QGroupBox, QLabel  # noqa: E402
+from PySide6.QtWidgets import QApplication, QGroupBox, QLabel, QToolButton  # noqa: E402
 
 from genomic_uniquity_pipeline.app.config_form import apply_run_form  # noqa: E402
 from genomic_uniquity_pipeline.app.window import MainWindow  # noqa: E402
@@ -48,7 +48,17 @@ def test_window_loads_config_and_applies_progress(qapp):
         assert window.guppy_enabled.isChecked() is bool(window._raw["guppy"]["enabled"])
         assert window.training_path.text() == window._raw["training_log"]["path"]
         assert "--fresh" in window.fresh_run.toolTip()
-        assert window.k.value() == 31
+        advanced = window.findChildren(QToolButton, "advanced-toggle")
+        assert len(advanced) == 8
+        assert all(not toggle.isChecked() for toggle in advanced)
+        assert all(toggle.text() == "Advanced" for toggle in advanced)
+        assert window.k.value() == window._raw["uniqueness"]["k"]
+        assert window.max_gap.value() == window._raw["uniqueness"]["max_gap"]
+        assert window.template_flank.value() == window._raw["primer3"]["template_flank"]
+        assert window.min_site_conservation.value() == window._raw["primer3"]["min_site_conservation"]
+        assert window.genmap_k.value() == window._raw["mappability"]["k"]
+        assert window.target_mismatches.value() == window._raw["resources"]["target_mismatches"]
+        assert window.neighbor_mismatches.value() == window._raw["resources"]["neighbor_mismatches"]
         assert window.target_species.text() == window._raw["identity_check"]["target_species"]
         assert window.identity_enabled.isChecked() is bool(window._raw["identity_check"]["enabled"])
         assert window.local_identity.isChecked() is bool(
@@ -56,6 +66,8 @@ def test_window_loads_config_and_applies_progress(qapp):
         )
         assert window.coordinate_reference.text() == (window._raw.get("coordinate_reference") or "")
         assert window.genmap_index.text() == window._raw["mappability"]["index"]
+        assert window.genmap_enabled.isChecked() is bool(window._raw["mappability"].get("enabled", True))
+        assert "mappability cutoff" in window.genmap_enabled.toolTip()
         assert window.targets_kind.currentText() == "Folder"
         assert window.targets_note.text()
         assert window.probe_min_tm.value() == window._raw["primer3"]["probe_min_tm"]
@@ -80,7 +92,9 @@ def test_window_loads_config_and_applies_progress(qapp):
         assert updated["resources"]["max_candidates"] == window._raw["resources"]["max_candidates"]
         assert updated["training_log"] == window._raw["training_log"]
         assert updated["identity_check"] == window._raw["identity_check"]
-        assert updated["mappability"] == window._raw["mappability"]
+        expected_map = dict(window._raw["mappability"])
+        expected_map["enabled"] = bool(window._raw["mappability"].get("enabled", True))
+        assert updated["mappability"] == expected_map
         assert updated.get("coordinate_reference", "") == (window._raw.get("coordinate_reference") or "")
         assert updated["filters"]["max_scored_target_contigs"] == window._raw["filters"]["max_scored_target_contigs"]
         assert updated["uniqueness"]["k"] == window._raw["uniqueness"]["k"]

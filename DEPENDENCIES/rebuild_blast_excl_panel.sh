@@ -22,7 +22,7 @@ set -euo pipefail
 
 export PATH="${HOME}/micromamba/envs/genomic-uniquity-tools/bin:${PATH}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 BLAST="$ROOT/test_data/blast_database"
 SRC_DB="${SRC_DB:-$BLAST/plant_pathogen_full}"
 OUT_DB="${OUT_DB:-$BLAST/plant_pathogen_excl_panel}"

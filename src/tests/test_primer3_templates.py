@@ -10,7 +10,10 @@ from genomic_uniquity_pipeline.legacy_pipeline import (
     primer3_input,
     write_fasta,
 )
-from genomic_uniquity_pipeline.pipeline import primer3_templates
+import numpy as np
+
+from genomic_uniquity_pipeline.kmer_uniqueness import ConservationTrack
+from genomic_uniquity_pipeline.pipeline import primer3_templates, shared_primer_templates
 
 CONTIG = "ACGT" * 25 + "GGGGCCCCAAAATTTT" + "TGCA" * 25  # region at 101..116
 
@@ -85,6 +88,41 @@ def test_primer3_input_keeps_probe_in_core_for_qpcr_only(tmp_path):
     pcr = tmp_path / "pcr.input"
     primer3_input(fasta, pcr, _primer3_args("pcr"))
     assert "SEQUENCE_INTERNAL_EXCLUDED_REGION" not in pcr.read_text()
+
+
+def test_forced_starts_are_written_for_a_fully_shared_pair(tmp_path):
+    sequence = ("A" * 18) + ("C" * 80) + ("G" * 18)
+    hits = np.zeros(len(sequence), dtype=np.uint16)
+    blocked = np.zeros(len(sequence), dtype=np.uint8)
+    hits[0:4] = 4
+    hits[98:102] = 4
+    track = ConservationTrack({"c1": hits}, 4, 15, {"c1": blocked})
+    reference = tmp_path / "ref.fna"
+    write_fasta([FastaRecord("c1", "c1", sequence)], reference)
+    [record] = shared_primer_templates(
+        track, reference,
+        product_min=70, product_max=200,
+        primer_min_size=18, primer_opt_size=20, primer_max_size=25,
+        primer_min_tm=55, primer_opt_tm=60, primer_max_tm=65,
+        primer_min_gc=0, primer_max_gc=100,
+        probe_min_size=18,
+        thermo=lambda _oligo: (60.0, 0.0),
+    )
+    assert record.sequence == sequence
+    assert record.description.startswith("shared|c1:1..116 ")
+    assert "core=18,80" in record.description
+    assert "force=0,17,115,98" in record.description
+
+    fasta = tmp_path / "templates.fasta"
+    write_fasta([record], fasta)
+    boulder = tmp_path / "primer3.input"
+    primer3_input(fasta, boulder, _primer3_args("qpcr"))
+    text = boulder.read_text()
+    assert "SEQUENCE_FORCE_LEFT_START=0\n" in text
+    assert "SEQUENCE_FORCE_LEFT_END=17\n" in text
+    assert "SEQUENCE_FORCE_RIGHT_START=115\n" in text
+    assert "SEQUENCE_FORCE_RIGHT_END=98\n" in text
+    assert "SEQUENCE_ID=region_1|shared|c1:1..116\n" in text
 
 
 def test_primer3_record_counts_follow_finished_boulder_records(tmp_path):

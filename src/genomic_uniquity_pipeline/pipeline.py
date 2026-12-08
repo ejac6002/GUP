@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 from collections.abc import Callable, Iterable, Sequence
 from types import SimpleNamespace
-from .cpu_limit import run_adaptive_pool
+from .cpu_limit import run_adaptive_pool, worker_count
 from .adapters import (
     GenMapIntervalIndex,
     aggregate_genmap_scores, blastn_short, 
@@ -1860,7 +1860,7 @@ def primer_args(cfg: dict) -> SimpleNamespace:
         seqkit_mode=seqkit_mode(resources),
         stop_failed_pairs=bool(resources.get("stop_failed_pairs", True)),
         # SeqKit uses the same adaptive pool settings as BLAST.
-        workers=int(resources.get("workers", resources.get("blast_workers", 4))),
+        workers=worker_count(resources, "workers", "blast_workers"),
         priority_workers=int(resources.get("blast_priority_workers", 2)),
         priority_cpu_pause_percent=float(
             resources.get("blast_priority_cpu_pause_percent", 95)
@@ -2383,13 +2383,11 @@ def blast_primer_oligos(
     oligo_total = len(query_records)
     blast_unit_total = max(1, oligo_total * len(databases))
 
-    # Adaptive pool shared with SeqKit: up to blast_workers (default 4).
-    # Priority pair (blast_priority_workers, default 2) submits under
-    # blast_priority_cpu_pause_percent (default 95). Extra workers only join
-    # when CPU is already below blast_cpu_pause_percent (default 85).
-    configured_blast_workers = int(
-        resources.get("blast_workers", resources.get("workers", 4))
-    )
+    # Adaptive pool shared with SeqKit. A missing worker count uses one job
+    # per processor. The priority pair (blast_priority_workers, default 2)
+    # submits under blast_priority_cpu_pause_percent (default 95). Extra
+    # workers only join when CPU is already below blast_cpu_pause_percent (default 85).
+    configured_blast_workers = worker_count(resources, "blast_workers", "workers")
     parallel_jobs = max(1, min(configured_blast_workers, blast_unit_total))
     priority_workers = int(resources.get("blast_priority_workers", 2))
     cpu_pause_at = float(resources.get("blast_cpu_pause_percent", 85))
@@ -2398,7 +2396,7 @@ def blast_primer_oligos(
     )
     queue_after_seconds = float(resources.get("cpu_queue_after_seconds", 20))
     queue_recover_seconds = float(resources.get("cpu_queue_recover_seconds", 3))
-    threads_total = max(1, int(resources.get("threads", 1)))
+    threads_total = worker_count(resources, "threads")
     threads_per_job = max(1, threads_total // parallel_jobs)
     if parallel_jobs <= 1:
         chunk_count = 1
@@ -2589,7 +2587,7 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
     ]
     resources = cfg.get("resources", {})
     max_candidates = int(resources.get("max_candidates", 100))
-    workers = int(resources.get("workers", 5))
+    workers = worker_count(resources, "workers", "blast_workers")
     mode = seqkit_mode(resources)
     planned_reuse = None
     if panel_snapshot is not None:
@@ -2971,7 +2969,7 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                     min_region_length=min_region_length,
                     max_gap=int(uniqueness_cfg.get("max_gap", 0)),
                     representative=map_reference.name,
-                    workers=int(resources.get("workers", 1)),
+                    workers=worker_count(resources, "workers", "blast_workers"),
                     on_status=bar.print,
                     on_progress=kmer_progress,
                 )
@@ -3159,7 +3157,7 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                         index, map_dir,
                         mappability_cfg["k"],
                         mappability_cfg["e"],
-                        cfg.get("resources", {}).get("threads", 1),
+                        worker_count(cfg.get("resources"), "threads"),
                         log=genmap_log,
                         selection=selection_bed,
                     )
@@ -3232,7 +3230,7 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                         output, target_panel, map_reference, target_index,
                         k=mappability_cfg["k"],
                         e=mappability_cfg["e"],
-                        threads=cfg.get("resources", {}).get("threads", 1),
+                        threads=worker_count(cfg.get("resources"), "threads"),
                         reuse=reused_genmap,
                         log=genmap_progress.genmap_log(
                             "target_index", "target_map", genmap_index_seconds(target_panel),

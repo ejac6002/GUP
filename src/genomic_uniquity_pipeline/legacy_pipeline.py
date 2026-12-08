@@ -29,11 +29,12 @@ import shutil
 import subprocess
 import threading
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
-from .cpu_limit import run_adaptive_pool
+from .cpu_limit import processor_count, run_adaptive_pool
 
 from .adapters import UNKNOWN_SPECIES, execute, format_species_counts, species_from_title
 from .tool_output import append_tool_output, tool_output_enabled
@@ -846,14 +847,87 @@ def count_primer3_records(path: Path) -> int:
     return count
 
 
+def boulder_records(text: str) -> list[str]:
+    """Boulder IO records, each kept with its closing ``=`` line."""
+    records: list[str] = []
+    current: list[str] = []
+    for line in text.splitlines(keepends=True):
+        if not line.endswith("\n"):
+            line += "\n"
+        current.append(line)
+        if line.strip() == "=":
+            records.append("".join(current))
+            current = []
+    if any(part.strip() for part in current):
+        records.append("".join(current))
+    return records
+
+
+def primer3_shards(records: Sequence[str], workers: int) -> list[list[tuple[int, str]]]:
+    """Round-robin split so long templates are not all handed to one core.
+
+    Each item is ``(original index, record)``. Merging by that index puts
+    Primer3's pairs back in input order, which is what candidate IDs follow.
+    """
+    count = max(1, min(int(workers), len(records)))
+    shards: list[list[tuple[int, str]]] = [[] for _ in range(count)]
+    for index, record in enumerate(records):
+        shards[index % count].append((index, record))
+    return shards
+
+
 def _watch_primer3(
-    output_path: Path,
+    output_paths: Sequence[Path],
     total: int,
     on_progress: Callable[[int, int], None],
     stop: threading.Event,
 ) -> None:
     while not stop.wait(1.0):
-        on_progress(min(total, count_primer3_records(output_path)), total)
+        done = sum(count_primer3_records(path) for path in output_paths)
+        on_progress(min(total, done), total)
+
+
+def _run_primer3_shard(
+    slot: int,
+    records: Sequence[tuple[int, str]],
+    folder: Path,
+) -> tuple[int, list[tuple[int, str]], Path, Path]:
+    folder.mkdir(parents=True, exist_ok=True)
+    in_path = folder / f"shard_{slot}.input"
+    out_path = folder / f"shard_{slot}.output"
+    err_path = folder / f"shard_{slot}.log"
+    in_path.write_text("".join(record for _, record in records), encoding="utf-8")
+    run_command(
+        ["primer3_core", str(in_path)],
+        stdout=out_path, stderr=err_path, mirror_stdout=False,
+    )
+    return slot, list(records), out_path, err_path
+
+
+def _merge_primer3_shards(
+    finished: Sequence[tuple[int, list[tuple[int, str]], Path, Path]],
+    output_path: Path,
+    log_path: Path,
+    total: int,
+) -> None:
+    pieces = [""] * total
+    logs: list[str] = []
+    for _slot, records, out_path, err_path in finished:
+        produced = boulder_records(out_path.read_text(encoding="utf-8", errors="replace"))
+        if len(produced) != len(records):
+            raise PipelineError(
+                "Primer3 finished a batch with a different number of templates than it was given.",
+                f"Expected {len(records)} record(s) in {out_path.name} and found {len(produced)}. "
+                "The batch files are in the primer3/shards folder.",
+            )
+        for (index, _), text in zip(records, produced):
+            pieces[index] = text
+        if err_path.is_file():
+            text = err_path.read_text(encoding="utf-8", errors="replace").strip()
+            if text:
+                logs.append(text)
+    output_path.write_text("".join(pieces), encoding="utf-8")
+    log_path.write_text("\n".join(logs) + ("\n" if logs else ""), encoding="utf-8")
 
 
 #Run primer3 and keep the requested amount of best candidates
@@ -873,18 +947,47 @@ def run_primer3(
             "No unique region was long enough for the requested PCR product.",
             "Lower the minimum product size, or lower the minimum region length so longer stretches are kept.",
         )
-    total = count_primer3_tasks(input_path)
+    records = boulder_records(input_path.read_text(encoding="utf-8"))
+    total = len(records)
+    requested = int(getattr(args, "workers", 0) or 0)
+    jobs = max(1, min(requested if requested > 0 else processor_count(), total or 1))
+    shards = primer3_shards(records, jobs) if jobs > 1 else []
+    watched = [output_path] if not shards else [
+        primer_dir / "shards" / f"shard_{slot}.output" for slot in range(len(shards))
+    ]
+    if jobs > 1:
+        print(f"Primer3: {total} template(s) on {jobs} cores", flush=True)
     stop = threading.Event()
     watcher = None
     if on_progress is not None and total:
         on_progress(0, total)
         watcher = threading.Thread(
             target=_watch_primer3, name="primer3-progress", daemon=True,
-            args=(output_path, total, on_progress, stop),
+            args=(watched, total, on_progress, stop),
         )
         watcher.start()
     try:
-        run_command(["primer3_core", input_path], stdout=output_path, stderr=primer_dir / "primer3.log")
+        if not shards:
+            run_command(
+                ["primer3_core", str(input_path)],
+                stdout=output_path, stderr=primer_dir / "primer3.log",
+            )
+        else:
+            errors: list[BaseException] = []
+            finished: list[tuple[int, list[tuple[int, str]], Path, Path]] = []
+            with ThreadPoolExecutor(max_workers=len(shards)) as pool:
+                futures = [
+                    pool.submit(_run_primer3_shard, slot, shard, primer_dir / "shards")
+                    for slot, shard in enumerate(shards)
+                ]
+                for future in as_completed(futures):
+                    try:
+                        finished.append(future.result())
+                    except BaseException as exc:
+                        errors.append(exc)
+            if errors:
+                raise errors[0]
+            _merge_primer3_shards(finished, output_path, primer_dir / "primer3.log", total)
     finally:
         stop.set()
         if watcher is not None:

@@ -408,6 +408,8 @@ def run_identity_check(
     if local.get("enabled", False):
         from .local_identity import apply_local_check
 
-        threads = int((cfg.get("resources") or {}).get("threads") or 4)
+        from .cpu_limit import worker_count
+
+        threads = worker_count(cfg.get("resources"), "threads")
         panel = apply_local_check(panel, local, Path(cache_dir), threads=threads)
     return panel

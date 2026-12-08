@@ -154,7 +154,7 @@ def test_results_count_and_guppy_round_trip():
     form.training_enabled = False
     updated = apply_run_form(cfg, form)
     assert updated["resources"]["max_candidates"] == 40
-    assert updated["resources"]["workers"] == cfg["resources"]["workers"]
+    assert updated["resources"].get("workers") == cfg["resources"].get("workers")
     assert updated["guppy"]["enabled"] is False
     assert updated["guppy"]["explore_regions"] == 3
     assert updated["guppy"]["penalty_slots"] == 2
@@ -295,7 +295,7 @@ def test_probe_tm_and_genmap_caps_round_trip():
     assert updated["primer3"]["min_size"] == cfg["primer3"]["min_size"]
     assert updated["resources"]["target_mismatches"] == 1
     assert updated["resources"]["neighbor_mismatches"] == 3
-    assert updated["resources"]["workers"] == cfg["resources"]["workers"]
+    assert updated["resources"].get("workers") == cfg["resources"].get("workers")
     assert updated["blast"]["include_probe"] is False
     assert updated["blast"]["task"] == cfg["blast"]["task"]
 

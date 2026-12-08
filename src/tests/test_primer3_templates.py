@@ -2,12 +2,15 @@
 from pathlib import Path
 from types import SimpleNamespace
 
+from genomic_uniquity_pipeline.cpu_limit import worker_count
 from genomic_uniquity_pipeline.legacy_pipeline import (
     FastaRecord,
+    boulder_records,
     count_primer3_records,
     count_primer3_tasks,
     internal_excluded_regions,
     primer3_input,
+    run_primer3,
     write_fasta,
 )
 import numpy as np
@@ -123,6 +126,90 @@ def test_forced_starts_are_written_for_a_fully_shared_pair(tmp_path):
     assert "SEQUENCE_FORCE_RIGHT_START=115\n" in text
     assert "SEQUENCE_FORCE_RIGHT_END=98\n" in text
     assert "SEQUENCE_ID=region_1|shared|c1:1..116\n" in text
+
+
+def _fake_primer3(cmd, *, stdout, stderr, timeout=None, cwd=None, mirror_stdout=True):
+    del timeout, cwd, mirror_stdout
+    blocks = []
+    for record in boulder_records(Path(cmd[-1]).read_text(encoding="utf-8")):
+        sequence_id = next(
+            line.split("=", 1)[1]
+            for line in record.splitlines()
+            if line.startswith("SEQUENCE_ID=")
+        )
+        blocks.append(
+            f"SEQUENCE_ID={sequence_id}\n"
+            "PRIMER_PAIR_NUM_RETURNED=1\n"
+            "PRIMER_LEFT_0_SEQUENCE=AAAA\n"
+            "PRIMER_RIGHT_0_SEQUENCE=TTTT\n"
+            "PRIMER_LEFT_0_TM=60\n"
+            "PRIMER_RIGHT_0_TM=60\n"
+            "PRIMER_LEFT_0_GC_PERCENT=50\n"
+            "PRIMER_RIGHT_0_GC_PERCENT=50\n"
+            "PRIMER_PAIR_0_PRODUCT_SIZE=40\n"
+            "PRIMER_PAIR_0_PENALTY=1\n"
+            "PRIMER_LEFT_0=0,4\n"
+            "PRIMER_RIGHT_0=39,4\n"
+            "SEQUENCE_TEMPLATE=AAAA\n"
+            "=\n"
+        )
+    Path(stdout).write_text("".join(blocks), encoding="utf-8")
+    Path(stderr).write_text("", encoding="utf-8")
+
+
+def test_primer3_runs_one_process_per_worker_and_keeps_input_order(tmp_path, monkeypatch):
+    calls = []
+
+    def fake(cmd, **kwargs):
+        calls.append(Path(cmd[-1]).name)
+        _fake_primer3(cmd, **kwargs)
+
+    monkeypatch.setattr("genomic_uniquity_pipeline.legacy_pipeline.run_command", fake)
+    fasta = tmp_path / "templates.fasta"
+    write_fasta(
+        [FastaRecord(f"m{i}", f"m{i}", "ACGTACGTACGTACGTACGT") for i in range(4)],
+        fasta,
+    )
+    args = _primer3_args("pcr")
+    args.workers = 3
+    args.max_candidates = 10
+    progress = []
+    primers = run_primer3(
+        fasta, tmp_path / "out", args, on_progress=lambda done, total: progress.append((done, total)),
+    )
+    assert sorted(calls) == ["shard_0.input", "shard_1.input", "shard_2.input"]
+    by_id = {primer.candidate_id: primer.template_id for primer in primers}
+    assert by_id["P00001"] == "region_1|m0"
+    assert by_id["P00002"] == "region_2|m1"
+    assert by_id["P00003"] == "region_3|m2"
+    assert by_id["P00004"] == "region_4|m3"
+    assert progress[-1] == (4, 4)
+
+
+def test_one_primer3_worker_uses_a_single_process(tmp_path, monkeypatch):
+    calls = []
+
+    def fake(cmd, **kwargs):
+        calls.append(Path(cmd[-1]).name)
+        _fake_primer3(cmd, **kwargs)
+
+    monkeypatch.setattr("genomic_uniquity_pipeline.legacy_pipeline.run_command", fake)
+    fasta = tmp_path / "templates.fasta"
+    write_fasta([FastaRecord("m0", "m0", "ACGTACGTACGTACGTACGT")], fasta)
+    args = _primer3_args("pcr")
+    args.workers = 1
+    args.max_candidates = 10
+    primers = run_primer3(fasta, tmp_path / "out", args)
+    assert calls == ["primer3.input"]
+    assert [primer.template_id for primer in primers] == ["region_1|m0"]
+
+
+def test_a_missing_worker_count_uses_the_processor(monkeypatch):
+    monkeypatch.setattr("genomic_uniquity_pipeline.cpu_limit.processor_count", lambda: 12)
+    assert worker_count({}, "workers") == 12
+    assert worker_count({"workers": 0}, "workers") == 12
+    assert worker_count({"workers": 3}, "workers", "blast_workers") == 3
+    assert worker_count({"blast_workers": 2}, "blast_workers", "workers") == 2
 
 
 def test_primer3_record_counts_follow_finished_boulder_records(tmp_path):

@@ -111,9 +111,6 @@ def default_config() -> dict:
             },
         },
         "resources": {
-            "threads": 8,
-            "workers": 8,
-            "blast_workers": 8,
             "blast_priority_workers": 2,
             "blast_priority_cpu_pause_percent": 95,
             "blast_cpu_pause_percent": 85,

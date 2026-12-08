@@ -25,6 +25,34 @@ DEFAULT_QUEUE_AFTER_SECONDS = 20.0
 DEFAULT_QUEUE_RECOVER_SECONDS = 3.0
 
 
+def processor_count() -> int:
+    """Logical processors available to this process."""
+    count = None
+    process_count = getattr(os, "process_cpu_count", None)
+    if process_count is not None:
+        count = process_count()
+    if not count:
+        count = os.cpu_count()
+    return max(1, int(count or 1))
+
+
+def worker_count(resources: dict | None, *keys: str) -> int:
+    """A worker count from config, or one per processor when that key is absent.
+
+    A positive number is used as written. ``0`` and a missing key both mean
+    the processor count, so a config can leave the machine size unset.
+    """
+    data = resources or {}
+    names = keys or ("workers",)
+    for name in names:
+        if name not in data or data[name] in (None, ""):
+            continue
+        value = int(data[name])
+        if value > 0:
+            return value
+    return processor_count()
+
+
 def _process_tree_pids(root_pid: int) -> list[int]:
     """Return ``root_pid`` plus descendants via ``ps`` (macOS/Linux)."""
     try:

@@ -1,8 +1,8 @@
 # Install Genomic Uniquity Pipeline on Windows: Python, Primer3, SeqKit, and BLAST.
 # This install does not include GenMap.
 #
-#   packaging\windows\Install Genomic Uniquity Pipeline.bat
-#   powershell -ExecutionPolicy Bypass -File packaging\windows\setup.ps1 -Desktop -Open
+#   Install Genomic Uniquity Pipeline.bat
+#   powershell -ExecutionPolicy Bypass -File install-windows.ps1 -Desktop -Open
 param(
     [switch]$Desktop,
     [switch]$NoDesktop,
@@ -60,10 +60,9 @@ if ($env:OS -ne "Windows_NT") {
     Fail "This installer is for Windows.`n`nHow to fix it: On a Mac, run ./install.sh."
 }
 
-$here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$root = (Resolve-Path (Join-Path $here "..\..")).Path
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not (Test-Path (Join-Path $root "requirements.txt"))) {
-    Fail "The project folder was not found next to this installer.`n`nHow to fix it: Keep packaging\windows inside the Genomic Uniquity Pipeline folder, then run the installer again."
+    Fail "The project folder was not found next to this installer.`n`nHow to fix it: Keep Install Genomic Uniquity Pipeline.bat in the project folder, then run it again."
 }
 Set-Location $root
 

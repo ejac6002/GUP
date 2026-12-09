@@ -2,7 +2,7 @@
 
 These notes record what changed and what the runs showed. The package now lives in `src/genomic_uniquity_pipeline/`. Older entries use the paths from the day they were written.
 
-This is developed on a Mac. The window and `install.sh` are built for macOS. Windows uses `packaging/windows/Install Genomic Uniquity Pipeline.bat`, which does not install GenMap.
+This is developed on a Mac. The window and `install.sh` are built for macOS. Windows uses `Install Genomic Uniquity Pipeline.bat` in the project folder, which does not install GenMap.
 
 ## **GUP 0.0.01** — 10 Sept 2026
 

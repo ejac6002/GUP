@@ -15,7 +15,10 @@ from genomic_uniquity_pipeline.legacy_pipeline import (
 )
 import numpy as np
 
-from genomic_uniquity_pipeline.kmer_uniqueness import ConservationTrack
+from genomic_uniquity_pipeline.kmer_uniqueness import (
+    ConservationTrack,
+    build_shared_site_track,
+)
 from genomic_uniquity_pipeline.pipeline import primer3_templates, shared_primer_templates
 
 CONTIG = "ACGT" * 25 + "GGGGCCCCAAAATTTT" + "TGCA" * 25  # region at 101..116
@@ -210,6 +213,43 @@ def test_a_missing_worker_count_uses_the_processor(monkeypatch):
     assert worker_count({"workers": 0}, "workers") == 12
     assert worker_count({"workers": 3}, "workers", "blast_workers") == 3
     assert worker_count({"blast_workers": 2}, "blast_workers", "workers") == 2
+
+
+def test_a_primer_length_scan_finds_sites_a_longer_word_hides(tmp_path):
+    left = "AAAACCCCGGGGTTTTAC"
+    right = "CCGATCGATCGATCGATT"
+    reference = left + ("A" * 40) + right
+    other = left + ("C" * 40) + right
+    ref_path = tmp_path / "NC_1.fasta"
+    other_path = tmp_path / "NC_2.fasta"
+    neighbor_path = tmp_path / "neighbor.fasta"
+    ref_path.write_text(f">NC_1\n{reference}\n", encoding="utf-8")
+    other_path.write_text(f">NC_2\n{other}\n", encoding="utf-8")
+    neighbor_path.write_text(f">OYV\n{'G' * len(reference)}\n", encoding="utf-8")
+
+    short = build_shared_site_track(
+        ref_path, [ref_path, other_path], [neighbor_path], site_length=18, workers=1,
+    )
+    long = build_shared_site_track(
+        ref_path, [ref_path, other_path], [neighbor_path], site_length=30, workers=1,
+    )
+    assert short is not None and long is not None
+    assert short.shared_runs("NC_1", 18) == [(0, 18), (58, 76)]
+    assert long.shared_runs("NC_1", 18) == []
+
+    records = shared_primer_templates(
+        short, ref_path,
+        product_min=60, product_max=120,
+        primer_min_size=18, primer_opt_size=18, primer_max_size=18,
+        primer_min_tm=50, primer_opt_tm=60, primer_max_tm=70,
+        primer_min_gc=0, primer_max_gc=100,
+        probe_min_size=18,
+        thermo=lambda _oligo: (60.0, 0.0),
+    )
+    assert len(records) == 1
+    assert records[0].sequence.startswith(left)
+    assert records[0].sequence.endswith(right)
+    assert "A" * 40 in records[0].sequence
 
 
 def test_primer3_record_counts_follow_finished_boulder_records(tmp_path):

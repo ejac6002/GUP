@@ -557,6 +557,69 @@ def _neighbor_covered_bases(
     return covered
 
 
+def build_shared_site_track(
+    representative: Path,
+    target_paths: Sequence[Path],
+    neighbor_paths: Sequence[Path],
+    *,
+    site_length: int,
+    workers: int = 1,
+    on_status: Callable[[str], None] | None = None,
+) -> ConservationTrack | None:
+    """Track of primer-length words that are in every target and in no neighbor.
+
+    M.U.P. often counts a longer word than a primer. A site that is identical
+    in every target, and shorter than that word, then contains no accepted
+    k-mer, so the main track never shows it. Counting at the primer length
+    makes that site visible. A mutation between two sites leaves a gap, so
+    the sites stay separate and the sequence between them is not treated as
+    part of either primer.
+    """
+    k = _validate_k(min(31, max(5, int(site_length))))
+    targets = [Path(path) for path in target_paths]
+    if not targets:
+        return None
+    representative_kmers = _collect_path_kmers(representative, k)
+    if not representative_kmers:
+        return None
+
+    def status(message: str) -> None:
+        if on_status is not None:
+            on_status(message)
+
+    status(
+        f"shared primer sites: {k}-base words across {len(targets)} target(s) "
+        f"and {len(neighbor_paths)} neighbor(s)"
+    )
+    neighbor_kmers = build_neighbor_kmer_set(
+        neighbor_paths, representative_kmers, k,
+        workers=workers, on_status=on_status,
+    )
+    target_counts = count_targets_for_candidates(
+        targets, representative_kmers, k,
+        workers=workers, on_status=on_status,
+    )
+    n_targets = len(targets)
+    hits_by_name: dict[str, np.ndarray] = {}
+    blocked_by_name: dict[str, np.ndarray] = {}
+    for record in read_fasta(representative):
+        sequence = record.sequence.upper()
+        name = record.id.split()[0]
+        hits = np.zeros(len(sequence), dtype=np.uint16)
+        for start, packed in _iter_canonical_kmers(sequence, k):
+            hits[start] = target_counts.get(packed, 0)
+        hits_by_name[name] = hits
+        blocked_by_name[name] = _neighbor_covered_bases(
+            sequence, neighbor_kmers, k, target_counts=target_counts, n_targets=n_targets,
+        )
+    usable = sum(
+        1 for packed, count in target_counts.items()
+        if count >= n_targets and packed not in neighbor_kmers
+    )
+    status(f"shared primer sites: {usable} word(s) of {k} bases in every target and in no neighbor")
+    return ConservationTrack(hits_by_name, n_targets, k, blocked_by_name)
+
+
 def write_conservation_track(
     representative: Path,
     target_counts: dict[int, int],

@@ -1,0 +1,201 @@
+# Install Genomic Uniquity Pipeline on Windows: Python, Primer3, SeqKit, and BLAST.
+# This install does not include GenMap.
+#
+#   packaging\windows\Install Genomic Uniquity Pipeline.bat
+#   powershell -ExecutionPolicy Bypass -File packaging\windows\setup.ps1 -Desktop -Open
+param(
+    [switch]$Desktop,
+    [switch]$NoDesktop,
+    [switch]$Open,
+    [switch]$NoOpen
+)
+
+$ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$Primer3Zip = "https://github.com/primer3-org/primer3/releases/download/v2.6.1/primer3-2.6.1_exe_for_windows.zip"
+$BlastTar = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-win64.tar.gz"
+$SeqkitExe = "https://github.com/shenwei356/seqkit/releases/download/v2.13.0/seqkit_windows_amd64.exe"
+$DatasetsExe = "https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v2/windows-amd64/datasets.exe"
+
+function Fail([string]$Message) {
+    Write-Host $Message -ForegroundColor Red
+    exit 1
+}
+
+function Want([bool]$Yes, [bool]$No, [string]$Prompt) {
+    if ($Yes) { return $true }
+    if ($No) { return $false }
+    $answer = Read-Host "$Prompt [y/N]"
+    return $answer -match "^(y|yes)$"
+}
+
+function Save-Url([string]$Url, [string]$Destination) {
+    Write-Host "Downloading $Url"
+    Invoke-WebRequest -Uri $Url -OutFile $Destination -UseBasicParsing
+}
+
+function Find-Python {
+    $launcher = Get-Command py -ErrorAction SilentlyContinue
+    if ($launcher) {
+        foreach ($spec in @("-3.12", "-3.13", "-3.11", "-3")) {
+            $path = & py $spec -c "import sys; print(sys.executable)" 2>$null
+            if ($LASTEXITCODE -eq 0 -and $path) {
+                return $path.Trim()
+            }
+        }
+    }
+    $candidates = @(
+        "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe",
+        "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe",
+        "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe"
+    )
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) { return $candidate }
+    }
+    return $null
+}
+
+if ($env:OS -ne "Windows_NT") {
+    Fail "This installer is for Windows.`n`nHow to fix it: On a Mac, run ./install.sh."
+}
+
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = (Resolve-Path (Join-Path $here "..\..")).Path
+if (-not (Test-Path (Join-Path $root "requirements.txt"))) {
+    Fail "The project folder was not found next to this installer.`n`nHow to fix it: Keep packaging\windows inside the Genomic Uniquity Pipeline folder, then run the installer again."
+}
+Set-Location $root
+
+$python = Find-Python
+if (-not $python) {
+    $winget = Get-Command winget -ErrorAction SilentlyContinue
+    if (-not $winget) {
+        Fail "Python 3.11 or newer was not found, and winget is not available.`n`nHow to fix it: Install Python from https://www.python.org/downloads/ and check Add python.exe to PATH, then run this installer again."
+    }
+    Write-Host "Installing Python 3.12..."
+    & winget install --id Python.Python.3.12 -e --scope user --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE -ne 0) {
+        Fail "Python did not install.`n`nHow to fix it: Install Python 3.12 from https://www.python.org/downloads/, then run this installer again."
+    }
+    $python = Find-Python
+}
+if (-not $python) {
+    Fail "Python installed, but this window cannot see it yet.`n`nHow to fix it: Close this window, open a new one, and run the installer again."
+}
+
+Write-Host "Installing Python libraries..."
+& $python -m venv (Join-Path $root ".venv")
+if ($LASTEXITCODE -ne 0) {
+    Fail "Python could not create the program's library folder.`n`nHow to fix it: Install Python 3.12 from python.org, then run this installer again."
+}
+$venvPython = Join-Path $root ".venv\Scripts\python.exe"
+& $venvPython -m pip install --upgrade pip
+& $venvPython -m pip install -r (Join-Path $root "requirements.txt")
+if ($LASTEXITCODE -ne 0) {
+    Fail "The Python libraries did not install.`n`nHow to fix it: Check the network connection, then run the installer again."
+}
+$site = & $venvPython -c "import site; print(site.getsitepackages()[0])"
+Set-Content -Path (Join-Path $site.Trim() "gup_src.pth") -Value (Join-Path $root "src") -Encoding ascii
+
+$tools = Join-Path $root "tools\win64"
+New-Item -ItemType Directory -Force -Path $tools | Out-Null
+$cache = Join-Path $env:TEMP "gup-windows-tools"
+New-Item -ItemType Directory -Force -Path $cache | Out-Null
+
+Write-Host "Installing Primer3, SeqKit, BLAST, and NCBI Datasets..."
+$primerZip = Join-Path $cache "primer3.zip"
+Save-Url $Primer3Zip $primerZip
+$primerDir = Join-Path $cache "primer3"
+if (Test-Path $primerDir) { Remove-Item -Recurse -Force $primerDir }
+Expand-Archive -Path $primerZip -DestinationPath $primerDir -Force
+foreach ($name in @("primer3_core.exe", "oligotm.exe", "ntthal.exe")) {
+    $found = Get-ChildItem -Path $primerDir -Recurse -Filter $name | Select-Object -First 1
+    if (-not $found) {
+        Fail "Primer3 did not include $name.`n`nHow to fix it: Check the network connection, delete $primerZip, and run the installer again."
+    }
+    Copy-Item $found.FullName (Join-Path $tools $name) -Force
+}
+
+$seqkit = Join-Path $tools "seqkit.exe"
+Save-Url $SeqkitExe $seqkit
+
+$datasets = Join-Path $tools "datasets.exe"
+Save-Url $DatasetsExe $datasets
+
+$blastTar = Join-Path $cache "blast.tar.gz"
+Save-Url $BlastTar $blastTar
+$blastDir = Join-Path $cache "blast"
+if (Test-Path $blastDir) { Remove-Item -Recurse -Force $blastDir }
+New-Item -ItemType Directory -Force -Path $blastDir | Out-Null
+& tar -xf $blastTar -C $blastDir
+if ($LASTEXITCODE -ne 0) {
+    Fail "BLAST did not unpack.`n`nHow to fix it: Check the network connection, then run the installer again."
+}
+$blastBin = Get-ChildItem -Path $blastDir -Recurse -Directory -Filter "bin" | Select-Object -First 1
+if (-not $blastBin) {
+    Fail "The BLAST archive did not contain a bin folder.`n`nHow to fix it: Run the installer again."
+}
+Copy-Item (Join-Path $blastBin.FullName "*.exe") $tools -Force
+if (-not (Test-Path (Join-Path $tools "blastn.exe"))) {
+    Fail "blastn.exe was not in the BLAST archive.`n`nHow to fix it: Run the installer again."
+}
+
+Write-Host ("Primer3: " + (& (Join-Path $tools "primer3_core.exe") -h 2>&1 | Select-Object -First 1))
+Write-Host ("SeqKit: " + (& (Join-Path $tools "seqkit.exe") version 2>&1 | Select-Object -First 1))
+Write-Host ("BLAST: " + (& (Join-Path $tools "blastn.exe") -version 2>&1 | Select-Object -First 1))
+
+& $venvPython -c @"
+from pathlib import Path
+from genomic_uniquity_pipeline.app.config_form import default_config, load_config, save_config
+path = Path(r'$root') / 'config' / 'config.json'
+
+def panel_ready(value) -> bool:
+    if isinstance(value, dict) and value.get('accessions'):
+        return True
+    items = value if isinstance(value, list) else [value]
+    for item in items:
+        text = str(item or '').strip()
+        if text and Path(text).expanduser().exists():
+            return True
+    return False
+
+if path.is_file():
+    current = load_config(path)
+    if panel_ready(current.get('targets')) or panel_ready(current.get('neighbors')):
+        raise SystemExit(0)
+path.parent.mkdir(parents=True, exist_ok=True)
+save_config(path, default_config())
+print('Wrote a starter config with empty target and neighbor panels.')
+"@
+if ($LASTEXITCODE -ne 0) {
+    Fail "The starter config could not be written.`n`nHow to fix it: Check that config\ can be written, then run the installer again."
+}
+
+$launcher = Join-Path $root "Genomic Uniquity Pipeline.cmd"
+function Add-Shortcut([string]$LinkPath) {
+    $shell = New-Object -ComObject WScript.Shell
+    $link = $shell.CreateShortcut($LinkPath)
+    $link.TargetPath = $launcher
+    $link.WorkingDirectory = $root
+    $link.Description = "Genomic Uniquity Pipeline"
+    $link.Save()
+}
+
+if (Want $Desktop.IsPresent $NoDesktop.IsPresent "Add a shortcut to the Desktop?") {
+    $desktop = [Environment]::GetFolderPath("Desktop")
+    Add-Shortcut (Join-Path $desktop "Genomic Uniquity Pipeline.lnk")
+    Write-Host "Desktop shortcut: Genomic Uniquity Pipeline"
+}
+$startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
+New-Item -ItemType Directory -Force -Path $startMenu | Out-Null
+Add-Shortcut (Join-Path $startMenu "Genomic Uniquity Pipeline.lnk")
+Write-Host "Start menu: Genomic Uniquity Pipeline"
+
+if (Want $Open.IsPresent $NoOpen.IsPresent "Open Genomic Uniquity Pipeline now?") {
+    Start-Process -FilePath $launcher -WorkingDirectory $root
+}
+
+Write-Host "Install finished. Start Genomic Uniquity Pipeline.cmd"
+Write-Host "Primer3, SeqKit, and BLAST are in tools\win64."
+Write-Host "GenMap does not work on Windows. This install does not include it, and a Windows run will not score mappability."

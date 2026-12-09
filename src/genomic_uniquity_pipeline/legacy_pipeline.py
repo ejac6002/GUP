@@ -112,13 +112,15 @@ _TOOL_STEPS = {
 def explain_tool_failure(cmd: Sequence[str], exc: BaseException) -> PipelineError:
     """Turn a raw tool failure into a message that says which step broke."""
     tool = Path(str(cmd[0])).name if cmd else "program"
-    title, step = _TOOL_STEPS.get(tool, (tool, "this step"))
+    tool_key = tool[:-4] if tool.lower().endswith(".exe") else tool
+    title, step = _TOOL_STEPS.get(tool_key, (tool, "this step"))
     detail = str(exc).strip()
     if len(detail) > 600:
         detail = detail[:600].rstrip() + "…"
     return PipelineError(
         f"{title} failed while {step}.\n\n{detail}",
-        f"Check that {tool} is installed and that the app was started with ./run_app.sh. "
+        "Check that the tool is installed and that the app was started from its launcher "
+        "(./run_app.sh on a Mac, Genomic Uniquity Pipeline.cmd on Windows). "
         "If the detail mentions a missing file, an empty sequence, or a character that is not DNA, "
         "replace that genome file and start the run again.",
     )
@@ -1280,29 +1282,8 @@ SEQKIT_MODES = ("per_pair", "per_assembly")
 
 def _seqkit_pool_options(args: argparse.Namespace) -> dict:
     """``run_adaptive_pool`` settings shared by both SeqKit modes."""
-    queue_after = float(getattr(args, "queue_after_seconds", 20))
-    queue_mode_logged = {"on": False}
-
-    def note_queue_mode(enabled: bool) -> None:
-        if enabled == queue_mode_logged["on"]:
-            return
-        queue_mode_logged["on"] = enabled
-        message = (
-            f"CPU queue mode ON — capping SeqKit workers and queuing jobs "
-            f"(sustained load for {queue_after:.0f}s)"
-            if enabled
-            else "CPU queue mode OFF — restoring SeqKit worker pool"
-        )
-        logging.info(message)
-
     return {
         "max_workers": max(1, int(getattr(args, "workers", 1) or 1)),
-        "priority_workers": int(getattr(args, "priority_workers", 2)),
-        "priority_pause_at": float(getattr(args, "priority_cpu_pause_percent", 95)),
-        "pause_at": float(getattr(args, "cpu_pause_percent", 85)),
-        "queue_after_seconds": queue_after,
-        "recover_seconds": float(getattr(args, "queue_recover_seconds", 3)),
-        "on_queue_mode_change": note_queue_mode,
     }
 
 

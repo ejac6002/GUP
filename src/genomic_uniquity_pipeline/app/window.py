@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from genomic_uniquity_pipeline.cpu_limit import stop_process_tree
 from genomic_uniquity_pipeline.ncbi import run_download_name
 from genomic_uniquity_pipeline.app.config_form import (
     REQUIRED_TOOLS,
@@ -59,10 +60,20 @@ from genomic_uniquity_pipeline.blast_exclusion import (
     exclusion_pair,
     stamp_matches,
 )
-from genomic_uniquity_pipeline.pipeline import validate_config
+from genomic_uniquity_pipeline.pipeline import note_stopped, validate_config
 
 _MISSING_TOOLS = REQUIRED_TOOLS
 _TIP_MS = 30_000
+# GenMap is not part of the Windows install. These fields stay off that window.
+_WINDOWS_WITHOUT_GENMAP = {
+    "genmap_enabled",
+    "genmap_index",
+    "genmap_k",
+    "genmap_e",
+    "neighbor_index_cap",
+    "target_index_cap",
+    "mappability",
+}
 
 # Hover text for each form field. Plain sentences; the window turns them into a tooltip.
 FIELD_HELP = {
@@ -795,6 +806,8 @@ class MainWindow(QMainWindow):
             self._log_scheduled = False
 
     def _add_field(self, form: QFormLayout, title: str, widget: QWidget, key: str) -> None:
+        if sys.platform == "win32" and key in _WINDOWS_WITHOUT_GENMAP:
+            return
         tip = _hover(FIELD_HELP[key])
         self._apply_tip(widget, tip)
         form.addRow(self._field_label(title, tip), widget)
@@ -1167,7 +1180,7 @@ class MainWindow(QMainWindow):
             local_identity=self.local_identity.isChecked(),
             min_ani=self.min_ani.value(),
             coordinate_reference=self.coordinate_reference.text(),
-            genmap_enabled=self.genmap_enabled.isChecked(),
+            genmap_enabled=False if sys.platform == "win32" else self.genmap_enabled.isChecked(),
             genmap_index=self.genmap_index.text(),
             neighbor_per_species=self.neighbor_per_species.value(),
             target_index_genomes=self.target_index_genomes.value(),
@@ -1381,7 +1394,6 @@ class MainWindow(QMainWindow):
     def _start_pipeline(self) -> None:
         env = QProcessEnvironment.systemEnvironment()
         env.insert("GUP_UI_EVENTS", "1")
-        limit = os.environ.get("CPU_LIMIT_PERCENT", "95")
         self._proc.setProcessEnvironment(env)
         self._stdout_buf = ""
         self._stderr_buf = ""
@@ -1392,12 +1404,6 @@ class MainWindow(QMainWindow):
         self._proc.start(
             self._python(),
             [
-                "-m",
-                "genomic_uniquity_pipeline.cpu_limit",
-                "--limit",
-                limit,
-                "--",
-                self._python(),
                 "-m",
                 "genomic_uniquity_pipeline.pipeline",
                 "--config",
@@ -1456,7 +1462,18 @@ class MainWindow(QMainWindow):
         else:
             message = "stopping the pipeline"
         self._log.appendPlainText(message)
-        self._proc.terminate()
+        if self._phase == "pipeline":
+            output = self.output_prefix.text().strip()
+            if output:
+                try:
+                    note_stopped(Path(output).expanduser())
+                except OSError:
+                    pass
+        pid = int(self._proc.processId())
+        if pid > 0:
+            stop_process_tree(pid)
+        else:
+            self._proc.terminate()
 
     def _open_results(self) -> None:
         output = self.output_prefix.text().strip()
@@ -1658,13 +1675,18 @@ class MainWindow(QMainWindow):
 
     def _note_missing_tools(self) -> None:
         required = _MISSING_TOOLS
-        if not self.genmap_enabled.isChecked():
+        if sys.platform == "win32" or not self.genmap_enabled.isChecked():
             required = tuple(name for name in required if name != "genmap")
         missing = [name for name in required if shutil.which(name) is None]
         if missing:
+            if sys.platform == "win32":
+                hint = (
+                    "Start the app from Genomic Uniquity Pipeline.cmd so the Windows tools are on PATH."
+                )
+            else:
+                hint = "Start the app with ./run_app.sh so the micromamba env is visible."
             self._log.appendPlainText(
-                "missing tools on PATH: " + ", ".join(missing)
-                + ". Start the app with ./run_app.sh so the micromamba env is visible."
+                "missing tools on PATH: " + ", ".join(missing) + ". " + hint
             )
 
     def _note_panels(self, cfg: dict) -> None:

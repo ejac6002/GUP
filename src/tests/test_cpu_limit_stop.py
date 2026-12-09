@@ -1,41 +1,22 @@
-"""SIGTERM on the CPU limiter stops the pipeline process group."""
-import signal
+"""Stopping a run stops the process that was started, including on Windows."""
+from __future__ import annotations
+
 import subprocess
 import sys
 import time
 
+from genomic_uniquity_pipeline.cpu_limit import stop_process_tree
 
-def test_sigterm_stops_the_limited_child():
-    proc = subprocess.Popen(
-        [
-            sys.executable,
-            "-m",
-            "genomic_uniquity_pipeline.cpu_limit",
-            "--limit",
-            "100",
-            "--",
-            sys.executable,
-            "-c",
-            "import time; time.sleep(60)",
-        ],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
+
+def test_stop_process_tree_ends_a_child():
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
     try:
-        deadline = time.monotonic() + 5
-        started = False
-        assert proc.stdout is not None
-        while time.monotonic() < deadline:
-            line = proc.stdout.readline()
-            if "cpu_limit:" in line:
-                started = True
-                break
-        assert started, "cpu_limit did not start"
-        proc.send_signal(signal.SIGTERM)
-        code = proc.wait(timeout=8)
+        stop_process_tree(proc.pid)
+        proc.wait(timeout=8)
     except Exception:
         proc.kill()
         proc.wait(timeout=5)
         raise
-    assert code == 143
+    assert proc.returncode is not None
+    assert proc.poll() is not None
+    time.sleep(0)

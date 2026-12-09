@@ -80,9 +80,6 @@
     }
   },
   "resources": {
-    "blast_priority_workers": 2,
-    "blast_priority_cpu_pause_percent": 95,
-    "blast_cpu_pause_percent": 85,
     "timeout_seconds": 600,
     "max_candidates": 100,
     "target_mismatches": 2,

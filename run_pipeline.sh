@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # --- BEGIN AGENT-ADDED CODE ---
-# macOS launcher: micromamba tools on PATH, then run the pipeline under a
-# duty-cycle CPU cap (see genomic_uniquity_pipeline.cpu_limit).
+# macOS launcher: micromamba tools on PATH, then run the pipeline.
 #
 # Examples:
 #   ./run_pipeline.sh
@@ -39,9 +38,6 @@ done
 export MAMBA_ROOT_PREFIX="${HOME}/micromamba"
 PREFIX="${MAMBA_ROOT_PREFIX}/envs/genomic-uniquity-tools"
 
-# Hard-ish CPU duty-cycle cap (percent of one core). Override with CPU_LIMIT_PERCENT.
-CPU_LIMIT_PERCENT="${CPU_LIMIT_PERCENT:-95}"
-
 export PATH="${PREFIX}/bin:${HOME}/.local/bin:${PATH}"
 export DYLD_LIBRARY_PATH="${PREFIX}/lib:${DYLD_LIBRARY_PATH:-}"
 
@@ -71,6 +67,5 @@ fi
 
 cd "$ROOT"
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
-exec "$PY" -m genomic_uniquity_pipeline.cpu_limit --limit "$CPU_LIMIT_PERCENT" -- \
-  "$PY" -m genomic_uniquity_pipeline.pipeline --config "$CONFIG" ${EXTRA[@]+"${EXTRA[@]}"}
+exec "$PY" -m genomic_uniquity_pipeline.pipeline --config "$CONFIG" ${EXTRA[@]+"${EXTRA[@]}"}
 # --- END AGENT-ADDED CODE ---

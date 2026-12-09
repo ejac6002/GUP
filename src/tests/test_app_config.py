@@ -26,6 +26,17 @@ def _runnable(cfg: dict) -> dict:
     return ready
 
 
+def test_a_windows_save_turns_genmap_off(monkeypatch):
+    monkeypatch.setattr("genomic_uniquity_pipeline.app.config_form.sys.platform", "win32")
+    cfg = default_config()
+    cfg["mappability"]["enabled"] = True
+    form = RunForm.from_config(cfg)
+    form.genmap_enabled = True
+    form.genmap_index = ""
+    updated = apply_run_form(cfg, form)
+    assert updated["mappability"]["enabled"] is False
+
+
 def test_unchanged_form_keeps_hidden_settings():
     cfg = load_config(default_config_path())
     updated = apply_run_form(cfg, RunForm.from_config(cfg))

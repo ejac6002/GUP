@@ -22,13 +22,13 @@ A run reads the config, resolves the target and neighbor FASTAs, and then walks 
 
 4. **Record conservation.** For each base, stores the share of targets that carry the best k-mer covering that base, and which bases are covered by a k-mer that also occurs in a neighbor. Primer3 uses both of those records in step 8.
 
-5. **GenMap.** Skipped when `mappability.enabled` is false. M.U.P. has already removed neighbor sequence; this stage only scores how cleanly each region maps. GenMap indexes the coordinate reference plus the neighbors. `mappability.neighbor_index_genomes_per_species` can keep only a few neighbors per species in that index. It then maps the reference and writes a mean mappability score on each region (`mappability.k`, `mappability.e`). When `mappability.target_index_genomes` is greater than 1, a second index of the largest target genomes lowers that score where the region is repeated inside the species. The region keeps the lower of the two scores.
+5. **GenMap.** Skipped when `mappability.enabled` is false. M.U.P. has already removed neighbor sequence; this stage only scores how cleanly each region maps. GenMap indexes the coordinate reference plus the neighbors. `mappability.neighbor_index_genomes_per_species` can keep only a few neighbors per species in that index. It then maps the reference and writes a mean mappability score on each region (`mappability.k`, `mappability.e`). When `mappability.target_index_genomes` is greater than 1, a second index of the largest target genomes lowers that score where the region is repeated inside the species. The region keeps the lower of the two scores. Windows always skips this stage: there is no Windows build of GenMap, so the Windows installer does not include it and a Windows run cannot turn it on.
 
 6. **k-mer evidence.** Also skipped when GenMap is off. Splits each region into the GenMap k-mers and records each one's mappability. That table is the evidence behind the region score.
 
 7. **Filter and rank.** Keeps a region whose length is between `filters.min_length` and `filters.max_length` and whose GC is inside `filters.gc_range`. When GenMap ran, the mean mappability must also be at least `filters.mappability_threshold`. The keepers are ranked with the weights in `scoring`. `markers.json` lists every region M.U.P. found, including the ones this step dropped. If every region is dropped, the run stops and names the filters that emptied the list.
 
-8. **Primer3.** Builds one template per remaining region. For a `qpcr` assay the template is the unique region plus `primer3.template_flank` bases on each side, and the probe has to sit inside the unique region. The primers may sit in the flanks. No oligo may cover a base that is in fewer than `primer3.min_site_conservation` of the targets, or a base whose covering k-mer occurs in a neighbor. The product size is the amplicon from the start of the forward primer through the end of the reverse primer (`primer3.product_range`). Primer3 returns up to `primer3.num_return` pairs per region. The templates are split across one `primer3_core` process per worker, up to `resources.workers`, and the pairs are merged back in the original template order. Up to `resources.max_candidates` regions go forward. With Guppy off, those slots are the regions with the lowest Primer3 penalty. With Guppy on, the slot split is described under **Guppy** below. A pair built on words present in every target is added even when its penalty is worse than the regions already chosen. This stage writes `filtered_regions.fasta` and `region_selection.tsv`.
+8. **Primer3.** Builds one template per remaining region. For a `qpcr` assay the template is the unique region plus `primer3.template_flank` bases on each side, and the probe has to sit inside the unique region. The primers may sit in the flanks. No oligo may cover a base that is in fewer than `primer3.min_site_conservation` of the targets, or a base whose covering k-mer occurs in a neighbor. The product size is the amplicon from the start of the forward primer through the end of the reverse primer (`primer3.product_range`). Primer3 returns up to `primer3.num_return` pairs per region. The templates are split across one `primer3_core` process per worker, up to `resources.workers`, and the pairs are merged back in the original template order. Up to `resources.max_candidates` regions go forward. With Guppy off, those slots are the regions with the lowest Primer3 penalty. With Guppy on, the slot split is described under **Guppy** below. A second set of pairs is built on words the length of the shortest primer that are in every target and in no neighbor. The sequence between those two words may differ. Those pairs are added even when their penalty is worse than the regions already chosen. This stage writes `filtered_regions.fasta` and `region_selection.tsv`.
 
 9. **SeqKit.** Locates each chosen pair in every scored target and every neighbor. An exact hit is both primers, zero mismatches, and a product inside the size range. `strict_sensitivity` is the fraction of scored targets with that exact hit. `tolerant_sensitivity` allows `resources.target_mismatches` and is reported only; it does not decide a pass. A pair clears this stage when `strict_sensitivity` is at least `filters.min_target_sensitivity`, no neighbor produces an amplicon at `resources.neighbor_mismatches`, and no test reported an error. SeqKit samples a mismatch ladder of `0`, the midpoint, and the maximum, rather than every integer in between. The results table keeps the best pair for each region. This stage writes `presence_matrix.tsv`. `off_target_count` is the neighbor amplicon count from this stage. `seqkit_hit_species` names the species behind those neighbor hits.
 
@@ -53,7 +53,7 @@ Core package: `src/genomic_uniquity_pipeline/`
 9. `gene_locus.py` — for passing amplicons, labels the product genic, intergenic, or mixed from the coordinate reference's NCBI GFF, and records how much of the amplicon sits inside a gene (`genomity`).
 10. `guppy.py` / `training_log.py` — optional model that ranks unique regions by predicted pass chance before SeqKit. Training rows come from finished runs.
 11. `app/` — PySide6 desktop window (`./run_app.sh`) over the same config and pipeline.
-12. `loading_bar.py` / `cpu_limit.py` — sticky dual progress UI (step % + pipeline n/N, QUIT-on-Enter), duty-cycle cap used by `run_pipeline.sh`, and shared SeqKit/BLAST adaptive workers: a priority pair (`blast_priority_workers`, default 2) submits under `blast_priority_cpu_pause_percent` (95); extra workers only join when CPU is already below `blast_cpu_pause_percent` (85). If load stays high for `cpu_queue_after_seconds` (default 20), pools switch to queue mode (cap concurrency, hold jobs) instead of pause/resume-waiting; clear after `cpu_queue_recover_seconds` (default 3). SeqKit and Primer3 use `workers`; BLAST uses `blast_workers`. When `workers`, `blast_workers`, or `threads` is left out, the run uses one per processor.
+12. `loading_bar.py` / `cpu_limit.py` — sticky dual progress UI (step % + pipeline n/N, QUIT-on-Enter) and the worker count. SeqKit and Primer3 use `workers`; BLAST uses `blast_workers`. When `workers`, `blast_workers`, or `threads` is left out, the run uses one per processor.
 13. `testdata_archive.py` — consolidates runs into `TestDataArchive` with datetime folder names (see Quick Start).
 
 Configuration: `config/config.json`. See **Configuration** below.
@@ -88,7 +88,7 @@ export MAMBA_ROOT_PREFIX="$HOME/micromamba"
 micromamba create -y -n genomic-uniquity-tools -f DEPENDENCIES/01_environment.yml
 ```
 
-`./run_pipeline.sh` and `./run_app.sh` put that micromamba env on `PATH` and use `.venv/bin/python` when it exists. The pipeline launcher also wraps the run in a CPU duty-cycle cap (`CPU_LIMIT_PERCENT`, default 95). Tool versions and the recreate command are in `DEPENDENCIES/DEPENDENCIES.md`.
+`./run_pipeline.sh` and `./run_app.sh` put that micromamba env on `PATH` and use `.venv/bin/python` when it exists. Tool versions and the recreate command are in `DEPENDENCIES/DEPENDENCIES.md`.
 
 On a Mac, `./install.sh` does that setup. It creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
 
@@ -99,6 +99,14 @@ packaging/make_install_zip.sh
 ```
 
 That writes `dist/Genomic Uniquity Pipeline.zip`. They unzip it and double-click `Install Genomic Uniquity Pipeline`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
+
+On Windows, double-click `packaging\windows\Install Genomic Uniquity Pipeline.bat`. It installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets into `tools\win64`, and adds a Start menu shortcut. Start the window with `Genomic Uniquity Pipeline.cmd`. `-Desktop` and `-Open` match the Mac installer's shortcut and open questions.
+
+**GenMap does not work on Windows.** There is no Windows build of the `genmap` program. The Windows installer does not download it, and the Windows window has no **Run GenMap** checkbox and no GenMap index fields. A run on Windows skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. M.U.P. still removes sequence that occurs in a neighbor. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score, so primer design still runs. On a Mac, `./install.sh` installs GenMap and the window can turn it on.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\windows\setup.ps1 -Desktop -Open
+```
 
 ## -- Data Layout --
 
@@ -168,9 +176,9 @@ If a run was archived before GenMap copies were added:
 ./run_app.sh
 ```
 
-This opens the PySide6 window (`python -m genomic_uniquity_pipeline.app`). It loads and saves the same JSON config the CLI uses. The form sets panels, assay and target name, M.U.P. and filter limits, Primer3 temperatures and product size, BLAST, and the CLI flags. Each section has an **Advanced** block, closed until you open it, for the identity check, GenMap index, max gap, oligo lengths, flank, site conservation, mismatch allowances, Guppy slots, and the BLAST cutoffs. Scoring weights, worker counts, and the archive folder stay in the JSON file. Leave a worker count out and the run uses one worker per processor.
+This opens the PySide6 window (`python -m genomic_uniquity_pipeline.app`). It loads and saves the same JSON config the CLI uses. The form sets panels, assay and target name, M.U.P. and filter limits, Primer3 temperatures and product size, BLAST, and the CLI flags. Each section has an **Advanced** block, closed until you open it, for the identity check, GenMap index, max gap, oligo lengths, flank, site conservation, mismatch allowances, Guppy slots, and the BLAST cutoffs. The Windows window leaves out **Run GenMap** and the GenMap index fields, because GenMap cannot run there. Scoring weights, worker counts, and the archive folder stay in the JSON file. Leave a worker count out and the run uses one worker per processor.
 
-**Start** runs the pipeline under the same CPU cap as `./run_pipeline.sh`. **Stop** ends that run. **Open results** opens `results.html` from the output folder. **Train Guppy** fits a model from the training TSV using this form's minimum sensitivity and maximum BLAST hits, and writes the model file. Stop the pipeline before training.
+**Start** runs the pipeline. **Stop** ends that run. **Open results** opens `results.html` from the output folder. **Train Guppy** fits a model from the training TSV using this form's minimum sensitivity and maximum BLAST hits, and writes the model file. Stop the pipeline before training.
 
 Hover any field for the same limits the window enforces. The checked-in config leaves BLAST, the identity check, and Guppy off; turn those on in the form or in `config/config.json` when you want them.
 
@@ -235,13 +243,13 @@ Already-logged runs are skipped.
 | `output_prefix`, `archive_dir`, `archive_label` | Run folder, where the previous run is moved, and the archive slug |
 | `coordinate_reference` | Target FASTA used for marker coordinates, the annotated map, and gene names. Blank uses the longest target |
 | `marker_type`, `assay` | Recorded on the report (`species_specific` or `genus_specific`; `qpcr` asks Primer3 for a probe) |
-| `mappability` | GenMap k, errors, index folder, and how many target genomes are indexed (`target_index_genomes`) |
+| `mappability` | GenMap k, errors, index folder, and how many target genomes are indexed (`target_index_genomes`). On Windows this is ignored and GenMap does not run |
 | `uniqueness` | M.U.P. k, `min_target_fraction`, `min_region_length` |
 | `filters` | Marker length and GC, mappability floor, `max_blast_hits`, `min_target_sensitivity`, `max_scored_target_contigs` (0 scores every target) |
 | `primer3` | Primer Tm, probe Tm, product size, pairs per region, flank around the unique region, `min_site_conservation` |
 | `blast` | `enabled`, database paths, and `blastn-short` cutoffs. `exclude_target` is stored here and acted on by the desktop app |
 | `scoring` | Weights for the auditable marker score |
-| `resources` | Primer3, SeqKit, and BLAST workers, plus GenMap and BLAST threads. A missing count uses the number of processors. Also CPU pause thresholds, mismatch allowances, and `max_candidates` |
+| `resources` | Primer3, SeqKit, and BLAST workers, plus GenMap and BLAST threads. A missing count uses the number of processors. Also mismatch allowances and `max_candidates` |
 | `identity_check` | NCBI ANI scoring and the optional skani recheck. Off in the checked-in config |
 | `training_log` | Append this run to a TSV. Off until `enabled` is true and `path` is set |
 | `guppy` | Model path and how many slots stay with penalty, novelty, or random exploration. Off until `enabled` is true and `model` is a file |

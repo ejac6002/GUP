@@ -10,6 +10,9 @@ output/
 # Built install zip
 dist/
 
+# Windows tool binaries downloaded by the Windows installer
+tools/win64/
+
 # Genomes, panel lists, and the local BLAST database stay on this machine.
 test_data/target_genome/
 test_data/neighbor_genomes/

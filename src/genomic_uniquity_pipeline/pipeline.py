@@ -29,7 +29,8 @@ from .adapters import (
 from .gene_locus import annotate_locus_column, cache_gff, load_gff, report_sort_key
 from .identity_check import PanelIdentity, run_identity_check
 from .kmer_uniqueness import (
-    CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack, run_kmer_uniqueness,
+    CONSERVATION_FILE, CONSERVATION_WINDOW_KMERS, ConservationTrack,
+    build_shared_site_track, run_kmer_uniqueness,
 )
 from .legacy_pipeline import (
     AmpliconResult,
@@ -212,6 +213,8 @@ def build_panel_reuse_key(
         "max_candidates": resources.get("max_candidates", 100),
         "target_mismatches": resources.get("target_mismatches", 3),
         "neighbor_mismatches": resources.get("neighbor_mismatches", 4),
+        # Shared primer sites are counted at the primer length, not at M.U.P. k.
+        "shared_sites": "primer_min_length",
     }
     if seqkit_mode(resources) == "per_assembly":
         # Every pair on every target and neighbor, one locate run per assembly.
@@ -602,9 +605,10 @@ def shared_primer_templates(
 ) -> list[FastaRecord]:
     """One template per pair of oligos present in every target and in no neighbor.
 
-    The two oligos are separate M.U.P. regions, so a flank around either one does
-    not contain the other. Primer3 is told to start on those oligos, and the probe
-    is allowed only in the sequence between them.
+    ``conservation`` is the primer-length track, so a site shorter than M.U.P.'s
+    k-mer is still found. The sequence between the two sites may differ among
+    targets. Primer3 is told to start on those oligos, and the probe is allowed
+    only in the sequence between them.
     """
     if conservation is None or primer_min_size < 1 or probe_min_size < 1:
         return []
@@ -1859,15 +1863,7 @@ def primer_args(cfg: dict) -> SimpleNamespace:
         amplicon_timeout=resources.get("timeout_seconds", 360),
         seqkit_mode=seqkit_mode(resources),
         stop_failed_pairs=bool(resources.get("stop_failed_pairs", True)),
-        # SeqKit uses the same adaptive pool settings as BLAST.
         workers=worker_count(resources, "workers", "blast_workers"),
-        priority_workers=int(resources.get("blast_priority_workers", 2)),
-        priority_cpu_pause_percent=float(
-            resources.get("blast_priority_cpu_pause_percent", 95)
-        ),
-        cpu_pause_percent=float(resources.get("blast_cpu_pause_percent", 85)),
-        queue_after_seconds=float(resources.get("cpu_queue_after_seconds", 20)),
-        queue_recover_seconds=float(resources.get("cpu_queue_recover_seconds", 3)),
         )
 
 
@@ -2383,19 +2379,9 @@ def blast_primer_oligos(
     oligo_total = len(query_records)
     blast_unit_total = max(1, oligo_total * len(databases))
 
-    # Adaptive pool shared with SeqKit. A missing worker count uses one job
-    # per processor. The priority pair (blast_priority_workers, default 2)
-    # submits under blast_priority_cpu_pause_percent (default 95). Extra
-    # workers only join when CPU is already below blast_cpu_pause_percent (default 85).
+    # One BLAST job per worker. A missing worker count uses one job per processor.
     configured_blast_workers = worker_count(resources, "blast_workers", "workers")
     parallel_jobs = max(1, min(configured_blast_workers, blast_unit_total))
-    priority_workers = int(resources.get("blast_priority_workers", 2))
-    cpu_pause_at = float(resources.get("blast_cpu_pause_percent", 85))
-    priority_pause_at = float(
-        resources.get("blast_priority_cpu_pause_percent", 95)
-    )
-    queue_after_seconds = float(resources.get("cpu_queue_after_seconds", 20))
-    queue_recover_seconds = float(resources.get("cpu_queue_recover_seconds", 3))
     threads_total = worker_count(resources, "threads")
     threads_per_job = max(1, threads_total // parallel_jobs)
     if parallel_jobs <= 1:
@@ -2462,31 +2448,13 @@ def blast_primer_oligos(
         for chunk_number, chunk in enumerate(chunks, 1)
     ]
 
-    def _queue_mode_change(enabled: bool) -> None:
-        message = (
-            f"CPU queue mode ON — capping workers and queuing jobs "
-            f"(sustained load ≥{cpu_pause_at:.0f}% for {queue_after_seconds:.0f}s)"
-            if enabled
-            else "CPU queue mode OFF — restoring adaptive worker pool"
-        )
-        if on_status is not None:
-            on_status(message)
-        else:
-            logging.info(message)
-
     blast_results = run_adaptive_pool(
         jobs,
         lambda job: _blast_one_chunk(*job),
         max_workers=parallel_jobs,
-        priority_workers=priority_workers,
-        priority_pause_at=priority_pause_at,
-        pause_at=cpu_pause_at,
         on_progress=on_progress,
         progress_total=blast_unit_total,
         progress_units=lambda result: result[0],
-        queue_after_seconds=queue_after_seconds,
-        recover_seconds=queue_recover_seconds,
-        on_queue_mode_change=_queue_mode_change,
     )
 
     pair_counts, pair_species, probe_only = pair_blast_off_targets(
@@ -3360,8 +3328,14 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                 conservation=conservation,
                 min_conservation=primer_config.min_site_conservation,
             )
+            site_track = build_shared_site_track(
+                map_reference, score_targets, score_neighbors,
+                site_length=int(primer_config.primer_min_size or 18),
+                workers=workers,
+                on_status=bar.print,
+            )
             shared = shared_primer_templates(
-                conservation, map_reference,
+                site_track, map_reference,
                 product_min=int(primer_config.product_min),
                 product_max=int(primer_config.product_max),
                 primer_min_size=int(primer_config.primer_min_size),
@@ -3376,8 +3350,10 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
             )
             if shared:
                 templates.extend(shared)
+                word = site_track.k if site_track is not None else int(primer_config.primer_min_size or 18)
                 bar.print(
-                    f"Primer3 templates: {len(shared)} pair(s) on words present in every target"
+                    f"Primer3 templates: {len(shared)} pair(s) on {word}-base words "
+                    "present in every target"
                 )
             write_fasta(templates, filtered_fasta)
             if flank > 0:
@@ -3872,6 +3848,8 @@ def main():
         cfg["mappability"]["enabled"] = False
     elif a.genmap:
         cfg["mappability"]["enabled"] = True
+    if sys.platform == "win32":
+        cfg["mappability"]["enabled"] = False
 
     try:
         validate_config(cfg)

@@ -1,13 +1,13 @@
 {
   "targets": [
-    "test_data/bydv/targets_pav10b"
+    "test_data/bydv/targets"
   ],
   "neighbors": [
     "test_data/bydv/neighbors"
   ],
-  "output_prefix": "output/bydv23",
+  "output_prefix": "output/bydv",
   "archive_dir": "output/archive",
-  "archive_label": "bydv23",
+  "archive_label": "bydv",
   "open_results_in_browser": false,
   "marker_type": "species_specific",
   "assay": "qpcr",

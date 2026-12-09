@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 import shutil
+import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,9 +112,6 @@ def default_config() -> dict:
             },
         },
         "resources": {
-            "blast_priority_workers": 2,
-            "blast_priority_cpu_pause_percent": 95,
-            "blast_cpu_pause_percent": 85,
             "timeout_seconds": 600,
             "max_candidates": 100,
             "target_mismatches": 2,
@@ -561,9 +559,10 @@ def apply_run_form(cfg: dict, form: RunForm) -> dict:
     _align_band(_section(scoring, "gc"), form.gc_min, form.gc_max)
 
     mappability = _section(out, "mappability")
-    _put(mappability, "enabled", bool(form.genmap_enabled))
+    genmap_on = bool(form.genmap_enabled) and sys.platform != "win32"
+    _put(mappability, "enabled", genmap_on)
     index = form.genmap_index.strip()
-    if form.genmap_enabled and not index:
+    if genmap_on and not index:
         raise ValueError("Set a GenMap index folder.\n\nHow to fix it: Choose a folder for the GenMap index. Use a new folder for a new organism. Or turn GenMap off.")
     if index:
         _put(mappability, "index", index)
@@ -750,16 +749,23 @@ def preflight_message(cfg: dict, *, missing_tools: Sequence[str] | None = None) 
         return problem
     if missing_tools is None:
         required = REQUIRED_TOOLS
-        if not bool((cfg.get("mappability") or {}).get("enabled", True)):
+        if sys.platform == "win32" or not bool((cfg.get("mappability") or {}).get("enabled", True)):
             required = tuple(name for name in required if name != "genmap")
         missing_tools = [name for name in required if shutil.which(name) is None]
     if missing_tools:
         shown = ", ".join(_TOOL_NAMES.get(name, name) for name in missing_tools)
-        return (
-            f"These tools are not available: {shown}.\n\n"
-            "How to fix it: Start the app with ./run_app.sh so GenMap, Primer3, SeqKit, and BLAST "
-            "are on PATH. If they are still missing, run ./install.sh."
-        )
+        if sys.platform == "win32":
+            fix = (
+                "Start the app from Genomic Uniquity Pipeline.cmd so Primer3, SeqKit, and BLAST "
+                "are on PATH. If they are still missing, run "
+                "packaging\\windows\\Install Genomic Uniquity Pipeline.bat."
+            )
+        else:
+            fix = (
+                "Start the app with ./run_app.sh so GenMap, Primer3, SeqKit, and BLAST "
+                "are on PATH. If they are still missing, run ./install.sh."
+            )
+        return f"These tools are not available: {shown}.\n\nHow to fix it: {fix}"
     return ""
 
 

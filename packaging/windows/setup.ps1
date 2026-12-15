@@ -3,7 +3,7 @@
 #
 #   Windows Install.bat
 
-Write-Host "GUP Windows installer 5"
+Write-Host "GUP Windows installer 6"
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -190,32 +190,35 @@ if (-not (Test-Path (Join-Path $tools "blastn.exe"))) {
 }
 }
 
-$env:GUP_ROOT = $root
-& $venvPython -c @'
-import os
+$starter = Join-Path $env:TEMP "gup-starter-config.py"
+Set-Content -Path $starter -Encoding ASCII -Value @'
+import sys
 from pathlib import Path
 from genomic_uniquity_pipeline.app.config_form import default_config, load_config, save_config
-path = Path(os.environ["GUP_ROOT"]) / "config" / "config.json"
+path = Path(sys.argv[1]) / "config" / "config.json"
 
 def panel_ready(value) -> bool:
-    if isinstance(value, dict) and value.get('accessions'):
+    if isinstance(value, dict) and value.get("accessions"):
         return True
     items = value if isinstance(value, list) else [value]
     for item in items:
-        text = str(item or '').strip()
+        text = str(item or "").strip()
         if text and Path(text).expanduser().exists():
             return True
     return False
 
 if path.is_file():
     current = load_config(path)
-    if panel_ready(current.get('targets')) or panel_ready(current.get('neighbors')):
+    if panel_ready(current.get("targets")) or panel_ready(current.get("neighbors")):
         raise SystemExit(0)
 path.parent.mkdir(parents=True, exist_ok=True)
 save_config(path, default_config())
-print('Wrote a starter config with empty target and neighbor panels.')
+print("Wrote a starter config with empty target and neighbor panels.")
 '@
-if ($LASTEXITCODE -ne 0) {
+& $venvPython $starter $root
+$starterCode = $LASTEXITCODE
+Remove-Item -Force $starter
+if ($starterCode -ne 0) {
     Fail "The starter config could not be written.`n`nHow to fix it: Check that config\ can be written, then run the installer again."
 }
 

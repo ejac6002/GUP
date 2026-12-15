@@ -221,21 +221,24 @@ if ($LASTEXITCODE -ne 0) {
     Fail "The starter config could not be written.`n`nHow to fix it: Check that config\ can be written, then run the installer again."
 }
 
-$launcher = Join-Path $root "Genomic Uniquity Pipeline.cmd"
+$launcher = Join-Path $root "Genomic Uniquity Pipeline.vbs"
+$wscript = Join-Path $env:SystemRoot "System32\wscript.exe"
 function Add-Shortcut($LinkPath) {
     $vbsPath = Join-Path $env:TEMP "gup-shortcut.vbs"
     $vbs = @(
         'Set shell = CreateObject("WScript.Shell")'
         'Set link = shell.CreateShortcut("' + $LinkPath + '")'
-        'link.TargetPath = "' + $launcher + '"'
+        'link.TargetPath = "' + $wscript + '"'
+        'link.Arguments = "//nologo ""' + $launcher + '"""'
         'link.WorkingDirectory = "' + $root + '"'
+        'link.WindowStyle = 1'
         'link.Description = "Genomic Uniquity Pipeline"'
         'link.Save'
     )
     Set-Content -Path $vbsPath -Value $vbs -Encoding ASCII
     & cscript.exe /nologo $vbsPath
     if ($LASTEXITCODE -ne 0) {
-        Fail "The shortcut could not be created for $LinkPath.`n`nHow to fix it: Start Genomic Uniquity Pipeline.cmd in the project folder."
+        Fail "The shortcut could not be created for $LinkPath.`n`nHow to fix it: Double-click Genomic Uniquity Pipeline.vbs in the project folder."
     }
 }
 
@@ -253,9 +256,9 @@ Write-Host "Start menu: Genomic Uniquity Pipeline"
 Write-Host "Open Genomic Uniquity Pipeline now?"
 $openAnswer = Read-Host "Type y and press Enter for yes. Press Enter alone to skip"
 if ($openAnswer -eq "y" -or $openAnswer -eq "Y") {
-    & cmd.exe /c start "" "$launcher"
+    Start-Process -FilePath $wscript -ArgumentList "//nologo `"$launcher`"" -WorkingDirectory $root
 }
 
-Write-Host "Install finished. Start Genomic Uniquity Pipeline.cmd"
+Write-Host "Install finished. Open Genomic Uniquity Pipeline from the Start menu."
 Write-Host "Primer3, SeqKit, and BLAST are in tools\win64."
 Write-Host "GenMap does not work on Windows. This install does not include it, and a Windows run will not score mappability."

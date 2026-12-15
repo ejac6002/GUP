@@ -60,7 +60,7 @@ Double-click `Windows Install.bat` in the project folder. It downloads Windows b
 - BLAST+ 2.17.0
 - NCBI Datasets
 
-GenMap does not work on Windows: there is no Windows build, so this installer does not download it and a Windows run skips mappability even if the config asks for it. skani is not in this install either. Start the window with `Genomic Uniquity Pipeline.cmd`, which puts `tools/win64` on `PATH`. See the README section **GenMap does not work on Windows**.
+GenMap does not work on Windows: there is no Windows build, so this installer does not download it and a Windows run skips mappability even if the config asks for it. skani is not in this install either. Open **Genomic Uniquity Pipeline** from the Start menu. That starts the window and puts `tools/win64` on `PATH`. See the README section **GenMap does not work on Windows**.
 
 ## BLAST database
 

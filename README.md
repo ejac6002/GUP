@@ -17,7 +17,7 @@ There are two installers.
 
 On a Mac, the first time a downloaded app opens, the system may say the developer is unidentified. Right-click the installer, choose Open, and confirm. When the install finishes, open **Genomic Uniquity Pipeline**.
 
-On Windows, when the install finishes, double-click **Genomic Uniquity Pipeline.cmd**. GenMap does not work on Windows. There is no Windows build of it, so that installer does not include it, and a Windows run will not score mappability. Primer design still runs. M.U.P. still removes sequence that occurs in a neighbor.
+On Windows, when the install finishes, open **Genomic Uniquity Pipeline** from the Start menu. That opens the window. GenMap does not work on Windows. There is no Windows build of it, so that installer does not include it, and a Windows run will not score mappability. Primer design still runs. M.U.P. still removes sequence that occurs in a neighbor.
 
 ## -- The process --
 

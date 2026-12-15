@@ -120,7 +120,7 @@ def explain_tool_failure(cmd: Sequence[str], exc: BaseException) -> PipelineErro
     return PipelineError(
         f"{title} failed while {step}.\n\n{detail}",
         "Check that the tool is installed and that the app was started from its launcher "
-        "(./run_app.sh on a Mac, Genomic Uniquity Pipeline.cmd on Windows). "
+        "(./run_app.sh on a Mac, the Start menu shortcut on Windows). "
         "If the detail mentions a missing file, an empty sequence, or a character that is not DNA, "
         "replace that genome file and start the run again.",
     )

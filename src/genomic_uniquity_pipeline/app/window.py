@@ -1681,7 +1681,7 @@ class MainWindow(QMainWindow):
         if missing:
             if sys.platform == "win32":
                 hint = (
-                    "Start the app from Genomic Uniquity Pipeline.cmd so the Windows tools are on PATH."
+                    "Open Genomic Uniquity Pipeline from the Start menu so the Windows tools are available."
                 )
             else:
                 hint = "Start the app with ./run_app.sh so the micromamba env is visible."

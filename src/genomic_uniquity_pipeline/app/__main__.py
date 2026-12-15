@@ -1,10 +1,24 @@
 """Launch the desktop app: python -m genomic_uniquity_pipeline.app"""
 from __future__ import annotations
 
+import os
 import sys
 
 
+def _windows_tool_path() -> None:
+    """Put the Windows tool folder on PATH before Primer3, SeqKit, or BLAST start."""
+    if sys.platform != "win32":
+        return
+    from .config_form import repo_root
+
+    tools = repo_root() / "tools" / "win64"
+    if not tools.is_dir():
+        return
+    os.environ["PATH"] = str(tools) + os.pathsep + os.environ.get("PATH", "")
+
+
 def main() -> int:
+    _windows_tool_path()
     try:
         from PySide6.QtWidgets import QApplication
     except ImportError:

@@ -17,16 +17,32 @@ def _windows_tool_path() -> None:
     os.environ["PATH"] = str(tools) + os.pathsep + os.environ.get("PATH", "")
 
 
+def _fail(text: str) -> int:
+    if sys.platform == "win32":
+        import ctypes
+
+        ctypes.windll.user32.MessageBoxW(0, text, "Genomic Uniquity Pipeline", 0x10)
+    else:
+        sys.stderr.write(text + "\n")
+    return 1
+
+
 def main() -> int:
+    try:
+        return _open_window()
+    except Exception as exc:
+        return _fail(f"The window did not open.\n\n{exc}")
+
+
+def _open_window() -> int:
     _windows_tool_path()
     try:
         from PySide6.QtWidgets import QApplication
     except ImportError:
-        sys.stderr.write(
+        return _fail(
             "PySide6 is required for the desktop app.\n"
-            "Install it with: pip install PySide6\n"
+            "Double-click Windows Install again."
         )
-        return 1
 
     from PySide6.QtGui import QIcon
 

@@ -3,7 +3,7 @@
 #
 #   Windows Install.bat
 
-Write-Host "GUP Windows installer 4"
+Write-Host "GUP Windows installer 5"
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -134,7 +134,7 @@ $venvPython = Join-Path $root ".venv\Scripts\python.exe"
 if ($LASTEXITCODE -ne 0) {
     Fail "The Python libraries did not install.`n`nHow to fix it: Check the network connection, then run the installer again."
 }
-$site = & $venvPython -c "import site; print(site.getsitepackages()[0])"
+$site = & $venvPython -c "import site; print(next(p for p in site.getsitepackages() if p.lower().endswith('site-packages')))"
 Set-Content -Path (Join-Path $site.Trim() "gup_src.pth") -Value (Join-Path $root "src") -Encoding ascii
 
 $tools = Join-Path $root "tools\win64"
@@ -190,14 +190,12 @@ if (-not (Test-Path (Join-Path $tools "blastn.exe"))) {
 }
 }
 
-Write-Host ("Primer3: " + (& (Join-Path $tools "primer3_core.exe") -h 2>&1 | Select-Object -First 1))
-Write-Host ("SeqKit: " + (& (Join-Path $tools "seqkit.exe") version 2>&1 | Select-Object -First 1))
-Write-Host ("BLAST: " + (& (Join-Path $tools "blastn.exe") -version 2>&1 | Select-Object -First 1))
-
-& $venvPython -c @"
+$env:GUP_ROOT = $root
+& $venvPython -c @'
+import os
 from pathlib import Path
 from genomic_uniquity_pipeline.app.config_form import default_config, load_config, save_config
-path = Path(r'$root') / 'config' / 'config.json'
+path = Path(os.environ["GUP_ROOT"]) / "config" / "config.json"
 
 def panel_ready(value) -> bool:
     if isinstance(value, dict) and value.get('accessions'):
@@ -216,7 +214,7 @@ if path.is_file():
 path.parent.mkdir(parents=True, exist_ok=True)
 save_config(path, default_config())
 print('Wrote a starter config with empty target and neighbor panels.')
-"@
+'@
 if ($LASTEXITCODE -ne 0) {
     Fail "The starter config could not be written.`n`nHow to fix it: Check that config\ can be written, then run the installer again."
 }
@@ -256,7 +254,7 @@ Write-Host "Start menu: Genomic Uniquity Pipeline"
 Write-Host "Open Genomic Uniquity Pipeline now?"
 $openAnswer = Read-Host "Type y and press Enter for yes. Press Enter alone to skip"
 if ($openAnswer -eq "y" -or $openAnswer -eq "Y") {
-    Start-Process -FilePath $wscript -ArgumentList "//nologo `"$launcher`"" -WorkingDirectory $root
+    Start-Process -FilePath $wscript -ArgumentList @("//nologo", $launcher) -WorkingDirectory $root
 }
 
 Write-Host "Install finished. Open Genomic Uniquity Pipeline from the Start menu."

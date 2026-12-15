@@ -8,7 +8,8 @@ If Not fso.FileExists(pythonw) Then
     WScript.Quit 1
 End If
 Set env = shell.Environment("Process")
-env("PATH") = root & "\tools\win64;" & env("PATH")
-env("PYTHONPATH") = root & "\src;" & env("PYTHONPATH")
+env.Item("PATH") = root & "\tools\win64;" & env.Item("PATH")
+env.Item("PYTHONPATH") = root & "\src;" & env.Item("PYTHONPATH")
 shell.CurrentDirectory = root
-shell.Run """" & pythonw & """ -m genomic_uniquity_pipeline.app", 1, False
+command = """" & pythonw & """ -m genomic_uniquity_pipeline.app"
+shell.Run command, 1, False

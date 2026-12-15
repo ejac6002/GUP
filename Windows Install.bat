@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo GUP Windows installer 4
+echo GUP Windows installer 5
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0packaging\windows\setup.ps1"
 if errorlevel 1 (
   echo.

@@ -169,6 +169,34 @@ def test_reset_writes_the_starter_over_the_open_config(qapp, tmp_path):
         window.close()
 
 
+def test_windows_window_keeps_genmap_values_without_showing_them(qapp, monkeypatch):
+    """Windows has no GenMap. Hiding those rows must not delete the Qt controls."""
+    del qapp
+    monkeypatch.setattr("sys.platform", "win32")
+    monkeypatch.setattr(
+        "genomic_uniquity_pipeline.app.window.shutil.which",
+        lambda name: name,
+    )
+    window = MainWindow()
+    try:
+        form = window._read_form()
+        assert form.genmap_enabled is False
+        assert form.genmap_k == window.genmap_k.value()
+        assert window.genmap_enabled.isHidden()
+        assert not window.genmap_index.isVisible()
+        assert window.mappability_threshold.isHidden()
+        assert window.findChildren(QLabel, "field-info")
+        titles = [
+            box.title()
+            for i in range(window._form_host.layout().count())
+            if isinstance((box := window._form_host.layout().itemAt(i).widget()), QGroupBox)
+        ]
+        assert "Panels" in titles
+        assert all(toggle.text() == "Advanced" for toggle in window.findChildren(QToolButton, "advanced-toggle"))
+    finally:
+        window.close()
+
+
 def test_a_download_event_switches_the_panel_to_the_folder(qapp):
     del qapp
     window = MainWindow()

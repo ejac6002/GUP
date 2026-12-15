@@ -208,8 +208,9 @@ FIELD_HELP = {
         "are not sent to BLAST."
     ),
     "min_target_sensitivity": (
-        "Fraction of scored target assemblies that must give the right-size "
-        "amplicon, from 0 to 1. 1 requires every scored target."
+        "Fraction of all target genomes that must produce an amplicon from both "
+        "primers, from 0 to 1. 1 requires every target. A genome that lacks either "
+        "primer did not amplify. The sequence around the primers does not have to match."
     ),
     "min_tm": "Lowest primer melting temperature Primer3 may use, in °C.",
     "opt_tm": "Preferred primer melting temperature, in °C.",
@@ -225,8 +226,8 @@ FIELD_HELP = {
         "amplicon, from the forward primer through the reverse primer, not the marker."
     ),
     "product_max": (
-        "Longest PCR product Primer3 may design, in base pairs. For qPCR, "
-        "100–200 is the usual window; longer products amplify less reliably."
+        "Longest PCR product Primer3 may design, in base pairs. The amplicon "
+        "runs from the forward primer through the reverse primer."
     ),
     "num_return": (
         "How many primer pairs Primer3 may return for each unique region. "
@@ -481,7 +482,8 @@ class MainWindow(QMainWindow):
         self._add_field(
             panels_advanced, "Target genomes in the index", self.target_index_genomes, "target_index_cap",
         )
-        panels.addRow(self._collapse("Advanced", panels_advanced))
+        if panels_advanced.rowCount():
+            panels.addRow(self._collapse("Advanced", panels_advanced))
         layout.addWidget(self._group("Panels", panels))
 
         assay = QFormLayout()
@@ -806,10 +808,14 @@ class MainWindow(QMainWindow):
             self._log_scheduled = False
 
     def _add_field(self, form: QFormLayout, title: str, widget: QWidget, key: str) -> None:
-        if sys.platform == "win32" and key in _WINDOWS_WITHOUT_GENMAP:
-            return
         tip = _hover(FIELD_HELP[key])
         self._apply_tip(widget, tip)
+        if sys.platform == "win32" and key in _WINDOWS_WITHOUT_GENMAP:
+            # Keep the control alive. Dropping it here deletes the Qt object, and
+            # the window then crashes while filling GenMap values that stay in the config.
+            widget.setParent(self)
+            widget.hide()
+            return
         form.addRow(self._field_label(title, tip), widget)
 
     def _apply_tip(self, widget: QWidget, tip: str) -> None:

@@ -12,16 +12,33 @@ import json
 import math
 import os
 import random
-import resource
 import select
 import shutil
 import signal
 import subprocess
 import sys
-import termios
 import threading
 import time
-import tty
+
+try:
+    import resource
+except ImportError:  # Windows Python has no resource module.
+    resource = None
+
+try:
+    import termios
+except ImportError:  # Windows Python has no termios module.
+    termios = None
+
+try:
+    import tty
+except ImportError:  # Windows Python has no tty module.
+    tty = None
+
+_TTY_ERRORS: tuple[type[BaseException], ...] = (OSError, ValueError)
+if termios is not None:
+    _TTY_ERRORS = (termios.error, OSError, ValueError)
+
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import datetime
 from typing import TypeVar
@@ -129,6 +146,8 @@ def loading_bar(
 
 
 def _rss_mb() -> float:
+    if resource is None:
+        return _windows_rss_mb()
 
     usage = resource.getrusage(resource.RUSAGE_SELF)
     # macOS reports bytes; Linux reports kilobytes.
@@ -137,6 +156,40 @@ def _rss_mb() -> float:
         return usage.ru_maxrss / (1024 * 1024)
 
     return usage.ru_maxrss / 1024
+
+
+def _windows_rss_mb() -> float:
+    """Working set in MB. Windows has no resource.getrusage."""
+    if sys.platform != "win32":
+        return 0.0
+    try:
+        import ctypes
+
+        class _MemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", ctypes.c_ulong),
+                ("PageFaultCount", ctypes.c_ulong),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        counters = _MemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        handle = ctypes.windll.kernel32.GetCurrentProcess()
+        ok = ctypes.windll.psapi.GetProcessMemoryInfo(
+            handle, ctypes.byref(counters), counters.cb
+        )
+        if not ok:
+            return 0.0
+        return counters.WorkingSetSize / (1024 * 1024)
+    except (AttributeError, OSError):
+        return 0.0
 
 
 def _process_tree_pids(root_pid: int) -> list[int]:
@@ -382,8 +435,12 @@ class StickyLoadingBar:
 
     def _install_sigwinch(self) -> None:
         """Ask for an immediate relayout when the terminal size changes (chat open/close)."""
+        sigwinch = getattr(signal, "SIGWINCH", None)
+        if sigwinch is None:
+            self._prev_sigwinch = None
+            return
         try:
-            self._prev_sigwinch = signal.signal(signal.SIGWINCH, self._on_sigwinch)
+            self._prev_sigwinch = signal.signal(sigwinch, self._on_sigwinch)
         except (ValueError, OSError):
             # Not a main thread, or platform without SIGWINCH.
             self._prev_sigwinch = None
@@ -402,20 +459,25 @@ class StickyLoadingBar:
         self._resize_pending = True
 
     def _enable_cbreak(self) -> None:
+        if termios is None or tty is None:
+            self._termios_backup = None
+            self._stdin_tty = False
+            return
         try:
             fd = sys.stdin.fileno()
             self._termios_backup = termios.tcgetattr(fd)
             tty.setcbreak(fd)
-        except (termios.error, OSError, ValueError):
+        except _TTY_ERRORS:
             self._termios_backup = None
             self._stdin_tty = False
 
     def _restore_tty(self) -> None:
-        if self._termios_backup is None:
+        if self._termios_backup is None or termios is None:
+            self._termios_backup = None
             return
         try:
             termios.tcsetattr(sys.stdin.fileno(), termios.TCSADRAIN, self._termios_backup)
-        except (termios.error, OSError, ValueError):
+        except _TTY_ERRORS:
             pass
         self._termios_backup = None
 
@@ -490,10 +552,10 @@ class StickyLoadingBar:
         self._active = False
         backup = self._termios_backup
         self._termios_backup = None
-        if backup is not None:
+        if backup is not None and termios is not None:
             try:
                 termios.tcsetattr(sys.stdin.fileno(), termios.TCSADRAIN, backup)
-            except (termios.error, OSError, ValueError):
+            except _TTY_ERRORS:
                 pass
         if callback is not None:
             try:
@@ -502,6 +564,9 @@ class StickyLoadingBar:
                 pass
         try:
             os.killpg(os.getpgid(0), signal.SIGTERM)
+        except AttributeError:
+            # Windows has no process groups.
+            os.kill(os.getpid(), signal.SIGTERM)
         except ProcessLookupError:
             os.kill(os.getpid(), signal.SIGTERM)
 

@@ -11,12 +11,14 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::Expect100Continue = $false
 
 $Primer3Zip = "https://github.com/primer3-org/primer3/releases/download/v2.6.1/primer3-2.6.1_exe_for_windows.zip"
 $BlastTar = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-x64-win64.tar.gz"
-$SeqkitExe = "https://github.com/shenwei356/seqkit/releases/download/v2.13.0/seqkit_windows_amd64.exe"
-$DatasetsExe = "https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v2/windows-amd64/datasets.exe"
+$SeqkitTar = "https://github.com/shenwei356/seqkit/releases/download/v2.13.0/seqkit_windows_amd64.exe.tar.gz"
+$DatasetsExe = "https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v2/win64/datasets.exe"
 
 function Fail([string]$Message) {
     Write-Host $Message -ForegroundColor Red
@@ -32,7 +34,35 @@ function Want([bool]$Yes, [bool]$No, [string]$Prompt) {
 
 function Save-Url([string]$Url, [string]$Destination) {
     Write-Host "Downloading $Url"
-    Invoke-WebRequest -Uri $Url -OutFile $Destination -UseBasicParsing
+    $part = "$Destination.part"
+    if (Test-Path $part) { Remove-Item -Force $part }
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($curl) {
+        & curl.exe --fail --location --retry 5 --retry-delay 3 --retry-connrefused --connect-timeout 30 -o $part $Url
+        if ($LASTEXITCODE -eq 0 -and (Test-Path $part) -and ((Get-Item $part).Length -gt 0)) {
+            Move-Item -Force $part $Destination
+            return
+        }
+        if (Test-Path $part) { Remove-Item -Force $part }
+        Write-Host "That download stopped. Trying again another way..."
+    }
+    for ($attempt = 1; $attempt -le 4; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $Url -OutFile $part -UseBasicParsing -TimeoutSec 900
+            if ((Test-Path $part) -and ((Get-Item $part).Length -gt 0)) {
+                Move-Item -Force $part $Destination
+                return
+            }
+        } catch {
+            if ($attempt -ge 4) {
+                Fail "The download stopped: $Url`n`n$($_.Exception.Message)`n`nHow to fix it: Check the network connection, then double-click Windows Install again."
+            }
+            Write-Host "Download stopped (try $attempt of 4). Trying again..."
+            Start-Sleep -Seconds (3 * $attempt)
+            if (Test-Path $part) { Remove-Item -Force $part }
+        }
+    }
+    Fail "The download stopped: $Url`n`nHow to fix it: Check the network connection, then double-click Windows Install again."
 }
 
 function Find-Python {
@@ -117,8 +147,20 @@ foreach ($name in @("primer3_core.exe", "oligotm.exe", "ntthal.exe")) {
     Copy-Item $found.FullName (Join-Path $tools $name) -Force
 }
 
-$seqkit = Join-Path $tools "seqkit.exe"
-Save-Url $SeqkitExe $seqkit
+$seqkitTar = Join-Path $cache "seqkit.tar.gz"
+Save-Url $SeqkitTar $seqkitTar
+$seqkitDir = Join-Path $cache "seqkit"
+if (Test-Path $seqkitDir) { Remove-Item -Recurse -Force $seqkitDir }
+New-Item -ItemType Directory -Force -Path $seqkitDir | Out-Null
+& tar -xf $seqkitTar -C $seqkitDir
+if ($LASTEXITCODE -ne 0) {
+    Fail "SeqKit did not unpack.`n`nHow to fix it: Check the network connection, then double-click Windows Install again."
+}
+$seqkitFound = Get-ChildItem -Path $seqkitDir -Recurse -Filter "seqkit.exe" | Select-Object -First 1
+if (-not $seqkitFound) {
+    Fail "The SeqKit archive did not contain seqkit.exe.`n`nHow to fix it: Double-click Windows Install again."
+}
+Copy-Item $seqkitFound.FullName (Join-Path $tools "seqkit.exe") -Force
 
 $datasets = Join-Path $tools "datasets.exe"
 Save-Url $DatasetsExe $datasets

@@ -2,14 +2,8 @@
 # This install does not include GenMap.
 #
 #   Windows Install.bat
-#   powershell -ExecutionPolicy Bypass -File packaging\windows\setup.ps1 -Desktop -Open
-param(
-    [switch]$Desktop,
-    [switch]$NoDesktop,
-    [switch]$Open,
-    [switch]$NoOpen
-)
 
+Write-Host "GUP Windows installer 4"
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -23,12 +17,6 @@ $DatasetsExe = "https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v2/win64/
 function Fail([string]$Message) {
     Write-Host $Message -ForegroundColor Red
     exit 1
-}
-
-function Read-Yes([string]$Prompt) {
-    $answer = Read-Host -Prompt ($Prompt + " [y/N]")
-    if ($answer -match "^(y|yes)$") { return $true }
-    return $false
 }
 
 function Save-Url([string]$Url, [string]$Destination) {
@@ -234,33 +222,38 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $launcher = Join-Path $root "Genomic Uniquity Pipeline.cmd"
-function Add-Shortcut([string]$LinkPath) {
-    $shell = New-Object -ComObject WScript.Shell
-    $link = $shell.CreateShortcut($LinkPath)
-    $link.TargetPath = $launcher
-    $link.WorkingDirectory = $root
-    $link.Description = "Genomic Uniquity Pipeline"
-    $link.Save()
+function Add-Shortcut($LinkPath) {
+    $vbsPath = Join-Path $env:TEMP "gup-shortcut.vbs"
+    $vbs = @(
+        'Set shell = CreateObject("WScript.Shell")'
+        'Set link = shell.CreateShortcut("' + $LinkPath + '")'
+        'link.TargetPath = "' + $launcher + '"'
+        'link.WorkingDirectory = "' + $root + '"'
+        'link.Description = "Genomic Uniquity Pipeline"'
+        'link.Save'
+    )
+    Set-Content -Path $vbsPath -Value $vbs -Encoding ASCII
+    & cscript.exe /nologo $vbsPath
+    if ($LASTEXITCODE -ne 0) {
+        Fail "The shortcut could not be created for $LinkPath.`n`nHow to fix it: Start Genomic Uniquity Pipeline.cmd in the project folder."
+    }
 }
 
-$addDesktop = $false
-if ($Desktop) { $addDesktop = $true }
-elseif (-not $NoDesktop) { $addDesktop = Read-Yes "Add a shortcut to the Desktop?" }
-if ($addDesktop) {
+Write-Host "Add a shortcut to the Desktop?"
+$desktopAnswer = Read-Host "Type y and press Enter for yes. Press Enter alone to skip"
+if ($desktopAnswer -eq "y" -or $desktopAnswer -eq "Y") {
     $desktop = [Environment]::GetFolderPath("Desktop")
     Add-Shortcut (Join-Path $desktop "Genomic Uniquity Pipeline.lnk")
     Write-Host "Desktop shortcut: Genomic Uniquity Pipeline"
 }
 $startMenu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
-New-Item -ItemType Directory -Force -Path $startMenu | Out-Null
 Add-Shortcut (Join-Path $startMenu "Genomic Uniquity Pipeline.lnk")
 Write-Host "Start menu: Genomic Uniquity Pipeline"
 
-$openNow = $false
-if ($Open) { $openNow = $true }
-elseif (-not $NoOpen) { $openNow = Read-Yes "Open Genomic Uniquity Pipeline now?" }
-if ($openNow) {
-    Start-Process -FilePath $launcher -WorkingDirectory $root
+Write-Host "Open Genomic Uniquity Pipeline now?"
+$openAnswer = Read-Host "Type y and press Enter for yes. Press Enter alone to skip"
+if ($openAnswer -eq "y" -or $openAnswer -eq "Y") {
+    & cmd.exe /c start "" "$launcher"
 }
 
 Write-Host "Install finished. Start Genomic Uniquity Pipeline.cmd"

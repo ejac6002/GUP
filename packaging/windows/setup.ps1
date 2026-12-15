@@ -3,7 +3,7 @@
 #
 #   Windows Install.bat
 
-Write-Host "GUP Windows installer 6"
+Write-Host "GUP Windows installer 7"
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -222,15 +222,14 @@ if ($starterCode -ne 0) {
     Fail "The starter config could not be written.`n`nHow to fix it: Check that config\ can be written, then run the installer again."
 }
 
-$launcher = Join-Path $root "Genomic Uniquity Pipeline.vbs"
+$launcher = Join-Path $root "packaging\windows\open.vbs"
 $wscript = Join-Path $env:SystemRoot "System32\wscript.exe"
 function Add-Shortcut($LinkPath) {
     $vbsPath = Join-Path $env:TEMP "gup-shortcut.vbs"
     $vbs = @(
         'Set shell = CreateObject("WScript.Shell")'
         'Set link = shell.CreateShortcut("' + $LinkPath + '")'
-        'link.TargetPath = "' + $wscript + '"'
-        'link.Arguments = "//nologo ""' + $launcher + '"""'
+        'link.TargetPath = "' + $launcher + '"'
         'link.WorkingDirectory = "' + $root + '"'
         'link.WindowStyle = 1'
         'link.Description = "Genomic Uniquity Pipeline"'
@@ -239,7 +238,7 @@ function Add-Shortcut($LinkPath) {
     Set-Content -Path $vbsPath -Value $vbs -Encoding ASCII
     & cscript.exe /nologo $vbsPath
     if ($LASTEXITCODE -ne 0) {
-        Fail "The shortcut could not be created for $LinkPath.`n`nHow to fix it: Double-click Genomic Uniquity Pipeline.vbs in the project folder."
+        Fail "The shortcut could not be created for $LinkPath.`n`nHow to fix it: Open Genomic Uniquity Pipeline from the Start menu after this installer finishes."
     }
 }
 

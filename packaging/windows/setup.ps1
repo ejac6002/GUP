@@ -33,6 +33,9 @@ function Want([bool]$Yes, [bool]$No, [string]$Prompt) {
 }
 
 function Save-Url([string]$Url, [string]$Destination) {
+    if ($Url -notmatch "^https://") {
+        Fail "The download address is missing for $Destination.`n`nHow to fix it: Download the project again and double-click Windows Install."
+    }
     Write-Host "Downloading $Url"
     $part = "$Destination.part"
     if (Test-Path $part) { Remove-Item -Force $part }
@@ -62,7 +65,26 @@ function Save-Url([string]$Url, [string]$Destination) {
             if (Test-Path $part) { Remove-Item -Force $part }
         }
     }
-    Fail "The download stopped: $Url`n`nHow to fix it: Check the network connection, then double-click Windows Install again."
+    Fail "The download stopped: $Url`n`nHow to fix it: Double-click Windows Install again. If it stops on the same file, the address for that tool is blocked or no longer exists."
+}
+
+function Expand-Tar([string]$Archive, [string]$Destination) {
+    if (-not (Test-Path -LiteralPath $Archive)) {
+        Fail "The downloaded file is missing: $Archive`n`nHow to fix it: Double-click Windows Install again."
+    }
+    if (Test-Path -LiteralPath $Destination) { Remove-Item -LiteralPath $Destination -Recurse -Force }
+    New-Item -ItemType Directory -Force -Path $Destination | Out-Null
+    # Windows tar treats "C:" as a computer name, so these paths stay relative.
+    Push-Location -LiteralPath (Split-Path -Parent $Archive)
+    try {
+        & tar.exe -xf (Split-Path -Leaf $Archive) -C (Split-Path -Leaf $Destination)
+        $code = $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
+    if ($code -ne 0) {
+        Fail "Windows could not open $(Split-Path -Leaf $Archive).`n`nHow to fix it: Double-click Windows Install again."
+    }
 }
 
 function Find-Python {
@@ -147,15 +169,10 @@ foreach ($name in @("primer3_core.exe", "oligotm.exe", "ntthal.exe")) {
     Copy-Item $found.FullName (Join-Path $tools $name) -Force
 }
 
-$seqkitTar = Join-Path $cache "seqkit.tar.gz"
-Save-Url $SeqkitTar $seqkitTar
+$seqkitArchive = Join-Path $cache "seqkit.tar.gz"
+Save-Url $SeqkitTar $seqkitArchive
 $seqkitDir = Join-Path $cache "seqkit"
-if (Test-Path $seqkitDir) { Remove-Item -Recurse -Force $seqkitDir }
-New-Item -ItemType Directory -Force -Path $seqkitDir | Out-Null
-& tar -xf $seqkitTar -C $seqkitDir
-if ($LASTEXITCODE -ne 0) {
-    Fail "SeqKit did not unpack.`n`nHow to fix it: Check the network connection, then double-click Windows Install again."
-}
+Expand-Tar $seqkitArchive $seqkitDir
 $seqkitFound = Get-ChildItem -Path $seqkitDir -Recurse -Filter "seqkit.exe" | Select-Object -First 1
 if (-not $seqkitFound) {
     Fail "The SeqKit archive did not contain seqkit.exe.`n`nHow to fix it: Double-click Windows Install again."
@@ -165,15 +182,10 @@ Copy-Item $seqkitFound.FullName (Join-Path $tools "seqkit.exe") -Force
 $datasets = Join-Path $tools "datasets.exe"
 Save-Url $DatasetsExe $datasets
 
-$blastTar = Join-Path $cache "blast.tar.gz"
-Save-Url $BlastTar $blastTar
+$blastArchive = Join-Path $cache "blast.tar.gz"
+Save-Url $BlastTar $blastArchive
 $blastDir = Join-Path $cache "blast"
-if (Test-Path $blastDir) { Remove-Item -Recurse -Force $blastDir }
-New-Item -ItemType Directory -Force -Path $blastDir | Out-Null
-& tar -xf $blastTar -C $blastDir
-if ($LASTEXITCODE -ne 0) {
-    Fail "BLAST did not unpack.`n`nHow to fix it: Check the network connection, then run the installer again."
-}
+Expand-Tar $blastArchive $blastDir
 $blastBin = Get-ChildItem -Path $blastDir -Recurse -Directory -Filter "bin" | Select-Object -First 1
 if (-not $blastBin) {
     Fail "The BLAST archive did not contain a bin folder.`n`nHow to fix it: Run the installer again."

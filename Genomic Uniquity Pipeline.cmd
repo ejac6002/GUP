@@ -7,7 +7,7 @@ set "PYTHONPATH=%ROOT%\src;%PYTHONPATH%"
 cd /d "%ROOT%"
 if not exist "%ROOT%\.venv\Scripts\pythonw.exe" (
   echo Genomic Uniquity Pipeline is not installed yet.
-  echo Run packaging\windows\Install Genomic Uniquity Pipeline.bat
+  echo Double-click Install Genomic Uniquity Pipeline.bat
   pause
   exit /b 1
 )

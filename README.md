@@ -8,6 +8,17 @@ Config and panels under this repo are for development/testing unless you deliber
 Evan Jacob  
 [evan.jacob@okstate.edu](mailto:evan.jacob@okstate.edu)
 
+## -- Install --
+
+There are two installers.
+
+- **Mac:** double-click **Install Genomic Uniquity Pipeline**.
+- **Windows:** double-click **Install Genomic Uniquity Pipeline.bat**.
+
+On a Mac, the first time a downloaded app opens, the system may say the developer is unidentified. Right-click the installer, choose Open, and confirm. When the install finishes, open **Genomic Uniquity Pipeline**.
+
+On Windows, when the install finishes, double-click **Genomic Uniquity Pipeline.cmd**. GenMap does not work on Windows. There is no Windows build of it, so that installer does not include it, and a Windows run will not score mappability. Primer design still runs. M.U.P. still removes sequence that occurs in a neighbor.
+
 ## -- The process --
 
 A run reads the config, resolves the target and neighbor FASTAs, and then walks the stages below. Only `.fa`, `.fna`, and `.fasta` files directly inside each panel folder are read. `coordinate_reference` must be the file name of one genome in the target folder; a blank value uses the longest target. Coordinates, the annotated map, and gene names all come from that genome.
@@ -30,7 +41,7 @@ A run reads the config, resolves the target and neighbor FASTAs, and then walks 
 
 8. **Primer3.** Builds one template per remaining region. For a `qpcr` assay the template is the unique region plus `primer3.template_flank` bases on each side, and the probe has to sit inside the unique region. The primers may sit in the flanks. No oligo may cover a base that is in fewer than `primer3.min_site_conservation` of the targets, or a base whose covering k-mer occurs in a neighbor. The product size is the amplicon from the start of the forward primer through the end of the reverse primer (`primer3.product_range`). Primer3 returns up to `primer3.num_return` pairs per region. The templates are split across one `primer3_core` process per worker, up to `resources.workers`, and the pairs are merged back in the original template order. Up to `resources.max_candidates` regions go forward. With Guppy off, those slots are the regions with the lowest Primer3 penalty. With Guppy on, the slot split is described under **Guppy** below. A second set of pairs is built on words the length of the shortest primer that are in every target and in no neighbor. The sequence between those two words may differ. Those pairs are added even when their penalty is worse than the regions already chosen. This stage writes `filtered_regions.fasta` and `region_selection.tsv`.
 
-9. **SeqKit.** Locates each chosen pair in every scored target and every neighbor. A target counts when both primers match exactly and form a product. The sequence between the primers can differ, and the product does not have to match the designed length. `strict_sensitivity` is that count divided by the targets that contain both primers. A target that does not contain both primers is left out; the region does not have to be in every genome. `tolerant_sensitivity` allows `resources.target_mismatches` and is reported only; it does not decide a pass. A pair clears this stage when `strict_sensitivity` is at least `filters.min_target_sensitivity`, no neighbor produces a correct-size amplicon at `resources.neighbor_mismatches`, and no test reported an error. SeqKit samples a mismatch ladder of `0`, the midpoint, and the maximum, rather than every integer in between. The results table keeps the best pair for each region. This stage writes `presence_matrix.tsv`. `off_target_count` is the neighbor amplicon count from this stage. `seqkit_hit_species` names the species behind those neighbor hits.
+9. **SeqKit.** Locates each chosen pair in every scored target and every neighbor. A target counts when both primers match exactly and form a product. The sequence around the primers can differ, and the product does not have to match the designed length. `strict_sensitivity` is that count divided by every scored target. A target that does not contain both primers did not amplify and counts as a miss. `tolerant_sensitivity` allows `resources.target_mismatches` and is reported only; it does not decide a pass. A pair clears this stage when `strict_sensitivity` is at least `filters.min_target_sensitivity`, no neighbor produces an amplicon at `resources.neighbor_mismatches`, and no test reported an error. SeqKit samples a mismatch ladder of `0`, the midpoint, and the maximum, rather than every integer in between. The results table keeps the best pair for each region. This stage writes `presence_matrix.tsv`. `off_target_count` is the neighbor amplicon count from this stage. `seqkit_hit_species` names the species behind those neighbor hits.
 
 10. **BLAST.** Runs only for pairs that cleared SeqKit. `blastn-short` searches the primers (and the probe, when `blast.include_probe` is true) against `blast.neighbor_db` and `blast.broader_db`. A pair fails when the hit count is above `filters.max_blast_hits`. When `blast.enabled` is false, this stage is skipped and `blast_off_target_hits` is left empty. `blast_hit_species` names the species behind the hits that were counted.
 
@@ -90,7 +101,7 @@ micromamba create -y -n genomic-uniquity-tools -f DEPENDENCIES/01_environment.ym
 
 `./run_pipeline.sh` and `./run_app.sh` put that micromamba env on `PATH` and use `.venv/bin/python` when it exists. Tool versions and the recreate command are in `DEPENDENCIES/DEPENDENCIES.md`.
 
-On a Mac, `./install.sh` does that setup. It creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
+On a Mac, double-clicking **Install Genomic Uniquity Pipeline** runs `install.sh`. That creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
 
 To send the program to someone else without the genomes, BLAST volumes, or old runs:
 
@@ -100,9 +111,7 @@ packaging/make_install_zip.sh
 
 That writes `dist/Genomic Uniquity Pipeline.zip`. They unzip it and double-click `Install Genomic Uniquity Pipeline`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
 
-On Windows, double-click **Install Genomic Uniquity Pipeline.bat** in this folder, next to `install.sh`. It installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets, and adds a Start menu shortcut. After that, double-click **Genomic Uniquity Pipeline.cmd** to open the window.
-
-**GenMap does not work on Windows.** There is no Windows build of the `genmap` program. The Windows installer does not download it, and the Windows window has no **Run GenMap** checkbox and no GenMap index fields. A run on Windows skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. M.U.P. still removes sequence that occurs in a neighbor. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score, so primer design still runs. On a Mac, `./install.sh` installs GenMap and the window can turn it on.
+On Windows, **Install Genomic Uniquity Pipeline.bat** installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets, and adds a Start menu shortcut. It does not install GenMap. The Windows window has no **Run GenMap** checkbox and no GenMap index fields. A Windows run skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score. On a Mac, the Mac installer installs GenMap and the window can turn it on.
 
 ## -- Data Layout --
 

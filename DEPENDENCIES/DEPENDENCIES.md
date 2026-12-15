@@ -53,7 +53,7 @@ Results: open `output/.../results.html` in a browser.
 
 ## Windows
 
-Double-click `Install Genomic Uniquity Pipeline.bat` in the project folder. It downloads Windows builds into `tools/win64`:
+Double-click `Windows Install.bat` in the project folder. It downloads Windows builds into `tools/win64`:
 
 - Primer3 2.6.1 (`primer3_core`, `oligotm`, `ntthal`)
 - SeqKit 2.13.0

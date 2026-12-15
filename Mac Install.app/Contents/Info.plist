@@ -15,11 +15,11 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleDisplayName</key>
-	<string>Install Genomic Uniquity Pipeline</string>
+	<string>Mac Install</string>
 	<key>CFBundleIdentifier</key>
 	<string>edu.okstate.genomic-uniquity-pipeline.install</string>
 	<key>CFBundleName</key>
-	<string>Install Genomic Uniquity Pipeline</string>
+	<string>Mac Install</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleSignature</key>

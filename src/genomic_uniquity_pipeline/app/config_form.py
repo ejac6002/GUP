@@ -758,12 +758,12 @@ def preflight_message(cfg: dict, *, missing_tools: Sequence[str] | None = None) 
             fix = (
                 "Start the app from Genomic Uniquity Pipeline.cmd so Primer3, SeqKit, and BLAST "
                 "are on PATH. If they are still missing, run "
-                "Install Genomic Uniquity Pipeline.bat in the project folder."
+                "Windows Install.bat in the project folder."
             )
         else:
             fix = (
                 "Start the app with ./run_app.sh so GenMap, Primer3, SeqKit, and BLAST "
-                "are on PATH. If they are still missing, run ./install.sh."
+                "are on PATH. If they are still missing, double-click Mac Install."
             )
         return f"These tools are not available: {shown}.\n\nHow to fix it: {fix}"
     return ""

@@ -12,8 +12,8 @@ Evan Jacob
 
 There are two installers.
 
-- **Mac:** double-click **Install Genomic Uniquity Pipeline**.
-- **Windows:** double-click **Install Genomic Uniquity Pipeline.bat**.
+- **Mac:** double-click **Mac Install**.
+- **Windows:** double-click **Windows Install**.
 
 On a Mac, the first time a downloaded app opens, the system may say the developer is unidentified. Right-click the installer, choose Open, and confirm. When the install finishes, open **Genomic Uniquity Pipeline**.
 
@@ -101,7 +101,7 @@ micromamba create -y -n genomic-uniquity-tools -f DEPENDENCIES/01_environment.ym
 
 `./run_pipeline.sh` and `./run_app.sh` put that micromamba env on `PATH` and use `.venv/bin/python` when it exists. Tool versions and the recreate command are in `DEPENDENCIES/DEPENDENCIES.md`.
 
-On a Mac, double-clicking **Install Genomic Uniquity Pipeline** runs `install.sh`. That creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
+On a Mac, double-clicking **Mac Install** runs `install.sh`. That creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
 
 To send the program to someone else without the genomes, BLAST volumes, or old runs:
 
@@ -109,9 +109,9 @@ To send the program to someone else without the genomes, BLAST volumes, or old r
 packaging/make_install_zip.sh
 ```
 
-That writes `dist/Genomic Uniquity Pipeline.zip`. They unzip it and double-click `Install Genomic Uniquity Pipeline`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
+That writes `dist/Genomic Uniquity Pipeline.zip`. They unzip it and double-click `Mac Install`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
 
-On Windows, **Install Genomic Uniquity Pipeline.bat** installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets, and adds a Start menu shortcut. It does not install GenMap. The Windows window has no **Run GenMap** checkbox and no GenMap index fields. A Windows run skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score. On a Mac, the Mac installer installs GenMap and the window can turn it on.
+On Windows, **Windows Install** installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets, and adds a Start menu shortcut. It does not install GenMap. The Windows window has no **Run GenMap** checkbox and no GenMap index fields. A Windows run skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score. On a Mac, the Mac installer installs GenMap and the window can turn it on.
 
 ## -- Data Layout --
 

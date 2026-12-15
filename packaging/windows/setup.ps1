@@ -25,11 +25,10 @@ function Fail([string]$Message) {
     exit 1
 }
 
-function Want([bool]$Yes, [bool]$No, [string]$Prompt) {
-    if ($Yes) { return $true }
-    if ($No) { return $false }
-    $answer = Read-Host "$Prompt [y/N]"
-    return $answer -match "^(y|yes)$"
+function Read-Yes([string]$Prompt) {
+    $answer = Read-Host -Prompt ($Prompt + " [y/N]")
+    if ($answer -match "^(y|yes)$") { return $true }
+    return $false
 }
 
 function Save-Url([string]$Url, [string]$Destination) {
@@ -155,6 +154,13 @@ New-Item -ItemType Directory -Force -Path $tools | Out-Null
 $cache = Join-Path $env:TEMP "gup-windows-tools"
 New-Item -ItemType Directory -Force -Path $cache | Out-Null
 
+$missingTools = @()
+foreach ($toolName in @("primer3_core.exe", "oligotm.exe", "ntthal.exe", "seqkit.exe", "datasets.exe", "blastn.exe")) {
+    if (-not (Test-Path (Join-Path $tools $toolName))) { $missingTools += $toolName }
+}
+if ($missingTools.Count -eq 0) {
+    Write-Host "Primer3, SeqKit, BLAST, and NCBI Datasets are already installed."
+} else {
 Write-Host "Installing Primer3, SeqKit, BLAST, and NCBI Datasets..."
 $primerZip = Join-Path $cache "primer3.zip"
 Save-Url $Primer3Zip $primerZip
@@ -193,6 +199,7 @@ if (-not $blastBin) {
 Copy-Item (Join-Path $blastBin.FullName "*.exe") $tools -Force
 if (-not (Test-Path (Join-Path $tools "blastn.exe"))) {
     Fail "blastn.exe was not in the BLAST archive.`n`nHow to fix it: Run the installer again."
+}
 }
 
 Write-Host ("Primer3: " + (& (Join-Path $tools "primer3_core.exe") -h 2>&1 | Select-Object -First 1))
@@ -236,7 +243,10 @@ function Add-Shortcut([string]$LinkPath) {
     $link.Save()
 }
 
-if (Want $Desktop.IsPresent $NoDesktop.IsPresent "Add a shortcut to the Desktop?") {
+$addDesktop = $false
+if ($Desktop) { $addDesktop = $true }
+elseif (-not $NoDesktop) { $addDesktop = Read-Yes "Add a shortcut to the Desktop?" }
+if ($addDesktop) {
     $desktop = [Environment]::GetFolderPath("Desktop")
     Add-Shortcut (Join-Path $desktop "Genomic Uniquity Pipeline.lnk")
     Write-Host "Desktop shortcut: Genomic Uniquity Pipeline"
@@ -246,7 +256,10 @@ New-Item -ItemType Directory -Force -Path $startMenu | Out-Null
 Add-Shortcut (Join-Path $startMenu "Genomic Uniquity Pipeline.lnk")
 Write-Host "Start menu: Genomic Uniquity Pipeline"
 
-if (Want $Open.IsPresent $NoOpen.IsPresent "Open Genomic Uniquity Pipeline now?") {
+$openNow = $false
+if ($Open) { $openNow = $true }
+elseif (-not $NoOpen) { $openNow = Read-Yes "Open Genomic Uniquity Pipeline now?" }
+if ($openNow) {
     Start-Process -FilePath $launcher -WorkingDirectory $root
 }
 

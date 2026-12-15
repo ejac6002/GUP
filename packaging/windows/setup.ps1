@@ -96,7 +96,7 @@ function Find-Python {
 }
 
 if ($env:OS -ne "Windows_NT") {
-    Fail "This installer is for Windows.`n`nHow to fix it: On a Mac, run ./install.sh."
+    Fail "This installer is for Windows.`n`nHow to fix it: On a Mac, double-click Mac Install."
 }
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path

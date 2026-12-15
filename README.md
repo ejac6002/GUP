@@ -101,7 +101,7 @@ micromamba create -y -n genomic-uniquity-tools -f DEPENDENCIES/01_environment.ym
 
 `./run_pipeline.sh` and `./run_app.sh` put that micromamba env on `PATH` and use `.venv/bin/python` when it exists. Tool versions and the recreate command are in `DEPENDENCIES/DEPENDENCIES.md`.
 
-On a Mac, double-clicking **Mac Install** runs `install.sh`. That creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. `--desktop` adds a Desktop shortcut to `Genomic Uniquity Pipeline.app` (the app itself stays in the project folder). `--open` opens the app when the install finishes. `--no-desktop` and `--no-open` skip those questions.
+**Mac Install** creates `.venv`, installs the tools into the `genomic-uniquity-tools` micromamba environment, and leaves `config/config.json` alone when its target or neighbor path already exists. Otherwise it writes a starter config with empty panels. It asks before adding a Desktop shortcut or opening the app. The app itself stays in the project folder.
 
 To send the program to someone else without the genomes, BLAST volumes, or old runs:
 

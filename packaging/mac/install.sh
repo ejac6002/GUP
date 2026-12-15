@@ -2,9 +2,9 @@
 # Install Genomic Uniquity Pipeline on a Mac: Python, GenMap, Primer3, SeqKit,
 # and BLAST. Genomes, BLAST volumes, and old runs are not downloaded.
 #
-#   ./install.sh
-#   ./install.sh --desktop --open
-#   ./install.sh --gui
+#   Mac Install
+#   Mac Install --desktop --open
+#   Mac Install --gui
 #
 # A double-click of the Install app runs this script with --gui. REPO_URL is
 # used only when this file is run by itself, outside a project folder.
@@ -24,7 +24,7 @@ fail() {
 
 usage() {
   cat <<'EOF'
-Usage: ./install.sh [--gui] [--desktop | --no-desktop] [--open | --no-open]
+Usage: Mac Install [--gui] [--desktop | --no-desktop] [--open | --no-open]
 
   --gui          Ask with windows instead of the terminal.
   --desktop      Put a shortcut on the Desktop.
@@ -44,7 +44,7 @@ while [[ $# -gt 0 ]]; do
     -h|--help) usage; exit 0 ;;
     *) fail "Unknown option: $1
 
-How to fix it: Run ./install.sh --help to see the options." ;;
+How to fix it: Double-click Mac Install again." ;;
   esac
   shift
 done
@@ -59,7 +59,7 @@ clone_and_reexec() {
   if [[ -z "$REPO_URL" ]]; then
     fail "This installer does not know where to download the program.
 
-How to fix it: Open a copy of the project and run ./install.sh there, or set REPO_URL at the top of install.sh to the git address."
+How to fix it: Open a copy of the project and double-click Mac Install."
   fi
   local dest="${HOME}/GenomicUniquityPipeline"
   if [[ -d "$dest/.git" ]]; then
@@ -67,7 +67,7 @@ How to fix it: Open a copy of the project and run ./install.sh there, or set REP
   else
     git clone "$REPO_URL" "$dest"
   fi
-  exec /bin/bash "$dest/install.sh" "${ARGS[@]}"
+  exec /bin/bash "$dest/packaging/mac/install.sh" "${ARGS[@]}"
 }
 
 SOURCE="${BASH_SOURCE[0]:-}"
@@ -75,6 +75,9 @@ if [[ -z "$SOURCE" || "$SOURCE" == "bash" || "$SOURCE" == "-" ]]; then
   clone_and_reexec
 fi
 ROOT="$(cd "$(dirname "$SOURCE")" && pwd)"
+if [[ ! -f "$ROOT/run_app.sh" && -f "$ROOT/../../run_app.sh" ]]; then
+  ROOT="$(cd "$ROOT/../.." && pwd)"
+fi
 if [[ ! -f "$ROOT/run_app.sh" ]]; then
   clone_and_reexec
 fi
@@ -122,7 +125,7 @@ want() {
     tty_yes "$prompt"
     return
   fi
-  printf '%s\n' "Skipped. $prompt" "Run ./install.sh --desktop or ./install.sh --open to do that step."
+  printf '%s\n' "Skipped. $prompt" "double-click Mac Install again if you want a Desktop shortcut or the app opened to do that step."
   return 1
 }
 
@@ -135,7 +138,7 @@ fi
 if ! "$ROOT/.venv/bin/pip" install -r "$ROOT/requirements.txt"; then
   fail "The Python libraries did not install.
 
-How to fix it: Check the network connection, then run ./install.sh again."
+How to fix it: Check the network connection, then double-click Mac Install again."
 fi
 SITE="$("$ROOT/.venv/bin/python" -c 'import site; print(site.getsitepackages()[0])')"
 printf '%s\n' "$ROOT/src" > "$SITE/gup_src.pth"
@@ -159,7 +162,7 @@ How to fix it: Use an Apple silicon or Intel Mac, then run this installer again.
     rm -rf "$tmp"
     fail "micromamba did not download.
 
-How to fix it: Check the network connection, then run ./install.sh again."
+How to fix it: Check the network connection, then double-click Mac Install again."
   fi
   mv "$tmp/bin/micromamba" "${HOME}/.local/bin/micromamba"
   chmod +x "${HOME}/.local/bin/micromamba"
@@ -172,7 +175,7 @@ if [[ ! -d "$TOOLS" ]]; then
   if ! micromamba create -y -n genomic-uniquity-tools -f "$ROOT/DEPENDENCIES/01_environment.yml"; then
     fail "The bioinformatics tools did not install.
 
-How to fix it: Check the network connection, then run ./install.sh again. The tool list is DEPENDENCIES/01_environment.yml."
+How to fix it: Check the network connection, then double-click Mac Install again. The tool list is DEPENDENCIES/01_environment.yml."
   fi
 fi
 
@@ -184,7 +187,7 @@ show_tool() {
   if ! command -v "$name" >/dev/null 2>&1; then
     fail "The ${name} program is not available.
 
-How to fix it: Run ./install.sh again so the tools environment can be created. If it is still missing, install it from DEPENDENCIES/01_environment.yml."
+How to fix it: Double-click Mac Install again so the tools environment can be created. If it is still missing, install it from DEPENDENCIES/01_environment.yml."
   fi
   local line row
   line="$("$name" "$@" 2>&1 || true)"
@@ -235,7 +238,7 @@ add_desktop_alias() {
   if [[ ! -d "$app" ]]; then
     fail "The app was not found in the project folder.
 
-How to fix it: Keep Genomic Uniquity Pipeline.app next to install.sh, then run the installer again."
+How to fix it: Keep Genomic Uniquity Pipeline.app in the project folder, then double-click Mac Install again."
   fi
   osascript - "$app" <<'APPLESCRIPT'
 on run argv

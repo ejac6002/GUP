@@ -7,7 +7,7 @@ If Not fso.FileExists(pythonw) Then
     MsgBox "Genomic Uniquity Pipeline is not installed yet." & vbCrLf & vbCrLf & "Double-click Windows Install.", vbCritical, "Genomic Uniquity Pipeline"
     WScript.Quit 1
 End If
-env = shell.Environment("Process")
+Set env = shell.Environment("Process")
 env("PATH") = root & "\tools\win64;" & env("PATH")
 env("PYTHONPATH") = root & "\src;" & env("PYTHONPATH")
 shell.CurrentDirectory = root

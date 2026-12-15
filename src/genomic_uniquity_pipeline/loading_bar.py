@@ -4,7 +4,7 @@
 #   - loading_bar() style adapted from a snippet the project owner provided in chat.
 #   - StickyLoadingBar and live runtime/CPU/mem stats written for this project.
 #   - Not copied from another application's source tree.
-#   - See ../ATTRIBUTION.md for third-party tool credits.
+#   - See ../../ATTRIBUTION.md for third-party tool credits.
 # loading_bar.py - terminal progress bar helpers
 from __future__ import annotations
 

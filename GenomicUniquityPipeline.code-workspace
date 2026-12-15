@@ -1,7 +1,39 @@
 {
     "folders": [
         {
+            "name": "Genomic Uniquity Pipeline",
             "path": "."
         }
-    ]
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+        "python.analysis.extraPaths": [
+            "${workspaceFolder}/src"
+        ],
+        "python.testing.pytestEnabled": true,
+        "python.testing.cwd": "${workspaceFolder}",
+        "files.exclude": {
+            ".vscode": true,
+            "**/.pytest_cache": true,
+            "**/.venv": true,
+            "**/__pycache__": true,
+            "output": true,
+            "dist": true,
+            "tools/win64": true
+        },
+        "search.exclude": {
+            "**/.venv": true,
+            "**/__pycache__": true,
+            "**/.pytest_cache": true,
+            "output": true,
+            "dist": true,
+            "tools/win64": true,
+            "test_data": true
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python"
+        ]
+    }
 }

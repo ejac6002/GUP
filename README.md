@@ -1,23 +1,32 @@
 **G.U.P.**
 **Genomic Uniquity Pipeline**
 
+## -- Install --
+
+Download the zip for your computer from the [latest release](https://github.com/ejac6002/GUP/releases/latest). Unzip it, then run the installer in that folder.
+
+**Mac**
+
+1. Download [GUP-macOS.zip](https://github.com/ejac6002/GUP/releases/latest/download/GUP-macOS.zip).
+2. Unzip it.
+3. Right-click **Mac Install**, choose **Open**, and confirm. The first time, macOS may say the developer is unidentified.
+4. When the install finishes, open **Genomic Uniquity Pipeline**.
+
+**Windows**
+
+1. Download [GUP-Windows.zip](https://github.com/ejac6002/GUP/releases/latest/download/GUP-Windows.zip).
+2. Unzip it.
+3. Double-click **Windows Install**.
+4. When the install finishes, open **Genomic Uniquity Pipeline** from the Start menu.
+
+GenMap does not work on Windows. There is no Windows build of it, so that installer does not include it, and a Windows run will not score mappability. Primer design still runs. M.U.P. still removes sequence that occurs in a neighbor.
+
 In-silico pipeline that finds sequence present in a target panel and absent from a neighbor panel, then designs and tests diagnostic primers on that sequence. The same stages run for bacteria, fungi, and viruses. `./run_pipeline.sh` and the desktop app (`./run_app.sh`) both run this sequence from `config/config.json`.
 
 Config and panels under this repo are for development/testing unless you deliberately point them at study data. Wet-lab validation is still required for any assay claims.
 
 Evan Jacob  
 [evan.jacob@okstate.edu](mailto:evan.jacob@okstate.edu)
-
-## -- Install --
-
-There are two installers.
-
-- **Mac:** double-click **Mac Install**.
-- **Windows:** double-click **Windows Install**.
-
-On a Mac, the first time a downloaded app opens, the system may say the developer is unidentified. Right-click the installer, choose Open, and confirm. When the install finishes, open **Genomic Uniquity Pipeline**.
-
-On Windows, when the install finishes, open **Genomic Uniquity Pipeline** from the Start menu. That opens the window. GenMap does not work on Windows. There is no Windows build of it, so that installer does not include it, and a Windows run will not score mappability. Primer design still runs. M.U.P. still removes sequence that occurs in a neighbor.
 
 ## -- The process --
 
@@ -109,7 +118,17 @@ To send the program to someone else without the genomes, BLAST volumes, or old r
 packaging/make_install_zip.sh
 ```
 
-That writes `dist/Genomic Uniquity Pipeline.zip`. They unzip it and double-click `Mac Install`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
+That writes two files in `dist/`:
+
+- `GUP-macOS.zip`. They unzip it and double-click `Mac Install`. The first time macOS opens a downloaded app it can say the developer is unidentified: right-click the installer, choose Open, and confirm. The installer asks before it adds a Desktop shortcut or opens the app.
+- `GUP-Windows.zip`. They unzip it and double-click `Windows Install`.
+
+Attach both files to one GitHub release. Each file is its own download:
+
+- https://github.com/ejac6002/GUP/releases/latest/download/GUP-macOS.zip
+- https://github.com/ejac6002/GUP/releases/latest/download/GUP-Windows.zip
+
+GitHub also lists a source snapshot on that release. That snapshot is the repository, not an installer.
 
 On Windows, **Windows Install** installs Python if needed, then Primer3, SeqKit, BLAST, and NCBI Datasets, and adds a Start menu shortcut. It does not install GenMap. The Windows window has no **Run GenMap** checkbox and no GenMap index fields. A Windows run skips GenMap and the k-mer evidence stage even when `mappability.enabled` is true and even when the command line passes `--genmap`. Length and GC still filter regions. The mappability score stays blank, and that weight is left out of the rank. Primer3 does not read a GenMap score. On a Mac, the Mac installer installs GenMap and the window can turn it on.
 

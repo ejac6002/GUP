@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Pack the program for someone else. Leaves out genomes, BLAST volumes, old
-# runs, and this machine's panel paths. Writes dist/Genomic Uniquity Pipeline.zip.
+# runs, and this machine's panel paths. Writes two release files:
+#   dist/GUP-macOS.zip    Mac Install and the Mac app
+#   dist/GUP-Windows.zip  Windows Install
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -51,11 +53,36 @@ save_config(Path(sys.argv[1]) / "config" / "config.json", default_config())
 PY
 find "$STAGE" -type d -name '__pycache__' -prune -exec rm -rf {} +
 
+# Drop the single combined archive from older runs of this script.
 rm -f "$ROOT/dist/$NAME.zip"
-(
-  cd "$DEST"
-  zip -q -r -X "$ROOT/dist/$NAME.zip" "$NAME" -x '*.DS_Store'
-)
+
+write_zip() {
+  local asset="$1"
+  shift
+  local packed="$DEST/packed"
+  rm -rf "$packed"
+  mkdir -p "$packed"
+  rsync -a "$@" "$STAGE/" "$packed/$NAME/"
+  rm -f "$ROOT/dist/$asset"
+  (
+    cd "$packed"
+    zip -q -r -X "$ROOT/dist/$asset" "$NAME" -x '*.DS_Store'
+  )
+  echo "Wrote $ROOT/dist/$asset"
+  du -sh "$ROOT/dist/$asset"
+}
+
+write_zip "GUP-macOS.zip" \
+  --exclude 'Windows Install.bat' \
+  --exclude 'packaging/windows/'
+
+write_zip "GUP-Windows.zip" \
+  --exclude 'Mac Install.app/' \
+  --exclude 'Genomic Uniquity Pipeline.app/' \
+  --exclude 'Install Genomic Uniquity Pipeline.app/' \
+  --exclude 'packaging/mac/' \
+  --exclude 'packaging/install_applet.applescript' \
+  --exclude 'packaging/mac_launcher.c' \
+  --exclude 'packaging/mac_launcher.applescript'
+
 rm -rf "$DEST"
-echo "Wrote $ROOT/dist/$NAME.zip"
-du -sh "$ROOT/dist/$NAME.zip"

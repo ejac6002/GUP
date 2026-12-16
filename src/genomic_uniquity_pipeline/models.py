@@ -5,6 +5,21 @@ from typing import Any
 
 
 @dataclass
+class Primer: #Primer3 design fields and measurements.
+    primer_id: str #unique identifier, "MK0001_P01"
+    forward: str #nucleotide sequence of forward primer
+    reverse: str #nucleotide sequence of reverse primer
+    tm_forward: float #predicted melting temp. of forward primer (deg C)
+    tm_reverse: float #predicted melting temp. of reverse primer (deg C)
+    gc_forward: float #percentage of forward primer that is Guanine (G) or Cytosine (C)
+    gc_reverse: float #GC percentage of the reverse primer
+    product_size: int #Predicted length of entire PCR product in base pairs.
+    probe: str | None = None #optional internal oligonucleotide sequence for probe-based qPCR
+    penalty: float | None = None #Penalty assigned by Primer3. 
+                                 #Lower penalty = closer to configuration
+                                 #Higher penalty = farther from the configuration
+
+@dataclass
 class Marker: #Candidate unique genomic region and associated evidence fields.
     marker_id: str #ex: "MK0001"
     genome_name: str #where the sequence was obtained. ex: "GCF_########.2"
@@ -25,6 +40,7 @@ class Marker: #Candidate unique genomic region and associated evidence fields.
     presence_in_neighbors: bool | None = None
     blast_off_target_hits: int | None = None #Primer oligo BLAST off-targets (summed); filled after Primer3
     closest_gene: str | None = None #gene annotation overlapping or nearest to marker
+    primers: list[Primer] = field(default_factory=list) #list of primer-pair designs associated with marker
     score: float | None = None #pipeline's overall marker-priority score
     score_components: dict[str, float] = field(default_factory=dict) #breakdown of how individual features contribute to score
     notes: list[str] = field(default_factory=list) #User-made and readable warnings, observations, etc.

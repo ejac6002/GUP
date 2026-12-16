@@ -2,6 +2,8 @@
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 import genomic_uniquity_pipeline.legacy_pipeline as legacy
 
 LEFT = "ACGTACGTACGTACGTAC"
@@ -283,8 +285,12 @@ def test_test_assembly_pairs_sites_for_every_primer_pair(tmp_path, monkeypatch):
     assert by_pair["P1", 1].lengths == (120,)
     assert by_pair["P1", 3].lengths == (120, 121, 300)
     assert by_pair["P2", 0].hit is False
+    assert by_pair["P2", 0].primers_found is False
+    assert by_pair["P1", 0].primers_found is True
     assert by_pair["P2", 1].lengths == (120,) and by_pair["P2", 1].correct_size_hit
+    assert by_pair["P2", 1].primers_found is True
     assert not any(by_pair["P3", level].hit for level in (0, 1, 3))
+    assert not any(by_pair["P3", level].primers_found for level in (0, 1, 3))
 
 
 def test_test_assembly_reports_error_for_every_pair_and_level(tmp_path, monkeypatch):
@@ -304,3 +310,51 @@ def test_test_assembly_reports_error_for_every_pair_and_level(tmp_path, monkeypa
         ("P1", 0), ("P1", 2), ("P1", 4), ("P2", 0), ("P2", 2), ("P2", 4),
     ]
     assert all(result.error == "seqkit crashed" for result in results)
+
+
+def test_pass_requires_amplification_in_every_target_and_no_neighbor():
+    primer = _primer("P1")
+    targets = [Path("t0.fasta"), Path("t1.fasta"), Path("t2.fasta")]
+    neighbors = [Path("n0.fasta")]
+    args = _args(min_target_sensitivity=1.0)
+
+    def results(t1_amplifies: bool, t2_amplifies: bool, neighbor_amplifies: bool) -> list[legacy.AmpliconResult]:
+        specs = [
+            # Exact primers. The product is 400 bp, not the 120 bp design.
+            ("target", "t0.fasta", 0, True, False, True),
+            ("target", "t1.fasta", 0, t1_amplifies, False, t1_amplifies),
+            ("target", "t2.fasta", 0, t2_amplifies, t2_amplifies, True),
+            # A neighbor product of the wrong length is still amplification.
+            ("neighbor", "n0.fasta", 4, neighbor_amplifies, False, neighbor_amplifies),
+        ]
+        return [
+            legacy.AmpliconResult(
+                "P1", panel, assembly, level, hit, (400,) if hit else (), correct, "out.tsv",
+                primers_found=found,
+            )
+            for panel, assembly, level, hit, correct, found in specs
+        ]
+
+    [miss] = legacy.evaluate([primer], results(False, False, False), targets, neighbors, args)
+    assert miss["strict_sensitivity"] == pytest.approx(1 / 3)
+    assert miss["pass"] is False
+    assert miss["region_missing_targets"] == "t1; t2"
+    assert "primers absent" in miss["notes"]
+    assert "did not amplify" in miss["notes"]
+
+    [still] = legacy.evaluate([primer], results(False, True, False), targets, neighbors, args)
+    assert still["strict_sensitivity"] == pytest.approx(2 / 3)
+    assert still["pass"] is False
+    assert still["region_missing_targets"] == "t1"
+
+    [neighbor_hit] = legacy.evaluate([primer], results(True, True, True), targets, neighbors, args)
+    assert neighbor_hit["strict_sensitivity"] == 1.0
+    assert neighbor_hit["off_target_count"] == 1
+    assert neighbor_hit["pass"] is False
+
+    [passed] = legacy.evaluate([primer], results(True, True, False), targets, neighbors, args)
+    assert passed["strict_sensitivity"] == 1.0
+    assert passed["off_target_count"] == 0
+    assert passed["pass"] is True
+    assert passed["region_missing_targets"] == ""
+    assert legacy.result_row_class(passed) == "pass"

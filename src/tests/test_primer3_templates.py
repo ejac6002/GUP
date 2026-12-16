@@ -90,6 +90,14 @@ def test_primer3_input_keeps_probe_in_core_for_qpcr_only(tmp_path):
     text = qpcr.read_text()
     assert "SEQUENCE_ID=region_1|c1_(101..116)\n" in text
     assert "SEQUENCE_INTERNAL_EXCLUDED_REGION=0,30 46,30\n" in text
+    assert "PRIMER_MIN_SIZE=18\n" in text
+    assert "PRIMER_MAX_POLY_X" not in text
+    wide = _primer3_args("qpcr")
+    wide.product_max = 1000
+    primer3_input(fasta, tmp_path / "wide.input", wide)
+    wide_text = (tmp_path / "wide.input").read_text()
+    assert "PRIMER_PRODUCT_SIZE_RANGE=10-1000\n" in wide_text
+    assert "PRIMER_THERMODYNAMIC_OLIGO_ALIGNMENT=0\n" in wide_text
 
     pcr = tmp_path / "pcr.input"
     primer3_input(fasta, pcr, _primer3_args("pcr"))
@@ -122,13 +130,19 @@ def test_forced_starts_are_written_for_a_fully_shared_pair(tmp_path):
     fasta = tmp_path / "templates.fasta"
     write_fasta([record], fasta)
     boulder = tmp_path / "primer3.input"
-    primer3_input(fasta, boulder, _primer3_args("qpcr"))
+    shared_args = _primer3_args("qpcr")
+    shared_args.product_max = 1000
+    primer3_input(fasta, boulder, shared_args)
     text = boulder.read_text()
     assert "SEQUENCE_FORCE_LEFT_START=0\n" in text
     assert "SEQUENCE_FORCE_LEFT_END=17\n" in text
     assert "SEQUENCE_FORCE_RIGHT_START=115\n" in text
     assert "SEQUENCE_FORCE_RIGHT_END=98\n" in text
     assert "SEQUENCE_ID=region_1|shared|c1:1..116\n" in text
+    assert "PRIMER_MIN_SIZE=10\n" in text
+    assert "PRIMER_MIN_TM=34.0\n" in text
+    assert "PRIMER_MAX_POLY_X=8\n" in text
+    assert "PRIMER_PRODUCT_SIZE_RANGE=10-1000\n" in text
 
 
 def _fake_primer3(cmd, *, stdout, stderr, timeout=None, cwd=None, mirror_stdout=True):
@@ -250,6 +264,60 @@ def test_a_primer_length_scan_finds_sites_a_longer_word_hides(tmp_path):
     assert records[0].sequence.startswith(left)
     assert records[0].sequence.endswith(right)
     assert "A" * 40 in records[0].sequence
+
+
+def test_shared_oligo_melting_reports_each_call(tmp_path):
+    sequence = "ACGTACGT" * 5
+    hits = np.full(len(sequence), 2, dtype=np.uint16)
+    blocked = np.zeros(len(sequence), dtype=np.uint8)
+    track = ConservationTrack({"c1": hits}, 2, 8, {"c1": blocked})
+    reference = tmp_path / "ref.fna"
+    write_fasta([FastaRecord("c1", "c1", sequence)], reference)
+    seen: list[tuple[int, int]] = []
+    calls = {"n": 0}
+
+    def thermo(_oligo: str):
+        calls["n"] += 1
+        return (60.0, 0.0)
+
+    shared_primer_templates(
+        track, reference,
+        product_min=70, product_max=200,
+        primer_min_size=8, primer_opt_size=8, primer_max_size=8,
+        primer_min_tm=55, primer_opt_tm=60, primer_max_tm=65,
+        primer_min_gc=0, primer_max_gc=100,
+        probe_min_size=8,
+        thermo=thermo,
+        limit=12,
+        cold_pairs=True,
+        on_progress=lambda done, total: seen.append((done, total)),
+    )
+    assert calls["n"] >= 2
+    assert seen[0] == (0, calls["n"])
+    assert seen[-1] == (calls["n"], calls["n"])
+    assert [done for done, _total in seen] == list(range(calls["n"] + 1))
+
+
+def test_shared_site_scan_reports_each_genome(tmp_path):
+    left = "AAAACCCCGGGGTTTTAC"
+    right = "CCGATCGATCGATCGATT"
+    reference = left + ("A" * 40) + right
+    ref_path = tmp_path / "NC_1.fasta"
+    other_path = tmp_path / "NC_2.fasta"
+    neighbor_path = tmp_path / "neighbor.fasta"
+    ref_path.write_text(f">NC_1\n{reference}\n", encoding="utf-8")
+    other_path.write_text(f">NC_2\n{left + ('C' * 40) + right}\n", encoding="utf-8")
+    neighbor_path.write_text(f">OYV\n{'G' * len(reference)}\n", encoding="utf-8")
+    seen: list[tuple[int, int]] = []
+    track = build_shared_site_track(
+        ref_path, [ref_path, other_path], [neighbor_path],
+        site_length=18, workers=1,
+        on_progress=lambda done, total: seen.append((done, total)),
+    )
+    assert track is not None
+    assert seen[0][1] == 3
+    assert seen[-1] == (3, 3)
+    assert [done for done, total in seen if total == 3] == [item[0] for item in seen]
 
 
 def test_primer3_record_counts_follow_finished_boulder_records(tmp_path):

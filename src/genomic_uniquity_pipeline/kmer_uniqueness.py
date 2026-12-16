@@ -565,6 +565,7 @@ def build_shared_site_track(
     site_length: int,
     workers: int = 1,
     on_status: Callable[[str], None] | None = None,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> ConservationTrack | None:
     """Track of primer-length words that are in every target and in no neighbor.
 
@@ -591,13 +592,23 @@ def build_shared_site_track(
         f"shared primer sites: {k}-base words across {len(targets)} target(s) "
         f"and {len(neighbor_paths)} neighbor(s)"
     )
+    n_panel = len(neighbor_paths) + len(targets)
+
+    def neighbor_progress(done: int, _total: int) -> None:
+        if on_progress is not None and n_panel:
+            on_progress(done, n_panel)
+
+    def target_progress(done: int, _total: int) -> None:
+        if on_progress is not None and n_panel:
+            on_progress(len(neighbor_paths) + done, n_panel)
+
     neighbor_kmers = build_neighbor_kmer_set(
         neighbor_paths, representative_kmers, k,
-        workers=workers, on_status=on_status,
+        workers=workers, on_status=on_status, on_progress=neighbor_progress,
     )
     target_counts = count_targets_for_candidates(
         targets, representative_kmers, k,
-        workers=workers, on_status=on_status,
+        workers=workers, on_status=on_status, on_progress=target_progress,
     )
     n_targets = len(targets)
     hits_by_name: dict[str, np.ndarray] = {}
@@ -698,35 +709,52 @@ class ConservationTrack:
             spans.append((run_start, len(covered[left:right]) - run_start))
         return spans
 
-    def shared_runs(self, contig: str, min_length: int) -> list[tuple[int, int]]:
-        """0-based ``[start, end)`` runs covered only by words present in every target.
+    def shared_runs(
+        self, contig: str, min_length: int, min_count: int | None = None,
+    ) -> list[tuple[int, int]]:
+        """0-based ``[start, end)`` runs covered by words in enough targets and in no neighbor.
 
-        A base counts when some k-mer covering it is in every target and the
-        neighbor mask is clear across that k-mer. Without a neighbor mask there
-        is no way to tell those words from a word that is also in a neighbor.
+        ``min_count`` defaults to every target. A base counts when some k-mer
+        covering it meets that count and the neighbor mask is clear across that
+        k-mer. Without a neighbor mask there is no way to tell those words from
+        a word that is also in a neighbor.
         """
+        return [
+            (start, end)
+            for start, end, _support in self.scored_runs(contig, min_length, min_count)
+        ]
+
+    def scored_runs(
+        self, contig: str, min_length: int, min_count: int | None = None,
+    ) -> list[tuple[int, int, int]]:
+        """Like ``shared_runs``, with the most targets carrying any word in the run."""
         hits = self.kmer_hits.get(contig)
         blocked = self.neighbor_bases.get(contig)
         if hits is None or blocked is None or not self.n_targets or self.k < 1:
             return []
+        need = int(self.n_targets if min_count is None else min_count)
+        if need < 1:
+            return []
         covered = np.zeros(len(hits), dtype=np.uint8)
-        full = int(self.n_targets)
+        strength = np.zeros(len(hits), dtype=np.uint16)
         k = int(self.k)
         for start in range(len(hits) - k + 1):
-            if int(hits[start]) != full or int(blocked[start:start + k].sum()) != 0:
+            count = int(hits[start])
+            if count < need or int(blocked[start:start + k].sum()) != 0:
                 continue
             covered[start:start + k] = 1
-        runs: list[tuple[int, int]] = []
+            strength[start:start + k] = np.maximum(strength[start:start + k], count)
+        runs: list[tuple[int, int, int]] = []
         run_start = None
         for index, flagged in enumerate(covered.tolist()):
             if flagged and run_start is None:
                 run_start = index
             elif not flagged and run_start is not None:
                 if index - run_start >= min_length:
-                    runs.append((run_start, index))
+                    runs.append((run_start, index, int(strength[run_start:index].max())))
                 run_start = None
         if run_start is not None and len(covered) - run_start >= min_length:
-            runs.append((run_start, len(covered)))
+            runs.append((run_start, len(covered), int(strength[run_start:].max())))
         return runs
 
     def base_fractions(self, contig: str, start: int, end: int) -> np.ndarray | None:

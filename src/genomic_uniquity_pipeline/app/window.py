@@ -1616,7 +1616,12 @@ class MainWindow(QMainWindow):
             return
         self._phase = "idle"
         self._set_running(False)
-        if code == 0:
+        # Qt reports a SIGTERM as exit code 15. That is a Stop click, or the
+        # same signal from outside. It is not a bad genome file.
+        if self._stop_requested or code in (15, 130, 143):
+            self._stage.setText("Stopped")
+            self._log.appendPlainText("run stopped")
+        elif code == 0:
             self._stage.setText("Finished")
             self._step.setValue(1000)
             self._step.setFormat("100%")
@@ -1624,9 +1629,6 @@ class MainWindow(QMainWindow):
             self._pipeline.setValue(total)
             self._pipeline.setFormat(f"{total}/{total}")
             self._log.appendPlainText("run finished")
-        elif code in (130, 143):
-            self._stage.setText("Stopped")
-            self._log.appendPlainText("run stopped")
         else:
             self._show_failure(code)
 

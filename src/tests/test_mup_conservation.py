@@ -120,6 +120,16 @@ def test_shared_runs_keep_a_word_in_every_target_and_drop_a_neighbor_word():
     assert ConservationTrack({"c": hits}, 4, 15).shared_runs("c", 18) == []
 
 
+def test_shared_runs_keep_a_word_present_in_part_of_the_panel():
+    hits = np.zeros(40, dtype=np.uint16)
+    blocked = np.zeros(40, dtype=np.uint8)
+    hits[0:4] = 3
+    track = ConservationTrack({"c": hits}, 4, 15, {"c": blocked})
+    assert track.shared_runs("c", 18) == []
+    assert track.shared_runs("c", 18, min_count=3) == [(0, 18)]
+    assert track.scored_runs("c", 18, min_count=3) == [(0, 18, 3)]
+
+
 def test_a_word_in_every_target_is_not_erased_by_an_overlapping_neighbor_word():
     sequence = ("G" * 10) + "ACGTACGTACGTACG"
     k = 15

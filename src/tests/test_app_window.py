@@ -197,6 +197,32 @@ def test_windows_window_keeps_genmap_values_without_showing_them(qapp, monkeypat
         window.close()
 
 
+def test_stopping_the_run_does_not_blame_the_genome_files(qapp, monkeypatch):
+    del qapp
+    window = MainWindow()
+    warnings = []
+    monkeypatch.setattr(
+        "genomic_uniquity_pipeline.app.window.QMessageBox.warning",
+        lambda *args: warnings.append(args),
+    )
+    try:
+        window._phase = "pipeline"
+        window._stop_requested = True
+        window._on_finished(15, 0)
+        assert window._stage.text() == "Stopped"
+        assert "run stopped" in window._log.toPlainText()
+        assert "FASTA" not in window._log.toPlainText()
+        assert warnings == []
+
+        window._log.clear()
+        window._phase = "pipeline"
+        window._on_finished(1, 0)
+        assert window._stage.text() == "Stopped"
+        assert warnings == []
+    finally:
+        window.close()
+
+
 def test_a_download_event_switches_the_panel_to_the_folder(qapp):
     del qapp
     window = MainWindow()

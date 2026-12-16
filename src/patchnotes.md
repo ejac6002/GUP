@@ -9,7 +9,7 @@ This is developed on a Mac. The window and `Mac Install` are built for macOS. Wi
 - `genomic_uniquity_pipeline/`
   - `__init__.py` built
   - `adapters.py` built
-  - `excel_export.py` started, later removed
+  - `excel_export.py` started, later removed. replaced export with results.html.
   - `legacy_pipeline.py` built
   - `models.py` built
 
@@ -186,3 +186,11 @@ Installer, the desktop window, and the virus panels. This is the work that was n
 - On a 20-genome BYDV-PAV panel, 8 pairs passed. Adding genomes that do not carry those primers removed every pass. Each of the 8 is still an exact amplicon on all 20 of the earlier genomes and misses only genomes from the ones that were added. All 8 miss isolate 0109 (`EF521828.1`). The best exclusive pair on the 30-genome panel was exact in 28 of 30 and in no neighbor. The pass line is 0.99, and 28 of 30 is 0.93, so it does not pass. The looser Primer3 window was in effect for that run and changed which oligos were designed. It is not what removed the passes.
 - The genomes that miss those primers were taken out of the panel, including six metagenome-assembled genomes that miss them. The run kept on disk is `output/bydv23`, 23 targets: 8 passing pairs out of 43.
 - That looser window is primers 50–65°C and 18–30 bp, products 60–250 bp, and probes up to 75°C. The preferred pair is still a 60°C primer and a 68°C probe. Primer3 tries the whole window on one core, which is why the stage went from about 4 minutes on the tighter settings to around 20 minutes.
+- A pass requires both primers to amplify in every scored target and in no neighbor. A genome that lacks either primer did not amplify and counts against `strict_sensitivity`. The sequence around the primers, and the product length, do not have to match the reference. `filters.min_target_sensitivity` is that fraction of all targets. On this BYDV config it is 1.
+
+## **Install downloads** — 16 Dec 2026
+
+- `packaging/make_install_zip.sh` writes `dist/GUP-macOS.zip` and `dist/GUP-Windows.zip`. The Mac zip keeps `Mac Install` and `Genomic Uniquity Pipeline.app` and leaves out `Windows Install`. The Windows zip keeps `Windows Install` and leaves out the Mac apps. Both use a starter config with empty panels and leave out genomes and local runs.
+- Both files are on the GitHub release [GUP 0.3.00](https://github.com/ejac6002/GUP/releases/tag/v0.3.00). Each file is its own download. The release is the code on `main` at that tag. Later edits that are still only in this working copy are not in those zips.
+- The README opens with the install steps. On a Mac: download `GUP-macOS.zip`, unzip it, right-click **Mac Install**, choose Open, and confirm, then open **Genomic Uniquity Pipeline**. On Windows: download `GUP-Windows.zip`, unzip it, double-click **Windows Install**, then open **Genomic Uniquity Pipeline** from the Start menu.
+- The About line on [the repository page](https://github.com/ejac6002/GUP) says the same thing, above the file list.

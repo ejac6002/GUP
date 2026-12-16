@@ -1,57 +1,57 @@
 {
   "targets": [
-    "test_data/bydv/targets"
+    "test_data/clavibacter/targets"
   ],
   "neighbors": [
-    "test_data/bydv/neighbors"
+    "test_data/clavibacter/neighbors"
   ],
-  "output_prefix": "output/bydv",
+  "output_prefix": "output/clavibacter",
   "archive_dir": "output/archive",
-  "archive_label": "bydv",
+  "archive_label": "clavibacter",
   "open_results_in_browser": false,
   "marker_type": "species_specific",
   "assay": "qpcr",
   "mappability": {
     "k": 25,
     "e": 2,
-    "index": "output/genmap_index_bydv",
+    "index": "output/genmap_index_clavibacter",
     "panel": [],
     "target_index_genomes": 20,
     "neighbor_index_genomes_per_species": 0,
-    "enabled": false
+    "enabled": true
   },
   "filters": {
-    "min_length": 30,
+    "min_length": 80,
     "max_length": 1000,
     "gc_range": [
-      30,
-      65
+      55,
+      80
     ],
-    "mappability_threshold": 0.2,
+    "mappability_threshold": 0.6,
     "max_blast_hits": 0,
-    "min_target_sensitivity": 0.99,
-    "max_scored_target_contigs": 0
+    "min_target_sensitivity": 1.0,
+    "max_scored_target_contigs": 300
   },
   "primer3": {
-    "min_tm": 50.0,
-    "opt_tm": 60,
+    "min_tm": 60.0,
+    "opt_tm": 62,
     "max_tm": 65.0,
     "min_size": 18,
     "opt_size": 20,
-    "max_size": 30,
-    "probe_min_tm": 60.0,
-    "probe_opt_tm": 68,
-    "probe_max_tm": 75.0,
+    "max_size": 25,
+    "probe_min_tm": 68.0,
+    "probe_opt_tm": 70,
+    "probe_max_tm": 72.0,
     "probe_min_size": 18,
     "probe_opt_size": 24,
     "probe_max_size": 30,
     "product_range": [
-      60,
-      250
+      100,
+      200
     ],
     "num_return": 4,
-    "template_flank": 250,
-    "min_site_conservation": 0.25
+    "template_flank": 150,
+    "min_site_conservation": 0.85
   },
   "blast": {
     "enabled": false,
@@ -66,14 +66,14 @@
   },
   "scoring": {
     "length": {
-      "min": 30,
-      "ideal": 80,
+      "min": 80,
+      "ideal": 300,
       "max": 1000
     },
     "gc": {
-      "min": 30,
-      "ideal": 47,
-      "max": 65
+      "min": 55,
+      "ideal": 70,
+      "max": 80
     },
     "weights": {
       "length": 1.0,
@@ -89,31 +89,31 @@
     "blast_priority_cpu_pause_percent": 95,
     "blast_cpu_pause_percent": 85,
     "timeout_seconds": 600,
-    "max_candidates": 150,
+    "max_candidates": 250,
     "target_mismatches": 2,
-    "neighbor_mismatches": 2,
+    "neighbor_mismatches": 3,
     "seqkit_mode": "per_assembly",
     "stop_failed_pairs": true
   },
   "uniqueness": {
-    "k": 30,
-    "min_target_fraction": 0.25,
-    "min_region_length": 30,
+    "k": 31,
+    "min_target_fraction": 0.9,
+    "min_region_length": 250,
     "max_gap": 0,
     "method": "kmer"
   },
   "identity_check": {
-    "enabled": false,
-    "target_species": "Barley yellow dwarf virus PAV",
+    "enabled": true,
+    "target_species": "Clavibacter michiganensis",
     "min_ani": 96.0,
     "local_check": {
-      "enabled": false,
+      "enabled": true,
       "min_ani": 95.0,
       "min_align_fraction": 50.0,
       "refs_per_species": 10
     }
   },
-  "coordinate_reference": "NC_004750.1.fasta",
+  "coordinate_reference": "GCF_059725325.1_ASM5972532v1_genomic.fna",
   "training_log": {
     "enabled": false,
     "path": ""

@@ -164,6 +164,9 @@ class AmpliconResult:
     correct_size_hit: bool
     output_file: str
     error: str | None = None
+    # False only when this assembly was searched and at least one primer was absent.
+    # The default keeps older results, where a miss means the primers did not amplify.
+    primers_found: bool = True
 
 #Use same time standard each run record
 def utc_now() -> str:
@@ -713,6 +716,12 @@ def low_conservation_regions(description: str) -> str:
     return " ".join(span.replace(":", ",") for span in found[1].split(",") if span)
 
 
+# The fully shared viral ends are 10 bp. Primer3's thermodynamic alignment
+# rejects every probe in a short core and then tests every primer pair anyway.
+SHARED_PRIMER_MIN_SIZE = 10
+SHARED_PRIMER_MIN_TM = 34.0
+
+
 #Convert unique regions into the Primer3 input format
 def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) -> None:
     #create Primer3 record for each unique region
@@ -744,13 +753,31 @@ def primer3_input(unique_fasta: Path, output: Path, args: argparse.Namespace) ->
             excluded = " ".join(span for span in internal if span)
             if excluded:
                 fh.write(f"SEQUENCE_INTERNAL_EXCLUDED_REGION={excluded}\n")
+            # A forced shared pair is one oligo per side, so a short cold primer is one
+            # comparison. The same limits on an open flank make Primer3 thermodynamic-check
+            # thousands of primers against a probe that almost never fits.
+            shared = "shared|" in rec.id
+            min_tm = SHARED_PRIMER_MIN_TM if shared else max(float(args.primer_min_tm), 50.0)
+            min_size = SHARED_PRIMER_MIN_SIZE if shared else max(int(args.primer_min_size), 18)
+            product_max = int(args.product_max)
             fh.write("PRIMER_TASK=generic\nPRIMER_PICK_LEFT_PRIMER=1\nPRIMER_PICK_RIGHT_PRIMER=1\n")
             fh.write(f"PRIMER_PICK_INTERNAL_OLIGO={1 if args.assay == 'qpcr' else 0}\n")
             fh.write(f"PRIMER_NUM_RETURN={args.primers_per_region}\n")
-            fh.write(f"PRIMER_MIN_TM={args.primer_min_tm}\nPRIMER_OPT_TM={args.primer_opt_tm}\nPRIMER_MAX_TM={args.primer_max_tm}\n")
+            fh.write(f"PRIMER_MIN_TM={min_tm}\nPRIMER_OPT_TM={args.primer_opt_tm}\nPRIMER_MAX_TM={args.primer_max_tm}\n")
             fh.write(f"PRIMER_MIN_GC={args.primer_min_gc}\nPRIMER_MAX_GC={args.primer_max_gc}\n")
-            fh.write(f"PRIMER_MIN_SIZE={args.primer_min_size}\nPRIMER_OPT_SIZE={args.primer_opt_size}\nPRIMER_MAX_SIZE={args.primer_max_size}\n")
-            fh.write(f"PRIMER_PRODUCT_SIZE_RANGE={args.product_min}-{args.product_max}\n")
+            fh.write(f"PRIMER_MIN_SIZE={min_size}\nPRIMER_OPT_SIZE={args.primer_opt_size}\nPRIMER_MAX_SIZE={args.primer_max_size}\n")
+            if shared:
+                # The shared forward primer is a run of C. Primer3's default poly-X
+                # limit is 5, which rejects it. Ordinary regions keep that default.
+                fh.write("PRIMER_MAX_POLY_X=8\n")
+                # Primer3's default 3' limit is 3. The published PAV forward primer
+                # scores 4 and is rejected before a probe is considered.
+                fh.write("PRIMER_MAX_SELF_END=4\nPRIMER_PAIR_MAX_COMPL_END=4\n")
+            fh.write(f"PRIMER_PRODUCT_SIZE_RANGE={args.product_min}-{product_max}\n")
+            # The thermodynamic model rejects every probe in a 30 bp core, then
+            # scores every primer pair before returning nothing. The alignment
+            # score finishes that same region immediately.
+            fh.write("PRIMER_THERMODYNAMIC_OLIGO_ALIGNMENT=0\n")
             if args.assay == "qpcr":
                 fh.write(f"PRIMER_INTERNAL_MIN_TM={args.probe_min_tm}\nPRIMER_INTERNAL_OPT_TM={args.probe_opt_tm}\nPRIMER_INTERNAL_MAX_TM={args.probe_max_tm}\n")
                 probe_min_size = getattr(args, "probe_min_size", None)
@@ -1166,15 +1193,25 @@ def ladder_results(
     levels: Sequence[int],
     products: Sequence[tuple[int, int]],
     output_file: str,
+    sites: Sequence[PrimerSite] = (),
 ) -> list[AmpliconResult]:
-    """One result per mismatch level: a product counts when its worse site has ≤ that many."""
+    """One result per mismatch level: a product counts when its worse site has ≤ that many.
+
+    ``primers_found`` is whether both oligos were located at that mismatch level,
+    even when they do not form a product. A different product length still counts
+    as a hit. ``correct_size_hit`` is the designed length, and it does not decide a pass.
+    """
     tolerance = max(5, round(primer.product_size * 0.05))
     results = []
     for level in levels:
         lengths = tuple(sorted(length for length, worst in products if worst <= level))
         correct = any(abs(length - primer.product_size) <= tolerance for length in lengths)
-        results.append(AmpliconResult(primer.candidate_id, panel, assembly, level,
-                                      bool(lengths), lengths, correct, output_file))
+        found = {site.primer for site in sites if site.mismatches <= level}
+        results.append(AmpliconResult(
+            primer.candidate_id, panel, assembly, level,
+            bool(lengths), lengths, correct, output_file,
+            primers_found="F" in found and "R" in found,
+        ))
     return results
 
 
@@ -1185,44 +1222,6 @@ def write_primer_patterns(primers: Sequence[PrimerSet], path: Path) -> Path:
     return path
 
 
-#Test one primer pair on one assembly across the whole mismatch ladder
-def test_one(task: tuple[PrimerSet, str, Path, Sequence[int], Path, int]) -> list[AmpliconResult]:
-    """Locate the pair's primer sites once at the widest level and pair them per level.
-
-    ``seqkit amplicon`` reports only the longest product per primer pair, so a
-    weak distant site can mask the real amplicon. Instead every F/R site is
-    located with ``seqkit locate`` and paired here; a product counts at level L
-    when its worse primer site has at most L mismatches.
-    """
-    primer, panel, assembly, levels, out_dir, timeout = task
-    levels = sorted({int(level) for level in levels})
-    top = levels[-1]
-    out = out_dir / f"{primer.candidate_id}.{panel}.{assembly.stem}.m{top}.tsv"
-    cmd = ["seqkit", "locate", "-j", "1", "-m", str(top),
-           "-p", primer.left, "-p", primer.right, str(assembly)]
-    try:
-        run_command(cmd, stdout=out, stderr=out.with_suffix(".log"), timeout=timeout,
-                    mirror_stdout=False)
-        products = pcr_products(parse_primer_sites(out, primer))
-    except (PipelineError, subprocess.TimeoutExpired) as exc:
-        return [
-            AmpliconResult(primer.candidate_id, panel, assembly.name, level,
-                           False, (), False, str(out), str(exc))
-            for level in levels
-        ]
-    results = ladder_results(primer, panel, assembly.name, levels, products, str(out))
-    if tool_output_enabled():
-        at_levels = ", ".join(
-            f"m{result.mismatches}:{'yes' if result.correct_size_hit else 'no'}"
-            for result in results
-        )
-        append_tool_output(
-            f"{primer.candidate_id} {panel} {assembly.name}: "
-            f"{len(products)} product(s) ≤{MAX_PCR_PRODUCT_BP} bp; correct size {at_levels}"
-        )
-    return results
-
-
 #Test every primer pair on one assembly across the whole mismatch ladder
 def test_assembly(
     task: tuple[Sequence[PrimerSet], str, Path, Sequence[int], Path, Path, int],
@@ -1231,7 +1230,7 @@ def test_assembly(
 
     A run's cost is reading the assembly, not the number of primers, so every
     distinct primer (the ``patterns`` FASTA) is located at the widest level at
-    once, and every F/R site is paired here as in ``test_one``.
+    once, and every F/R site is paired here.
     """
     primers, panel, assembly, levels, patterns, out_dir, timeout = task
     levels = sorted({int(level) for level in levels})
@@ -1251,8 +1250,11 @@ def test_assembly(
         ]
     results: list[AmpliconResult] = []
     for primer in primers:
-        products = pcr_products(primer_sites(located, primer))
-        results.extend(ladder_results(primer, panel, assembly.name, levels, products, str(out)))
+        sites = primer_sites(located, primer)
+        products = pcr_products(sites)
+        results.extend(ladder_results(
+            primer, panel, assembly.name, levels, products, str(out), sites,
+        ))
     if tool_output_enabled():
         correct = sum(
             result.correct_size_hit for result in results if result.mismatches == top
@@ -1318,16 +1320,17 @@ def test_primers_per_pair(primers: Sequence[PrimerSet], targets: Sequence[Path],
     1) every primer on every target: one SeqKit run per assembly at the widest
        target mismatch, with the lower ladder levels derived from per-hit
        mismatch counts. The inclusivity gate is the exact-match (0-mismatch)
-       rate on the full target panel
-    2) primers whose exact-match rate meets ``min_target_sensitivity`` without
+       amplification rate across every target. A target that lacks either
+       primer did not amplify and is a miss.
+    2) primers whose amplification rate meets ``min_target_sensitivity`` without
        test errors are run the same way on every neighbor; the rest skip
        neighbors (not tested)
 
     With ``stop_failed_pairs`` (default on), a pair's remaining assemblies are
-    skipped once it can no longer pass: more exact-match target misses than
-    ``min_target_sensitivity`` allows, or its first neighbor hit at the
-    neighbor mismatch allowance. Its sensitivity and off-target count are
-    then bounds, not exact values.
+    skipped once it can no longer pass: more targets that do not amplify than
+    ``min_target_sensitivity`` allows, or its first neighbor amplicon at the
+    neighbor mismatch allowance. Its sensitivity and off-target count are then
+    bounds, not exact values.
 
     Pairs are tested in rounds, one per template region: round 1 runs each
     region's best-penalty pair, and a region's next Primer3 sibling is only
@@ -1364,14 +1367,15 @@ def test_primers_per_pair(primers: Sequence[PrimerSet], targets: Sequence[Path],
 
     def track_target(batch: list[AmpliconResult]) -> None:
         for result in batch:
-            if result.mismatches == gate_t and not result.correct_size_hit:
+            # No product means the pair did not amplify, including a missing primer.
+            if result.mismatches == gate_t and not result.error and not result.hit:
                 target_misses[result.candidate_id] += 1
                 if target_misses[result.candidate_id] > allowed_misses:
                     failed.add(result.candidate_id)
 
     def track_neighbor(batch: list[AmpliconResult]) -> None:
         for result in batch:
-            if result.mismatches == gate_n and result.correct_size_hit:
+            if result.mismatches == gate_n and result.hit:
                 failed.add(result.candidate_id)
 
     def run_stage(tasks: list, track) -> list[AmpliconResult]:
@@ -1401,14 +1405,18 @@ def test_primers_per_pair(primers: Sequence[PrimerSet], targets: Sequence[Path],
             for assembly in target_list
         ], track_target)
 
-        gate_hits: dict[str, int] = {primer.candidate_id: 0 for primer in round_primers}
+        gate_results: dict[str, list[AmpliconResult]] = {
+            primer.candidate_id: [] for primer in round_primers
+        }
         for result in round_results:
-            if result.mismatches == gate_t:
-                gate_hits[result.candidate_id] += int(result.correct_size_hit)
+            if result.mismatches == gate_t and result.panel == "target":
+                gate_results[result.candidate_id].append(result)
         survivors = [
             primer for primer in round_primers
             if target_list
-            and gate_hits[primer.candidate_id] / len(target_list) >= min_sensitivity - 1e-12
+            and covered_amplification(
+                gate_results[primer.candidate_id], len(target_list),
+            ) >= min_sensitivity - 1e-12
         ]
 
         round_results.extend(run_stage([
@@ -1421,7 +1429,7 @@ def test_primers_per_pair(primers: Sequence[PrimerSet], targets: Sequence[Path],
         failing.update(
             result.candidate_id for result in round_results
             if result.panel == "neighbor" and result.mismatches == gate_n
-            and result.correct_size_hit
+            and result.hit
         )
         passed = {primer.candidate_id for primer in survivors} - failing
         return round_results, passed
@@ -1500,6 +1508,20 @@ def confidence_rating(strict_sensitivity: float, tolerant_sensitivity: float,
               + (0.20 * specificity) + (0.20 * blast_ok) + (0.10 * error_free))
     return round(max(0.0, min(1.0, score)), 4)
 
+def covered_amplification(results: Sequence[AmpliconResult], n_assemblies: int) -> float:
+    """Share of assemblies that produce an amplicon from both primers.
+
+    The product does not have to match the designed length. An assembly that
+    was searched and lacks either primer did not amplify, so it counts as a
+    miss. An assembly with no result stays in the denominator, so an early
+    stop still lowers the rate.
+    """
+    if n_assemblies <= 0:
+        return 0.0
+    amplified = sum(1 for result in results if result.hit and not result.error)
+    return amplified / n_assemblies
+
+
 #summarize tests as sensitivity, specificity, and pass/fail results
 def evaluate(
               primers: Sequence[PrimerSet],
@@ -1522,8 +1544,8 @@ def evaluate(
         strict_target = [x for x in result if x.panel == "target" and x.mismatches == 0]
         tolerant_target = [x for x in result if x.panel == "target" and x.mismatches == args.target_mismatches]
         tolerant_off = [x for x in result if x.panel == "neighbor" and x.mismatches == args.neighbor_mismatches]
-        strict_sensitivity = sum(x.correct_size_hit for x in strict_target) / len(targets)
-        tolerant_sensitivity = sum(x.correct_size_hit for x in tolerant_target) / len(targets)
+        strict_sensitivity = covered_amplification(strict_target, len(targets))
+        tolerant_sensitivity = covered_amplification(tolerant_target, len(targets))
         errored = sum(bool(x.error) for x in result)
         error_details = [_format_test_error_note(x) for x in result if x.error]
         notes = list(error_details)
@@ -1535,7 +1557,7 @@ def evaluate(
                 f"neighbors not tested (strict_sensitivity below {min_sensitivity:g})"
             )
         else:
-            off_target_count = sum(x.correct_size_hit for x in tolerant_off)
+            off_target_count = sum(x.hit for x in tolerant_off)
             specificity = 1 - off_target_count / len(neighbors) if neighbors else 1.0
         if len(strict_target) < len(targets):
             notes.append(
@@ -1549,13 +1571,22 @@ def evaluate(
             )
         hit_species: dict[str, int] = {}
         for x in tolerant_off:
-            if x.correct_size_hit:
+            if x.hit:
                 name = species_by_assembly.get(x.assembly, UNKNOWN_SPECIES)
                 hit_species[name] = hit_species.get(name, 0) + 1
+        absent = [
+            x for x in strict_target
+            if not x.error and not x.primers_found and not x.hit
+        ]
+        if absent:
+            names = ", ".join(sorted({assembly_accession(x.assembly) for x in absent}))
+            notes.append(
+                f"primers absent in {len(absent)} target(s); those genomes did not amplify: {names}"
+            )
         strict_missing = sorted({
             assembly_accession(x.assembly)
             for x in strict_target
-            if not x.correct_size_hit and not x.error
+            if not x.hit and not x.error
         })
         passed = (
             strict_sensitivity >= min_sensitivity - 1e-12
@@ -2044,8 +2075,8 @@ def _max_mismatch_for_panel(tests: Sequence[AmpliconResult], panel: str) -> int 
 
 def _target_coverage_phrase(min_sensitivity: float) -> str:
     if min_sensitivity >= 1.0:
-        return "all targets"
-    return f"at least {100 * min_sensitivity:g}% of targets"
+        return "All targets"
+    return f"At least {100 * min_sensitivity:g}% of targets"
 
 
 def _report_min_sensitivity(rows: Sequence[dict]) -> float:
@@ -2073,8 +2104,8 @@ def _results_html_index(
         else "the configured neighbor mismatch allowance"
     )
     size_rule = (
-        "an amplicon length within max(5 bp, 5% of amplicon_length) "
-        "of the designed product"
+        "both primers match exactly and form a product; the sequence around the "
+        "primers does not have to match, and a target that lacks either primer is a miss"
     )
     # Plain-text entries are escaped; entries that embed <code> tokens are built safely.
     column_rows: list[tuple[str, str]] = [
@@ -2122,9 +2153,10 @@ def _results_html_index(
             "(start_pos to end_pos), before the Primer3 template flanks are added."
         )),
         ("region_missing_targets", html.escape(
-            "Target genomes where SeqKit found no correct-size amplicon with both primers "
-            "matching exactly. Each entry is the accession and, in parentheses, the organism "
-            "and strain from that genome's FASTA header. Blank means every tested target amplified."
+            "Target genomes that did not produce an amplicon. "
+            "Each entry is the accession and, in parentheses, the organism and strain from "
+            "that genome's FASTA header. A genome that lacks either primer is listed. "
+            "Blank means every tested target amplified."
         )),
         ("amplicon_length", html.escape(
             "Primer3-designed amplicon length in base pairs: forward primer start to reverse "
@@ -2136,22 +2168,23 @@ def _results_html_index(
             "GC, and related design constraints—not SeqKit sensitivity."
         )),
         ("strict_sensitivity", html.escape(
-            "Fraction of target assemblies that yield a correct-size amplicon when both "
-            f"primers match exactly (SeqKit). Range 0.0–1.0. Correct size means {size_rule}. "
-            f"Must be ≥ {min_sensitivity:g} for a computational Pass. A genome whose primers "
-            "match only after substitutions is not counted as detected."
+            "Fraction of all target assemblies that yield an amplicon "
+            f"when both primers match exactly (SeqKit). Range 0.0–1.0. A hit means {size_rule}. "
+            f"Must be ≥ {min_sensitivity:g} for a computational Pass. A genome whose primers match "
+            "only after substitutions is not counted as detected."
         )),
         (
             "tolerant_sensitivity",
-            "Fraction of target assemblies that yield a correct-size amplicon when up to "
+            "Fraction of all target assemblies that yield an amplicon when up to "
             f"<code>{target_mm}</code> primer mismatch(es) are allowed. "
+            "The product length can differ from the design. "
             "Range 0.0–1.0, measured on every target. Reported for comparison; "
             "it does not decide Pass.",
         ),
         (
             "off_target_count",
-            "SeqKit panel exclusivity: number of <em>neighbor</em> assemblies that yield a "
-            "correct-size amplicon when up to "
+            "SeqKit panel exclusivity: number of <em>neighbor</em> assemblies that yield an "
+            "amplicon when up to "
             f"<code>{neighbor_mm}</code> primer mismatch(es) are allowed. Must equal 0 for Pass. "
             "<em>not tested</em> means the pair missed the target sensitivity gate, so "
             "neighbors were skipped. "
@@ -2159,7 +2192,7 @@ def _results_html_index(
             "(see <code>blast_off_target_hits</code>).",
         ),
         ("seqkit_hit_species", html.escape(
-            "Neighbor species that yielded a correct-size amplicon in the SeqKit panel "
+            "Neighbor species that yielded an amplicon in the SeqKit panel "
             "test, with how many neighbor genomes of that species hit (top 3). "
             "A passing pair lists the target genomes that did not amplify instead, "
             "by accession with the organism and strain from that genome's FASTA header. "
@@ -2180,7 +2213,7 @@ def _results_html_index(
         )),
         ("specificity", html.escape(
             "1 − (off_target_count / number of neighbor assemblies). Range 0.0–1.0; "
-            "1.0 means no neighbor produced a correct-size product at the neighbor mismatch level."
+            "1.0 means no neighbor produced an amplicon at the neighbor mismatch level."
         )),
         ("test_errors", html.escape(
             "Count of SeqKit in-silico PCR tests for this candidate that failed or timed out. "
@@ -2189,7 +2222,9 @@ def _results_html_index(
             "shaded yellow (Error)."
         )),
         ("pass", html.escape(
-            f"True only when strict_sensitivity ≥ {min_sensitivity:g}, "
+            f"True only when strict_sensitivity ≥ {min_sensitivity:g} "
+            "(both primers amplify in that share of every target; the sequence around "
+            "the primers does not have to match), "
             "SeqKit off_target_count == 0, "
             "test_errors == 0, and (after SeqKit) blast_off_target_hits <= max_blast_hits "
             "when a BLAST DB is configured. Pairs that fail the SeqKit panel gate skip "
@@ -2295,9 +2330,11 @@ def _pipeline_process_html(
     return f"""
 <section class="process" id="how-it-works">
   <h2>How this report was produced</h2>
-  <p>The pipeline searches for diagnostic primer pairs that should amplify every configured
-  <strong>target</strong> genome and none of the configured <strong>neighbor</strong> genomes,
-  then screens surviving oligos against a broader BLAST database.</p>
+  <p>The pipeline searches for diagnostic primer pairs that amplify in every target
+  genome that contains both primers, and in none of the configured
+  <strong>neighbor</strong> genomes. The sequence between the primers does not have to
+  be the same in every genome. Surviving oligos are then screened against a broader
+  BLAST database.</p>
   <div class="flow" role="list">
     {''.join(boxes)}
   </div>
@@ -2306,7 +2343,7 @@ def _pipeline_process_html(
     (shared by most/all targets, missing in neighbors) via canonical k-mers.</li>
     <li><b>GenMap</b> drops low-mappability stretches so primers sit in unique-ish sequence.</li>
     <li><b>Primer3</b> designs candidate pairs (and a probe for qPCR assays).</li>
-    <li><b>SeqKit</b> is the panel gate: {html.escape(_target_coverage_phrase(min_sensitivity))} at tolerant mismatch, zero neighbor hits.</li>
+    <li><b>SeqKit</b> is the panel gate: {html.escape(_target_coverage_phrase(min_sensitivity))} amplify with both primers matching exactly. A genome that lacks either primer is not a miss. Zero neighbor hits.</li>
     <li><b>BLAST</b> only runs on SeqKit-passing pairs; hits feed <code>blast_off_target_hits</code>.</li>
     <li>Green / yellow / red rows are that in-silico gate — not wet-lab validation.</li>
   </ol>
@@ -2850,7 +2887,7 @@ def write_reports(
                 </head><body>
                 <div id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
                 <h1 id="top">Genomic Uniquity Pipeline Diagnostic Primer Report</h1><p>Generated {html.escape(utc_now())}. Research-use-only in-silico screening. Wet-lab validation is required.</p>
-                <p><b>Pass rule:</b> {html.escape(_target_coverage_phrase(min_sensitivity))} yield an expected-size amplicon at the configured tolerant mismatch level, no neighbour does, and no computational test errored.</p>
+                <p><b>Pass rule:</b> {html.escape(_target_coverage_phrase(min_sensitivity))} yield an amplicon from both primers matching exactly. The sequence around the primers does not have to match. No neighbor yields an amplicon, and no computational test errored.</p>
                 <p class='row-legend'><b>Row colors:</b>
                 <span class='swatch pass'>Pass</span> meets the pass rule.
                 <span class='swatch exclusive'>Exclusive</span> sensitivity is below the gate, in no neighbor, and BLAST found nothing.

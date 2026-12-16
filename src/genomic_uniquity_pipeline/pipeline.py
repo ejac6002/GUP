@@ -48,6 +48,8 @@ from .legacy_pipeline import (
     group_by_region,
     read_fasta, 
     run_primer3, 
+    SHARED_PRIMER_MIN_SIZE,
+    SHARED_PRIMER_MIN_TM,
     select_regions,
     stage_panel,
     test_primers, 
@@ -213,8 +215,8 @@ def build_panel_reuse_key(
         "max_candidates": resources.get("max_candidates", 100),
         "target_mismatches": resources.get("target_mismatches", 3),
         "neighbor_mismatches": resources.get("neighbor_mismatches", 4),
-        # Shared primer sites are counted at the primer length, not at M.U.P. k.
-        "shared_sites": "primer_min_length",
+        # Fully shared ends, plus primer-length words absent from every neighbor.
+        "shared_sites": "primer_length_fraction",
     }
     if seqkit_mode(resources) == "per_assembly":
         # Every pair on every target and neighbor, one locate run per assembly.
@@ -602,13 +604,19 @@ def shared_primer_templates(
     primer_max_gc: float,
     probe_min_size: int,
     thermo: Callable[[str], tuple[float, float] | None] | None = None,
+    min_count: int | None = None,
+    limit: int | None = None,
+    cold_pairs: bool = False,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> list[FastaRecord]:
-    """One template per pair of oligos present in every target and in no neighbor.
+    """One template per pair of oligos present in enough targets and in no neighbor.
 
     ``conservation`` is the primer-length track, so a site shorter than M.U.P.'s
-    k-mer is still found. The sequence between the two sites may differ among
-    targets. Primer3 is told to start on those oligos, and the probe is allowed
-    only in the sequence between them.
+    k-mer is still found. ``min_count`` defaults to every target. The sequence
+    between the two sites may differ among targets. Primer3 is told to start on
+    those oligos, and the probe is allowed only in the sequence between them.
+    ``limit`` keeps the pairs whose weaker end is in the most targets, skipping
+    a pair that overlaps one already kept.
     """
     if conservation is None or primer_min_size < 1 or probe_min_size < 1:
         return []
@@ -616,9 +624,9 @@ def shared_primer_templates(
     contigs = {
         record.id.split()[0]: record.sequence.upper() for record in read_fasta(reference)
     }
-    records: list[FastaRecord] = []
+    candidates: list[tuple[int, int, int, str, str, tuple[int, int, int], tuple[int, int, int]]] = []
     for contig, sequence in contigs.items():
-        runs = conservation.shared_runs(contig, primer_min_size)
+        runs = conservation.scored_runs(contig, primer_min_size, min_count)
         for left_index, left_run in enumerate(runs):
             for right_run in runs[left_index + 1:]:
                 if right_run[0] - left_run[1] < probe_min_size:
@@ -627,31 +635,328 @@ def shared_primer_templates(
                     continue
                 if right_run[0] + primer_min_size - (left_run[1] - primer_min_size) > product_max:
                     continue
-                left_windows = _primer_windows(
-                    sequence, *left_run, side="left",
-                    min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
-                    min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
-                    min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=score,
+                candidates.append((
+                    min(left_run[2], right_run[2]), left_run[0], right_run[1],
+                    contig, sequence, left_run, right_run,
+                ))
+    candidates.sort(key=lambda item: (-item[0], item[1]))
+    selected: list[tuple[int, int, str, str, tuple[int, int, int], tuple[int, int, int]]] = []
+    for support, start, end, contig, sequence, left_run, right_run in candidates:
+        if limit is not None and any(
+            not (end <= kept_start or start >= kept_end) for _support, kept_start, kept_end, *_rest in selected
+        ):
+            continue
+        selected.append((support, start, end, contig, sequence, left_run, right_run))
+        if limit is not None and len(selected) >= limit:
+            break
+    # The cold-pair walk melts every fully shared word, one oligo at a time.
+    # Count those calls first so the progress fraction is the real remainder.
+    planned = 0
+    if on_progress is not None:
+        if limit is not None:
+            for _support, _start, _end, contig, sequence, left_run, right_run in selected:
+                planned += _accepted_word_budget(
+                    conservation, contig, sequence, left_run[0], left_run[1],
+                    min_gc=primer_min_gc, max_gc=primer_max_gc,
                 )
-                if left_windows is None:
+                planned += _accepted_word_budget(
+                    conservation, contig, sequence, right_run[0], right_run[1],
+                    min_gc=primer_min_gc, max_gc=primer_max_gc,
+                )
+        if cold_pairs:
+            planned += _cold_oligo_count(
+                conservation, contigs,
+                min_gc=primer_min_gc, max_gc=primer_max_gc,
+            )
+        if planned:
+            on_progress(0, planned)
+    done = 0
+
+    def ticking(oligo: str) -> tuple[float, float] | None:
+        nonlocal done
+        result = score(oligo)
+        if planned:
+            done += 1
+            on_progress(min(done, planned), planned)
+        return result
+
+    melt = ticking if on_progress is not None and planned else score
+    records: list[FastaRecord] = []
+    for _support, _start, _end, contig, sequence, left_run, right_run in selected:
+        if limit is not None:
+            left_bounds = _accepted_word(
+                conservation, contig, sequence, left_run[0], left_run[1], side="left",
+                min_tm=primer_min_tm, max_tm=primer_max_tm,
+                min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=melt,
+            )
+            right_bounds = _accepted_word(
+                conservation, contig, sequence, right_run[0], right_run[1], side="right",
+                min_tm=primer_min_tm, max_tm=primer_max_tm,
+                min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=melt,
+            )
+            if left_bounds is None or right_bounds is None:
+                if left_bounds is None and right_bounds is None and score("A" * conservation.k) is None:
                     return []
-                right_windows = _primer_windows(
-                    sequence, *right_run, side="right",
-                    min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
-                    min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
-                    min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=score,
-                )
-                if right_windows is None:
-                    return []
-                chosen = _best_shared_pair(
-                    left_windows, right_windows, product_min, product_max, probe_min_size,
-                )
-                if chosen is None:
-                    continue
-                record = _shared_template_record(contig, sequence, chosen)
-                if record is not None:
-                    records.append(record)
+                continue
+            if right_bounds[0] - left_bounds[1] < probe_min_size:
+                continue
+            product = right_bounds[1] - left_bounds[0]
+            if product < product_min or product > product_max:
+                continue
+            record = _shared_template_record(
+                contig, sequence, (left_bounds[0], left_bounds[1], right_bounds[0], right_bounds[1]),
+            )
+            if record is not None:
+                records.append(record)
+            continue
+        left_windows = _primer_windows(
+            sequence, left_run[0], left_run[1], side="left",
+            min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
+            min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
+            min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=melt,
+        )
+        if left_windows is None:
+            return []
+        right_windows = _primer_windows(
+            sequence, right_run[0], right_run[1], side="right",
+            min_size=primer_min_size, max_size=primer_max_size, opt_size=primer_opt_size,
+            min_tm=primer_min_tm, opt_tm=primer_opt_tm, max_tm=primer_max_tm,
+            min_gc=primer_min_gc, max_gc=primer_max_gc, thermo=melt,
+        )
+        if right_windows is None:
+            return []
+        chosen = _best_shared_pair(
+            left_windows, right_windows, product_min, product_max, probe_min_size,
+        )
+        if chosen is None:
+            continue
+        record = _shared_template_record(contig, sequence, chosen)
+        if record is not None:
+            records.append(record)
+    if cold_pairs:
+        records.extend(_exact_cold_pairs(
+            conservation, contigs, melt,
+            product_min=product_min, product_max=product_max,
+            primer_min_tm=primer_min_tm, primer_opt_tm=primer_opt_tm, primer_max_tm=primer_max_tm,
+            primer_min_gc=primer_min_gc, primer_max_gc=primer_max_gc,
+            probe_min_size=probe_min_size,
+        ))
+    if on_progress is not None and planned and done < planned:
+        on_progress(planned, planned)
     return records
+
+
+def _cold_oligo_count(
+    conservation: ConservationTrack,
+    contigs: dict[str, str],
+    *,
+    min_gc: float,
+    max_gc: float,
+) -> int:
+    """How many oligotm calls the fully shared cold-pair walk will make.
+
+    Each accepted word is melted as a forward oligo and as its reverse
+    complement, so the count is two per k-mer.
+    """
+    need = int(conservation.n_targets)
+    k = int(conservation.k)
+    if need < 1 or k < 1:
+        return 0
+    count = 0
+    for contig, sequence in contigs.items():
+        hits = conservation.kmer_hits.get(contig)
+        if hits is None:
+            continue
+        for start, end, support in conservation.scored_runs(contig, k, need):
+            if support < need:
+                continue
+            last = min(end - k, len(hits) - k)
+            for index in range(start, last + 1):
+                if int(hits[index]) < need:
+                    continue
+                chunk = sequence[index:index + k]
+                if len(chunk) < k or any(base not in "ACGT" for base in chunk):
+                    continue
+                if not min_gc <= _gc_percent(chunk) <= max_gc:
+                    continue
+                count += 2
+    return count
+
+
+def _exact_cold_pairs(
+    conservation: ConservationTrack,
+    contigs: dict[str, str],
+    thermo: Callable[[str], tuple[float, float] | None],
+    *,
+    product_min: int,
+    product_max: int,
+    primer_min_tm: float,
+    primer_opt_tm: float,
+    primer_max_tm: float,
+    primer_min_gc: float,
+    primer_max_gc: float,
+    probe_min_size: int,
+) -> list[FastaRecord]:
+    """Pairs whose reverse oligo is exact in every target and only just melts.
+
+    The run picker keeps the first warm word in a conserved stretch, so a 47°C
+    reverse primer downstream of a 60°C forward primer never becomes a template.
+    Shared Primer3 records already allow 34°C. The floor here is 47°C, which is
+    the published PAV reverse primer.
+    """
+    need = int(conservation.n_targets)
+    k = int(conservation.k)
+    if need < 1 or k < 1:
+        return []
+    floor = min(float(primer_min_tm), 47.0)
+    found: list[FastaRecord] = []
+    seen: set[tuple[str, int, int]] = set()
+    for contig, sequence in contigs.items():
+        hits = conservation.kmer_hits.get(contig)
+        if hits is None:
+            continue
+        lefts: list[tuple[float, int]] = []
+        colds: list[tuple[float, int]] = []
+        for start, end, support in conservation.scored_runs(contig, k, need):
+            if support < need:
+                continue
+            last = min(end - k, len(hits) - k)
+            for index in range(start, last + 1):
+                if int(hits[index]) < need:
+                    continue
+                chunk = sequence[index:index + k]
+                if len(chunk) < k or any(base not in "ACGT" for base in chunk):
+                    continue
+                guanine = _gc_percent(chunk)
+                if not primer_min_gc <= guanine <= primer_max_gc:
+                    continue
+                for side in ("left", "right"):
+                    oligo = chunk if side == "left" else _reverse_complement(chunk)
+                    scored = thermo(oligo)
+                    if scored is None:
+                        return found
+                    melting, hairpin = scored
+                    if melting < floor or melting > primer_max_tm or hairpin > _PRIMER3_MAX_HAIRPIN:
+                        continue
+                    if side == "left" and abs(melting - primer_opt_tm) <= 1.0:
+                        lefts.append((abs(melting - primer_opt_tm), index))
+                    elif side == "right" and melting <= floor + 3.0:
+                        colds.append((melting, index))
+        # Overlapping k-mers are the same primer shifted by a base. One oligo
+        # per site: the forward closest to the optimum, the coldest reverse.
+        left_sites = _one_oligo_per_site(lefts, k)
+        right_sites = _one_oligo_per_site(colds, k)
+        for _melting, right in right_sites:
+            best: tuple[float, int] | None = None
+            for distance, left in left_sites:
+                if right - (left + k) < probe_min_size:
+                    continue
+                product = (right + k) - left
+                if product < product_min or product > min(product_max, 400):
+                    continue
+                if best is None or distance < best[0]:
+                    best = (distance, left)
+            if best is None:
+                continue
+            left = best[1]
+            key = (contig, left, right)
+            if key in seen:
+                continue
+            seen.add(key)
+            record = _shared_template_record(
+                contig, sequence, (left, left + k, right, right + k),
+            )
+            if record is not None:
+                found.append(record)
+    return found
+
+
+def _one_oligo_per_site(scored: list[tuple[float, int]], k: int) -> list[tuple[float, int]]:
+    """The lowest-scoring oligo in each run of overlapping k-mers."""
+    chosen: list[tuple[float, int]] = []
+    current: tuple[float, int] | None = None
+    end = -1
+    for score, index in sorted(scored, key=lambda item: item[1]):
+        if current is None or index >= end:
+            if current is not None:
+                chosen.append(current)
+            current = (score, index)
+            end = index + k
+            continue
+        if score < current[0]:
+            current = (score, index)
+    if current is not None:
+        chosen.append(current)
+    return chosen
+
+
+def _accepted_word_budget(
+    conservation: ConservationTrack,
+    contig: str,
+    sequence: str,
+    start: int,
+    end: int,
+    *,
+    min_gc: float,
+    max_gc: float,
+) -> int:
+    """Upper bound on melting calls for one side of a limited shared pair."""
+    hits = conservation.kmer_hits.get(contig)
+    k = int(conservation.k)
+    if hits is None or k < 1 or end - start < k:
+        return 0
+    last = min(end - k, len(hits) - k)
+    order = sorted(range(start, last + 1), key=lambda index: -int(hits[index]))[:40]
+    count = 0
+    for index in order:
+        chunk = sequence[index:index + k]
+        if any(base not in "ACGT" for base in chunk):
+            continue
+        if not min_gc <= _gc_percent(chunk) <= max_gc:
+            continue
+        count += 1
+    return count
+
+
+def _accepted_word(
+    conservation: ConservationTrack,
+    contig: str,
+    sequence: str,
+    start: int,
+    end: int,
+    *,
+    side: str,
+    min_tm: float,
+    max_tm: float,
+    min_gc: float,
+    max_gc: float,
+    thermo: Callable[[str], tuple[float, float] | None],
+) -> tuple[int, int] | None:
+    """The k-mer in ``[start, end)`` present in the most targets that also melts in range.
+
+    ``None`` means no such word. A thermo result of ``None`` means the tools are missing.
+    """
+    hits = conservation.kmer_hits.get(contig)
+    k = int(conservation.k)
+    if hits is None or k < 1 or end - start < k:
+        return None
+    last = min(end - k, len(hits) - k)
+    order = sorted(range(start, last + 1), key=lambda index: -int(hits[index]))[:40]
+    for index in order:
+        chunk = sequence[index:index + k]
+        if any(base not in "ACGT" for base in chunk):
+            continue
+        if not min_gc <= _gc_percent(chunk) <= max_gc:
+            continue
+        oligo = chunk if side == "left" else _reverse_complement(chunk)
+        scored = thermo(oligo)
+        if scored is None:
+            return None
+        melting, hairpin = scored
+        if melting < min_tm or melting > max_tm or hairpin > _PRIMER3_MAX_HAIRPIN:
+            continue
+        return index, index + k
+    return None
 
 
 def _best_shared_pair(
@@ -1081,6 +1386,7 @@ def _test_from_dict(data: dict) -> AmpliconResult:
         correct_size_hit=bool(data["correct_size_hit"]),
         output_file=str(data.get("output_file") or ""),
         error=data.get("error"),
+        primers_found=bool(data["primers_found"]) if "primers_found" in data else True,
     )
 
 
@@ -1845,7 +2151,8 @@ def primer_args(cfg: dict) -> SimpleNamespace:
         primer_max_gc=primer.get("max_gc", 80),
         primer_min_size=primer.get("min_size", 18), 
         primer_opt_size=primer.get("opt_size", 20),
-        primer_max_size=primer.get("max_size", 25), 
+        primer_max_size=primer.get("max_size", 25),
+        primer_max_poly_x=primer.get("max_poly_x"), 
         probe_min_tm=primer.get("probe_min_tm", 63),
         probe_opt_tm=primer.get("probe_opt_tm", 65), 
         probe_max_tm=primer.get("probe_max_tm", 67),
@@ -3306,47 +3613,73 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                     "Widen the minimum and maximum length or the GC range, then start the run again.",
                 )
 
-            rank_markers(filtered_markers, cfg["scoring"])
+            ranked_markers = rank_markers(filtered_markers, cfg["scoring"])
             (output / "markers.json").write_text(
                 json.dumps([marker.to_dict() for marker in markers], indent=2)
             )
             # --- BEGIN AGENT-ADDED CODE ---
             bar.end_subprogress(status="filter and rank")
             bar.advance(status="filter and rank")
-            bar.print(f"{len(filtered_markers)}/{len(markers)} marker(s) passed filters")
-            note_regions(len(filtered_markers), "region(s) passing filters")
+            bar.print(f"{len(ranked_markers)}/{len(markers)} marker(s) passed filters")
+            note_regions(len(ranked_markers), "region(s) passing filters")
 
-            bar.print("designing primers with Primer3")
-            bar.begin_subprogress(status="Primer3")
+            # Primer3 used to design every region and only then keep this many.
+            # On a fungal genome that was about ten thousand regions and most of
+            # a two-day run. Design the highest-scoring ones; the report cap is
+            # the same number.
+            design_markers = ranked_markers
+            design_cap = max(1, int(primer_config.max_candidates))
+            if len(ranked_markers) > design_cap:
+                design_markers = ranked_markers[:design_cap]
+                bar.print(
+                    f"keeping the {design_cap} highest-scoring region(s) "
+                    f"of {len(ranked_markers)} for Primer3"
+                )
+
+            # Shared-site scans melt every fully shared word before primer3_core
+            # starts. Keep that off the Primer3 label so the bar is not stuck at 0%.
+            bar.print("finding shared primer sites")
+            bar.begin_subprogress(status="shared sites")
+
+            def site_progress(done: int, total: int) -> None:
+                bar.set_item_progress(done, total, label="genomes")
+                bar.set_subprogress(done, max(1, total), status="shared sites")
+
+            def melt_progress(done: int, total: int) -> None:
+                bar.set_item_progress(done, total, label="oligos")
+                bar.set_subprogress(done, max(1, total), status="melting temperatures")
+
             # --- END AGENT-ADDED CODE ---
             filtered_fasta = output / "filtered_regions.fasta"
-            bar.set_subprogress(0, 100)
             # Without a probe the primers alone give specificity, so they stay in the region.
             flank = primer_config.template_flank if primer_config.assay == "qpcr" else 0
             templates = primer3_templates(
-                filtered_markers, map_reference, flank,
+                design_markers, map_reference, flank,
                 conservation=conservation,
                 min_conservation=primer_config.min_site_conservation,
             )
             site_track = build_shared_site_track(
                 map_reference, score_targets, score_neighbors,
-                site_length=int(primer_config.primer_min_size or 18),
+                site_length=SHARED_PRIMER_MIN_SIZE,
                 workers=workers,
                 on_status=bar.print,
+                on_progress=site_progress,
             )
             shared = shared_primer_templates(
                 site_track, map_reference,
                 product_min=int(primer_config.product_min),
                 product_max=int(primer_config.product_max),
-                primer_min_size=int(primer_config.primer_min_size),
+                primer_min_size=SHARED_PRIMER_MIN_SIZE,
                 primer_opt_size=int(primer_config.primer_opt_size),
                 primer_max_size=int(primer_config.primer_max_size),
-                primer_min_tm=float(primer_config.primer_min_tm),
+                primer_min_tm=SHARED_PRIMER_MIN_TM,
                 primer_opt_tm=float(primer_config.primer_opt_tm),
                 primer_max_tm=float(primer_config.primer_max_tm),
                 primer_min_gc=float(primer_config.primer_min_gc),
                 primer_max_gc=float(primer_config.primer_max_gc),
                 probe_min_size=int(primer_config.probe_min_size or 18),
+                limit=12,
+                on_progress=melt_progress,
             )
             if shared:
                 templates.extend(shared)
@@ -3355,6 +3688,44 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                     f"Primer3 templates: {len(shared)} pair(s) on {word}-base words "
                     "present in every target"
                 )
+            # A 30-base word can miss a real primer: the published wheat streak
+            # mosaic virus pair is 20 bases, absent from every neighbor, and exact
+            # in only part of the panel. Scan at the primer length and keep the
+            # pairs whose weaker end is in the most targets.
+            primer_word = max(5, min(31, int(primer_config.primer_opt_size or 20)))
+            panel_track = build_shared_site_track(
+                map_reference, score_targets, score_neighbors,
+                site_length=primer_word,
+                workers=workers,
+                on_status=bar.print,
+                on_progress=site_progress,
+            )
+            if panel_track is not None and panel_track.n_targets:
+                floor = max(1, int(panel_track.n_targets * 0.20 + 0.999999))
+                partial = shared_primer_templates(
+                    panel_track, map_reference,
+                    product_min=int(primer_config.product_min),
+                    product_max=int(primer_config.product_max),
+                    primer_min_size=primer_word,
+                    primer_opt_size=int(primer_config.primer_opt_size),
+                    primer_max_size=int(primer_config.primer_max_size),
+                    primer_min_tm=float(primer_config.primer_min_tm),
+                    primer_opt_tm=float(primer_config.primer_opt_tm),
+                    primer_max_tm=float(primer_config.primer_max_tm),
+                    primer_min_gc=float(primer_config.primer_min_gc),
+                    primer_max_gc=float(primer_config.primer_max_gc),
+                    probe_min_size=int(primer_config.probe_min_size or 18),
+                    min_count=floor,
+                    limit=12,
+                    cold_pairs=True,
+                    on_progress=melt_progress,
+                )
+                if partial:
+                    templates.extend(partial)
+                    bar.print(
+                        f"Primer3 templates: {len(partial)} pair(s) on {primer_word}-base words "
+                        f"in at least {floor} of {panel_track.n_targets} targets and in no neighbor"
+                    )
             write_fasta(templates, filtered_fasta)
             if flank > 0:
                 flanked = sum("core=" in record.description for record in templates)
@@ -3369,7 +3740,6 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
                     f"(in under {primer_config.min_site_conservation:.0%} of targets, "
                     "or covered by a word that occurs in a neighbor)"
                 )
-            bar.set_subprogress(20, 100)
             guppy_cfg = cfg.get("guppy") or {}
             guppy_bundle, guppy_message = load_guppy(guppy_cfg)
             if guppy_message:
@@ -3421,8 +3791,11 @@ def _run_configured_impl(cfg: dict, config_path: Path | None = None) -> dict:
 
             def primer_progress(done: int, total: int) -> None:
                 bar.set_item_progress(done, total, label="regions")
-                bar.set_subprogress(done, max(1, total), span_start=0.2, span_end=1.0)
+                bar.set_subprogress(done, max(1, total), status="Primer3")
 
+            bar.clear_item_progress()
+            bar.print("designing primers with Primer3")
+            bar.begin_subprogress(status="Primer3")
             primers = run_primer3(
                 filtered_fasta, output, primer_config,
                 select=choose_regions, on_progress=primer_progress,

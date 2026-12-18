@@ -34,7 +34,7 @@ PUBLIC_POOL_DISCLAIMER = (
     "The default Guppy pool is a public GitHub repository. Anyone can read, "
     "clone, and download its training rows. A contributed run publishes the "
     "target label, contig accessions, marker coordinates, and pass/fail results. "
-    "Do not contribute a run whose organism, accessions, or assay results are private. "
+    "Do not contribute any data you do not want public. "
     "Uncheck Contribute, or keep the run local, and use a private pool instead."
 )
 
@@ -376,7 +376,7 @@ def _require_pool(cfg: dict, *, write: bool = False) -> tuple[str, str]:
     if write and _needs_auth(url) and not token:
         raise RuntimeError(
             "Contributing to the shared training pool needs a GitHub token.\n\n"
-            "How to fix it: In the app, open Guppy, Shared pool, and paste a GitHub "
+            "How to fix it: In the app, open Guppy and paste a GitHub "
             "token that can write to that repository. The public pool can still be "
             "pulled without a token."
         )

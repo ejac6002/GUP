@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_001602215.1",
+    "GCF_000367405.1",
+    "GCF_000277205.1",
+    "GCF_000277165.1",
+    "GCF_000277245.1",
+    "GCF_000277185.1",
+    "GCF_000195735.1",
+    "GCF_000363905.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_001602215.1,GCF_000367405.1,GCF_000277205.1,GCF_000277165.1,GCF_000277245.1,GCF_000277185.1,GCF_000195735.1,GCF_000363905.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000195735.1_GCF_000195735.1_ASM19573v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277165.1_GCF_000277165.1_ASM27716v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277185.1_GCF_000277185.1_ASM27718v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277205.1_GCF_000277205.1_ASM27720v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277245.1_GCF_000277245.1_ASM27724v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000363905.1_GCF_000363905.1_ASM36390v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000367405.1_GCF_000367405.1_ASM36740v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_001602215.1_GCF_001602215.1_ASM160221v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000195735.1_GCF_000195735.1_ASM19573v1_genomic.fna": "e5493c60d20868f3750fe66746607d6fe8a17171aa27c4d2971513ac8ab01cc2",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277165.1_GCF_000277165.1_ASM27716v1_genomic.fna": "6a5c28b4ecce3cb7d0e5e2ff8a58651b9837d4d84897c06e10af589534ce766d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277185.1_GCF_000277185.1_ASM27718v1_genomic.fna": "2f2e0056b2380115e316959a7fd65b6287efb1a4aa8fb4b2c64fefba58c64543",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277205.1_GCF_000277205.1_ASM27720v1_genomic.fna": "fcc84ed35fb44c291f089bbe2ad2e6d924364db94fb7c8f8ebf2adce6161f48e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000277245.1_GCF_000277245.1_ASM27724v1_genomic.fna": "76f094b00a5585d3f457b8f7ee92f2eeb6212ed3aec92065dcb7ab4fa1dcb362",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000363905.1_GCF_000363905.1_ASM36390v1_genomic.fna": "2497dc1da903e2f4a978c54e92db3d08283e71c25cd839d58bca3898c3f26f89",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_000367405.1_GCF_000367405.1_ASM36740v1_genomic.fna": "5d2ee59b135b605f2940ee6b4b25ee42b0d8d1a624f5f75523092dc211027283",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/rickettsia_prowazekii/targets/GCF_001602215.1_GCF_001602215.1_ASM160221v1_genomic.fna": "1ac63e131624b540312f9206b7c28b19613374280f502b8e88ea666b6762b575"
+  }
+}

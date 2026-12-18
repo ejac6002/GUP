@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_900660465.1",
+    "GCF_001272875.1",
+    "GCF_001509195.1",
+    "GCF_001558175.1",
+    "GCF_001901705.1",
+    "GCF_002090215.1",
+    "GCF_002090235.1",
+    "GCF_002090275.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_900660465.1,GCF_001272875.1,GCF_001509195.1,GCF_001558175.1,GCF_001901705.1,GCF_002090215.1,GCF_002090235.1,GCF_002090275.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001272875.1_GCF_001272875.1_ASM127287v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001509195.1_GCF_001509195.1_ASM150919v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001558175.1_GCF_001558175.1_ASM155817v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001901705.1_GCF_001901705.1_ASM190170v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090215.1_GCF_002090215.1_ASM209021v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090235.1_GCF_002090235.1_ASM209023v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090275.1_GCF_002090275.1_ASM209027v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_900660465.1_GCF_900660465.1_50648_A01-3_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001272875.1_GCF_001272875.1_ASM127287v1_genomic.fna": "8c45bf15b87691c89e5693015a36253e2c47350f38128d5cc614e317beee0dbd",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001509195.1_GCF_001509195.1_ASM150919v1_genomic.fna": "982668670b5853ce153f334c3c19f60ce758c430342d1cbf8a6c17f642f47d65",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001558175.1_GCF_001558175.1_ASM155817v1_genomic.fna": "c39f2a03f6d1aedef590abace3283c7d4670d8f1ec2ec3f3d5e97c23ace6df85",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_001901705.1_GCF_001901705.1_ASM190170v1_genomic.fna": "42abda1fa0a4671b60367ad86655e2467c1e59778687c54c479127d752c9487d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090215.1_GCF_002090215.1_ASM209021v1_genomic.fna": "be405947d70ce3663371e5914b947e4de0a651bcf4f6cd5711d9ae7206a480e6",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090235.1_GCF_002090235.1_ASM209023v1_genomic.fna": "bc9e10adb57546d9c40f96ccf1da41c1b53d3feaf80e471d68204c72fb80ec9f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_002090275.1_GCF_002090275.1_ASM209027v1_genomic.fna": "ad7a874936243f0c978f37499714fefcf91aa4d514813e0ccd314c04cc18cc9e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/mycoplasmoides_pneumoniae/targets/GCF_900660465.1_GCF_900660465.1_50648_A01-3_genomic.fna": "9f537b85fef9155008a88e69785989747f9d1cf25d8a359136e3bb8cc07302eb"
+  }
+}

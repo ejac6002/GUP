@@ -1,11 +1,11 @@
 # Command-line tools for Genomic Uniquity Pipeline on macOS.
-# Mac Install, ./run_pipeline.sh, and ./run_app.sh expect this env name:
+# Mac Install, ./source/run_pipeline.sh, and ./source/run_app.sh expect this env name:
 #   genomic-uniquity-tools
 #
 # Create it (micromamba on PATH, MAMBA_ROOT_PREFIX=$HOME/micromamba):
 #   micromamba create -y -n genomic-uniquity-tools -f DEPENDENCIES/01_environment.yml
 #
-# The pipeline itself runs with .venv (see requirements.txt). This env only
+# The pipeline itself runs with .venv (see source/requirements.txt). This env only
 # supplies the tools below. Windows Install does not read this file; it
 # downloads Windows builds into tools/win64 and skips GenMap and skani.
 name: genomic-uniquity-tools

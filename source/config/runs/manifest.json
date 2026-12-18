@@ -1,0 +1,564 @@
+{
+  "training_log": "source/data/training_data.tsv",
+  "runs": [
+    {
+      "slug": "chlamydia_trachomatis",
+      "kind": "bacterium",
+      "organism": "Chlamydia trachomatis",
+      "gc_range": [
+        30,
+        55
+      ],
+      "max_contigs": 4,
+      "neighbors": [
+        "Chlamydia muridarum",
+        "Chlamydia suis"
+      ],
+      "why": "Small complete genomes, about 1.0 Mb, with modest strain differences.",
+      "ncbi_name": "Chlamydia trachomatis",
+      "neighbor_names": [
+        "Chlamydia muridarum",
+        "Chlamydia suis"
+      ],
+      "target_accessions": [
+        "GCF_000590575.1",
+        "GCF_000590615.1",
+        "GCF_000590675.1",
+        "GCF_000590755.1",
+        "GCF_000971705.1",
+        "GCF_000971725.1",
+        "GCF_001183805.1",
+        "GCF_001183825.1"
+      ],
+      "neighbor_accessions": [
+        "GCF_000700845.1",
+        "GCF_000700865.1",
+        "GCF_000700885.1",
+        "GCF_000700905.1",
+        "GCF_009931335.1",
+        "GCF_019404925.1",
+        "GCF_019405065.1",
+        "GCF_900149385.2"
+      ],
+      "config": "source/config/runs/chlamydia_trachomatis.json"
+    },
+    {
+      "slug": "mycoplasmoides_pneumoniae",
+      "kind": "bacterium",
+      "organism": "Mycoplasma pneumoniae",
+      "gc_range": [
+        30,
+        50
+      ],
+      "max_contigs": 4,
+      "neighbors": [
+        "Mycoplasma genitalium",
+        "Mycoplasma gallisepticum"
+      ],
+      "why": "Very small genome, about 0.8 Mb, and conserved clinical isolates.",
+      "ncbi_name": "Mycoplasmoides pneumoniae",
+      "neighbor_names": [
+        "Mycoplasmoides genitalium",
+        "Mycoplasmoides gallisepticum"
+      ],
+      "target_accessions": [
+        "GCF_001272875.1",
+        "GCF_001509195.1",
+        "GCF_001558175.1",
+        "GCF_001901705.1",
+        "GCF_002090215.1",
+        "GCF_002090235.1",
+        "GCF_002090275.1",
+        "GCF_900660465.1"
+      ],
+      "neighbor_accessions": [
+        "GCF_001676495.1",
+        "GCF_001676505.1",
+        "GCF_001676515.1",
+        "GCF_036689675.1",
+        "GCF_036689695.1",
+        "GCF_036689745.1",
+        "GCF_040556925.1",
+        "GCF_900476085.1"
+      ],
+      "config": "source/config/runs/mycoplasmoides_pneumoniae.json"
+    },
+    {
+      "slug": "mycobacterium_leprae",
+      "kind": "bacterium",
+      "organism": "Mycobacterium leprae",
+      "gc_range": [
+        45,
+        70
+      ],
+      "max_contigs": 4,
+      "neighbors": [
+        "Mycobacterium lepromatosis",
+        "Mycobacterium haemophilum"
+      ],
+      "why": "Clonal pathogen with a reduced genome and few complete assemblies.",
+      "ncbi_name": "Mycobacterium leprae TN",
+      "neighbor_names": [
+        "Mycobacterium lepromatosis",
+        "Mycobacterium haemophilum"
+      ],
+      "target_accessions": [
+        "GCF_000195855.1",
+        "GCF_003253775.1",
+        "GCF_003584725.1"
+      ],
+      "neighbor_accessions": [
+        "GCF_000966355.1",
+        "GCF_000975265.2",
+        "GCF_001021405.1",
+        "GCF_001021415.1",
+        "GCF_001021435.1",
+        "GCF_001021485.1",
+        "GCF_050917375.1"
+      ],
+      "config": "source/config/runs/mycobacterium_leprae.json"
+    },
+    {
+      "slug": "coxiella_burnetii",
+      "kind": "bacterium",
+      "organism": "Coxiella burnetii",
+      "gc_range": [
+        35,
+        55
+      ],
+      "max_contigs": 4,
+      "neighbors": [
+        "Legionella pneumophila"
+      ],
+      "why": "Compact genome, about 2 Mb, and limited genomic diversity.",
+      "ncbi_name": "Coxiella burnetii",
+      "neighbor_names": [
+        "Legionella pneumophila"
+      ],
+      "target_accessions": [
+        "GCF_001572745.1",
+        "GCF_002094935.1",
+        "GCF_002109345.1",
+        "GCF_004006195.1",
+        "GCF_004087735.1",
+        "GCF_025765755.1",
+        "GCF_025790825.1",
+        "GCF_027627535.1"
+      ],
+      "neighbor_accessions": [
+        "GCF_000699225.1",
+        "GCF_000785905.1",
+        "GCF_000823305.1",
+        "GCF_001652645.1",
+        "GCF_001752705.1",
+        "GCF_001752725.1",
+        "GCF_001752765.1",
+        "GCF_001941585.1"
+      ],
+      "config": "source/config/runs/coxiella_burnetii.json"
+    },
+    {
+      "slug": "rickettsia_prowazekii",
+      "kind": "bacterium",
+      "organism": "Rickettsia prowazekii",
+      "gc_range": [
+        20,
+        40
+      ],
+      "max_contigs": 4,
+      "neighbors": [
+        "Rickettsia typhi",
+        "Rickettsia rickettsii"
+      ],
+      "why": "Small obligate genome, about 1.1 Mb, and highly conserved isolates.",
+      "ncbi_name": "Rickettsia prowazekii str. NMRC Madrid E",
+      "neighbor_names": [
+        "Rickettsia typhi",
+        "Rickettsia rickettsii"
+      ],
+      "target_accessions": [
+        "GCF_000195735.1",
+        "GCF_000277165.1",
+        "GCF_000277185.1",
+        "GCF_000277205.1",
+        "GCF_000277245.1",
+        "GCF_000363905.1",
+        "GCF_000367405.1",
+        "GCF_001602215.1"
+      ],
+      "neighbor_accessions": [
+        "GCF_000008045.1",
+        "GCF_000277285.1",
+        "GCF_000277305.1",
+        "GCF_001950995.1",
+        "GCF_001951015.1",
+        "GCF_023716745.1",
+        "GCF_023716765.1",
+        "GCF_900536895.1"
+      ],
+      "config": "source/config/runs/rickettsia_prowazekii.json"
+    },
+    {
+      "slug": "candidozyma_auris",
+      "kind": "fungus",
+      "organism": "Candida auris",
+      "identity": true,
+      "gc_range": [
+        35,
+        55
+      ],
+      "max_contigs": 16,
+      "neighbors": [
+        "Candida haemulonii",
+        "Candida duobushaemulonii"
+      ],
+      "why": "Haploid yeast with compact chromosomes and limited within-clade diversity.",
+      "ncbi_name": "Candidozyma auris",
+      "neighbor_names": [
+        "Candidozyma haemuli",
+        "Candidozyma duobushaemuli"
+      ],
+      "target_accessions": [
+        "GCA_005234155.1",
+        "GCA_008275145.1",
+        "GCA_014217455.1",
+        "GCA_014673535.1",
+        "GCA_016495645.1",
+        "GCA_016495665.1",
+        "GCF_003013715.1"
+      ],
+      "neighbor_accessions": [
+        "GCA_011426285.1",
+        "GCA_011426315.1",
+        "GCA_030575055.1",
+        "GCA_059994995.1",
+        "GCA_059995025.1",
+        "GCF_002926055.2",
+        "GCF_002926085.2"
+      ],
+      "config": "source/config/runs/candidozyma_auris.json"
+    },
+    {
+      "slug": "komagataella_phaffii",
+      "kind": "fungus",
+      "organism": "Komagataella phaffii",
+      "identity": true,
+      "gc_range": [
+        30,
+        55
+      ],
+      "max_contigs": 20,
+      "neighbors": [
+        "Komagataella pastoris"
+      ],
+      "why": "Industrial yeast, about 9 Mb, with closely matching laboratory assemblies.",
+      "ncbi_name": "Komagataella phaffii GS115",
+      "neighbor_names": [
+        "Komagataella pastoris"
+      ],
+      "target_accessions": [
+        "GCA_000223565.1",
+        "GCA_001708085.1",
+        "GCA_001746955.1",
+        "GCA_054790375.1",
+        "GCA_900235035.2",
+        "GCF_000027005.1"
+      ],
+      "neighbor_accessions": [
+        "GCA_001708105.1",
+        "GCA_023212855.1",
+        "GCA_023212915.1",
+        "GCA_028829515.1",
+        "GCA_030567415.1",
+        "GCA_040938455.1"
+      ],
+      "config": "source/config/runs/komagataella_phaffii.json"
+    },
+    {
+      "slug": "kluyveromyces_marxianus",
+      "kind": "fungus",
+      "organism": "Kluyveromyces marxianus",
+      "identity": true,
+      "gc_range": [
+        30,
+        50
+      ],
+      "max_contigs": 16,
+      "neighbors": [
+        "Kluyveromyces lactis"
+      ],
+      "why": "Small yeast genome, about 11 Mb, with several complete assemblies.",
+      "ncbi_name": "Kluyveromyces marxianus",
+      "neighbor_names": [
+        "Kluyveromyces lactis"
+      ],
+      "target_accessions": [
+        "GCA_001417835.1",
+        "GCA_001854445.2",
+        "GCA_002356615.1",
+        "GCA_016625955.1",
+        "GCA_016626105.1",
+        "GCA_017309885.1",
+        "GCA_055697475.1",
+        "GCA_057127945.1"
+      ],
+      "neighbor_accessions": [
+        "GCA_002151565.1",
+        "GCA_007993695.1",
+        "GCA_030558665.1",
+        "GCA_030564225.1",
+        "GCA_037126645.1",
+        "GCF_000002515.2"
+      ],
+      "config": "source/config/runs/kluyveromyces_marxianus.json"
+    },
+    {
+      "slug": "debaryomyces_hansenii",
+      "kind": "fungus",
+      "organism": "Debaryomyces hansenii",
+      "identity": true,
+      "gc_range": [
+        25,
+        50
+      ],
+      "max_contigs": 16,
+      "neighbors": [
+        "Debaryomyces fabryi"
+      ],
+      "why": "Compact yeast genome and several complete assemblies.",
+      "ncbi_name": "Debaryomyces hansenii CBS767",
+      "neighbor_names": [
+        "Debaryomyces fabryi"
+      ],
+      "target_accessions": [
+        "GCA_028609645.1",
+        "GCA_036689635.1",
+        "GCA_056149625.1",
+        "GCA_059058215.1",
+        "GCF_000006445.2"
+      ],
+      "neighbor_accessions": [
+        "GCA_003708665.2",
+        "GCA_030578665.1",
+        "GCA_900007135.1",
+        "GCA_984806665.1",
+        "GCF_001447935.2"
+      ],
+      "config": "source/config/runs/debaryomyces_hansenii.json"
+    },
+    {
+      "slug": "nakaseomyces_glabratus",
+      "kind": "fungus",
+      "organism": "Candida glabrata",
+      "identity": true,
+      "gc_range": [
+        30,
+        50
+      ],
+      "max_contigs": 20,
+      "neighbors": [
+        "Candida bracarensis",
+        "Candida nivariensis"
+      ],
+      "why": "Haploid yeast with a conserved genome and several complete assemblies.",
+      "ncbi_name": "Nakaseomyces glabratus",
+      "neighbor_names": [
+        "Nakaseomyces bracarensis",
+        "Nakaseomyces nivariensis CBS 9983"
+      ],
+      "target_accessions": [
+        "GCA_002219185.1",
+        "GCA_014217725.1",
+        "GCA_020450195.1",
+        "GCA_020450215.1",
+        "GCA_020450235.1",
+        "GCF_000002545.3",
+        "GCF_010111755.1"
+      ],
+      "neighbor_accessions": [
+        "GCA_001046915.1",
+        "GCA_017309295.1",
+        "GCA_030569795.1",
+        "GCA_030569875.1",
+        "GCA_037041435.1",
+        "GCA_045282135.1",
+        "GCF_045282275.1"
+      ],
+      "config": "source/config/runs/nakaseomyces_glabratus.json"
+    },
+    {
+      "slug": "tobacco_mosaic_virus",
+      "kind": "virus",
+      "organism": "Tobacco mosaic virus",
+      "gc_range": [
+        30,
+        55
+      ],
+      "neighbors": [
+        "Tomato mosaic virus",
+        "Pepper mild mottle virus",
+        "Odontoglossum ringspot virus"
+      ],
+      "why": "Single ~6.4 kb RNA genome with many complete isolates of similar length.",
+      "ncbi_name": "Tobacco mosaic virus",
+      "target_accessions": [
+        "HE818416.1",
+        "HE818417.1",
+        "KF280646.1",
+        "KF972427.1",
+        "KF972428.1",
+        "KF972429.1",
+        "KF972430.1",
+        "NC_001367.1"
+      ],
+      "neighbor_accessions": [
+        "AB716963.1",
+        "AY571290.1",
+        "KX711903.1",
+        "NC_001728.1",
+        "NC_002692.1",
+        "NC_003630.1"
+      ],
+      "config": "source/config/runs/tobacco_mosaic_virus.json"
+    },
+    {
+      "slug": "tomato_mosaic_virus",
+      "kind": "virus",
+      "organism": "Tomato mosaic virus",
+      "gc_range": [
+        30,
+        55
+      ],
+      "neighbors": [
+        "Tobacco mosaic virus",
+        "Pepper mild mottle virus",
+        "Odontoglossum ringspot virus"
+      ],
+      "why": "Single ~6.4 kb RNA genome and a large set of complete isolates.",
+      "ncbi_name": "Tomato mosaic virus",
+      "target_accessions": [
+        "KX711903.1",
+        "LC623878.1",
+        "LC650928.1",
+        "MF002489.1",
+        "MF002490.1",
+        "MF002491.1",
+        "MG456601.1",
+        "NC_002692.1"
+      ],
+      "neighbor_accessions": [
+        "AB716963.1",
+        "AY571290.1",
+        "HE818416.1",
+        "NC_001367.1",
+        "NC_001728.1",
+        "NC_003630.1"
+      ],
+      "config": "source/config/runs/tomato_mosaic_virus.json"
+    },
+    {
+      "slug": "cucumber_green_mottle_mosaic_virus",
+      "kind": "virus",
+      "organism": "Cucumber green mottle mosaic virus",
+      "gc_range": [
+        30,
+        55
+      ],
+      "neighbors": [
+        "Tobacco mosaic virus",
+        "Tomato mosaic virus",
+        "Pepper mild mottle virus"
+      ],
+      "why": "Single ~6.4 kb RNA genome with abundant complete isolates.",
+      "ncbi_name": "Cucumber green mottle mosaic virus",
+      "target_accessions": [
+        "LC848650.1",
+        "OQ198392.1",
+        "OQ198394.1",
+        "OQ198395.1",
+        "OQ198397.1",
+        "OQ198398.1",
+        "OQ198399.1",
+        "OQ198400.1"
+      ],
+      "neighbor_accessions": [
+        "AB716963.1",
+        "HE818416.1",
+        "KX711903.1",
+        "NC_001367.1",
+        "NC_002692.1",
+        "NC_003630.1"
+      ],
+      "config": "source/config/runs/cucumber_green_mottle_mosaic_virus.json"
+    },
+    {
+      "slug": "maize_chlorotic_mottle_virus",
+      "kind": "virus",
+      "organism": "Maize chlorotic mottle virus",
+      "gc_range": [
+        40,
+        65
+      ],
+      "neighbors": [
+        "Panicum mosaic virus",
+        "Cocksfoot mild mosaic virus"
+      ],
+      "why": "Single ~4.4 kb RNA genome and many complete isolates of similar length.",
+      "ncbi_name": "Maize chlorotic mottle virus",
+      "target_accessions": [
+        "MK787304.1",
+        "MN706221.1",
+        "MN706222.1",
+        "MN706223.1",
+        "MN706224.1",
+        "MN706225.1",
+        "MN706226.1",
+        "MN706227.1"
+      ],
+      "neighbor_accessions": [
+        "EU081018.1",
+        "MH885652.1",
+        "NC_002598.1",
+        "NC_011108.1",
+        "OK181763.1",
+        "PP996015.1"
+      ],
+      "config": "source/config/runs/maize_chlorotic_mottle_virus.json"
+    },
+    {
+      "slug": "cymbidium_mosaic_virus",
+      "kind": "virus",
+      "organism": "Cymbidium mosaic virus",
+      "gc_range": [
+        35,
+        60
+      ],
+      "neighbors": [
+        "Potato virus X",
+        "Narcissus mosaic virus",
+        "Foxtail mosaic virus"
+      ],
+      "why": "Single ~6.2 kb RNA genome with complete isolates of similar length.",
+      "ncbi_name": "Cymbidium mosaic virus",
+      "target_accessions": [
+        "AB197937.1",
+        "AF016914.1",
+        "AY571289.1",
+        "EF125178.1",
+        "EF125179.1",
+        "EF125180.1",
+        "EU314803.1",
+        "NC_001812.1"
+      ],
+      "neighbor_accessions": [
+        "AY121833.1",
+        "D13747.1",
+        "MT520804.1",
+        "MT520805.1",
+        "NC_001441.1",
+        "NC_001483.1"
+      ],
+      "config": "source/config/runs/cymbidium_mosaic_virus.json"
+    }
+  ]
+}

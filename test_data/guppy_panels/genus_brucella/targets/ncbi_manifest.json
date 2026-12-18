@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_000740135.1",
+    "GCF_000740155.1",
+    "GCF_001307475.2",
+    "GCF_001431745.1",
+    "GCF_000740235.1",
+    "GCF_000740435.1",
+    "GCF_000691585.1",
+    "GCF_000016845.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_000740135.1,GCF_000740155.1,GCF_001307475.2,GCF_001431745.1,GCF_000740235.1,GCF_000740435.1,GCF_000691585.1,GCF_000016845.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000016845.1_GCF_000016845.1_ASM1684v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000691585.1_GCF_000691585.1_ASM69158v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740135.1_GCF_000740135.1_ASM74013v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740155.1_GCF_000740155.1_ASM74015v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740235.1_GCF_000740235.1_ASM74023v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740435.1_GCF_000740435.1_ASM74043v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_001307475.2_GCF_001307475.2_ASM130747v2_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_001431745.1_GCF_001431745.1_ASM143174v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000016845.1_GCF_000016845.1_ASM1684v1_genomic.fna": "fc2fea6ea7e82931ac09f339043f59e67a7a22ec578d97bcebac6a0dd4fcc95f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000691585.1_GCF_000691585.1_ASM69158v1_genomic.fna": "150b398e6b0f0b74ec749ffee664d3573c326457e8d3b415c33be4d685904827",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740135.1_GCF_000740135.1_ASM74013v1_genomic.fna": "05cb363dbbab3d53b75f32ba467f11a8a9396a3a8b230d0557638fb08bbda33c",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740155.1_GCF_000740155.1_ASM74015v1_genomic.fna": "3d40497431a07094c4fe3f50b187e5280c76f64f6325c2b400cc7240e2de3ec6",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740235.1_GCF_000740235.1_ASM74023v1_genomic.fna": "63981edb9a5f7ab37990084371cd40a1acb6883cf1b3e444c1b540f8d618eb54",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_000740435.1_GCF_000740435.1_ASM74043v1_genomic.fna": "cd35d40b7c3b9070af87d1fb9f2b2c087fa439afb36dc0255ee1f635dd06de94",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_001307475.2_GCF_001307475.2_ASM130747v2_genomic.fna": "42d1c0f56077cb7b4377c43befa6534082f552dfefb9656a86b5fc0446abdd38",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_brucella/targets/GCF_001431745.1_GCF_001431745.1_ASM143174v1_genomic.fna": "9af38a77d23b6294713ab4c8e5834af14084b09783626846841849435d90f660"
+  }
+}

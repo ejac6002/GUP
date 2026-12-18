@@ -1,0 +1,31 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_045282275.1",
+    "GCA_030569875.1",
+    "GCA_037041435.1",
+    "GCA_045282135.1",
+    "GCA_017309295.1",
+    "GCA_030569795.1",
+    "GCA_001046915.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_045282275.1,GCA_030569875.1,GCA_037041435.1,GCA_045282135.1,GCA_017309295.1,GCA_030569795.1,GCA_001046915.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_001046915.1_GCA_001046915.1_ASM104691v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_017309295.1_GCA_017309295.1_JHU_Cniv_v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_030569795.1_GCA_030569795.1_ASM3056979v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_030569875.1_GCA_030569875.1_ASM3056987v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_037041435.1_GCA_037041435.1_ASM3704143v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_045282135.1_GCA_045282135.1_ASM4528213v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCF_045282275.1_GCF_045282275.1_CBM3_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_001046915.1_GCA_001046915.1_ASM104691v1_genomic.fna": "ac7e154b2ef1cfddfb2f12db54a19b0b23b43932f3124517e5b5bb74607eb7da",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_017309295.1_GCA_017309295.1_JHU_Cniv_v1_genomic.fna": "e725624c16082050fff1b93e5f3dc09cf229bbe82690f1004710755ca4df1ee5",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_030569795.1_GCA_030569795.1_ASM3056979v1_genomic.fna": "264640c0f75180263c31255748408a3fc972d17d165cd099ffd3fcf71d32733e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_030569875.1_GCA_030569875.1_ASM3056987v1_genomic.fna": "d9ec93eb7aa5c0ab5135de0f101659744dd28800e3f0898f74bae5f9fd3e832c",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_037041435.1_GCA_037041435.1_ASM3704143v1_genomic.fna": "640438e1b9eaa96f58f99f6399f9501b72d1edf3e0cf5b3759667540280940d3",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCA_045282135.1_GCA_045282135.1_ASM4528213v1_genomic.fna": "6e80ac2437da3f4192532e3e36fae02dd0088c44b37eee1e77dedab4679186b8",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/neighbors/GCF_045282275.1_GCF_045282275.1_CBM3_genomic.fna": "2832364700d077c29a70c2955cc9bc26852527cf4e733bd821cdacc3aa4b8da4"
+  }
+}

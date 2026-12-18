@@ -1,0 +1,24 @@
+{
+  "source": "local panel FASTA after audit",
+  "accessions": [
+    "GCF_001572745.1",
+    "GCF_002094935.1",
+    "GCF_002109345.1",
+    "GCF_004006195.1",
+    "GCF_004087735.1",
+    "GCF_025765755.1",
+    "GCF_025790825.1",
+    "GCF_027627535.1"
+  ],
+  "url": "",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_001572745.1_GCF_001572745.1_ASM157274v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_002094935.1_GCF_002094935.1_ASM209493v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_002109345.1_GCF_002109345.1_ASM210934v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_004006195.1_GCF_004006195.1_ASM400619v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_004087735.1_GCF_004087735.1_ASM408773v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_025765755.1_GCF_025765755.1_ASM2576575v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_025790825.1_GCF_025790825.1_ASM2579082v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/coxiella_burnetii/targets/GCF_027627535.1_GCF_027627535.1_ASM2762753v1_genomic.fna"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_002151505.1",
+    "GCF_002151485.1",
+    "GCF_040790685.1",
+    "GCF_000962775.1",
+    "GCF_014525805.2",
+    "GCF_018831585.1",
+    "GCF_001922545.1",
+    "GCF_003814405.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_002151505.1,GCF_002151485.1,GCF_040790685.1,GCF_000962775.1,GCF_014525805.2,GCF_018831585.1,GCF_001922545.1,GCF_003814405.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_000962775.1_GCF_000962775.1_ASM96277v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_001922545.1_GCF_001922545.1_ASM192254v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_002151485.1_GCF_002151485.1_ASM215148v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_002151505.1_GCF_002151505.1_ASM215150v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_003814405.1_GCF_003814405.1_ASM381440v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_014525805.2_GCF_014525805.2_ASM1452580v2_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_018831585.1_GCF_018831585.1_ASM1883158v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_040790685.1_GCF_040790685.1_ASM4079068v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_000962775.1_GCF_000962775.1_ASM96277v1_genomic.fna": "702eabfd41f53a455f447d97e469ea552ce0c3e4ea33bf708dc88adb10173385",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_001922545.1_GCF_001922545.1_ASM192254v1_genomic.fna": "f4663d17985428fb6ca393490868f8d8dca0602e73c7ae41339406b9633fb927",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_002151485.1_GCF_002151485.1_ASM215148v1_genomic.fna": "3ea05dd9d5ebd4ca1817fe3fd2481943489dcf576b0805e8b7491430a46a1f7c",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_002151505.1_GCF_002151505.1_ASM215150v1_genomic.fna": "ef0304581239c17b49475053f4a33d2412ec862241317f0a7a937aa051a2ec68",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_003814405.1_GCF_003814405.1_ASM381440v1_genomic.fna": "0af89033ab127d6d73e5d188787b1610a580357557a599143075cf770fbce39e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_014525805.2_GCF_014525805.2_ASM1452580v2_genomic.fna": "434e0d79f6441bf416bd3949c0990a0a838c30d92869f74b6d9a8d2ddf91e0d1",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_018831585.1_GCF_018831585.1_ASM1883158v1_genomic.fna": "292a49f88003c80984e29732ecbd202ae89429b821335075668afa719b952ad9",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_borreliella/targets/GCF_040790685.1_GCF_040790685.1_ASM4079068v1_genomic.fna": "ee8dc401fa2e3109067034a5996c516ee1662c862408730fac816baa63279d0e"
+  }
+}

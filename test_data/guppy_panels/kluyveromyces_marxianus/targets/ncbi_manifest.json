@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCA_001417835.1",
+    "GCA_001854445.2",
+    "GCA_002356615.1",
+    "GCA_016625955.1",
+    "GCA_016626105.1",
+    "GCA_017309885.1",
+    "GCA_055697475.1",
+    "GCA_057127945.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCA_001417835.1,GCA_001854445.2,GCA_002356615.1,GCA_016625955.1,GCA_016626105.1,GCA_017309885.1,GCA_055697475.1,GCA_057127945.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_001417835.1_GCA_001417835.1_KM1777_03_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_001854445.2_GCA_001854445.2_ASM185444v2_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_002356615.1_GCA_002356615.1_ASM235661v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_016625955.1_GCA_016625955.1_ASM1662595v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_016626105.1_GCA_016626105.1_ASM1662610v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_017309885.1_GCA_017309885.1_ASM1730988v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_055697475.1_GCA_055697475.1_ASM5569747v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_057127945.1_GCA_057127945.1_ASM5712794v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_001417835.1_GCA_001417835.1_KM1777_03_genomic.fna": "3c8351d89cc5b94f63d3d7989ad576ebd71ee15e87907fbab414cb571c86726a",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_001854445.2_GCA_001854445.2_ASM185444v2_genomic.fna": "16dbe414f881f01c8862b7b2ad7fbe47f70d178dcf51396abb5c8c5846babcce",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_002356615.1_GCA_002356615.1_ASM235661v1_genomic.fna": "477febcb8f341fc4d5691c2902d51ebf32335001f4d11d60b489cb3b0fc13e15",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_016625955.1_GCA_016625955.1_ASM1662595v1_genomic.fna": "122be5d28ae80a5cf54fdbae047ef5bac0570dfaca1582da1c1728e640a3bb42",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_016626105.1_GCA_016626105.1_ASM1662610v1_genomic.fna": "9dcac712b9ea8f5c2609a345757ad51fc37ae124a7bf5d455024862a523760cf",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_017309885.1_GCA_017309885.1_ASM1730988v1_genomic.fna": "4f62214a2e3d34d98e3b62179091e4f6f6ea333b4a997c0ba6bc75d342f1c705",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_055697475.1_GCA_055697475.1_ASM5569747v1_genomic.fna": "6132d61513f6fe9f6ba4693981337acb3c6c4dfe81e3802b07eb849a1e3b1815",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/kluyveromyces_marxianus/targets/GCA_057127945.1_GCA_057127945.1_ASM5712794v1_genomic.fna": "77bd68a186d13600512ae4029c27dc88a11589307a15b299663bab80bf5f81a4"
+  }
+}

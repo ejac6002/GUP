@@ -1,0 +1,22 @@
+{
+  "source": "local panel FASTA after audit",
+  "accessions": [
+    "GCA_002219185.1",
+    "GCA_014217725.1",
+    "GCA_020450195.1",
+    "GCA_020450215.1",
+    "GCA_020450235.1",
+    "GCF_000002545.3",
+    "GCF_010111755.1"
+  ],
+  "url": "",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCA_002219185.1_GCA_002219185.1_ASM221918v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCA_014217725.1_GCA_014217725.1_ASM1421772v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCA_020450195.1_GCA_020450195.1_ASM2045019v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCA_020450215.1_GCA_020450215.1_ASM2045021v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCA_020450235.1_GCA_020450235.1_ASM2045023v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCF_000002545.3_GCF_000002545.3_ASM254v2_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/nakaseomyces_glabratus/targets/GCF_010111755.1_GCF_010111755.1_ASM1011175v1_genomic.fna"
+  ]
+}

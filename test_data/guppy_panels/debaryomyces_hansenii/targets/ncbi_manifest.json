@@ -1,0 +1,18 @@
+{
+  "source": "local panel FASTA after audit",
+  "accessions": [
+    "GCA_028609645.1",
+    "GCA_036689635.1",
+    "GCA_056149625.1",
+    "GCA_059058215.1",
+    "GCF_000006445.2"
+  ],
+  "url": "",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/debaryomyces_hansenii/targets/GCA_028609645.1_GCA_028609645.1_ASM2860964v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/debaryomyces_hansenii/targets/GCA_036689635.1_GCA_036689635.1_ASM3668963v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/debaryomyces_hansenii/targets/GCA_056149625.1_GCA_056149625.1_EIMB_Dhan_Wch_1.0_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/debaryomyces_hansenii/targets/GCA_059058215.1_GCA_059058215.1_DMC_DhanseniiCDA1_1.0_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/debaryomyces_hansenii/targets/GCF_000006445.2_GCF_000006445.2_ASM644v2_genomic.fna"
+  ]
+}

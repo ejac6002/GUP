@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "NC_001812.1",
+    "AB197937.1",
+    "AF016914.1",
+    "AY571289.1",
+    "EF125178.1",
+    "EF125179.1",
+    "EF125180.1",
+    "EU314803.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001812.1%2CAB197937.1%2CAF016914.1%2CAY571289.1%2CEF125178.1%2CEF125179.1%2CEF125180.1%2CEU314803.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/NC_001812.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AB197937.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AF016914.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AY571289.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125178.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125179.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125180.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EU314803.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/NC_001812.1.fna": "d1edc14349cf22d296b64bff440016229c59f2ccd6c6b67c756e12f76e145e77",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AB197937.1.fna": "af0602ef47e719877b1ca6f43b05b4210d36b7e859a1592759150c004abd785e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AF016914.1.fna": "94bf17a2d0ac8458534f9f23e10f6202400a8f93fd0c52df56a1912c7b82ef0f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/AY571289.1.fna": "3899136c304caa86d9422ec343f8bd2404a538ba0db3e79523e972e4dbded7a8",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125178.1.fna": "8ea9e605d207cf22626caefcbcd4aa08bab0b63a957c2c3a756d8af6f567e5df",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125179.1.fna": "0ebb94dc9b72741af10f9df2e2b7f17b6523c81729c9a89758523b15ff538edc",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EF125180.1.fna": "9642abbf6d4d634729bd482a1d9018ad5d5cd3e560165a7caf516897f77ad367",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/cymbidium_mosaic_virus/targets/EU314803.1.fna": "b8f6edb692d1a016d96a8d2d93f4b5ec129c1369460dfd42198a5dcdee37c8f8"
+  }
+}

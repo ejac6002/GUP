@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "MK787304.1",
+    "MN706221.1",
+    "MN706222.1",
+    "MN706223.1",
+    "MN706224.1",
+    "MN706225.1",
+    "MN706226.1",
+    "MN706227.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=MK787304.1%2CMN706221.1%2CMN706222.1%2CMN706223.1%2CMN706224.1%2CMN706225.1%2CMN706226.1%2CMN706227.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MK787304.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706221.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706222.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706223.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706224.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706225.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706226.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706227.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MK787304.1.fna": "43ca46d2aa63bd647785b492f05b57832d84029116f1a6d1b0e0974e67744e47",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706221.1.fna": "c64aed4970055df006f94a441c581a9f2c4271ef65d2c6529e0b7b0145ba84e7",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706222.1.fna": "770a6d5090f0d83270575270070de8460337028324cbddd56066dfdf0bf4a29e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706223.1.fna": "7f507881d9afba3bf4b176ca6b70264528fdcc1fe544ec6c30c5318dd9af6e54",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706224.1.fna": "12e94c8981dc5ff1405e5aebf0af78121dab1ae5e2c92ddf9af97a4fb38efc28",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706225.1.fna": "d8891d5582580aebc6f0da53bf1b3ce2abdb452cc47895bf1f46f7625259f55b",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706226.1.fna": "96082cd784e167c9dae77b6ca87d3d013fc2b6367a983e2be5175937360c8b48",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/maize_chlorotic_mottle_virus/targets/MN706227.1.fna": "0949964e0f8277fdc39319bde6967af4fb6116e1b25277cf86f24e0396ca087f"
+  }
+}

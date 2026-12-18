@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "NC_011620.1",
+    "MW582803.1",
+    "NC_001812.1",
+    "AB197937.1",
+    "NC_001483.1",
+    "AY121833.1",
+    "NC_001748.1",
+    "NC_001441.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_011620.1%2CMW582803.1%2CNC_001812.1%2CAB197937.1%2CNC_001483.1%2CAY121833.1%2CNC_001748.1%2CNC_001441.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_011620.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/MW582803.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001812.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/AB197937.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001483.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/AY121833.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001748.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001441.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_011620.1.fna": "7ffa303dafffdce362a73e7cfa73913b67a416d0296ccf320d2d0e107028d32a",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/MW582803.1.fna": "2da147b9a1349d0ec848db7380f33685c6c53d2a7167be513868c3b0af356562",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001812.1.fna": "d1edc14349cf22d296b64bff440016229c59f2ccd6c6b67c756e12f76e145e77",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/AB197937.1.fna": "af0602ef47e719877b1ca6f43b05b4210d36b7e859a1592759150c004abd785e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001483.1.fna": "c4c3230971b69c3c70a43f0987b8e184e0b65b45c542674ce3d90b6c89bd93ea",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/AY121833.1.fna": "002c9067137b25f2312d007e857f215699c4f62e87a45bc8f21fe204a49cb410",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001748.1.fna": "501ebdd2a6c3951ee285838a7336c8cd2ccfaf0a37a4fdf2583bb5ab792070b0",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_potexvirus/targets/NC_001441.1.fna": "6ab231b4870cc8482903c67fd7ee8b46acae9c6b5aba1b034f8546e46c201234"
+  }
+}

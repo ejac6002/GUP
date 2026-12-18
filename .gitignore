@@ -4,6 +4,10 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Guppy training-pool checkout and the GitHub token used to contribute.
+source/data/training_pool/
+source/config/training_pool.token
+
 # Run outputs (~434 GB)
 output/
 

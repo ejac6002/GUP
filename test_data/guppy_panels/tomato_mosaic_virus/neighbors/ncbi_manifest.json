@@ -1,0 +1,28 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "NC_001367.1",
+    "HE818416.1",
+    "NC_003630.1",
+    "AB716963.1",
+    "NC_001728.1",
+    "AY571290.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001367.1%2CHE818416.1%2CNC_003630.1%2CAB716963.1%2CNC_001728.1%2CAY571290.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_001367.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/HE818416.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_003630.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/AB716963.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_001728.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/AY571290.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_001367.1.fna": "f752e7108ee549d4391ac3af6aea055e190989976da2f4d080e79e15c3f2786d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/HE818416.1.fna": "e800d6573404d96bb353ef48426a17db323791dab587330dddf8cfe74c065aee",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_003630.1.fna": "5531b7d6203b051f5bb3181b1c746b14f40d63bf5f28c91b489f2fad1f489b24",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/AB716963.1.fna": "270988d1767dcc61dbff1326431aa266311480eeb44518b34b8fbf0cd8002d82",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/NC_001728.1.fna": "ed761d5dbdd16fb3df7ae3d308206638447e5cfb41fb4cefaeee86117b45c02a",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tomato_mosaic_virus/neighbors/AY571290.1.fna": "48f4db73f7a9f013e4d4ba83ea489b935c9493beed9ebd00ff1e90f675560473"
+  }
+}

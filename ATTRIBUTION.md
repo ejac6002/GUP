@@ -28,9 +28,9 @@ Marked files:
 
 | File | What the marked code does |
 | --- | --- |
-| `src/genomic_uniquity_pipeline/loading_bar.py` | Terminal progress bar. The bar style started from a snippet supplied in chat. `StickyLoadingBar`, the scroll region, and the runtime / CPU / memory readout were written for this project. Cursor positioning uses ordinary VT100/xterm controls. |
-| `src/genomic_uniquity_pipeline/tool_output.py` | Live log of external-tool stdout and stderr (`tool_output.log`). |
-| `src/genomic_uniquity_pipeline/pipeline.py` | Imports and stage logging that connect the progress bar to a run. |
+| `source/src/genomic_uniquity_pipeline/loading_bar.py` | Terminal progress bar. The bar style started from a snippet supplied in chat. `StickyLoadingBar`, the scroll region, and the runtime / CPU / memory readout were written for this project. Cursor positioning uses ordinary VT100/xterm controls. |
+| `source/src/genomic_uniquity_pipeline/tool_output.py` | Live log of external-tool stdout and stderr (`tool_output.log`). |
+| `source/src/genomic_uniquity_pipeline/pipeline.py` | Imports and stage logging that connect the progress bar to a run. |
 
 `loading_bar.py` points back at this file.
 
@@ -51,7 +51,7 @@ GenMap has no Windows build, and that installer does not include skani.
 | NCBI Datasets | Panel downloads and the ANI identity check. |
 | skani | Optional local ANI recheck (`identity_check.local_check`). Mac only. |
 
-Python packages for the pipeline and the window are listed in `requirements.txt`
+Python packages for the pipeline and the window are listed in `source/requirements.txt`
 and install into `.venv`: matplotlib, scikit-learn, pytest, and PySide6.
 
 ## Left on the machine that built the panels

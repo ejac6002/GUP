@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_000700845.1",
+    "GCF_000700865.1",
+    "GCF_000700885.1",
+    "GCF_000700905.1",
+    "GCF_900149385.2",
+    "GCF_009931335.1",
+    "GCF_019404925.1",
+    "GCF_019405065.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_000700845.1,GCF_000700865.1,GCF_000700885.1,GCF_000700905.1,GCF_900149385.2,GCF_009931335.1,GCF_019404925.1,GCF_019405065.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700845.1_GCF_000700845.1_cmvar001_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700865.1_GCF_000700865.1_cmvar002_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700885.1_GCF_000700885.1_cmvar003_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700905.1_GCF_000700905.1_cmvar004_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_009931335.1_GCF_009931335.1_ASM993133v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_019404925.1_GCF_019404925.1_ASM1940492v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_019405065.1_GCF_019405065.1_ASM1940506v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_900149385.2_GCF_900149385.2_4-29b_chromosome_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700845.1_GCF_000700845.1_cmvar001_genomic.fna": "2c7548133cae335ed8b3402d9f883058a26a8b5b3075a7002251c8e39383345d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700865.1_GCF_000700865.1_cmvar002_genomic.fna": "3cfb0d746063c76f005533dc2d088f2de31fc9f4ee53cd786558a17c20d08c2d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700885.1_GCF_000700885.1_cmvar003_genomic.fna": "738e378d19b55796069125505cde7765e943eb8d45f4eed0ea74b3730e6d35c4",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_000700905.1_GCF_000700905.1_cmvar004_genomic.fna": "45322f1eedea01cb1f4414445b4375d0d3555ef8a4dbc3eacc7c71ff9f29a445",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_009931335.1_GCF_009931335.1_ASM993133v1_genomic.fna": "5d85d572693d6e69341ba2c1480ed18bb03896fdfbf61481d70f0f9281ec5004",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_019404925.1_GCF_019404925.1_ASM1940492v1_genomic.fna": "08c85caf4a6401be56359f240d9440f9a976b4f3e1bee55e3300612f8070dee7",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_019405065.1_GCF_019405065.1_ASM1940506v1_genomic.fna": "756734637f29d5d0a8a08929e71e02f3184cb5577bbe444bf3e31cb0f19aea5f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/chlamydia_trachomatis/neighbors/GCF_900149385.2_GCF_900149385.2_4-29b_chromosome_genomic.fna": "fda8ce647e5f7355576bcccba4da76f2a1e22e0a8929496e0b6c7f1485988eca"
+  }
+}

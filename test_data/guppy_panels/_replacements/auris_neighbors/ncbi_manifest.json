@@ -1,0 +1,16 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCA_059994995.1",
+    "GCA_059995025.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCA_059994995.1,GCA_059995025.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/_replacements/auris_neighbors/GCA_059994995.1_GCA_059994995.1_ASM5999499v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/_replacements/auris_neighbors/GCA_059995025.1_GCA_059995025.1_ASM5999502v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/_replacements/auris_neighbors/GCA_059994995.1_GCA_059994995.1_ASM5999499v1_genomic.fna": "6bb7a3a33c479d423f914f2fcccb926e7ee64f2f30faedf448a2c3e3fcec4202",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/_replacements/auris_neighbors/GCA_059995025.1_GCA_059995025.1_ASM5999502v1_genomic.fna": "1cd27c637ea6eff91a95ab220dfb01efb2046b83b70e3091a2e016c8beb451c1"
+  }
+}

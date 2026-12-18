@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "NC_001554.1",
+    "AJ249740.1",
+    "KP888563.1",
+    "LC564977.1",
+    "NC_020073.2",
+    "MG250195.1",
+    "NC_030452.1",
+    "OR082760.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001554.1%2CAJ249740.1%2CKP888563.1%2CLC564977.1%2CNC_020073.2%2CMG250195.1%2CNC_030452.1%2COR082760.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_001554.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/AJ249740.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/KP888563.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/LC564977.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_020073.2.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/MG250195.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_030452.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/OR082760.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_001554.1.fna": "746c38ea4abd10cee78c5e251a8e833affaf9999e21ec3631f629c4afd7cfc0f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/AJ249740.1.fna": "605659cceae206fe56778d3341ebc760cc287c784b4c872f35faa5b6e16cd943",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/KP888563.1.fna": "437b1a0320e2d899055e66344f4c9a0e662526acd237a8ba741cf4c602a255e6",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/LC564977.1.fna": "9f4bdfb973108af3cf82cf3cb2fd23a64a33a3bed5554b664e0132706724538a",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_020073.2.fna": "f50ba74c649006e916633976bd3ea8086bf6f8cc9e1df374140ab0bd0486d1c8",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/MG250195.1.fna": "ba7655b631200f141d6c3854b1da5a7164f62c22d71404640e8b28c49cd0f205",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/NC_030452.1.fna": "53b5d2f21a3915a56a3a4a4bc305eceafb68460745cb2f8c105d69115fda2ddb",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_tombusvirus/targets/OR082760.1.fna": "c73beedd62a8136060c69ebe6129aa1aa9ecc7634e85690bf44b6a3033fdf208"
+  }
+}

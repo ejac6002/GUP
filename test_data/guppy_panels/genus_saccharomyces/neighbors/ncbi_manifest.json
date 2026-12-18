@@ -1,0 +1,22 @@
+{
+  "source": "NCBI Datasets API (genome FASTA download; not a BLAST database)",
+  "accessions": [
+    "GCF_000002515.2",
+    "GCF_001417885.1",
+    "GCF_000002545.3",
+    "GCF_010111755.1"
+  ],
+  "url": "https://api.ncbi.nlm.nih.gov/datasets/v2alpha/genome/accession/GCF_000002515.2,GCF_001417885.1,GCF_000002545.3,GCF_010111755.1/download?include_annotation_type=GENOME_FASTA&filename=ncbi_dataset.zip",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_000002515.2_GCF_000002515.2_ASM251v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_000002545.3_GCF_000002545.3_ASM254v2_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_001417885.1_GCF_001417885.1_Kmar_1.0_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_010111755.1_GCF_010111755.1_ASM1011175v1_genomic.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_000002515.2_GCF_000002515.2_ASM251v1_genomic.fna": "02d6ce512aa01f09227ca6950cc379454b63fa02cadadc38f0aa14d552e33e9e",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_000002545.3_GCF_000002545.3_ASM254v2_genomic.fna": "f976f5dd0e58f4a46c1a2ceaeadaf5a1694194ebdad403ee17df49b45d6fc57c",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_001417885.1_GCF_001417885.1_Kmar_1.0_genomic.fna": "e38d60044df43b007176a00ae3e474cb9aec59f47e8ec3468ea4236cc6a5c605",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/genus_saccharomyces/neighbors/GCF_010111755.1_GCF_010111755.1_ASM1011175v1_genomic.fna": "378c862a7cb41845539e3a67119165ad197c244eb04c35600b06cab6acce3c0d"
+  }
+}

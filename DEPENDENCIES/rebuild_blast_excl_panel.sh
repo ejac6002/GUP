@@ -22,7 +22,7 @@ set -euo pipefail
 
 export PATH="${HOME}/micromamba/envs/genomic-uniquity-tools/bin:${PATH}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$ROOT/source/src${PYTHONPATH:+:$PYTHONPATH}"
 BLAST="$ROOT/test_data/blast_database"
 SRC_DB="${SRC_DB:-$BLAST/plant_pathogen_full}"
 OUT_DB="${OUT_DB:-$BLAST/plant_pathogen_excl_panel}"
@@ -43,7 +43,7 @@ if [[ -z "${EXCLUDE_TAXON+set}" ]]; then
 import json, sys
 cfg = json.load(open(sys.argv[1]))
 print(((cfg.get("identity_check") or {}).get("target_species") or "").strip())
-' "$ROOT/config/config.json")"
+' "$ROOT/source/config/config.json")"
 fi
 
 need() { command -v "$1" >/dev/null || { echo "ERROR: missing $1" >&2; exit 1; }; }

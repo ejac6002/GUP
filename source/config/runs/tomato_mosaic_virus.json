@@ -1,0 +1,134 @@
+{
+  "targets": [
+    "test_data/guppy_panels/tomato_mosaic_virus/targets"
+  ],
+  "neighbors": [
+    "test_data/guppy_panels/tomato_mosaic_virus/neighbors"
+  ],
+  "output_prefix": "output/guppy_panels/tomato_mosaic_virus",
+  "archive_dir": "output/archive",
+  "archive_label": "tomato_mosaic_virus",
+  "open_results_in_browser": false,
+  "marker_type": "species_specific",
+  "assay": "qpcr",
+  "diversity": "virus",
+  "mappability": {
+    "enabled": false,
+    "k": 25,
+    "e": 2,
+    "index": "output/genmap_index_tomato_mosaic_virus",
+    "panel": [],
+    "target_index_genomes": 20,
+    "neighbor_index_genomes_per_species": 0
+  },
+  "filters": {
+    "min_length": 80,
+    "max_length": 1000,
+    "gc_range": [
+      30,
+      55
+    ],
+    "mappability_threshold": 0.6,
+    "max_blast_hits": 0,
+    "min_target_sensitivity": 0.8,
+    "max_scored_target_contigs": 0
+  },
+  "primer3": {
+    "min_tm": 50,
+    "opt_tm": 60,
+    "max_tm": 65,
+    "probe_min_tm": 60,
+    "probe_opt_tm": 68,
+    "probe_max_tm": 75,
+    "product_range": [
+      60,
+      250
+    ],
+    "num_return": 4,
+    "template_flank": 50,
+    "min_site_conservation": 0.5,
+    "min_size": 18,
+    "opt_size": 20,
+    "max_size": 30,
+    "probe_min_size": 18,
+    "probe_opt_size": 24,
+    "probe_max_size": 30
+  },
+  "blast": {
+    "enabled": false,
+    "exclude_target": false,
+    "neighbor_db": "",
+    "broader_db": "",
+    "task": "blastn-short",
+    "include_probe": true,
+    "evalue": 0.001,
+    "min_identity": 80,
+    "min_query_coverage": 0.7
+  },
+  "scoring": {
+    "length": {
+      "min": 80,
+      "ideal": 300,
+      "max": 1000
+    },
+    "gc": {
+      "min": 30,
+      "ideal": 41.6,
+      "max": 55
+    },
+    "weights": {
+      "length": 1.0,
+      "gc": 1.0,
+      "mappability": 2.0,
+      "target_presence": 3.0,
+      "blast": 3.0,
+      "neighbor_absence": 4.0
+    }
+  },
+  "resources": {
+    "timeout_seconds": 600,
+    "max_candidates": 40,
+    "target_mismatches": 2,
+    "neighbor_mismatches": 3,
+    "seqkit_mode": "per_assembly",
+    "stop_failed_pairs": true
+  },
+  "uniqueness": {
+    "k": 31,
+    "min_target_fraction": 0.5,
+    "min_region_length": 80,
+    "max_gap": 5,
+    "method": "kmer"
+  },
+  "identity_check": {
+    "enabled": false,
+    "target_species": "Tomato mosaic virus",
+    "min_ani": 96.0,
+    "local_check": {
+      "enabled": false,
+      "min_ani": 95.0,
+      "min_align_fraction": 50.0,
+      "refs_per_species": 10
+    }
+  },
+  "training_log": {
+    "enabled": true,
+    "path": "source/data/training_data.tsv"
+  },
+  "training_pool": {
+    "enabled": false,
+    "repo": "ejac6002/GUP-training",
+    "branch": "main",
+    "contribute": false
+  },
+  "guppy": {
+    "enabled": true,
+    "model": "source/src/models/guppy.joblib",
+    "explore_regions": 0,
+    "explore_seed": null,
+    "penalty_slots": 0,
+    "novel_slots": 0
+  },
+  "reuse_unchanged_panels": true,
+  "show_tool_output": false
+}

@@ -1,0 +1,22 @@
+{
+  "source": "local panel FASTA after audit",
+  "accessions": [
+    "GCA_011426285.1",
+    "GCA_011426315.1",
+    "GCA_030575055.1",
+    "GCA_059994995.1",
+    "GCA_059995025.1",
+    "GCF_002926055.2",
+    "GCF_002926085.2"
+  ],
+  "url": "",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCA_011426285.1_GCA_011426285.1_ASM1142628v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCA_011426315.1_GCA_011426315.1_ASM1142631v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCA_030575055.1_GCA_030575055.1_ASM3057505v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCA_059994995.1_GCA_059994995.1_ASM5999499v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCA_059995025.1_GCA_059995025.1_ASM5999502v1_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCF_002926055.2_GCF_002926055.2_CanHae_1.0_genomic.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/candidozyma_auris/neighbors/GCF_002926085.2_GCF_002926085.2_CanDuoHae_v1.0_genomic.fna"
+  ]
+}

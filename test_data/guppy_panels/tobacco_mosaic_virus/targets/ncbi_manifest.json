@@ -1,0 +1,34 @@
+{
+  "source": "NCBI Entrez efetch nuccore FASTA (not a BLAST database)",
+  "accessions": [
+    "NC_001367.1",
+    "HE818416.1",
+    "HE818417.1",
+    "KF280646.1",
+    "KF972427.1",
+    "KF972428.1",
+    "KF972429.1",
+    "KF972430.1"
+  ],
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001367.1%2CHE818416.1%2CHE818417.1%2CKF280646.1%2CKF972427.1%2CKF972428.1%2CKF972429.1%2CKF972430.1&rettype=fasta&retmode=text",
+  "fasta_files": [
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/NC_001367.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/HE818416.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/HE818417.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF280646.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972427.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972428.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972429.1.fna",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972430.1.fna"
+  ],
+  "sha256": {
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/NC_001367.1.fna": "f752e7108ee549d4391ac3af6aea055e190989976da2f4d080e79e15c3f2786d",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/HE818416.1.fna": "e800d6573404d96bb353ef48426a17db323791dab587330dddf8cfe74c065aee",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/HE818417.1.fna": "bc147b90b1367d07615c8d94c294787ada03c30413357ba0ebd2cd5d0dcb2af0",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF280646.1.fna": "488c86ae5bd8658f147679e342278ac1bcac69d26a7ae9f848775271f451ea3f",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972427.1.fna": "4469dee50801c8e2ebe462f774b34b355c08e122b99cc2d9137431ef8129d083",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972428.1.fna": "423491da9f1a0e57831cf49dddc98d3e74a9d5b99f7713a92f410d7d32aa2a18",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972429.1.fna": "cefa0728d1184282edac7b09f9d056ecf25c6750688da31a166a927d17bb2753",
+    "/Users/130e/Downloads/GenomicUniquityPipeline/test_data/guppy_panels/tobacco_mosaic_virus/targets/KF972430.1.fna": "5769c8de7129342bb88ccec20d468d1c9e9db339957d40fec7f2f59c590b03aa"
+  }
+}

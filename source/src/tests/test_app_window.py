@@ -4,11 +4,19 @@ import os
 import time
 
 import pytest
+from PySide6.QtCore import Qt  # noqa: E402
 
 pytest.importorskip("PySide6")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtWidgets import QApplication, QGroupBox, QLabel, QMessageBox, QToolButton  # noqa: E402
+from PySide6.QtWidgets import (  # noqa: E402
+    QApplication,
+    QGroupBox,
+    QLabel,
+    QMessageBox,
+    QPlainTextEdit,
+    QToolButton,
+)
 
 from genomic_uniquity_pipeline.app.config_form import (  # noqa: E402
     apply_run_form,
@@ -275,6 +283,41 @@ def test_stopping_the_run_does_not_blame_the_genome_files(qapp, monkeypatch):
         window._on_finished(1, 0)
         assert window._stage.text() == "Stopped"
         assert warnings == []
+    finally:
+        window.close()
+
+
+def test_clear_cache_dialog_scrolls_a_long_file_list(qapp, monkeypatch):
+    """A long cache list stays in a fixed window and scrolls."""
+    del qapp
+    window = MainWindow()
+    seen = {}
+    listing = "Would clear 12 GB.\n" + "\n".join(
+        f"  NCBI cache: test_data/ncbi/run_{i} — 1 MB" for i in range(80)
+    )
+
+    def fake_exec(dialog):
+        box = dialog.findChild(QPlainTextEdit, "cache-listing")
+        seen["size"] = (dialog.width(), dialog.height())
+        seen["text"] = box.toPlainText() if box is not None else ""
+        seen["readonly"] = bool(box is not None and box.isReadOnly())
+        seen["scroll"] = (
+            box.verticalScrollBarPolicy() if box is not None else None
+        )
+        dialog.reject()
+        return 0
+
+    monkeypatch.setattr(
+        "genomic_uniquity_pipeline.app.window.QDialog.exec",
+        fake_exec,
+    )
+    try:
+        assert window._confirm_clear_cache(listing) is False
+        assert seen["readonly"] is True
+        assert "run_79" in seen["text"]
+        assert seen["size"][0] <= 640
+        assert seen["size"][1] <= 420
+        assert seen["scroll"] != Qt.ScrollBarPolicy.ScrollBarAlwaysOff
     finally:
         window.close()
 

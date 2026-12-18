@@ -13,6 +13,8 @@ from PySide6.QtGui import QDesktopServices, QFont, QPalette
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QDialog,
+    QDialogButtonBox,
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
@@ -1623,14 +1625,7 @@ class MainWindow(QMainWindow):
         if summary.startswith("The cache is empty"):
             QMessageBox.information(self, "Cache is empty", summary)
             return
-        answer = QMessageBox.question(
-            self,
-            "Clear cache",
-            summary + "\n\nClear these files?",
-            QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
-            QMessageBox.StandardButton.Cancel,
-        )
-        if answer != QMessageBox.StandardButton.Yes:
+        if not self._confirm_clear_cache(summary):
             return
         try:
             message = clear_project_cache(cfg)
@@ -1638,7 +1633,59 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Could not clear the cache", str(exc))
             return
         self._log.appendPlainText(message)
-        QMessageBox.information(self, "Cache cleared", message)
+        self._show_scroll_text("Cache cleared", message)
+
+    def _confirm_clear_cache(self, summary: str) -> bool:
+        """Show the files Clear cache would remove. False means leave them."""
+        return self._show_scroll_text(
+            "Clear cache",
+            summary,
+            prompt="Clear these files?",
+            confirm=True,
+        )
+
+    def _show_scroll_text(
+        self,
+        title: str,
+        text: str,
+        *,
+        prompt: str = "",
+        confirm: bool = False,
+    ) -> bool:
+        """Show a long report in a fixed-size dialog. The list scrolls."""
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        dialog.resize(560, 360)
+        dialog.setMinimumSize(420, 260)
+        dialog.setMaximumSize(640, 420)
+        layout = QVBoxLayout(dialog)
+        if prompt:
+            label = QLabel(prompt)
+            label.setWordWrap(True)
+            layout.addWidget(label)
+        listing = QPlainTextEdit()
+        listing.setObjectName("cache-listing")
+        listing.setReadOnly(True)
+        listing.setPlainText(text)
+        listing.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        layout.addWidget(listing, 1)
+        if confirm:
+            buttons = QDialogButtonBox(
+                QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Yes
+            )
+            yes = buttons.button(QDialogButtonBox.StandardButton.Yes)
+            yes.setText("Clear")
+            cancel = buttons.button(QDialogButtonBox.StandardButton.Cancel)
+            cancel.setDefault(True)
+            cancel.setAutoDefault(True)
+            yes.setAutoDefault(False)
+            buttons.accepted.connect(dialog.accept)
+            buttons.rejected.connect(dialog.reject)
+        else:
+            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
+            buttons.accepted.connect(dialog.accept)
+        layout.addWidget(buttons)
+        return dialog.exec() == QDialog.DialogCode.Accepted
 
     def _open_results(self) -> None:
         output = self.output_prefix.text().strip()

@@ -577,7 +577,7 @@ class MainWindow(QMainWindow):
         self.guppy_note.setWordWrap(True)
         guppy.addRow(self.guppy_note)
         self.pool_disclaimer = QLabel(
-            "Disclaimer: the default pool is public on GitHub. Anyone can read "
+            "Disclaimer: if the selected pool is public, anyone can read "
             "the training rows. A contributed run publishes the target label, "
             "contig accessions, marker coordinates, and pass/fail results. "
             "Do not contribute any data you do not want public. Uncheck Contribute, "
@@ -1542,7 +1542,7 @@ class MainWindow(QMainWindow):
         repo = str(pool.get("repo") or "ejac6002/GUP-training")
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Question)
-        box.setWindowTitle("Public training pool")
+        box.setWindowTitle("Training pool")
         box.setText(
             f"This run will append its training rows to {repo} unless you keep it local.\n\n"
             f"{PUBLIC_POOL_DISCLAIMER}"

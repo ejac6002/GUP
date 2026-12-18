@@ -31,9 +31,9 @@ _SAFE_SHARD = re.compile(r"[^A-Za-z0-9._-]+")
 _GIT_TIMEOUT = 120
 SKIP_CONTRIBUTE_ENV = "GUP_SKIP_POOL_CONTRIBUTE"
 PUBLIC_POOL_DISCLAIMER = (
-    "The default Guppy pool is a public GitHub repository. Anyone can read, "
-    "clone, and download its training rows. A contributed run publishes the "
-    "target label, contig accessions, marker coordinates, and pass/fail results. "
+    "If the selected training pool is public, anyone can read, clone, and "
+    "download its training rows. A contributed run publishes the target label, "
+    "contig accessions, marker coordinates, and pass/fail results. "
     "Do not contribute any data you do not want public. "
     "Uncheck Contribute, or keep the run local, and use a private pool instead."
 )

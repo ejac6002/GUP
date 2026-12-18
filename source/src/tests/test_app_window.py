@@ -60,6 +60,8 @@ def test_window_loads_config_and_applies_progress(qapp):
         assert "ranks regions automatically" in window.guppy_note.text()
         assert "Primer3 penalty" in window.guppy_note.text()
         assert "do not want public" in window.pool_disclaimer.text()
+        assert "selected pool is public" in window.pool_disclaimer.text()
+        assert "default pool is public" not in window.pool_disclaimer.text()
         assert window._read_form().guppy_enabled is True
         assert window._read_form().training_enabled is True
         assert "--fresh" in window.fresh_run.toolTip()
@@ -75,7 +77,7 @@ def test_window_loads_config_and_applies_progress(qapp):
         )
         assert "private pool" in window.pool_token.toolTip()
         assert window.pool_token.echoMode() == window.pool_token.EchoMode.Password
-        assert "Anyone can read" in window.pool_disclaimer.text()
+        assert "anyone can read" in window.pool_disclaimer.text()
         assert not window.pool_disclaimer.isHidden()
         assert not window.pool_enabled.isHidden()
         assert not window.pool_repo.isHidden()

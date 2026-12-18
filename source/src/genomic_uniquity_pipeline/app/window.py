@@ -13,6 +13,8 @@ from PySide6.QtGui import QDesktopServices, QFont, QPalette
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QDialog,
+    QDialogButtonBox,
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
@@ -375,7 +377,7 @@ FIELD_HELP = {
         "After a finished run, upload that run's training rows to the pool "
         "so other Guppy installs can use them. This is on by default.\n\n"
         "A public pool publishes those rows to anyone on GitHub. "
-        "Uncheck this when the target label, accessions, or results are private. "
+        "Uncheck this for any data you do not want public. "
         "The GitHub token needs write access to contribute."
     ),
     "pool_token": (
@@ -568,19 +570,18 @@ class MainWindow(QMainWindow):
 
         guppy = QFormLayout()
         self.guppy_note = QLabel(
-            "A boosted Guppy model ranks regions automatically. "
-            "The run retrains from the training log when needed. "
-            "If there is not enough training data, regions are ranked by Primer3 penalty. "
-            "The public training pool is pulled and appended to by default."
+            "Guppy ranks regions automatically and retrains when needed. "
+            "With too little training data, it ranks by Primer3 penalty. "
+            "The public pool is pulled and appended by default."
         )
         self.guppy_note.setWordWrap(True)
         guppy.addRow(self.guppy_note)
         self.pool_disclaimer = QLabel(
-            "Disclaimer: the default pool is public on GitHub. Anyone can read "
+            "Disclaimer: if the selected pool is public, anyone can read "
             "the training rows. A contributed run publishes the target label, "
             "contig accessions, marker coordinates, and pass/fail results. "
-            "Do not contribute private study data. Uncheck Contribute, keep the "
-            "run local, or point Pool repository at a private lab repository."
+            "Do not contribute any data you do not want public. Uncheck Contribute, "
+            "keep the run local, or point Pool repository at a private repository."
         )
         self.pool_disclaimer.setWordWrap(True)
         guppy.addRow(self.pool_disclaimer)
@@ -613,15 +614,13 @@ class MainWindow(QMainWindow):
         self._add_field(guppy_advanced, "Penalty slots", self.penalty_slots, "penalty_slots")
         self._add_field(guppy_advanced, "Novel slots", self.novel_slots, "novel_slots")
         self._add_field(guppy_advanced, "Explore seed", self.explore_seed, "explore_seed")
+        self._add_field(guppy, "", self.pool_enabled, "pool_enabled")
+        self._add_field(guppy, "Pool repository", self.pool_repo, "pool_repo")
+        self._add_field(guppy, "", self.pool_contribute, "pool_contribute")
+        self._add_field(guppy, "GitHub token", self.pool_token, "pool_token")
+        guppy.addRow(pool_buttons)
+        guppy.addRow(self.pool_status)
         guppy.addRow(self._collapse("Advanced", guppy_advanced))
-        guppy_pool = QFormLayout()
-        self._add_field(guppy_pool, "", self.pool_enabled, "pool_enabled")
-        self._add_field(guppy_pool, "Pool repository", self.pool_repo, "pool_repo")
-        self._add_field(guppy_pool, "", self.pool_contribute, "pool_contribute")
-        self._add_field(guppy_pool, "GitHub token", self.pool_token, "pool_token")
-        guppy_pool.addRow(pool_buttons)
-        guppy_pool.addRow(self.pool_status)
-        guppy.addRow(self._collapse("Shared pool", guppy_pool))
         layout.addWidget(self._group("Guppy", guppy))
 
         primer3 = QFormLayout()
@@ -1381,7 +1380,7 @@ class MainWindow(QMainWindow):
             "Contribute to the training pool",
             PUBLIC_POOL_DISCLAIMER + "\n\nUpload the local runs that the pool does not have yet?",
             QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
-            QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Yes,
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
@@ -1542,16 +1541,17 @@ class MainWindow(QMainWindow):
         from genomic_uniquity_pipeline.training_pool import PUBLIC_POOL_DISCLAIMER
         repo = str(pool.get("repo") or "ejac6002/GUP-training")
         box = QMessageBox(self)
-        box.setIcon(QMessageBox.Icon.Warning)
-        box.setWindowTitle("Public training pool")
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setWindowTitle("Training pool")
         box.setText(
-            f"This run will try to append its training rows to {repo}.\n\n"
+            f"This run will append its training rows to {repo} unless you keep it local.\n\n"
             f"{PUBLIC_POOL_DISCLAIMER}"
         )
         upload = box.addButton("Upload after the run", QMessageBox.ButtonRole.AcceptRole)
-        keep_local = box.addButton("Keep this run local", QMessageBox.ButtonRole.DestructiveRole)
+        keep_local = box.addButton("Keep this run local", QMessageBox.ButtonRole.ActionRole)
         cancel = box.addButton("Cancel", QMessageBox.ButtonRole.RejectRole)
-        box.setDefaultButton(keep_local)
+        box.setDefaultButton(upload)
+        box.setEscapeButton(cancel)
         box.exec()
         clicked = box.clickedButton()
         if clicked is cancel or clicked is None:
@@ -1625,14 +1625,7 @@ class MainWindow(QMainWindow):
         if summary.startswith("The cache is empty"):
             QMessageBox.information(self, "Cache is empty", summary)
             return
-        answer = QMessageBox.question(
-            self,
-            "Clear cache",
-            summary + "\n\nClear these files?",
-            QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes,
-            QMessageBox.StandardButton.Cancel,
-        )
-        if answer != QMessageBox.StandardButton.Yes:
+        if not self._confirm_clear_cache(summary):
             return
         try:
             message = clear_project_cache(cfg)
@@ -1640,7 +1633,59 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Could not clear the cache", str(exc))
             return
         self._log.appendPlainText(message)
-        QMessageBox.information(self, "Cache cleared", message)
+        self._show_scroll_text("Cache cleared", message)
+
+    def _confirm_clear_cache(self, summary: str) -> bool:
+        """Show the files Clear cache would remove. False means leave them."""
+        return self._show_scroll_text(
+            "Clear cache",
+            summary,
+            prompt="Clear these files?",
+            confirm=True,
+        )
+
+    def _show_scroll_text(
+        self,
+        title: str,
+        text: str,
+        *,
+        prompt: str = "",
+        confirm: bool = False,
+    ) -> bool:
+        """Show a long report in a fixed-size dialog. The list scrolls."""
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        dialog.resize(560, 360)
+        dialog.setMinimumSize(420, 260)
+        dialog.setMaximumSize(640, 420)
+        layout = QVBoxLayout(dialog)
+        if prompt:
+            label = QLabel(prompt)
+            label.setWordWrap(True)
+            layout.addWidget(label)
+        listing = QPlainTextEdit()
+        listing.setObjectName("cache-listing")
+        listing.setReadOnly(True)
+        listing.setPlainText(text)
+        listing.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        layout.addWidget(listing, 1)
+        if confirm:
+            buttons = QDialogButtonBox(
+                QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.Yes
+            )
+            yes = buttons.button(QDialogButtonBox.StandardButton.Yes)
+            yes.setText("Clear")
+            cancel = buttons.button(QDialogButtonBox.StandardButton.Cancel)
+            cancel.setDefault(True)
+            cancel.setAutoDefault(True)
+            yes.setAutoDefault(False)
+            buttons.accepted.connect(dialog.accept)
+            buttons.rejected.connect(dialog.reject)
+        else:
+            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
+            buttons.accepted.connect(dialog.accept)
+        layout.addWidget(buttons)
+        return dialog.exec() == QDialog.DialogCode.Accepted
 
     def _open_results(self) -> None:
         output = self.output_prefix.text().strip()

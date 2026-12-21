@@ -1096,7 +1096,8 @@ GENMAP_PHASE_WEIGHTS = {
     "target_map": 0.05,
 }
 GENMAP_FORWARD_SHARE = 0.55  # forward pass share of an index build
-GENMAP_INDEX_SECONDS_PER_GB = 230.0
+GENMAP_INDEX_SECONDS_PER_GB = 390.0  # whole GenMap stage measured at ~480 s/GB indexed on 38 runs
+GENMAP_LINEAR_INDEX_BYTES = 70e6  # indexed FASTA size up to which the per-GB rate above holds
 GENMAP_INT32_BYTES = 2 * 1024 ** 3  # larger inputs switch GenMap to its slower 64-bit index
 _GENMAP_PROGRESS = re.compile(r"Progress:\s*([\d.]+)\s*%")
 _GENMAP_FILE = re.compile(r"File\s+(\d+)\s*/\s*(\d+)")
@@ -1122,6 +1123,9 @@ def genmap_stage_seconds(index_bytes: int, *, target_index_bytes: int = 0) -> fl
     the reference genome, then scoring each region is a short pass at the end.
     """
     index_seconds = genmap_index_seconds_for_size(index_bytes)
+    # Bacterial indexes up to ~70 MB followed the linear rate. Two ~190 MB fungal indexes ran
+    # 2.4x and 3.0x over it, so past that size the cost per byte grows with the index.
+    index_seconds *= max(1.0, index_bytes / GENMAP_LINEAR_INDEX_BYTES)
     main = ("stage", "index", "map", "load")
     main_share = sum(GENMAP_PHASE_WEIGHTS[name] for name in main)
     stage = index_seconds * main_share / GENMAP_PHASE_WEIGHTS["index"]
@@ -2390,15 +2394,22 @@ def estimate_seqkit_jobs_expected(
 # per_assembly costs ~1 s plus ~8 ms per pair (3,599 pairs on 1,014 assemblies took 62 min at workers=8).
 _REFERENCE_ASSEMBLY_BYTES = 3.4e6
 _SEQKIT_SECONDS_PER_JOB = {"per_pair": 0.8}
-_SEQKIT_ASSEMBLY_SECONDS = (1.0, 0.008)
-# Primer3 designs one boulder record per region. 0.6 s is one region on one
-# core. The run starts one primer3_core per worker, so the wall time divides
-# by that count. The countdown switches to Primer3's own pace once a few
-# records have finished.
+# Recalibrated on 38 finished 8-target + 8-neighbor bacterial runs (workers=10, max_candidates 24-40):
+# a 3.4 Mb-equivalent assembly cost about 2.6 worker-seconds, of which ~0.6 s is the per-pair part.
+_SEQKIT_ASSEMBLY_SECONDS = (2.0, 0.008)
+# Primer3 designs one boulder record per kept region, so records are capped at max_candidates
+# (not the M.U.P. region count). 0.6 s is one record on one core; the run starts one primer3_core
+# per worker, so that part divides by the worker count. The shared-word ("cold pair") walk is
+# a separate cost that follows the reference genome size, not the record count: about 6 s per Mb,
+# plus a fixed ~12 s on a bacterial-size genome (r = 0.62 against genome size, -0.1 against
+# records). The countdown switches to Primer3's own pace once a few records have finished.
 _PRIMER3_SECONDS_PER_REGION = 0.6
-# One worker, one reference-sized assembly, from the same runs as the old
-# "2.5 seconds per assembly" M.U.P. guess.
-_MUP_SECONDS_PER_REFERENCE = 2.5
+_PRIMER3_WORD_WALK_SECONDS_PER_MB = 6.0
+_PRIMER3_WORD_WALK_FIXED_SECONDS = 12.0
+# One worker, one reference-sized (3.4 Mb) assembly. Measured at 0.37 s per Mb of panel at
+# workers=10 on the same 38 runs (about 5x the earlier 2.5 s guess).
+_MUP_SECONDS_PER_REFERENCE = 12.5
+_MUP_LINEAR_GENOME_MB = 15.0
 # Primer3 pairs reaching SeqKit per region kept (3,599 pairs from max_candidates=1,500).
 _PAIRS_PER_REGION = 2.4
 
@@ -2422,12 +2433,14 @@ def estimate_stage_seconds(
 ) -> dict[str, float]:
     """Wall-time guesses per stage, used to size the bar when no earlier run was timed.
 
-    Constants come from clavibacter runs (508 targets + 590 neighbors, workers=8,
-    max_candidates=1,500, assemblies of about 3.4 Mb). Passing FASTA byte counts
-    scales M.U.P., GenMap, and SeqKit off that size, so a few hundred kilobytes
-    of virus genome is not given a bacterial minimum. ``region_count`` is how
-    many regions M.U.P. found: Primer3 designs every one of them, while SeqKit,
-    BLAST, and the report only see up to ``max_candidates``. ``blast`` false and
+    Constants were refit on 38 finished 8-target + 8-neighbor bacterial runs
+    (workers=10, max_candidates 24-40, genomes of 1-8 Mb), after earlier fits to
+    clavibacter runs (508 targets + 590 neighbors, workers=8, max_candidates=1,500).
+    Passing FASTA byte counts scales M.U.P., GenMap, and SeqKit off that size, so a
+    few hundred kilobytes of virus genome is not given a bacterial minimum.
+    ``region_count`` is how many regions M.U.P. found. Primer3, SeqKit, BLAST,
+    and the report only handle up to ``max_candidates`` of them; Primer3 also
+    pays a shared-word walk that follows genome size. ``blast`` false and
     ``genmap`` false are skipped stages. Earlier runs' measured times replace
     these when available.
     """
@@ -2437,12 +2450,24 @@ def estimate_stage_seconds(
     max_candidates = max(1, int(max_candidates))
     assemblies = n_targets + n_neighbors
     kept = max_candidates if region_count is None else min(max_candidates, max(1, int(region_count)))
-    designed = kept if region_count is None else max(1, int(region_count))
+    # Primer3 only sees the regions that go forward, never every M.U.P. region.
+    designed = kept
     pairs = _PAIRS_PER_REGION * kept
     panel_bytes = max(0, int(target_bytes)) + max(0, int(neighbor_bytes))
+    # Average target genome size stands in for the coordinate reference (the largest target).
+    reference_mb = (
+        max(0, int(target_bytes)) / n_targets / 1e6 if target_bytes > 0 else _REFERENCE_ASSEMBLY_BYTES / 1e6
+    )
+    word_walk_seconds = (
+        _PRIMER3_WORD_WALK_FIXED_SECONDS * min(1.0, reference_mb / 3.0)
+        + _PRIMER3_WORD_WALK_SECONDS_PER_MB * reference_mb
+    )
     if panel_bytes > 0:
         scale = max(0.25, (panel_bytes / assemblies) / _REFERENCE_ASSEMBLY_BYTES)
         mup_seconds = _MUP_SECONDS_PER_REFERENCE * (panel_bytes / _REFERENCE_ASSEMBLY_BYTES) / workers
+        # The rate above held up to ~8 Mb genomes. Two 31-35 Mb fungi ran 1.9x and 2.5x over it
+        # (k-mer tables stop fitting in cache), so larger genomes pay in proportion to their size.
+        mup_seconds *= max(1.0, (panel_bytes / assemblies / 1e6) / _MUP_LINEAR_GENOME_MB)
     else:
         scale = 1.0
         mup_seconds = _MUP_SECONDS_PER_REFERENCE * assemblies / workers
@@ -2464,23 +2489,23 @@ def estimate_stage_seconds(
         genmap_seconds = genmap_stage_seconds(
             int(genmap_bytes), target_index_bytes=max(0, int(target_index_bytes)),
         )
-        evidence_seconds = 1.0
+        evidence_seconds = 1.4
     else:
         genmap_seconds = max(20.0, 1.0 * (1 + n_neighbors))
-        evidence_seconds = 1.0
+        evidence_seconds = 1.4
     blast_seconds = max(0.5, 0.05 * pairs) if blast else 0.5
     return {
-        "stage panels": max(0.5, 0.04 * assemblies * scale),
+        "stage panels": max(0.5, 0.02 * assemblies * scale),
         "MUP": max(0.5, mup_seconds),
         "coordinate recovery": 1.0,
         "MUP conservation": 1.0,
         "GenMap": genmap_seconds,
         "k-mer evidence": evidence_seconds,
         "filter and rank": 0.5,
-        "Primer3": max(0.5, _PRIMER3_SECONDS_PER_REGION * designed / workers),
+        "Primer3": max(0.5, _PRIMER3_SECONDS_PER_REGION * designed / workers + word_walk_seconds),
         "SeqKit": max(0.5, seqkit_seconds),
         "BLAST": blast_seconds,
-        "reports": max(0.5, 0.1 * kept),
+        "reports": max(0.5, 0.08 * kept),
     }
 
 
@@ -4445,18 +4470,22 @@ def main():
             "reports",
         ],
         "reuse_unchanged_panels": bool(cfg.get("reuse_unchanged_panels", True)),
+        # Seconds for a nominal 8-target + 8-neighbor panel of 3.4 Mb genomes, from the same model
+        # the loading bar uses. The real bar sizes itself from your panels and earlier runs.
         "stage_seconds_hint": {
-            "stage_panels": 45.0,
-            "MUP": 900.0,
-            "coordinate_recovery": 1.0,
-            "MUP_conservation": 1.0,
-            "GenMap": 30.0,
-            "kmer_evidence": 2.0,
-            "filter_and_rank": 0.5,
-            "Primer3": 10.0,
-            "SeqKit": 360.0,
-            "BLAST_primers": 180.0,
-            "reports": 1.0,
+            key.replace(" ", "_").replace("-", ""): round(seconds, 1)
+            for key, seconds in estimate_stage_seconds(
+                n_targets=8,
+                n_neighbors=8,
+                max_candidates=int((cfg.get("resources") or {}).get("max_candidates", 100)),
+                workers=worker_count(cfg.get("resources") or {}, "workers", "blast_workers"),
+                seqkit_mode=seqkit_mode(cfg.get("resources") or {}),
+                target_bytes=int(8 * _REFERENCE_ASSEMBLY_BYTES),
+                neighbor_bytes=int(8 * _REFERENCE_ASSEMBLY_BYTES),
+                genmap_bytes=int(9 * _REFERENCE_ASSEMBLY_BYTES),
+                blast=bool(cfg.get("blast", {}).get("enabled", True)),
+                genmap=bool(cfg.get("mappability", {}).get("enabled", True)),
+            ).items()
         },
         }
     

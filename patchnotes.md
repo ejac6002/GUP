@@ -210,3 +210,16 @@ The first 1.0.0 zips were published on 16 Dec 2026 from the older layout, with `
 - Temporary Guppy training panels for the fungus, bacterium, virus, and genus runs were removed, along with their run configs, prepare scripts, and queue scripts. The training rows from those runs stay in `source/data/training_data.tsv`. The working config is back on `test_data/nebraskensis`. Local panels still on this machine are `nebraskensis`, `clavibacter`, `bydv`, `tmv`, `wsmv`, and `zymoseptoria`.
 - The README opens with the install steps. On a Mac: download `GUP-macOS.zip`, unzip it, right-click **Mac Install**, choose Open, and confirm, then open **Genomic Uniquity Pipeline**. On Windows: download `GUP-Windows.zip`, unzip it, double-click **Windows Install**, then open **Genomic Uniquity Pipeline** from the Start menu.
 - The About line on [the repository page](https://github.com/ejac6002/GUP) says the same thing, above the file list.
+
+## **Loading-bar timing recalibration and guppy training** — 21 Dec 2026
+
+The bar's first guess for each stage (`estimate_stage_seconds` in `pipeline.py`) was still sized from the older *Clavibacter* runs. Compared with 38 finished 8-target + 8-neighbor bacterial runs (workers 10, `max_candidates` 24–40, genomes of 1–8 Mb), a typical run took about 81 s and the old guess said about 346 s. The bar and the desktop window both read this guess, and they switch to the stage's own pace after a few items finish. A rerun on the same panels still uses its own measured times.
+
+- M.U.P. was about 5× too fast in the guess. It now assumes 0.37 s per Mb of panel at 10 workers.
+- GenMap was about 1.3× too fast. The index rate went from 230 to 390 s per GB.
+- SeqKit's fixed per-assembly cost went from 1.0 to 2.0 s, which fixes a 1.6× under-count.
+- Primer3 was about 9× too slow in the guess. It was charged for every M.U.P. region, but only up to `max_candidates` regions are designed. Its wall time follows the reference genome size (r = 0.62; r = −0.1 against records), because of the shared-word walk. It is now 0.6 s per region per worker plus about 6 s per Mb of genome (and up to 12 s fixed).
+- Large genomes cost more per Mb. Two finished 31–35 Mb fungi (*Agaricus bisporus*, *Alternaria alternata*) ran about 2× over the M.U.P. rate and about 2.7× over the GenMap rate fitted on the 1–8 Mb bacteria. M.U.P. now scales by genome size past 15 Mb, and GenMap by indexed size past 70 MB. The bacterial range is unchanged. These two fungi are the only large-genome data so far, so those two multipliers are the least certain part of the fit.
+- With these constants the median per-run total is within about 6% of the measured time on the 40 bacterial runs, and each stage's median is within about 25%. The two large fungi land within 10% in total.
+- `--dry-run` printed a fixed `stage_seconds_hint` (M.U.P. 900 s, SeqKit 360 s, and so on). It is now computed from the same model for a nominal 8 + 8 panel of 3.4 Mb genomes, using the configured workers and candidates.
+- `test_stage_timing.py` follows the new Primer3 shape and adds checks for the genome-size term, the `max_candidates` cap, and a bacterial run total.
